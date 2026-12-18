@@ -1,0 +1,141 @@
+# Tracewall
+
+An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
+
+- Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy
+- Hides leftover ad containers on the page
+- Strips tracking parameters such as `utm_source` and `fbclid` from page URLs
+- Element picker: click anything on a page to hide it for good
+- Shows a per-tab blocked count on the toolbar icon
+- Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
+- One switch in the popup turns everything on or off
+- Exemptions: switch Tracewall off for a whole site or for a single page from the popup, and manage the saved list on its own page
+- No dependencies, no build framework, no data collection
+
+## Install
+
+1. Open `chrome://extensions`
+2. Turn on **Developer mode** (top right)
+3. Click **Load unpacked** and select this folder
+
+The compiled rules are already in `rules/`. To refresh them from the latest filter lists:
+
+```sh
+npm run build
+```
+
+Then click the reload icon on the extension's card in `chrome://extensions`.
+
+## How it works
+
+An ad blocker does two jobs.
+
+**1. Network blocking.** Most ads are loaded from known ad servers. A filter list such as EasyList is a long text file of patterns like:
+
+```
+||doubleclick.net^
+/banner/*$script,third-party
+@@||example.com/ads.js$script
+```
+
+Manifest V3 extensions cannot inspect each request in code. Instead they hand Chrome a set of JSON rules up front through the `declarativeNetRequest` (DNR) API, and Chrome does the matching. `scripts/lib/convert.mjs` translates filter-list syntax into DNR rules:
+
+| Filter | DNR rule |
+| --- | --- |
+| `\|\|ads.com^` | `{ action: block, condition: { urlFilter: "\|\|ads.com^" } }` |
+| `$third-party` | `domainType: "thirdParty"` |
+| `$script,image` | `resourceTypes: ["script", "image"]` |
+| `$domain=a.com\|~b.com` | `initiatorDomains` / `excludedInitiatorDomains` |
+| `@@...` (exception) | `action: allow`, at a higher priority |
+| `$csp=...` | `action: modifyHeaders`, appends a `Content-Security-Policy` header |
+
+Tens of thousands of filters are plain `||host^` entries. The compiler merges those into a handful of rules that use `requestDomains`, which takes about 112,000 filters down to about 13,000 rules. Chrome guarantees each extension 30,000.
+
+**2. Cosmetic filtering.** Blocking a request can leave an empty box behind, and some ads are served from the site's own domain. Filter lists also carry CSS selectors for these:
+
+```
+##.ad-banner              hide on every site
+example.com##.sponsored   hide only on example.com
+```
+
+Generic selectors are compiled to `rules/generic.css` and injected into every page. Site-specific ones go into `rules/specific.json`; the content script tells the service worker which site it is on, and the worker injects only the matching selectors.
+
+**3. Tracking parameters.** Links often carry click identifiers (`?fbclid=...`). One DNR redirect rule in `rules/params.json` removes the parameters listed in `scripts/lib/tracking-params.mjs` from page navigations.
+
+**4. Element picker.** `src/picker.js` is injected when you click **Hide an element** in the popup. It builds a CSS selector for the element you click, and the service worker stores it per site and hides it on every visit.
+
+**5. Block log.** DNR does not report the URLs it blocks, but a blocked request fails with `ERR_BLOCKED_BY_CLIENT`, which the read-only `webRequest` API can observe. `src/blocklog.js` records those per tab and in a local history, stored one key per day and kept for 90 days. The history never leaves the device, and incognito tabs are not recorded.
+
+**6. Tracker owners.** `data/trackers.json` maps well-known tracker domains to the company behind them and a category (advertising, analytics, session replay and so on). The popup and history page use it to label what was blocked. The lookup is offline; nothing is sent anywhere. The list is hand-maintained and covers the most common trackers, so unknown domains show no owner.
+
+## Project layout
+
+```
+manifest.json              extension manifest, declares the rulesets
+src/background.js          service worker: allowlist + cosmetic injection
+src/content.js             asks the worker for site-specific selectors
+data/trackers.json         tracker domain -> company and category (edit by hand)
+src/trackers.js            looks a domain up in that file
+src/blocklog.js            records blocked requests per tab and in history
+src/picker.js              element picker
+src/history/               history page
+src/options/               exempt sites and pages
+src/exempt.js              page-address helper shared by popup, options and worker
+src/popup/                 toolbar popup
+scripts/lib/convert.mjs    filter syntax -> DNR rules and CSS
+scripts/lib/tracking-params.mjs   URL parameters to strip
+scripts/build-rules.mjs    downloads the lists and writes rules/
+scripts/convert.test.mjs   tests for the converter
+scripts/package.mjs        builds the zip for the Chrome Web Store
+src/theme.css              colours shared by the popup and history page
+icons/logo.svg             logo source; the PNG icons are rendered from it
+store/                     store listing text, screenshots and promo tile
+PRIVACY.md                 privacy policy
+rules/                     generated output (do not edit by hand)
+```
+
+## Limitations
+
+These are the honest gaps compared with a mature blocker such as uBlock Origin. Each one is a good place to contribute.
+
+- **YouTube and Twitch video ads are not blocked.** They are stitched into the same stream as the video, so URL rules cannot separate them. Mature blockers use injected scripts ("scriptlets") for this.
+- **Sites that detect ad blockers** may still show their warning. This also needs scriptlets.
+- **Regex filters** (`/ads[0-9]+/`) are skipped. DNR has `regexFilter`, with size limits.
+- **`$popup`, `$redirect`, `$removeparam`** filters are skipped. Popup and pop-under ads are not blocked.
+- **Procedural cosmetic filters** (`:-abp-has`, `:has-text`, `#?#`) are skipped.
+- **Cosmetic exceptions** (`#@#`) are handled bluntly: an excepted generic selector is dropped on every site.
+- **Rules update only when the extension does.** MV3 does not allow downloading new rule files at runtime.
+- **Firefox** is not supported yet.
+
+`npm run build` prints how many filters were skipped per list.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+```sh
+npm test         # run the converter tests
+npm run build    # rebuild rules/ from the filter lists
+```
+
+To label more trackers, add the domain under its company and category in `data/trackers.json`. `npm test` checks the file. Please add entries from your own knowledge or public company information; the big tracker datasets (Disconnect, DuckDuckGo Tracker Radar, Ghostery) are licensed for non-commercial use only and cannot be copied in.
+
+When you teach the converter a new filter option, add a test for it in `scripts/convert.test.mjs`. To check which rule matches a URL, load the extension unpacked and call `chrome.declarativeNetRequest.testMatchOutcome({ url, type, initiator })` from the service worker console.
+
+Other ideas: a custom-rules editor, more filter lists (cookie banners, regional lists), and a Firefox build.
+
+## Publishing
+
+```sh
+npm run build      # refresh the rules
+npm test
+npm run package    # writes dist/tracewall-<version>.zip
+```
+
+Upload the zip in the Chrome Web Store developer dashboard. `store/listing.md` has the description, permission justifications and data-usage answers to paste in, and `store/` has the images. Bump `version` in `manifest.json` for every upload.
+
+## License
+
+GPL-3.0-or-later. See `LICENSE`.
+
+The files in `rules/` are derived from EasyList and EasyPrivacy, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0.

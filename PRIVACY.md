@@ -1,0 +1,33 @@
+# Tracewall privacy policy
+
+Last updated: 18 December 2026
+
+Tracewall does not collect, transmit, sell or share any data. It has no servers, no analytics and no accounts. Everything it stores stays in your browser on your device.
+
+## What is stored on your device
+
+- **Block history.** For each blocked request: the time, the site you were on, and the domain that was blocked. Full URLs are not stored. History is kept for 90 days and you can delete it at any time with **Clear history** on the history page.
+- **Totals.** How many times each domain has been blocked.
+- **Your settings.** Sites and pages you exempted from blocking, elements you chose to hide, and which protections are switched on.
+
+Incognito tabs are never written to history. You can stop history being recorded at any time with the **Keep history** switch on the history page. Removing the extension deletes all of this data.
+
+## What leaves your device
+
+Nothing. Tracewall makes no network requests of its own. The filter rules and the list of tracker companies are bundled with the extension and updated only through normal extension updates.
+
+## Permissions
+
+Tracewall needs access to the sites you visit so it can block ad and tracker requests, hide ad containers, and record what it blocked. That access is used only for those purposes, on your device.
+
+## Limited Use
+
+Tracewall's use of information received from Chrome APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Browsing activity is used only to provide the blocking and history features described above, is never transferred to anyone, is never read by a human other than you, and is never sold or used for advertising.
+
+## Source code
+
+Tracewall is open source under the GPL-3.0 licence. You can read exactly what it does in the project repository.
+
+## Contact
+
+Questions or concerns: open an issue in the project repository.

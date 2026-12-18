@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tracewall exempt sites and pages</title>
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="32" height="32" />
+      <h1><span class="wordmark">Trace<b>wall</b></span> exempt sites and pages</h1>
+    </header>
+
+    <p class="intro">
+      Tracewall does nothing on these sites and pages: no blocking, no hiding, and tracking parameters are left alone. Use this
+      for sites that refuse to load with a blocker, or sites you want to support.
+    </p>
+
+    <section class="card">
+      <form id="add-form">
+        <input id="site" type="text" placeholder="example.com or example.com/page" autocomplete="off" spellcheck="false" aria-label="Site or page to exempt" />
+        <button type="submit" class="btn primary">Add</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+
+      <ul id="sites"></ul>
+    </section>
+
+    <p class="note">Type a site (example.com) to exempt all of it, including its subdomains, or a full page address (example.com/article) to exempt only that page. The list is saved in this browser and stays until you remove an entry.</p>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

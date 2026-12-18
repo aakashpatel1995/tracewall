@@ -1,0 +1,212 @@
+import { loadTrackers, lookupTracker } from '../trackers.js';
+import { pageKey } from '../exempt.js';
+
+const hostEl = document.getElementById('host');
+const countEl = document.getElementById('count');
+const countNumber = document.getElementById('count-number');
+const statusPill = document.getElementById('status');
+const power = document.getElementById('power');
+const actions = document.getElementById('actions');
+const toggleSite = document.getElementById('toggle-site');
+const togglePage = document.getElementById('toggle-page');
+const pickButton = document.getElementById('pick');
+const reloadButton = document.getElementById('reload');
+const resetCustom = document.getElementById('reset-custom');
+
+const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+const url = tab?.url ? new URL(tab.url) : null;
+const isWebPage = url && (url.protocol === 'http:' || url.protocol === 'https:');
+const host = isWebPage ? url.hostname.replace(/^www\./, '') : null;
+const page = isWebPage ? pageKey(tab.url) : null; // this exact page, without query string
+
+// What the service worker logged for this tab's current page (src/blocklog.js).
+const key = `tab:${tab?.id}`;
+const stored = (await chrome.storage.session.get(key))[key];
+const record = stored && url && stored.site === url.hostname ? stored : null;
+
+// --- State and rendering ---------------------------------------------------
+//
+// Everything the top of the popup shows comes from `state`. A switch or button
+// changes the state and calls render(); the popup stays open and the page is
+// not reloaded behind the user's back. A change that only applies to newly
+// loaded pages shows a "Reload page to apply" button instead.
+
+const saved = await chrome.storage.local.get(['enabled', 'allowlist', 'exemptPages', 'customSelectors']);
+const state = {
+  enabled: saved.enabled ?? true,
+  allowlist: saved.allowlist ?? [], // exempt sites
+  exemptPages: saved.exemptPages ?? [], // exempt single pages
+  customSelectors: saved.customSelectors ?? {},
+  needsReload: false,
+};
+
+// The allowlist entry that covers this host: the host itself or a parent domain.
+const coveringEntry = () => state.allowlist.find((entry) => host === entry || host.endsWith('.' + entry));
+
+function render() {
+  const siteExempt = Boolean(host && coveringEntry());
+  const pageExempt = Boolean(page && state.exemptPages.includes(page));
+  const paused = siteExempt || pageExempt;
+  const status = !state.enabled ? 'off' : paused ? 'paused' : 'protected';
+
+  power.checked = state.enabled;
+  document.body.classList.toggle('off', !state.enabled);
+
+  statusPill.textContent = { off: 'Off', paused: 'Exempt', protected: 'Protected' }[status];
+  statusPill.className = `pill ${status}`;
+  statusPill.hidden = !host && state.enabled;
+
+  hostEl.textContent = host ?? 'Not a web page';
+  countNumber.hidden = true;
+  if (!state.enabled) {
+    countEl.textContent = 'Tracewall is turned off.';
+  } else if (!host) {
+    countEl.textContent = 'Tracewall only runs on http and https pages.';
+  } else if (paused) {
+    countEl.textContent = `This ${siteExempt ? 'site' : 'page'} is exempt. Nothing is blocked here.`;
+  } else {
+    const n = record?.total ?? 0;
+    countNumber.textContent = n.toLocaleString();
+    countNumber.hidden = false;
+    countEl.textContent = `request${n === 1 ? '' : 's'} blocked on this page`;
+  }
+
+  const siteControls = Boolean(host) && state.enabled;
+  actions.hidden = !siteControls;
+  toggleSite.textContent = siteExempt ? 'Stop exempting site' : 'Exempt this site';
+  toggleSite.classList.toggle('primary', siteExempt);
+  // The page button is pointless once the whole site is exempt.
+  togglePage.hidden = siteExempt || !page;
+  togglePage.textContent = pageExempt ? 'Stop exempting page' : 'Exempt this page';
+  togglePage.classList.toggle('primary', pageExempt);
+
+  const hidden = host ? (state.customSelectors[host]?.length ?? 0) : 0;
+  resetCustom.hidden = !siteControls || !hidden;
+  resetCustom.textContent = `Restore ${hidden} element${hidden === 1 ? '' : 's'} you hid here`;
+
+  reloadButton.hidden = !(state.needsReload && host);
+}
+
+/** Ask the service worker to apply a setting. Returns false if it failed. */
+async function send(message) {
+  try {
+    return (await chrome.runtime.sendMessage(message))?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+// Main on/off switch.
+power.addEventListener('change', async () => {
+  const enabled = power.checked;
+  power.disabled = true;
+  if (await send({ type: 'setEnabled', enabled })) {
+    state.enabled = enabled;
+    state.needsReload = true;
+  }
+  power.disabled = false;
+  render(); // also puts the switch back if the change failed
+});
+
+// Exempt this site, or stop exempting it. The full list is on the options page.
+toggleSite.addEventListener('click', async () => {
+  const entry = coveringEntry();
+  const allowlist = entry ? state.allowlist.filter((e) => e !== entry) : [...state.allowlist, host];
+  toggleSite.disabled = true;
+  if (await send({ type: 'setAllowlist', allowlist })) {
+    state.allowlist = allowlist;
+    state.needsReload = true;
+  }
+  toggleSite.disabled = false;
+  render();
+});
+
+// Exempt only this page, or stop exempting it.
+togglePage.addEventListener('click', async () => {
+  const pages = state.exemptPages.includes(page)
+    ? state.exemptPages.filter((p) => p !== page)
+    : [...state.exemptPages, page];
+  togglePage.disabled = true;
+  if (await send({ type: 'setExemptPages', pages })) {
+    state.exemptPages = pages;
+    state.needsReload = true;
+  }
+  togglePage.disabled = false;
+  render();
+});
+
+// Element picker: hide anything on the page by clicking it.
+pickButton.addEventListener('click', async () => {
+  await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['src/picker.js'] });
+  window.close(); // the picker needs the page, so get out of the way
+});
+
+// Bring back the elements the user hid on this site.
+resetCustom.addEventListener('click', async () => {
+  delete state.customSelectors[host];
+  await chrome.storage.local.set({ customSelectors: state.customSelectors });
+  state.needsReload = true;
+  render();
+});
+
+reloadButton.addEventListener('click', async () => {
+  await chrome.tabs.reload(tab.id);
+  window.close();
+});
+
+render();
+
+// --- Blocked on this page --------------------------------------------------
+
+const blockedList = document.getElementById('blocked-list');
+const blockedDomains = Object.entries(record?.domains ?? {}).sort((a, b) => b[1] - a[1]);
+const trackers = await loadTrackers();
+for (const [domain, n] of blockedDomains) {
+  const li = document.createElement('li');
+  const owner = lookupTracker(trackers, domain);
+  const dot = document.createElement('span');
+  // "Session replay" -> class "session-replay", coloured in theme.css
+  dot.className = `dot ${owner ? owner.category.toLowerCase().replace(/\s+/g, '-') : ''}`;
+  const name = document.createElement('span');
+  name.className = 'host';
+  name.textContent = name.title = domain;
+  if (owner) {
+    const label = document.createElement('small');
+    label.textContent = `${owner.company} · ${owner.category}`;
+    name.append(label);
+  }
+  const count = document.createElement('span');
+  count.className = 'n';
+  count.textContent = n;
+  li.append(dot, name, count);
+  blockedList.append(li);
+}
+if (!blockedDomains.length) {
+  const li = document.createElement('li');
+  li.className = 'empty';
+  li.textContent = 'Nothing blocked yet.';
+  blockedList.append(li);
+}
+
+document.getElementById('open-exempt').addEventListener('click', () => chrome.runtime.openOptionsPage());
+
+document.getElementById('open-history').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html') });
+});
+
+// --- Filter lists ----------------------------------------------------------
+
+const enabledRulesets = new Set(await chrome.declarativeNetRequest.getEnabledRulesets());
+for (const checkbox of document.querySelectorAll('input[data-ruleset]')) {
+  const id = checkbox.dataset.ruleset;
+  checkbox.checked = enabledRulesets.has(id);
+  checkbox.addEventListener('change', async () => {
+    try {
+      await chrome.declarativeNetRequest.updateEnabledRulesets(
+        checkbox.checked ? { enableRulesetIds: [id] } : { disableRulesetIds: [id] },
+      );
+    } catch {
+      checkbox.checked = !checkbox.checked; // e.g. Chrome's rule quota is exhausted
+    }
+  });
+}

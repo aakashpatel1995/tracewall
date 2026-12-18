@@ -1,0 +1,180 @@
+body {
+  width: 340px;
+  padding: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pill {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill.off {
+  background: var(--border);
+  color: var(--muted);
+}
+
+/* Switched off: the lists are still visible but dimmed and inert. */
+body.off #blocked,
+body.off #lists {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.pill.paused {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+#site {
+  padding: 14px 16px;
+  text-align: center;
+}
+
+#site p {
+  margin: 0;
+}
+
+#count-number {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+#count {
+  color: var(--muted);
+}
+
+#host {
+  margin-top: 6px !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#actions[hidden] {
+  display: none;
+}
+
+/* "Hide an element" sits on its own row; so does the site button when the page button is hidden. */
+#pick,
+#toggle-site:has(+ #toggle-page[hidden]) {
+  grid-column: 1 / -1;
+}
+
+#reload {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+#reload[hidden] {
+  display: none;
+}
+
+#reset-custom {
+  display: block;
+  margin: 8px auto 0;
+  font-size: 13px;
+}
+
+#reset-custom[hidden] {
+  display: none;
+}
+
+section + section,
+#blocked {
+  margin-top: 16px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#blocked-list {
+  max-height: 176px; /* keeps the whole popup under Chrome's 600px limit */
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+#blocked-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+#blocked-list li:last-child {
+  border-bottom: 0;
+}
+
+#blocked-list .host {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#blocked-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#blocked-list .n {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#blocked-list .empty {
+  color: var(--muted);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 2px;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}

@@ -1,0 +1,153 @@
+body {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+h1 .wordmark {
+  font-size: inherit;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+#stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.stat {
+  padding: 16px 20px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.stat span {
+  color: var(--muted);
+}
+
+#summary {
+  margin: 12px 2px 20px;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 16px;
+  align-items: start;
+}
+
+main > section {
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  main,
+  #stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table + h2 {
+  margin-top: 28px;
+}
+
+th,
+td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Company rows carry a bar showing their share of the most-blocked company. */
+td.bar {
+  background: linear-gradient(to right, var(--brand-soft) var(--share, 0%), transparent var(--share, 0%));
+}
+
+#recent td:nth-child(4),
+#top td:nth-child(2) {
+  color: var(--muted);
+}
+
+td.empty {
+  color: var(--muted);
+}
+
+#filter {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+
+#more {
+  margin-top: 12px;
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+#keep-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}

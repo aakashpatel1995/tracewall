@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Tracewall mark: a trail of dots (the trace) stopped by a wall.
+       This file is the source for the PNG icons next to it. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7C6BFF"/>
+      <stop offset="1" stop-color="#4330C9"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#g)"/>
+  <circle cx="30" cy="64" r="6.5" fill="#fff" opacity=".45"/>
+  <circle cx="54" cy="64" r="9" fill="#fff" opacity=".8"/>
+  <rect x="78" y="28" width="18" height="72" rx="9" fill="#fff"/>
+</svg>

@@ -1,0 +1,87 @@
+# Chrome Web Store listing
+
+Copy these into the developer dashboard when you submit.
+
+## Name
+
+Tracewall
+
+## Short description (132 characters max)
+
+Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.
+
+## Category
+
+Privacy & Security
+
+## Detailed description
+
+Tracewall puts a wall between you and the companies tracing you around the web. It stops ads and trackers before they load, and shows you exactly what it stopped.
+
+WHAT IT DOES
+• Blocks ad and tracker requests using the community-maintained EasyList and EasyPrivacy filter lists
+• Hides the empty boxes that adverts leave behind
+• Strips tracking parameters such as utm_source and fbclid from page URLs
+• Lets you hide any element on a page with one click
+• Lets you exempt a whole site or a single page that will not load with a blocker, or that you want to support, and keeps that list for you
+• One switch turns everything off and on
+
+SEE WHO WAS TRACKING YOU
+• The popup lists every domain stopped on the current page, with the company behind it and what it does: advertising, analytics, session replay and more
+• The history page shows your totals, the companies and domains stopped most often, and recent activity you can search
+
+PRIVATE BY DESIGN
+• No data leaves your device. No servers, no analytics, no accounts
+• To show you what was stopped, Tracewall keeps a history of the time, the site you were on and the domain involved. It is stored only in your browser, kept for 90 days, and can be cleared or switched off at any time
+• Incognito tabs are never recorded
+
+OPEN SOURCE
+Tracewall is free software under the GPL-3.0 licence. The code is small and documented, so you can read exactly what it does or contribute.
+
+Filter rules are derived from EasyList and EasyPrivacy, © The EasyList authors, licensed under GPL-3.0 / CC BY-SA 3.0.
+
+ABOUT THE PERMISSION WARNING
+When you install Tracewall, Chrome warns that it can "read and change all your data on all websites". Any extension of this kind needs that access to filter requests and hide advert containers on the pages you visit. Tracewall uses it only for that, on your device.
+
+KNOWN LIMITS
+Tracewall does not remove video adverts inside YouTube or Twitch streams, and some sites may still detect that it is in use.
+
+## Single purpose
+
+Tracewall blocks advertisements and trackers on web pages and shows the user what was blocked.
+
+## Permission justifications
+
+- **declarativeNetRequest**: applies the bundled filter rules that block ad and tracker requests and strip tracking parameters from URLs.
+- **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the per-site pause must work on every site the user visits.
+- **scripting**: injects the CSS that hides ad containers, and the element picker when the user clicks "Hide an element".
+- **storage**: saves the user's settings (paused sites, hidden elements) and the local block history.
+- **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
+- **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
+- **webNavigation**: detects when a tab loads a new page, so the per-page blocked list resets.
+
+## Remote code
+
+No. All code and rules are bundled in the package.
+
+## Data usage disclosures
+
+The dashboard asks what user data the extension collects. Tracewall stores browsing activity (which sites had requests blocked) on the device and transmits nothing.
+
+- The policy does not say whether data that never leaves the device counts as "collected". AdBlock, Adblock Plus and Ghostery all declare that they do not collect or use user data.
+- Cautious option: tick **Web history** and rely on the listing and privacy policy to explain it is local only. This shows a "handles web history" line on your listing.
+- Either way, the store page and the extension itself must describe the history feature prominently. The description above and the note on the history page do this.
+- Certify all three statements: not sold to third parties, not used for unrelated purposes, not used for creditworthiness or lending.
+
+## Privacy policy URL
+
+Host `PRIVACY.md` at a public URL (for example the file's page in your public repository) and paste that URL. The policy includes the Limited Use statement Google requires.
+
+## Images in this folder
+
+Established blockers show 4 or 5 screenshots; two is the minimum that looks complete. Add more of your own if you can (for example the element picker in use, or dark mode).
+
+- `screenshot-1.png` (1280×800): the popup
+- `screenshot-2.png` (1280×800): the history page
+- `promo-small.png` (440×280): small promo tile
+- Store icon: use `icons/icon128.png`

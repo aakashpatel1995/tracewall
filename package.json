@@ -1,0 +1,14 @@
+{
+  "name": "tracewall",
+  "version": "1.0.0",
+  "description": "Open-source ad and tracker blocker (Chrome MV3)",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build-rules.mjs",
+    "package": "node scripts/package.mjs",
+    "test": "node --test scripts/"
+  }
+}

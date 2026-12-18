@@ -1,0 +1,93 @@
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+h1 .wordmark {
+  font-size: inherit;
+}
+
+.intro {
+  margin: 16px 0 20px;
+  color: var(--muted);
+}
+
+section {
+  padding: 18px 20px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+#site {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+
+#error {
+  margin: 8px 0 0;
+  color: var(--warn);
+}
+
+#sites {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#sites li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+#sites li.empty {
+  color: var(--muted);
+}
+
+#sites .btn {
+  flex: none;
+  padding: 4px 10px;
+  font-weight: 400;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+#sites .name {
+  flex: 1;
+  min-width: 0;
+}
+
+#sites small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
