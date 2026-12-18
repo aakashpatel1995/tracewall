@@ -1,3 +1,7 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import { showVersion } from '../version.js';
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
 
@@ -189,6 +193,8 @@ if (!blockedDomains.length) {
 }
 
 document.getElementById('open-exempt').addEventListener('click', () => chrome.runtime.openOptionsPage());
+
+showVersion(document.getElementById('version'), document.getElementById('update'));
 
 document.getElementById('open-history').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html') });

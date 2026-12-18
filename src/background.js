@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Service worker. Network blocking itself needs no code here: Chrome applies
 // the static rulesets in rules/*.json on its own. This file handles the parts
 // that change at runtime:

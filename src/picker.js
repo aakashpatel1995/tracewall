@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Element picker. Injected into the page when the user clicks "Hide an
 // element" in the popup. Hover highlights an element, click hides it for good,
 // Esc cancels.

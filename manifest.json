@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tracewall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.",
   "minimum_chrome_version": "121",
   "icons": {
@@ -27,12 +27,26 @@
     "webRequest",
     "webNavigation"
   ],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "declarative_net_request": {
     "rule_resources": [
-      { "id": "ads", "enabled": true, "path": "rules/ads.json" },
-      { "id": "privacy", "enabled": true, "path": "rules/privacy.json" },
-      { "id": "params", "enabled": true, "path": "rules/params.json" }
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules/ads.json"
+      },
+      {
+        "id": "privacy",
+        "enabled": true,
+        "path": "rules/privacy.json"
+      },
+      {
+        "id": "params",
+        "enabled": true,
+        "path": "rules/params.json"
+      }
     ]
   }
 }

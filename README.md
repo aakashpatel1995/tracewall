@@ -134,8 +134,23 @@ npm run package    # writes dist/tracewall-<version>.zip
 
 Upload the zip in the Chrome Web Store developer dashboard. `store/listing.md` has the description, permission justifications and data-usage answers to paste in, and `store/` has the images. Bump `version` in `manifest.json` for every upload.
 
+## Versions and releases
+
+Tracewall uses three-part version numbers: `major.minor.patch`. Fixes raise the last number, new features the middle one, breaking changes the first. Every change that reaches users gets a new number, and [CHANGELOG.md](CHANGELOG.md) says what changed.
+
+1. `npm run release -- patch "What changed"` (or `minor` / `major`). This updates `manifest.json`, `package.json` and `CHANGELOG.md` together; a test fails if they ever disagree.
+2. Commit on a branch and open a pull request.
+3. After merging, tag it: `git tag v1.2.3 && git push origin v1.2.3`. GitHub then builds the zip and publishes it as a release.
+4. Upload that zip in the Chrome Web Store dashboard. Chrome updates installed copies by itself, usually within a few hours.
+
+The installed version is shown in the extension. When Chrome has a newer version ready, an "Update to v…" button appears next to it.
+
 ## License
 
+Copyright (C) 2026 Aakash Patel.
+
 GPL-3.0-or-later. See `LICENSE`.
+
+Tracewall is and stays free. Anyone may share or change the code under the GPL, and every changed version must stay free and open too. The name "Tracewall" and its logo are not part of that licence: see [TRADEMARKS.md](TRADEMARKS.md).
 
 The files in `rules/` are derived from EasyList and EasyPrivacy, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0.

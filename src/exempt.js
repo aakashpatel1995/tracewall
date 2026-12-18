@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Shared helpers for page-level exemptions. A page is identified by its
 // address without the query string or fragment: "https://example.com/article".
 

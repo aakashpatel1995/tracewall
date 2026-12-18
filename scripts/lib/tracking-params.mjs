@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Query parameters that exist only to track a click across sites. They are
 // removed from page URLs; the page itself loads the same without them.
 // Add new ones here, then run: npm run build

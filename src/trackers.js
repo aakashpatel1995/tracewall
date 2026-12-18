@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Who is behind a blocked domain. The data is a hand-maintained file,
 // data/trackers.json, shaped as { company: { category: [domains] } }.
 // It ships with the extension, so looking a domain up never touches the network.

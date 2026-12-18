@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Records what was blocked, so the popup and the history page can show it.
 //
 // declarativeNetRequest does the blocking but does not report the URLs it

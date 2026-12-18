@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Builds the zip to upload to the Chrome Web Store: dist/tracewall-<version>.zip
 // Only the files the extension needs at runtime go in. Run with: npm run package
 // Uses the system `zip` command (macOS and Linux have it built in).
