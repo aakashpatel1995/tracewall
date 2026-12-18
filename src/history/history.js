@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { loadTrackers, lookupTracker } from '../trackers.js';
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js

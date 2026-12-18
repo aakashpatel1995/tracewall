@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Converts Adblock Plus filter syntax (the format EasyList uses) into the two
 // things a Manifest V3 extension can act on:
 //

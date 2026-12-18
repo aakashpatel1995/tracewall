@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Exempt sites and pages: view, add and remove what Tracewall leaves alone.
 // Two lists live in chrome.storage.local:
 //   "allowlist"    whole sites, as bare domains      ("example.com")

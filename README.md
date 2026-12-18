@@ -136,6 +136,10 @@ Upload the zip in the Chrome Web Store developer dashboard. `store/listing.md` h
 
 ## License
 
+Copyright (C) 2026 Aakash Patel.
+
 GPL-3.0-or-later. See `LICENSE`.
+
+Tracewall is and stays free. Anyone may share or change the code under the GPL, and every changed version must stay free and open too. The name "Tracewall" and its logo are not part of that licence: see [TRADEMARKS.md](TRADEMARKS.md).
 
 The files in `rules/` are derived from EasyList and EasyPrivacy, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0.

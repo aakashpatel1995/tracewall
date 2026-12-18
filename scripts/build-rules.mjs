@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Downloads the filter lists and compiles them into the files the extension
 // ships in rules/. Run with: npm run build
 //
