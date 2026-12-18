@@ -178,3 +178,10 @@ footer {
   justify-content: center;
   gap: 20px;
 }
+
+.version {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
