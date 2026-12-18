@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # to start the Tests workflow on the new branch
 
 jobs:
   update:
@@ -39,3 +40,6 @@ jobs:
           gh pr create \
             --title "Update filter rules ($(date -u +%Y-%m-%d))" \
             --body "Automated weekly rebuild of \`rules/\` from the latest EasyList and EasyPrivacy. The unit tests passed in the workflow run that opened this pull request. To ship it: merge, raise \`version\` in \`manifest.json\`, run \`npm run package\`, and upload the zip to the Chrome Web Store."
+          # A pull request opened by a workflow does not trigger other workflows,
+          # so start the required Tests check on the branch explicitly.
+          gh workflow run test.yml --ref "$branch"
