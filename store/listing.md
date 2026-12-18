@@ -53,9 +53,9 @@ Tracewall blocks advertisements and trackers on web pages and shows the user wha
 ## Permission justifications
 
 - **declarativeNetRequest**: applies the bundled filter rules that block ad and tracker requests and strip tracking parameters from URLs.
-- **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the per-site pause must work on every site the user visits.
+- **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the exemptions must work on every site the user visits.
 - **scripting**: injects the CSS that hides ad containers, and the element picker when the user clicks "Hide an element".
-- **storage**: saves the user's settings (paused sites, hidden elements) and the local block history.
+- **storage**: saves the user's settings (exempt sites and pages, hidden elements) and the local block history.
 - **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
 - **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
 - **webNavigation**: detects when a tab loads a new page, so the per-page blocked list resets.

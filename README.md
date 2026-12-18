@@ -111,7 +111,7 @@ These are the honest gaps compared with a mature blocker such as uBlock Origin. 
 
 ## Contributing
 
-Issues and pull requests are welcome.
+Issues and pull requests are welcome. Fork the repository, make your change on a branch, and open a pull request; only the maintainer can push to this repository. The unit tests run automatically on every pull request and must pass before it can be merged.
 
 ```sh
 npm test         # run the converter tests

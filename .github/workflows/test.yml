@@ -1,0 +1,21 @@
+# Runs the unit tests on every pull request and on every push to main.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only: code from a fork's pull request can never write to this repository.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
