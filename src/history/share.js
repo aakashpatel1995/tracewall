@@ -42,11 +42,14 @@ const COLORS = {
 };
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
-/** Split text into lines no wider than maxWidth at the current font. */
+/**
+ * Split text into lines no wider than maxWidth at the current font. A number
+ * stays on the same line as the word after it ("134 sites").
+ */
 function wrap(ctx, text, maxWidth) {
   const lines = [];
   let line = '';
-  for (const word of text.split(' ')) {
+  for (const word of text.replace(/(\d) /g, '$1\u00a0').split(' ')) {
     const next = line ? `${line} ${word}` : word;
     if (line && ctx.measureText(next).width > maxWidth) {
       lines.push(line);
@@ -113,8 +116,9 @@ export function drawShareCard(ctx, report, { label, period, icon }) {
   }
 
   // Top companies
+  // Bars show each company's share of all the sites, as on the history page.
   const top = report.companies.slice(0, TOP_COMPANIES);
-  const most = Math.max(...top.map((c) => c.sites.length), 1);
+  const total = Math.max(report.siteCount, 1);
   const nameWidth = 300;
   const countWidth = 150;
   const barX = pad + nameWidth;
@@ -131,7 +135,7 @@ export function drawShareCard(ctx, report, { label, period, icon }) {
     ctx.fillStyle = COLORS.track;
     roundRect(ctx, barX, y - 9, barWidth, 18, 9);
     ctx.fillStyle = COLORS.accent;
-    roundRect(ctx, barX, y - 9, Math.max((sites.length / most) * barWidth, 18), 18, 9);
+    roundRect(ctx, barX, y - 9, Math.max((sites.length / total) * barWidth, 18), 18, 9);
 
     ctx.font = `400 24px ${FONT}`;
     ctx.fillStyle = COLORS.muted;
