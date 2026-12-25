@@ -278,3 +278,6 @@ document.getElementById('rate-open').addEventListener('click', async () => {
   chrome.tabs.create({ url: REVIEWS_URL });
 });
 document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
+
+// Everything is drawn: from now on, switches slide when clicked.
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('preload')));
