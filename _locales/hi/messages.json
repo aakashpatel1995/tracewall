@@ -1258,5 +1258,38 @@
   },
   "options_fpAutoDetail": {
     "message": "किसी दूसरी कंपनी की फ़िंगरप्रिंटिंग स्क्रिप्ट पकड़ में आते ही उसे हर साइट पर ब्लॉक करता है। साइन-इन, भुगतान या मैप की सुरक्षा करने वाली स्क्रिप्ट और साइट का अपना कोड नहीं छुए जाते। पॉपअप या नीचे की सूची से वापस लें।"
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "YouTube वीडियो में प्रायोजक छोड़ें"
+  },
+  "options_sponsorDetail": {
+    "message": "SponsorBlock समुदाय द्वारा चिह्नित प्रायोजक संदेश, स्वयं-प्रचार और लाइक व सब्सक्राइब की याद दिलाने वाले हिस्से छोड़ देता है। एक क्लिक में पूर्ववत करें।"
+  },
+  "options_sponsorPrivacy": {
+    "message": "जब तक आप चालू न करें, बंद रहता है, क्योंकि यही एकमात्र सुविधा है जो ऑनलाइन जाती है। Tracewall कभी नहीं बताता कि आप कौन-सा वीडियो देख रहे हैं: यह उन वीडियो का समूह मांगता है जिनकी कूटबद्ध वीडियो ID एक जैसी शुरू होती है, और आपका वीडियो इसी डिवाइस पर चुनता है। सर्वर आपका IP पता देखता है, जैसे कोई भी वेबसाइट।"
+  },
+  "options_sponsorCredit": {
+    "message": "sponsor.ajay.app से SponsorBlock डेटा का उपयोग करता है"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 हिस्सा छोड़ा, $2 बचे"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 हिस्से छोड़े, $2 बचे"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "प्रायोजक छोड़ा गया"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "स्वयं-प्रचार छोड़ा गया"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "सब्सक्राइब याद दिलाना छोड़ा गया"
+  },
+  "sponsor_undo": {
+    "message": "पूर्ववत करें"
   }
 }

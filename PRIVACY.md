@@ -15,7 +15,9 @@ Incognito tabs are never written to history. You can stop history being recorded
 
 ## What leaves your device
 
-Nothing. Tracewall makes no network requests of its own. The filter rules and the list of tracker companies are bundled with the extension and updated only through normal extension updates.
+Nothing, unless you switch on **Skip sponsors in YouTube videos**. Otherwise Tracewall makes no network requests of its own. The filter rules and the list of tracker companies are bundled with the extension and updated only through normal extension updates.
+
+**Skip sponsors in YouTube videos** is off by default. When you switch it on, Tracewall asks the [SponsorBlock](https://sponsor.ajay.app/) community database for the sponsor segments of each YouTube video you open. It does not send the video's ID: it sends only the first 5 characters of a SHA-256 hash of it, which many videos share, and picks the right video out of the answer on your device. The request carries no cookies and no referrer. Like any website, the SponsorBlock server (and Cloudflare, which it uses) sees your IP address; see the [SponsorBlock privacy policy](https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796). The answer is kept for an hour, in memory only. The count of skipped segments stays on your device.
 
 With **Global Privacy Control** switched on (the default), Chrome adds the signal `Sec-GPC: 1` to the requests it already makes, which asks each site not to sell or share your data. The signal is the same for everyone and carries no information about you. You can switch it off on the settings page.
 
@@ -34,7 +36,7 @@ Tracewall needs access to the sites you visit so it can block ad and tracker req
 
 ## Limited Use
 
-Tracewall's use of information received from Chrome APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Browsing activity is used only to provide the blocking and history features described above, is never transferred to anyone, is never read by a human other than you, and is never sold or used for advertising.
+Tracewall's use of information received from Chrome APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Browsing activity is used only to provide the blocking and history features described above, is never transferred to anyone (apart from the hash prefix of a YouTube video's ID described above, when you switch on sponsor skipping), is never read by a human other than you, and is never sold or used for advertising.
 
 ## Source code
 

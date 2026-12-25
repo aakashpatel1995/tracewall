@@ -1426,5 +1426,41 @@
   },
   "options_fpAutoDetail": {
     "message": "Bloquea un script de huella digital de otra empresa en cuanto se detecta, en todos los sitios. Los scripts que protegen el inicio de sesión, los pagos o los mapas no se tocan, ni el código propio del sitio. Deshazlo desde la ventana emergente o la lista de abajo."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Saltar patrocinios en vídeos de YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Salta los mensajes de patrocinadores, la autopromoción y los recordatorios de dar me gusta y suscribirse, según los marca la comunidad de SponsorBlock. Se deshace con un clic."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Desactivado hasta que lo actives, porque es la única función que se conecta a internet. Tracewall nunca dice qué vídeo ves: pide un grupo de vídeos cuyo ID cifrado empieza igual y elige el tuyo en este dispositivo. El servidor sí ve tu dirección IP, como cualquier web."
+  },
+  "options_sponsorCredit": {
+    "message": "Usa datos de SponsorBlock de sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 segmento saltado, $2 ahorrados"
+  },
+  "options_sponsorStats_many": {
+    "message": "$1 de segmentos saltados, $2 ahorrados"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 segmentos saltados, $2 ahorrados"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Patrocinio saltado"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Autopromoción saltada"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Recordatorio de suscripción saltado"
+  },
+  "sponsor_undo": {
+    "message": "Deshacer"
   }
 }

@@ -1426,5 +1426,41 @@
   },
   "options_fpAutoDetail": {
     "message": "Bloqueia um script de impressão digital de outra empresa assim que é detectado, em todos os sites. Scripts que protegem login, pagamento ou mapas não são tocados, nem o código do próprio site. Desfaça pelo pop-up ou pela lista abaixo."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Pular patrocínios em vídeos do YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Pula mensagens de patrocinadores, autopromoção e lembretes de curtir e se inscrever, conforme marcados pela comunidade do SponsorBlock. Desfaça com um clique."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Desligado até você ligar, porque é o único recurso que se conecta à internet. O Tracewall nunca diz qual vídeo você assiste: ele pede um grupo de vídeos cujo ID embaralhado começa igual e escolhe o seu neste dispositivo. O servidor vê seu endereço IP, como qualquer site."
+  },
+  "options_sponsorCredit": {
+    "message": "Usa dados do SponsorBlock de sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 trecho pulado, $2 economizados"
+  },
+  "options_sponsorStats_many": {
+    "message": "$1 de trechos pulados, $2 economizados"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 trechos pulados, $2 economizados"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Patrocínio pulado"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Autopromoção pulada"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Lembrete de inscrição pulado"
+  },
+  "sponsor_undo": {
+    "message": "Desfazer"
   }
 }

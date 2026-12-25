@@ -1084,5 +1084,35 @@
   },
   "options_fpAutoDetail": {
     "message": "Memblokir skrip sidik jari dari perusahaan lain begitu terdeteksi, di semua situs. Skrip yang melindungi login, pembayaran, atau peta tidak diganggu, begitu pula kode milik situs itu sendiri. Urungkan dari popup atau daftar di bawah."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Lewati sponsor di video YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Melompati pesan sponsor berbayar, promosi diri, dan ajakan suka dan berlangganan, sesuai tanda dari komunitas SponsorBlock. Batalkan dengan satu klik."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Mati sampai Anda menyalakannya, karena ini satu-satunya fitur yang terhubung ke internet. Tracewall tidak pernah memberi tahu video mana yang Anda tonton: ia meminta sekelompok video yang ID acaknya berawalan sama, lalu memilih video Anda di perangkat ini. Server tetap melihat alamat IP Anda, seperti situs web mana pun."
+  },
+  "options_sponsorCredit": {
+    "message": "Menggunakan data SponsorBlock dari sponsor.ajay.app"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 bagian dilewati, hemat $2"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Sponsor dilewati"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Promosi diri dilewati"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Ajakan berlangganan dilewati"
+  },
+  "sponsor_undo": {
+    "message": "Urungkan"
   }
 }

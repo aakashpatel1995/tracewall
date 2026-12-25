@@ -1084,5 +1084,35 @@
   },
   "options_fpAutoDetail": {
     "message": "一旦发现其他公司的指纹识别脚本，就在所有网站上拦截它。保护登录、付款或地图的脚本以及网站自身的代码不受影响。可在弹出窗口或下方列表中撤销。"
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "跳过 YouTube 视频中的赞助片段"
+  },
+  "options_sponsorDetail": {
+    "message": "跳过 SponsorBlock 社区标记的付费赞助、自我推广以及点赞订阅提醒。一键即可撤销。"
+  },
+  "options_sponsorPrivacy": {
+    "message": "在你开启之前保持关闭，因为这是唯一会联网的功能。Tracewall 从不透露你在看哪个视频：它请求一组加密后视频 ID 开头相同的视频，再在本设备上找出你的那个。服务器会看到你的 IP 地址，和访问任何网站一样。"
+  },
+  "options_sponsorCredit": {
+    "message": "使用来自 sponsor.ajay.app 的 SponsorBlock 数据"
+  },
+  "options_sponsorStats_other": {
+    "message": "已跳过 $1 个片段，节省 $2"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "已跳过赞助"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "已跳过自我推广"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "已跳过订阅提醒"
+  },
+  "sponsor_undo": {
+    "message": "撤销"
   }
 }

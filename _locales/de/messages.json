@@ -1258,5 +1258,38 @@
   },
   "options_fpAutoDetail": {
     "message": "Blockiert ein Fingerprinting-Skript einer anderen Firma, sobald es entdeckt wird, auf allen Websites. Skripte, die Anmeldung, Zahlung oder Karten schützen, bleiben unberührt, ebenso der eigene Code einer Website. Rückgängig im Popup oder in der Liste unten."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Sponsoren in YouTube-Videos überspringen"
+  },
+  "options_sponsorDetail": {
+    "message": "Springt über bezahlte Werbeeinblendungen, Eigenwerbung und Aufrufe zum Liken und Abonnieren, wie sie die SponsorBlock-Community markiert hat. Mit einem Klick rückgängig."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Aus, bis du es einschaltest, denn es ist die einzige Funktion, die online geht. Tracewall verrät nie, welches Video du schaust: Es fragt nach einer Gruppe von Videos, deren verschlüsselte Video-ID gleich beginnt, und sucht deines auf diesem Gerät heraus. Der Server sieht deine IP-Adresse, wie jede Website."
+  },
+  "options_sponsorCredit": {
+    "message": "Nutzt SponsorBlock-Daten von sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 Abschnitt übersprungen, $2 gespart"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 Abschnitte übersprungen, $2 gespart"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Sponsor übersprungen"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Eigenwerbung übersprungen"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Abo-Aufruf übersprungen"
+  },
+  "sponsor_undo": {
+    "message": "Rückgängig"
   }
 }
