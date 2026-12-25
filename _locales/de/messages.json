@@ -1056,13 +1056,13 @@
     "message": "blockiert"
   },
   "history_fpNote": {
-    "message": "Tracewall achtet auf Skripte, die auslesen, wie dein Gerät zeichnet, Ton verarbeitet und welche Schriften es hat. Es meldet sie nur, denn Fingerprinting dient auch gegen Betrug. Blockieren kannst du ein Skript im Popup."
+    "message": "Tracewall achtet auf Skripte, die auslesen, wie dein Gerät zeichnet, Ton verarbeitet und welche Schriften es hat. Skripte anderer Firmen werden automatisch blockiert, außer solche, die Anmeldung, Zahlung oder Karten schützen; das lässt sich in den Einstellungen ändern."
   },
   "options_fpTitle": {
     "message": "Fingerprinting erkennen"
   },
   "options_fpDetail": {
-    "message": "Achtet auf Skripte, die dein Gerät ohne Cookies wiedererkennen wollen, und zeigt sie im Popup und im Verlauf. Es schaut nur zu; auf der Seite ändert sich nichts."
+    "message": "Achtet auf Skripte, die dein Gerät ohne Cookies wiedererkennen wollen, und zeigt sie im Popup und im Verlauf."
   },
   "weekly_fingerprinted_one": {
     "message": "$1 Website wollte dich per Fingerprint erkennen."
@@ -1249,5 +1249,14 @@
   },
   "ach_picked_goal_other": {
     "message": "$1 Elemente mit „Element ausblenden“ verstecken"
+  },
+  "popup_fpAutoBlocked": {
+    "message": "automatisch blockiert"
+  },
+  "options_fpAutoTitle": {
+    "message": "Fingerprinting-Skripte automatisch blockieren"
+  },
+  "options_fpAutoDetail": {
+    "message": "Blockiert ein Fingerprinting-Skript einer anderen Firma, sobald es entdeckt wird, auf allen Websites. Skripte, die Anmeldung, Zahlung oder Karten schützen, bleiben unberührt, ebenso der eigene Code einer Website. Rückgängig im Popup oder in der Liste unten."
   }
 }

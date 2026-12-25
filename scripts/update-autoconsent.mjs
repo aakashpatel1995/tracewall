@@ -29,12 +29,19 @@ try {
   const vendor = join(root, 'src/vendor/autoconsent');
   rmSync(vendor, { recursive: true, force: true });
   mkdirSync(vendor, { recursive: true });
-  copyFileSync(join(pkg, 'dist/addon-mv3/content.bundle.js'), join(vendor, 'content.js')); // the in-page script
+  // The in-page script, with one change: a message sent after Tracewall was
+  // reloaded or updated, from a page opened before, fails with "Extension
+  // context invalidated". That page's script is orphaned and has nothing left
+  // to do, so the error is dropped instead of filling chrome://extensions.
+  const content = readFileSync(join(pkg, 'dist/addon-mv3/content.bundle.js'), 'utf8');
+  const SEND = 'await chrome.runtime.sendMessage(msg);';
+  if (content.split(SEND).length !== 2) throw new Error(`content.bundle.js changed: expected one "${SEND}"`);
+  writeFileSync(join(vendor, 'content.js'), content.replace(SEND, 'await chrome.runtime.sendMessage(msg).catch(() => {}); // Tracewall: see scripts/update-autoconsent.mjs'));
   copyFileSync(join(pkg, 'dist/autoconsent.esm.js'), join(vendor, 'autoconsent.esm.js')); // rule filtering and page snippets
   copyFileSync(join(pkg, 'LICENSE'), join(vendor, 'LICENSE'));
   writeFileSync(
     join(vendor, 'README.md'),
-    `# Autoconsent ${meta.version}\n\nUnmodified files from [@duckduckgo/autoconsent](https://github.com/duckduckgo/autoconsent) ${meta.version},\n© DuckDuckGo, Inc., under the Mozilla Public License 2.0 (\`LICENSE\` in this folder).\nUpdated with \`npm run update-autoconsent\`.\n`,
+    `# Autoconsent ${meta.version}\n\nFiles from [@duckduckgo/autoconsent](https://github.com/duckduckgo/autoconsent) ${meta.version},\n© DuckDuckGo, Inc., under the Mozilla Public License 2.0 (\`LICENSE\` in this folder).\nUnmodified, except one line in \`content.js\`: a message to the extension that fails because\nTracewall was reloaded or updated is ignored (marked \`// Tracewall\`).\nUpdated with \`npm run update-autoconsent\`.\n`,
   );
   copyFileSync(join(pkg, 'rules/compact-rules.json'), join(root, 'rules/autoconsent.json'));
   console.log(`Autoconsent ${meta.version} copied.`);

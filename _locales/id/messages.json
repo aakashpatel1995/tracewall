@@ -927,13 +927,13 @@
     "message": "diblokir"
   },
   "history_fpNote": {
-    "message": "Tracewall mengawasi skrip yang membaca cara perangkat Anda menggambar, memproses suara, dan font apa yang dimilikinya. Tracewall hanya melaporkannya, karena sidik jari juga dipakai melawan penipuan. Anda bisa memblokir skrip dari popup."
+    "message": "Tracewall mengawasi skrip yang membaca cara perangkat Anda menggambar, memproses suara, dan font apa yang dimilikinya. Skrip dari perusahaan lain diblokir otomatis, kecuali yang melindungi login, pembayaran, atau peta; Anda bisa mengubahnya di pengaturan."
   },
   "options_fpTitle": {
     "message": "Deteksi sidik jari"
   },
   "options_fpDetail": {
-    "message": "Mengawasi skrip yang mencoba mengenali perangkat Anda tanpa cookie, lalu menampilkannya di popup dan riwayat. Hanya mengawasi; tidak ada yang berubah di halaman."
+    "message": "Mengawasi skrip yang mencoba mengenali perangkat Anda tanpa cookie, lalu menampilkannya di popup dan riwayat."
   },
   "weekly_fingerprinted_other": {
     "message": "$1 situs mencoba mengambil sidik jari Anda."
@@ -1075,5 +1075,14 @@
   },
   "ach_picked_goal_other": {
     "message": "Sembunyikan $1 elemen dengan \"Sembunyikan elemen\""
+  },
+  "popup_fpAutoBlocked": {
+    "message": "diblokir otomatis"
+  },
+  "options_fpAutoTitle": {
+    "message": "Blokir skrip sidik jari secara otomatis"
+  },
+  "options_fpAutoDetail": {
+    "message": "Memblokir skrip sidik jari dari perusahaan lain begitu terdeteksi, di semua situs. Skrip yang melindungi login, pembayaran, atau peta tidak diganggu, begitu pula kode milik situs itu sendiri. Urungkan dari popup atau daftar di bawah."
   }
 }

@@ -307,14 +307,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return;
   }
   if (message?.type === 'fingerprint' && sender.tab) {
-    handleFingerprint(message, sender);
+    handleFingerprint(message, sender, applyState);
     return;
   }
   if (message?.type === 'setFingerprintBlocked') {
     // Keep only well-formed hostnames; anything else would break the rule.
     const hosts = [...new Set((message.hosts ?? []).filter((h) => typeof h === 'string' && /^[a-z0-9.-]{1,253}$/.test(h)))];
     chrome.storage.local
-      .set({ fingerprintBlocked: hosts })
+      .get(['fingerprintBlocked', 'fingerprintAllowed', 'fingerprintAuto'])
+      .then(({ fingerprintBlocked = [], fingerprintAllowed = [], fingerprintAuto = {} }) => {
+        // A host the user unblocks is never blocked automatically again; one
+        // they block themselves leaves that list.
+        const removed = fingerprintBlocked.filter((h) => !hosts.includes(h));
+        const allowed = [...new Set([...fingerprintAllowed.filter((h) => !hosts.includes(h)), ...removed])];
+        const auto = Object.fromEntries(Object.entries(fingerprintAuto).filter(([h]) => hosts.includes(h)));
+        return chrome.storage.local.set({ fingerprintBlocked: hosts, fingerprintAllowed: allowed, fingerprintAuto: auto });
+      })
       .then(applyState)
       .then(() => sendResponse({ ok: true }))
       .catch((error) => sendResponse({ ok: false, error: String(error) }));

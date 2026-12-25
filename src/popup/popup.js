@@ -214,7 +214,7 @@ if (!blockedDomains.length) {
 
 const fpRecord = (await chrome.storage.session.get(`fp:${tab?.id}`))[`fp:${tab?.id}`];
 const fpScripts = fpRecord && isWebPage && state.enabled ? Object.entries(fpRecord.scripts) : [];
-let { fingerprintBlocked = [] } = await chrome.storage.local.get('fingerprintBlocked');
+let { fingerprintBlocked = [], fingerprintAuto = {} } = await chrome.storage.local.get(['fingerprintBlocked', 'fingerprintAuto']);
 // A blocked script no longer runs, so this page cannot report it. Keep showing
 // blocked scripts this site loaded before (from the history), so Undo stays in reach.
 if (isWebPage && state.enabled && fingerprintBlocked.length) {
@@ -242,7 +242,8 @@ function renderFingerprints() {
       const owner = lookupTracker(trackers, fpHost);
       const own = sameSite(fpHost, host ?? '');
       const label = document.createElement('small');
-      label.textContent = [own ? t('popup_fpThisSite') : owner?.company, techniques.map(techniqueLabel).join(', ')].filter(Boolean).join(' · ');
+      const auto = fingerprintAuto[fpHost] && fingerprintBlocked.includes(fpHost) ? t('popup_fpAutoBlocked') : null;
+      label.textContent = [own ? t('popup_fpThisSite') : owner?.company, auto, techniques.map(techniqueLabel).join(', ')].filter(Boolean).join(' · ');
       name.append(label);
       li.append(name);
       if (!own) {
@@ -257,6 +258,7 @@ function renderFingerprints() {
           const response = await chrome.runtime.sendMessage({ type: 'setFingerprintBlocked', hosts: next }).catch(() => null);
           if (response?.ok) {
             fingerprintBlocked = next;
+            delete fingerprintAuto[fpHost];
             state.needsReload = true;
             render();
             renderFingerprints();

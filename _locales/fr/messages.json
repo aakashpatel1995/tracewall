@@ -1179,13 +1179,13 @@
     "message": "bloqué"
   },
   "history_fpNote": {
-    "message": "Tracewall surveille les scripts qui lisent comment votre appareil dessine, traite le son et quelles polices il possède. Il se contente de les signaler, car l’empreinte sert aussi contre la fraude. Vous pouvez bloquer un script depuis la fenêtre de l’extension."
+    "message": "Tracewall surveille les scripts qui lisent comment votre appareil dessine, traite le son et quelles polices il possède. Les scripts d’autres entreprises sont bloqués automatiquement, sauf ceux qui protègent la connexion, le paiement ou les cartes ; vous pouvez changer cela dans les paramètres."
   },
   "options_fpTitle": {
     "message": "Repérer les empreintes"
   },
   "options_fpDetail": {
-    "message": "Surveille les scripts qui tentent de reconnaître votre appareil sans cookies, et les liste dans la fenêtre de l’extension et l’historique. Il ne fait qu’observer ; rien ne change sur la page."
+    "message": "Surveille les scripts qui tentent de reconnaître votre appareil sans cookies, et les liste dans la fenêtre de l’extension et l’historique."
   },
   "weekly_fingerprinted_one": {
     "message": "$1 site a tenté de vous reconnaître par empreinte."
@@ -1417,5 +1417,14 @@
   },
   "ach_picked_goal_many": {
     "message": "Masquer $1 d’éléments avec « Masquer un élément »"
+  },
+  "popup_fpAutoBlocked": {
+    "message": "bloqué automatiquement"
+  },
+  "options_fpAutoTitle": {
+    "message": "Bloquer automatiquement les scripts d’empreinte"
+  },
+  "options_fpAutoDetail": {
+    "message": "Bloque un script d’empreinte d’une autre entreprise dès qu’il est repéré, sur tous les sites. Les scripts qui protègent la connexion, le paiement ou les cartes ne sont pas touchés, pas plus que le code du site lui-même. Annulez depuis la fenêtre de l’extension ou la liste ci-dessous."
   }
 }
