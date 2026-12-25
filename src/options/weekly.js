@@ -69,3 +69,8 @@ showFingerprintBlocked();
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.fingerprintBlocked) showFingerprintBlocked();
 });
+
+// "Block fingerprinting scripts automatically" (src/fingerprint.js): on unless switched off.
+const fpAuto = document.getElementById('fp-auto');
+fpAuto.checked = (await chrome.storage.local.get('fingerprintAutoBlock')).fingerprintAutoBlock ?? true;
+fpAuto.addEventListener('change', () => chrome.storage.local.set({ fingerprintAutoBlock: fpAuto.checked }));

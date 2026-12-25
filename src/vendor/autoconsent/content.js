@@ -4804,7 +4804,7 @@
 
   // addon/content.ts
   var consent = new AutoConsent(async (msg) => {
-    await chrome.runtime.sendMessage(msg);
+    await chrome.runtime.sendMessage(msg).catch(() => {}); // Tracewall: see scripts/update-autoconsent.mjs
   });
   chrome.runtime.onMessage.addListener((message) => {
     return Promise.resolve(consent.receiveMessageCallback(message));

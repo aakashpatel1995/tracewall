@@ -1179,13 +1179,13 @@
     "message": "bloqueado"
   },
   "history_fpNote": {
-    "message": "O Tracewall observa scripts que leem como seu dispositivo desenha, processa som e quais fontes ele tem. Ele só os mostra, porque a impressão digital também é usada contra fraudes. Você pode bloquear um script pelo pop-up."
+    "message": "O Tracewall observa scripts que leem como seu dispositivo desenha, processa som e quais fontes ele tem. Scripts de outras empresas são bloqueados automaticamente, exceto os que protegem login, pagamento ou mapas; você pode mudar isso nas configurações."
   },
   "options_fpTitle": {
     "message": "Detectar impressão digital"
   },
   "options_fpDetail": {
-    "message": "Observa scripts que tentam reconhecer seu dispositivo sem cookies e os lista no pop-up e no histórico. Só observa; nada muda na página."
+    "message": "Observa scripts que tentam reconhecer seu dispositivo sem cookies e os lista no pop-up e no histórico."
   },
   "weekly_fingerprinted_one": {
     "message": "$1 site tentou identificar você por impressão digital."
@@ -1417,5 +1417,14 @@
   },
   "ach_picked_goal_many": {
     "message": "Ocultar $1 elementos com \"Ocultar um elemento\""
+  },
+  "popup_fpAutoBlocked": {
+    "message": "bloqueado automaticamente"
+  },
+  "options_fpAutoTitle": {
+    "message": "Bloquear scripts de impressão digital automaticamente"
+  },
+  "options_fpAutoDetail": {
+    "message": "Bloqueia um script de impressão digital de outra empresa assim que é detectado, em todos os sites. Scripts que protegem login, pagamento ou mapas não são tocados, nem o código do próprio site. Desfaça pelo pop-up ou pela lista abaixo."
   }
 }

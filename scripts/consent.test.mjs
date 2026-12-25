@@ -87,7 +87,10 @@ test('does not count banners rejected in incognito', async () => {
   assert.equal(local.consents.total, 1, 'not counted');
 });
 
-test('the copied library is unmodified MPL-2.0 code', () => {
+test('the copied library is MPL-2.0 code, changed in one marked line', () => {
   assert.match(readFileSync('src/vendor/autoconsent/LICENSE', 'utf8'), /^Mozilla Public License Version 2\.0/);
-  assert.match(readFileSync('src/vendor/autoconsent/README.md', 'utf8'), /Unmodified files/);
+  assert.match(readFileSync('src/vendor/autoconsent/README.md', 'utf8'), /Unmodified, except one line in `content.js`/);
+  const content = readFileSync('src/vendor/autoconsent/content.js', 'utf8');
+  assert.equal(content.split('// Tracewall').length, 2, 'exactly one marked change');
+  assert.match(content, /chrome\.runtime\.sendMessage\(msg\)\.catch\(\(\) => \{\}\); \/\/ Tracewall/);
 });

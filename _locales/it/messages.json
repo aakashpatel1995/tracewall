@@ -1179,13 +1179,13 @@
     "message": "bloccato"
   },
   "history_fpNote": {
-    "message": "Tracewall osserva gli script che leggono come il tuo dispositivo disegna, elabora il suono e quali caratteri ha. Si limita a segnalarli, perché l’impronta serve anche contro le frodi. Puoi bloccare uno script dal popup."
+    "message": "Tracewall osserva gli script che leggono come il tuo dispositivo disegna, elabora il suono e quali caratteri ha. Gli script di altre aziende vengono bloccati automaticamente, tranne quelli che proteggono accesso, pagamenti o mappe; puoi cambiarlo nelle impostazioni."
   },
   "options_fpTitle": {
     "message": "Rileva le impronte digitali"
   },
   "options_fpDetail": {
-    "message": "Osserva gli script che cercano di riconoscere il tuo dispositivo senza cookie e li elenca nel popup e nella cronologia. Osserva soltanto; sulla pagina non cambia nulla."
+    "message": "Osserva gli script che cercano di riconoscere il tuo dispositivo senza cookie e li elenca nel popup e nella cronologia."
   },
   "weekly_fingerprinted_one": {
     "message": "$1 sito ha provato a riconoscerti tramite impronta."
@@ -1417,5 +1417,14 @@
   },
   "ach_picked_goal_many": {
     "message": "Nascondere $1 elementi con «Nascondi un elemento»"
+  },
+  "popup_fpAutoBlocked": {
+    "message": "bloccato automaticamente"
+  },
+  "options_fpAutoTitle": {
+    "message": "Blocca automaticamente gli script di impronta digitale"
+  },
+  "options_fpAutoDetail": {
+    "message": "Blocca uno script di impronta digitale di un’altra azienda appena viene rilevato, su tutti i siti. Gli script che proteggono accesso, pagamenti o mappe restano attivi, come il codice del sito stesso. Annulla dal popup o dall’elenco qui sotto."
   }
 }

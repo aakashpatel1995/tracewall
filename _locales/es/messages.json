@@ -1179,13 +1179,13 @@
     "message": "bloqueado"
   },
   "history_fpNote": {
-    "message": "Tracewall vigila los scripts que leen cómo dibuja tu dispositivo, cómo procesa el sonido y qué fuentes tiene. Solo los muestra, porque la huella digital también se usa contra el fraude. Puedes bloquear un script desde la ventana emergente."
+    "message": "Tracewall vigila los scripts que leen cómo dibuja tu dispositivo, cómo procesa el sonido y qué fuentes tiene. Los scripts de otras empresas se bloquean automáticamente, salvo los que protegen el inicio de sesión, los pagos o los mapas; puedes cambiarlo en la configuración."
   },
   "options_fpTitle": {
     "message": "Detectar huellas digitales"
   },
   "options_fpDetail": {
-    "message": "Vigila los scripts que intentan reconocer tu dispositivo sin cookies y los muestra en la ventana emergente y el historial. Solo observa; nada cambia en la página."
+    "message": "Vigila los scripts que intentan reconocer tu dispositivo sin cookies y los muestra en la ventana emergente y el historial."
   },
   "weekly_fingerprinted_one": {
     "message": "$1 sitio intentó identificarte por huella digital."
@@ -1417,5 +1417,14 @@
   },
   "ach_picked_goal_many": {
     "message": "Ocultar $1 elementos con «Ocultar un elemento»"
+  },
+  "popup_fpAutoBlocked": {
+    "message": "bloqueado automáticamente"
+  },
+  "options_fpAutoTitle": {
+    "message": "Bloquear scripts de huella digital automáticamente"
+  },
+  "options_fpAutoDetail": {
+    "message": "Bloquea un script de huella digital de otra empresa en cuanto se detecta, en todos los sitios. Los scripts que protegen el inicio de sesión, los pagos o los mapas no se tocan, ni el código propio del sitio. Deshazlo desde la ventana emergente o la lista de abajo."
   }
 }

@@ -7,14 +7,21 @@
 //   chrome.storage.session "fp:<tabId>"              { site, scripts: { host: [techniques] } }
 //   chrome.storage.local   "fingerprints:<YYYY-MM-DD>" [{ t, site, host, tech: [...] }], newest first
 //                          "fingerprintWatch"          false when the user switched spotting off
-//                          "fingerprintBlocked"        [hosts] the user chose to block
+//                          "fingerprintBlocked"        [hosts] blocked, by the user or automatically
+//                          "fingerprintAuto"           { host: time } the ones blocked automatically
+//                          "fingerprintAllowed"        [hosts] unblocked by the user: never blocked automatically again
+//                          "fingerprintAutoBlock"      false when the user switched automatic blocking off
 //
-// Spotting is on by default and only watches. Blocking is the user's choice per
-// script host (the popup's "Block" button): a third-party host is then blocked
-// on every site, by a dynamic rule built in src/background.js.
+// Spotting is on by default. A blocked host is blocked on every site, by a
+// dynamic rule built in src/background.js. With automatic blocking (on by
+// default) a script of a known tracking company or fingerprinting vendor is
+// blocked as soon as it is caught (autoBlockable). Never automatically: the
+// site's own code, scripts that protect sign-in or payment (SAFE) and shared
+// hosting (SHARED); those keep the popup's Block button.
 
 import { dateKey } from './achievements.js';
 import { baseDomain } from './history/follow.js';
+import { loadTrackers, lookupTracker } from './trackers.js';
 
 export const TECHNIQUES = ['audio', 'canvas', 'device', 'fonts', 'webgl'];
 export const FP_PREFIX = 'fingerprints:';
@@ -40,13 +47,72 @@ const hostOf = (url) => {
 /** Is host part of the site itself (its own domain or a subdomain)? */
 export const sameSite = (host, site) => baseDomain(host) === baseDomain(site);
 
+// Fingerprinting that is part of something people need: maps, video, sign-in,
+// payment, fraud and bot checks. Blocking these on every site would break
+// logins and checkouts, so they are never blocked automatically.
+export const SAFE = new Set([
+  'google.com', 'gstatic.com', 'googleapis.com', 'recaptcha.net', 'youtube.com', 'ytimg.com', 'vimeo.com',
+  'hcaptcha.com', 'cloudflare.com', 'awswaf.com', 'arkoselabs.com', 'funcaptcha.com', 'perimeterx.net', 'px-cdn.net',
+  'px-cloud.net', 'datadome.co', 'captcha-delivery.com', 'forter.com', 'riskified.com', 'sift.com', 'siftscience.com',
+  'signifyd.com', 'stripe.com', 'stripe.network', 'paypal.com', 'paypalobjects.com', 'braintreegateway.com',
+  'braintree-api.com', 'adyen.com', 'checkout.com', 'klarna.com', 'klarnacdn.net', 'squareup.com', 'shopify.com',
+  'cardinalcommerce.com', 'visa.com', 'mastercard.com', 'amazon.com', 'apple.com', 'cdn-apple.com',
+  'microsoftonline.com', 'live.com', 'okta.com', 'auth0.com', 'onelogin.com',
+]);
+// Hosting shared by many sites, often serving a site's own scripts.
+export const SHARED = new Set([
+  'cloudfront.net', 'amazonaws.com', 'akamaized.net', 'akamaihd.net', 'azureedge.net', 'azurefd.net', 'fastly.net',
+  'jsdelivr.net', 'unpkg.com', 'googleusercontent.com', 'b-cdn.net', 'r2.dev', 'pages.dev', 'vercel.app',
+  'netlify.app', 'herokuapp.com', 'github.io', 'wp.com', 'wordpress.com', 'firebaseapp.com', 'web.app',
+]);
+
+// Companies that sell fingerprinting as a product.
+export const VENDORS = new Set(['fpjs.io', 'fpcdn.io', 'openfpcdn.io', 'fpapi.io', 'fingerprint.com']);
+
+/**
+ * Would automatic blocking block this script on this site? Only scripts of a
+ * known tracking company (data/trackers.json; not the site's own owner) or of
+ * a fingerprinting vendor. Any other host may be the site's own code on a
+ * second domain (LinkedIn on licdn.com, Amazon on media-amazon.com), so it
+ * keeps the popup's Block button instead.
+ */
+export function autoBlockable(host, site, trackers) {
+  const base = baseDomain(host);
+  if (!site || sameSite(host, site) || SAFE.has(base) || SHARED.has(base)) return false;
+  if (VENDORS.has(base)) return true;
+  const owner = trackers && lookupTracker(trackers, host)?.company;
+  return Boolean(owner) && owner !== lookupTracker(trackers, site)?.company;
+}
+
 let queue = Promise.resolve();
 
-/** Handle a "fingerprint" message from a page. */
-export function handleFingerprint(message, sender) {
+/**
+ * Handle a "fingerprint" message from a page. onBlocked: called after a host
+ * was blocked automatically, to rebuild the blocking rules.
+ */
+export function handleFingerprint(message, sender, onBlocked = async () => {}) {
   const report = cleanReport(message);
   if (!report || !sender.tab) return;
-  queue = queue.then(() => record(report, sender.tab)).catch(() => {});
+  queue = queue
+    .then(() => record(report, sender.tab))
+    .then(() => maybeBlock(report.host, hostOf(sender.tab.url), onBlocked))
+    .catch(() => {});
+}
+
+async function maybeBlock(host, site, onBlocked) {
+  if (!autoBlockable(host, site, await loadTrackers())) return;
+  const {
+    fingerprintAutoBlock = true,
+    fingerprintBlocked = [],
+    fingerprintAllowed = [],
+    fingerprintAuto = {},
+  } = await chrome.storage.local.get(['fingerprintAutoBlock', 'fingerprintBlocked', 'fingerprintAllowed', 'fingerprintAuto']);
+  if (!fingerprintAutoBlock || fingerprintBlocked.includes(host) || fingerprintAllowed.includes(host)) return;
+  await chrome.storage.local.set({
+    fingerprintBlocked: [...fingerprintBlocked, host],
+    fingerprintAuto: { ...fingerprintAuto, [host]: Date.now() },
+  });
+  await onBlocked();
 }
 
 async function record({ host, techniques }, tab) {

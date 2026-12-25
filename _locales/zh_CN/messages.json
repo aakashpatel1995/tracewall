@@ -927,13 +927,13 @@
     "message": "已拦截"
   },
   "history_fpNote": {
-    "message": "Tracewall 会留意读取设备绘图方式、声音处理方式和已安装字体的脚本。由于指纹识别也用于防范欺诈，它只做报告。你可以在弹出窗口中拦截脚本。"
+    "message": "Tracewall 会留意读取设备绘图方式、声音处理方式和已安装字体的脚本。其他公司的脚本会被自动拦截，但保护登录、付款或地图的脚本除外；你可以在设置中更改。"
   },
   "options_fpTitle": {
     "message": "发现指纹识别"
   },
   "options_fpDetail": {
-    "message": "留意试图在不使用 Cookie 的情况下识别你设备的脚本，并在弹出窗口和历史记录中列出。它只做观察，页面不会有任何改变。"
+    "message": "留意试图在不使用 Cookie 的情况下识别你设备的脚本，并在弹出窗口和历史记录中列出。"
   },
   "weekly_fingerprinted_other": {
     "message": "$1 个网站试图获取你的指纹。"
@@ -1075,5 +1075,14 @@
   },
   "ach_picked_goal_other": {
     "message": "用“隐藏元素”隐藏 $1 个元素"
+  },
+  "popup_fpAutoBlocked": {
+    "message": "已自动拦截"
+  },
+  "options_fpAutoTitle": {
+    "message": "自动拦截指纹识别脚本"
+  },
+  "options_fpAutoDetail": {
+    "message": "一旦发现其他公司的指纹识别脚本，就在所有网站上拦截它。保护登录、付款或地图的脚本以及网站自身的代码不受影响。可在弹出窗口或下方列表中撤销。"
   }
 }

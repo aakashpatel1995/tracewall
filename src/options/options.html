@@ -23,8 +23,12 @@
         <input type="checkbox" class="switch" data-ruleset="gpc" />
       </label>
       <label>
-        <span><span data-i18n="options_fpTitle">Spot fingerprinting</span><small data-i18n="options_fpDetail">Watches for scripts that try to recognise your device without cookies, and lists them in the popup and the history. It only watches; nothing on the page changes.</small></span>
+        <span><span data-i18n="options_fpTitle">Spot fingerprinting</span><small data-i18n="options_fpDetail">Watches for scripts that try to recognise your device without cookies, and lists them in the popup and the history.</small></span>
         <input id="fp-watch" type="checkbox" class="switch" />
+      </label>
+      <label>
+        <span><span data-i18n="options_fpAutoTitle">Block fingerprinting scripts automatically</span><small data-i18n="options_fpAutoDetail">Blocks a fingerprinting script from another company as soon as it is spotted, on every site. Scripts that protect sign-in, payment or maps are left alone, and so is a site's own code. Undo from the popup or the list below.</small></span>
+        <input id="fp-auto" type="checkbox" class="switch" />
       </label>
       <div id="fp-blocked" hidden>
         <p class="fp-blocked-title" data-i18n="options_fpBlockedTitle">Fingerprinting scripts you blocked</p>
