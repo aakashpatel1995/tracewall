@@ -344,12 +344,6 @@
   "history_noMatches": {
     "message": "Keine Treffer."
   },
-  "history_showMore_one": {
-    "message": "Mehr anzeigen (noch $1)"
-  },
-  "history_showMore_other": {
-    "message": "Mehr anzeigen (noch $1)"
-  },
   "history_shareTitle": {
     "message": "Bericht teilen"
   },
@@ -1075,6 +1069,57 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 Websites wollten dich per Fingerprint erkennen."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Zeitraum"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Unternehmen"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Kategorie"
+  },
+  "history_filterAnyTime": {
+    "message": "Jederzeit"
+  },
+  "history_filterToday": {
+    "message": "Heute"
+  },
+  "history_filterDays_one": {
+    "message": "Letzter $1 Tag"
+  },
+  "history_filterDays_other": {
+    "message": "Letzte $1 Tage"
+  },
+  "history_filterAllCompanies": {
+    "message": "Alle Unternehmen"
+  },
+  "history_filterNoCompany": {
+    "message": "Unbekannter Betreiber"
+  },
+  "history_filterAllCategories": {
+    "message": "Alle Kategorien"
+  },
+  "history_clearFilters": {
+    "message": "Filter zurücksetzen"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 von $3"
+  },
+  "history_pagerLabel": {
+    "message": "Seiten"
+  },
+  "history_pagePrev": {
+    "message": "‹ Zurück"
+  },
+  "history_pageNext": {
+    "message": "Weiter ›"
+  },
+  "history_pageSize": {
+    "message": "Zeilen pro Seite"
+  },
+  "history_pageLabel": {
+    "message": "Seite $1"
   },
   "options_fpBlockedTitle": {
     "message": "Von dir blockierte Fingerprinting-Skripte"

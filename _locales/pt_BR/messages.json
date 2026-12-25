@@ -374,15 +374,6 @@
   "history_noMatches": {
     "message": "Nenhum resultado."
   },
-  "history_showMore_one": {
-    "message": "Mostrar mais (falta $1)"
-  },
-  "history_showMore_many": {
-    "message": "Mostrar mais (faltam $1)"
-  },
-  "history_showMore_other": {
-    "message": "Mostrar mais (faltam $1)"
-  },
   "history_shareTitle": {
     "message": "Compartilhe seu relatório"
   },
@@ -1204,6 +1195,60 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 sites tentaram identificar você por impressão digital."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Período"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Empresa"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Categoria"
+  },
+  "history_filterAnyTime": {
+    "message": "Qualquer data"
+  },
+  "history_filterToday": {
+    "message": "Hoje"
+  },
+  "history_filterDays_one": {
+    "message": "Último $1 dia"
+  },
+  "history_filterDays_other": {
+    "message": "Últimos $1 dias"
+  },
+  "history_filterDays_many": {
+    "message": "Últimos $1 dias"
+  },
+  "history_filterAllCompanies": {
+    "message": "Todas as empresas"
+  },
+  "history_filterNoCompany": {
+    "message": "Dono desconhecido"
+  },
+  "history_filterAllCategories": {
+    "message": "Todas as categorias"
+  },
+  "history_clearFilters": {
+    "message": "Limpar filtros"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 de $3"
+  },
+  "history_pagerLabel": {
+    "message": "Páginas"
+  },
+  "history_pagePrev": {
+    "message": "‹ Anterior"
+  },
+  "history_pageNext": {
+    "message": "Próxima ›"
+  },
+  "history_pageSize": {
+    "message": "Linhas por página"
+  },
+  "history_pageLabel": {
+    "message": "Página $1"
   },
   "options_fpBlockedTitle": {
     "message": "Scripts de impressão digital que você bloqueou"

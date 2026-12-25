@@ -8,6 +8,7 @@ import { ACHIEVEMENTS, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, g
 import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
 import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
 import { FP_PREFIX, fingerprintReport } from '../fingerprint.js';
+import { pageList } from './pages.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
 import { localize, num, t, tp, uiLocale } from '../i18n.js';
@@ -35,14 +36,20 @@ function fillRich(parent, text, nodes) {
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
-const PAGE_SIZE = 500;
 
 const summary = document.getElementById('summary');
 const companiesBody = document.getElementById('companies');
 const topBody = document.getElementById('top');
 const recentBody = document.getElementById('recent');
 const filterInput = document.getElementById('filter');
-const moreButton = document.getElementById('more');
+const periodSelect = document.getElementById('f-period');
+const companySelect = document.getElementById('f-company');
+const categorySelect = document.getElementById('f-category');
+const clearFilters = document.getElementById('f-clear');
+const recentCount = document.getElementById('recent-count');
+const pager = document.getElementById('pager');
+const pageNumbers = document.getElementById('page-numbers');
+const pageSizeSelect = document.getElementById('page-size');
 
 const trackers = await loadTrackers();
 const ownerOf = (host) => {
@@ -50,8 +57,9 @@ const ownerOf = (host) => {
   return match ? t('history_owner', match.company, categoryLabel(match.category)) : '—';
 };
 
-let rows = []; // every stored row, newest first
-let shown = PAGE_SIZE;
+let rows = []; // every stored row, newest first, with owner, company and category
+let page = 0; // current page of recent activity, from 0
+const NO_COMPANY = '-'; // the company filter's value for domains with no known owner
 
 function row(cells) {
   const tr = document.createElement('tr');
@@ -70,12 +78,62 @@ function emptyRow(columns, text) {
   return tr;
 }
 
-function renderRecent() {
+// --- Recent activity: filters and pages ---------------------------------------------
+
+/** The period filter's options: value = days back ("" = any time, "0" = today). */
+function fillPeriods() {
+  if (periodSelect.options.length) return;
+  const options = [['', t('history_filterAnyTime')], ['0', t('history_filterToday')], ...[7, 30, 90].map((d) => [String(d), tp('history_filterDays', d)])];
+  periodSelect.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+}
+
+/** Rebuild a select's options, keeping the current choice if it still exists. */
+function fillSelect(select, allLabel, values, label = (v) => v) {
+  const current = select.value;
+  select.replaceChildren(new Option(allLabel, ''), ...values.map((v) => new Option(label(v), v)));
+  select.value = [...select.options].some((o) => o.value === current) ? current : '';
+}
+
+function fillFilters() {
+  fillPeriods();
+  const companies = [...new Set(rows.map((r) => r.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  fillSelect(companySelect, t('history_filterAllCompanies'), [...companies, NO_COMPANY], (v) => (v === NO_COMPANY ? t('history_filterNoCompany') : v));
+  const categories = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort();
+  fillSelect(categorySelect, t('history_filterAllCategories'), categories, categoryLabel);
+}
+
+function filtered() {
   const query = filterInput.value.trim().toLowerCase();
-  const matching = query
-    ? rows.filter((e) => e.site.includes(query) || e.host.includes(query) || e.owner.toLowerCase().includes(query))
-    : rows;
-  const visible = matching.slice(0, shown);
+  const days = periodSelect.value;
+  let since = 0;
+  if (days !== '') {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - Math.max(Number(days) - 1, 0)); // "7 days" = today and the 6 before
+    since = start.getTime();
+  }
+  const company = companySelect.value;
+  const category = categorySelect.value;
+  return rows.filter(
+    (e) =>
+      e.t >= since &&
+      (!company || (company === NO_COMPANY ? !e.company : e.company === company)) &&
+      (!category || e.category === category) &&
+      (!query || e.site.includes(query) || e.host.includes(query) || e.owner.toLowerCase().includes(query)),
+  );
+}
+
+const pageSize = () => Number(pageSizeSelect.value) || 50;
+
+function renderRecent() {
+  const matching = filtered();
+  const size = pageSize();
+  const pages = Math.max(Math.ceil(matching.length / size), 1);
+  page = Math.min(page, pages - 1);
+  const first = page * size;
+  const visible = matching.slice(first, first + size);
+  const filtering = Boolean(filterInput.value.trim() || periodSelect.value || companySelect.value || categorySelect.value);
+  clearFilters.hidden = !filtering;
 
   recentBody.replaceChildren(
     ...(visible.length
@@ -88,12 +146,36 @@ function renderRecent() {
             [num(e.n), 'num'],
           ]),
         )
-      : [emptyRow(5, query ? t('history_noMatches') : t('history_nothingBlocked'))]),
+      : [emptyRow(5, filtering ? t('history_noMatches') : t('history_nothingBlocked'))]),
   );
 
-  const remaining = matching.length - visible.length;
-  moreButton.hidden = remaining <= 0;
-  moreButton.textContent = tp('history_showMore', remaining);
+  recentCount.textContent = matching.length ? t('history_recentCount', num(first + 1), num(first + visible.length), num(matching.length)) : '';
+  pager.hidden = matching.length <= size;
+  document.getElementById('page-prev').disabled = page === 0;
+  document.getElementById('page-next').disabled = page >= pages - 1;
+  pageNumbers.replaceChildren(
+    ...pageList(page, pages).map((p) => {
+      if (p === null) return el('span', 'gap', '…');
+      const button = el('button', `btn page${p === page ? ' current' : ''}`, num(p + 1));
+      button.type = 'button';
+      button.setAttribute('aria-label', t('history_pageLabel', num(p + 1)));
+      if (p === page) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', () => goToPage(p));
+      return button;
+    }),
+  );
+}
+
+function goToPage(p) {
+  page = p;
+  renderRecent();
+  document.getElementById('recent').closest('section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/** Any filter changed: back to the first page. */
+function refilter() {
+  page = 0;
+  renderRecent();
 }
 
 async function load() {
@@ -105,7 +187,11 @@ async function load() {
     .sort()
     .reverse()
     .flatMap((key) => all[key])
-    .map((e) => ({ ...e, owner: ownerOf(e.host) }));
+    .map((e) => {
+      const match = lookupTracker(trackers, e.host);
+      return { ...e, owner: ownerOf(e.host), company: match?.company ?? null, category: match?.category ?? null };
+    });
+  fillFilters();
 
   summary.textContent = stats?.total
     ? t('history_summary', new Date(stats.since).toLocaleDateString(uiLocale()))
@@ -477,20 +563,20 @@ followAll.addEventListener('click', () => {
   renderFollow();
 });
 
-filterInput.addEventListener('input', () => {
-  shown = PAGE_SIZE;
-  renderRecent();
+filterInput.addEventListener('input', refilter);
+for (const select of [periodSelect, companySelect, categorySelect, pageSizeSelect]) select.addEventListener('change', refilter);
+clearFilters.addEventListener('click', () => {
+  filterInput.value = periodSelect.value = companySelect.value = categorySelect.value = '';
+  refilter();
 });
+document.getElementById('page-prev').addEventListener('click', () => goToPage(page - 1));
+document.getElementById('page-next').addEventListener('click', () => goToPage(page + 1));
 
 document.getElementById('saved-how').addEventListener('click', () => {
   const explain = document.getElementById('saved-explain');
   explain.hidden = !explain.hidden;
 });
 
-moreButton.addEventListener('click', () => {
-  shown += PAGE_SIZE;
-  renderRecent();
-});
 
 document.getElementById('clear').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));

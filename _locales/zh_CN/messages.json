@@ -314,9 +314,6 @@
   "history_noMatches": {
     "message": "没有匹配项。"
   },
-  "history_showMore_other": {
-    "message": "显示更多（还剩 $1 条）"
-  },
   "history_shareTitle": {
     "message": "分享你的报告"
   },
@@ -940,6 +937,54 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 个网站试图获取你的指纹。"
+  },
+  "history_filterPeriodLabel": {
+    "message": "时间段"
+  },
+  "history_filterCompanyLabel": {
+    "message": "公司"
+  },
+  "history_filterCategoryLabel": {
+    "message": "类别"
+  },
+  "history_filterAnyTime": {
+    "message": "全部时间"
+  },
+  "history_filterToday": {
+    "message": "今天"
+  },
+  "history_filterDays_other": {
+    "message": "最近 $1 天"
+  },
+  "history_filterAllCompanies": {
+    "message": "所有公司"
+  },
+  "history_filterNoCompany": {
+    "message": "所有者未知"
+  },
+  "history_filterAllCategories": {
+    "message": "所有类别"
+  },
+  "history_clearFilters": {
+    "message": "清除筛选"
+  },
+  "history_recentCount": {
+    "message": "第 $1–$2 条，共 $3 条"
+  },
+  "history_pagerLabel": {
+    "message": "页码"
+  },
+  "history_pagePrev": {
+    "message": "‹ 上一页"
+  },
+  "history_pageNext": {
+    "message": "下一页 ›"
+  },
+  "history_pageSize": {
+    "message": "每页行数"
+  },
+  "history_pageLabel": {
+    "message": "第 $1 页"
   },
   "options_fpBlockedTitle": {
     "message": "你拦截的指纹识别脚本"

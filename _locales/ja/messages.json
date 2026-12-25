@@ -314,9 +314,6 @@
   "history_noMatches": {
     "message": "一致するものはありません。"
   },
-  "history_showMore_other": {
-    "message": "さらに表示（残り $1 件）"
-  },
   "history_shareTitle": {
     "message": "レポートをシェア"
   },
@@ -940,6 +937,54 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 サイトがフィンガープリントを取得しようとしました。"
+  },
+  "history_filterPeriodLabel": {
+    "message": "期間"
+  },
+  "history_filterCompanyLabel": {
+    "message": "企業"
+  },
+  "history_filterCategoryLabel": {
+    "message": "カテゴリ"
+  },
+  "history_filterAnyTime": {
+    "message": "すべての期間"
+  },
+  "history_filterToday": {
+    "message": "今日"
+  },
+  "history_filterDays_other": {
+    "message": "過去 $1 日間"
+  },
+  "history_filterAllCompanies": {
+    "message": "すべての企業"
+  },
+  "history_filterNoCompany": {
+    "message": "所有者不明"
+  },
+  "history_filterAllCategories": {
+    "message": "すべてのカテゴリ"
+  },
+  "history_clearFilters": {
+    "message": "フィルタをクリア"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 件 / 全 $3 件"
+  },
+  "history_pagerLabel": {
+    "message": "ページ"
+  },
+  "history_pagePrev": {
+    "message": "‹ 前へ"
+  },
+  "history_pageNext": {
+    "message": "次へ ›"
+  },
+  "history_pageSize": {
+    "message": "1 ページの行数"
+  },
+  "history_pageLabel": {
+    "message": "$1 ページ"
   },
   "options_fpBlockedTitle": {
     "message": "ブロックしたフィンガープリントスクリプト"

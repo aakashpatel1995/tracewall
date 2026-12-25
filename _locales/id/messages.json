@@ -314,9 +314,6 @@
   "history_noMatches": {
     "message": "Tidak ada yang cocok."
   },
-  "history_showMore_other": {
-    "message": "Tampilkan lagi ($1 tersisa)"
-  },
   "history_shareTitle": {
     "message": "Bagikan laporan Anda"
   },
@@ -940,6 +937,54 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 situs mencoba mengambil sidik jari Anda."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Periode"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Perusahaan"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Kategori"
+  },
+  "history_filterAnyTime": {
+    "message": "Kapan saja"
+  },
+  "history_filterToday": {
+    "message": "Hari ini"
+  },
+  "history_filterDays_other": {
+    "message": "$1 hari terakhir"
+  },
+  "history_filterAllCompanies": {
+    "message": "Semua perusahaan"
+  },
+  "history_filterNoCompany": {
+    "message": "Pemilik tidak diketahui"
+  },
+  "history_filterAllCategories": {
+    "message": "Semua kategori"
+  },
+  "history_clearFilters": {
+    "message": "Hapus filter"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 dari $3"
+  },
+  "history_pagerLabel": {
+    "message": "Halaman"
+  },
+  "history_pagePrev": {
+    "message": "‹ Sebelumnya"
+  },
+  "history_pageNext": {
+    "message": "Berikutnya ›"
+  },
+  "history_pageSize": {
+    "message": "Baris per halaman"
+  },
+  "history_pageLabel": {
+    "message": "Halaman $1"
   },
   "options_fpBlockedTitle": {
     "message": "Skrip sidik jari yang Anda blokir"

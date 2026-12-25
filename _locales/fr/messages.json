@@ -374,15 +374,6 @@
   "history_noMatches": {
     "message": "Aucun résultat."
   },
-  "history_showMore_one": {
-    "message": "Afficher plus ($1 restant)"
-  },
-  "history_showMore_many": {
-    "message": "Afficher plus ($1 restants)"
-  },
-  "history_showMore_other": {
-    "message": "Afficher plus ($1 restants)"
-  },
   "history_shareTitle": {
     "message": "Partager votre rapport"
   },
@@ -1204,6 +1195,60 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 de sites ont tenté de vous reconnaître par empreinte."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Période"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Entreprise"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Catégorie"
+  },
+  "history_filterAnyTime": {
+    "message": "N’importe quand"
+  },
+  "history_filterToday": {
+    "message": "Aujourd’hui"
+  },
+  "history_filterDays_one": {
+    "message": "$1 dernier jour"
+  },
+  "history_filterDays_other": {
+    "message": "$1 derniers jours"
+  },
+  "history_filterDays_many": {
+    "message": "$1 derniers jours"
+  },
+  "history_filterAllCompanies": {
+    "message": "Toutes les entreprises"
+  },
+  "history_filterNoCompany": {
+    "message": "Propriétaire inconnu"
+  },
+  "history_filterAllCategories": {
+    "message": "Toutes les catégories"
+  },
+  "history_clearFilters": {
+    "message": "Effacer les filtres"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 sur $3"
+  },
+  "history_pagerLabel": {
+    "message": "Pages"
+  },
+  "history_pagePrev": {
+    "message": "‹ Précédent"
+  },
+  "history_pageNext": {
+    "message": "Suivant ›"
+  },
+  "history_pageSize": {
+    "message": "Lignes par page"
+  },
+  "history_pageLabel": {
+    "message": "Page $1"
   },
   "options_fpBlockedTitle": {
     "message": "Scripts d’empreinte que vous avez bloqués"
