@@ -1,0 +1,1062 @@
+{
+  "extDescription": {
+    "message": "Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.",
+    "description": "Extension description shown in the Chrome Web Store and on chrome://extensions. At most 132 characters. Do not translate the brand name Tracewall."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall",
+    "description": "Title of the toolbar popup page. The brand name; usually left as is."
+  },
+  "popup_powerSwitch": {
+    "message": "Turn Tracewall on or off",
+    "description": "Tooltip and screen-reader label of the main on/off switch at the top of the popup."
+  },
+  "popup_statusOff": {
+    "message": "Off",
+    "description": "Small status pill in the popup header when Tracewall is switched off. Keep very short (one word)."
+  },
+  "popup_statusExempt": {
+    "message": "Exempt",
+    "description": "Small status pill in the popup header when the current site or page is exempt from blocking. Keep very short (one word)."
+  },
+  "popup_statusProtected": {
+    "message": "Protected",
+    "description": "Small status pill in the popup header when the current page is being protected. Keep very short (one word)."
+  },
+  "popup_notWebPage": {
+    "message": "Not a web page",
+    "description": "Shown in the popup in place of the site name when the current tab is not an http/https page (e.g. a settings page)."
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall is turned off.",
+    "description": "Popup message when the main switch is off."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall only runs on http and https pages.",
+    "description": "Popup message when the current tab is not a normal web page."
+  },
+  "popup_siteExempt": {
+    "message": "This site is exempt. Nothing is blocked here.",
+    "description": "Popup message when the user has exempted the whole current site from blocking."
+  },
+  "popup_pageExempt": {
+    "message": "This page is exempt. Nothing is blocked here.",
+    "description": "Popup message when the user has exempted only the current page from blocking."
+  },
+  "popup_blockedOnPage_one": {
+    "message": "request blocked on this page",
+    "description": "Shown directly under a big number (the count of blocked requests, $1, shown separately above). Write the rest of the sentence after the number; $1 is available but normally not used. Singular form."
+  },
+  "popup_blockedOnPage_other": {
+    "message": "requests blocked on this page",
+    "description": "Shown directly under a big number (the count of blocked requests, $1, shown separately above). Write the rest of the sentence after the number; $1 is available but normally not used. Plural form."
+  },
+  "popup_bytesSaved": {
+    "message": " · ≈ $1 saved",
+    "description": "Appended right after the blocked-requests line. $1 is an estimated data size such as \"1.2 MB\". Keep the leading space and the middle dot separator."
+  },
+  "popup_bytesSavedHint": {
+    "message": "Estimated from typical file sizes: blocked requests are never downloaded, so their real size is unknown.",
+    "description": "Tooltip explaining the estimated data saved."
+  },
+  "popup_exemptSite": {
+    "message": "Exempt this site",
+    "description": "Popup button that stops blocking on the whole current site. Short button text."
+  },
+  "popup_unexemptSite": {
+    "message": "Stop exempting site",
+    "description": "Popup button that resumes blocking on the current site after it was exempted. Short button text."
+  },
+  "popup_exemptPage": {
+    "message": "Exempt this page",
+    "description": "Popup button that stops blocking on only the current page. Short button text."
+  },
+  "popup_unexemptPage": {
+    "message": "Stop exempting page",
+    "description": "Popup button that resumes blocking on the current page after it was exempted. Short button text."
+  },
+  "popup_pickElement": {
+    "message": "Hide an element…",
+    "description": "Popup button that starts the element picker, letting the user click something on the page to hide it. Short button text."
+  },
+  "popup_reloadToApply": {
+    "message": "Reload page to apply",
+    "description": "Popup button shown after a setting change; reloads the tab so the change takes effect."
+  },
+  "popup_restoreHidden_one": {
+    "message": "Restore $1 element you hid here",
+    "description": "Popup link that un-hides the elements the user hid on this site with the picker. $1 is the number of elements. Singular form."
+  },
+  "popup_restoreHidden_other": {
+    "message": "Restore $1 elements you hid here",
+    "description": "Popup link that un-hides the elements the user hid on this site with the picker. $1 is the number of elements. Plural form."
+  },
+  "popup_recapTitle": {
+    "message": "Your recap",
+    "description": "Default title of the recap banner in the popup (replaced by the month/year recap title when available)."
+  },
+  "popup_recapShare": {
+    "message": "Share ›",
+    "description": "Call to action on the right of the recap banner in the popup. Very short; keep the › arrow."
+  },
+  "popup_blockedHeading": {
+    "message": "Blocked on this page",
+    "description": "Popup section heading above the list of blocked domains."
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2",
+    "description": "Small label under a blocked domain in the popup. $1 is the company name (e.g. Google), $2 is the tracker category (e.g. Advertising)."
+  },
+  "popup_nothingBlocked": {
+    "message": "Nothing blocked yet.",
+    "description": "Shown in the popup's blocked list when nothing has been blocked on the page."
+  },
+  "popup_protectionHeading": {
+    "message": "Protection",
+    "description": "Popup section heading above the filter list switches."
+  },
+  "popup_blockAds": {
+    "message": "Block ads",
+    "description": "Popup switch label: block advertising requests."
+  },
+  "popup_blockTrackers": {
+    "message": "Block trackers",
+    "description": "Popup switch label: block tracking requests."
+  },
+  "popup_stripParams": {
+    "message": "Strip tracking parameters from URLs",
+    "description": "Popup switch label: remove tracking parameters such as utm_source from links."
+  },
+  "popup_hideCookieBanners": {
+    "message": "Hide cookie banners",
+    "description": "Popup switch label: hide cookie consent banners."
+  },
+  "popup_rateQuestion": {
+    "message": "Enjoying Tracewall?",
+    "description": "Popup prompt asking the user to rate the extension, followed by a \"Rate it\" link."
+  },
+  "popup_rateOpen": {
+    "message": "Rate it",
+    "description": "Link after \"Enjoying Tracewall?\"; opens the Chrome Web Store reviews page. Very short."
+  },
+  "popup_rateDismiss": {
+    "message": "Don't ask again",
+    "description": "Tooltip and screen-reader label of the ✕ button that hides the rating prompt for good."
+  },
+  "popup_openHistory": {
+    "message": "View full history",
+    "description": "Popup footer link that opens the history page."
+  },
+  "popup_openRecap": {
+    "message": "Recap",
+    "description": "Popup footer link that opens the recap page. One short word."
+  },
+  "popup_openSettings": {
+    "message": "Settings",
+    "description": "Popup footer link that opens the settings page. One short word."
+  },
+  "popup_version": {
+    "message": "v$1",
+    "description": "Installed version shown at the bottom of the popup. $1 is the version number, e.g. 1.2.0."
+  },
+  "popup_updateTo": {
+    "message": "Update to v$1",
+    "description": "Popup link shown when a newer version is ready. $1 is the new version number, e.g. 1.3.0."
+  },
+  "popup_updateHint": {
+    "message": "A newer version has been downloaded. Click to start using it.",
+    "description": "Tooltip of the \"Update to v…\" link in the popup."
+  },
+  "popup_pickerHint": {
+    "message": "Click an element to hide it · Esc to cancel",
+    "description": "Hint bar shown at the bottom of a web page while the element picker is active. Esc is the Escape key."
+  },
+  "popup_badgeOff": {
+    "message": "off",
+    "description": "Toolbar icon badge text when Tracewall is switched off. At most 4 characters (Chrome badge limit), lowercase is fine."
+  },
+  "history_pageTitle": {
+    "message": "Tracewall history",
+    "description": "Browser tab title of the history page."
+  },
+  "history_heading": {
+    "message": "$1 history",
+    "description": "Page heading. $1 is the Tracewall wordmark (logo text, not translated). Keep $1."
+  },
+  "history_openRecap": {
+    "message": "Your recap",
+    "description": "Header button that opens the monthly/yearly recap page."
+  },
+  "history_keepHistory": {
+    "message": "Keep history",
+    "description": "Label of the switch that turns history recording on or off."
+  },
+  "history_clearHistory": {
+    "message": "Clear history",
+    "description": "Header button that deletes all stored history."
+  },
+  "history_statTotal": {
+    "message": "requests blocked",
+    "description": "Label under a big number on the history page (total blocked requests). Short."
+  },
+  "history_statCompanies": {
+    "message": "known companies behind them",
+    "description": "Label under a big number: how many known tracking companies own the blocked domains. Short."
+  },
+  "history_statDomains": {
+    "message": "different domains",
+    "description": "Label under a big number: how many different blocked domains. Short."
+  },
+  "history_statSaved": {
+    "message": "data saved, estimated",
+    "description": "Label under the estimated amount of data saved (e.g. '≈ 12.4 MB'). Followed by a 'How?' link."
+  },
+  "history_savedHow": {
+    "message": "How?",
+    "description": "Small link after 'data saved, estimated' that shows how the estimate is made."
+  },
+  "history_savedValue": {
+    "message": "≈ $1",
+    "description": "Estimated data saved, shown as a big number. $1 is a size like '12.4 MB'."
+  },
+  "history_savedExplain": {
+    "message": "Blocked requests are never downloaded, so their real size is unknown. Tracewall counts each one at a typical size for its type, kept on the low side: 15 KB for a script, 8 KB for an image, 20 KB for an ad frame, 1 KB for a tracking call, and so on (based on the HTTP Archive Web Almanac). Whatever a blocked ad frame would have loaded inside it is not counted, so the real saving is usually higher.",
+    "description": "Explanation shown after clicking 'How?' under the data saved estimate."
+  },
+  "history_savedSince": {
+    "message": "Counting since $1, when this estimate was added.",
+    "description": "Sentence appended to the data saved explanation for older installs. $1 is a date."
+  },
+  "history_summary": {
+    "message": "Counting since $1. Stored only on this device.",
+    "description": "Line under the stats. $1 is the date counting started."
+  },
+  "history_summaryEmpty": {
+    "message": "No requests blocked yet. Browse a few pages and come back.",
+    "description": "Line under the stats when nothing has been blocked yet."
+  },
+  "history_followTitle": {
+    "message": "Who follows you",
+    "description": "Heading of the section listing tracking companies that followed the user across sites."
+  },
+  "history_periodGroup": {
+    "message": "Period",
+    "description": "Accessible label of the group of period buttons (24 hours, 7 days…)."
+  },
+  "history_period1": {
+    "message": "24 hours",
+    "description": "Period button. Short."
+  },
+  "history_period7": {
+    "message": "7 days",
+    "description": "Period button. Short."
+  },
+  "history_period30": {
+    "message": "30 days",
+    "description": "Period button. Short."
+  },
+  "history_period90": {
+    "message": "90 days",
+    "description": "Period button. Short."
+  },
+  "history_share": {
+    "message": "Share",
+    "description": "Button that opens the share dialog for the 'Who follows you' report. Short."
+  },
+  "history_periodPhraseDay": {
+    "message": "in the last 24 hours",
+    "description": "Period phrase inserted as $3/$1 at the end of 'Who follows you' sentences and the share card headline, e.g. '… across 134 sites in the last 24 hours.'"
+  },
+  "history_periodPhraseWeek": {
+    "message": "this week",
+    "description": "Period phrase inserted at the end of 'Who follows you' sentences and the share headline, e.g. '… across 134 sites this week.'"
+  },
+  "history_periodPhraseDays_one": {
+    "message": "in the last $1 day",
+    "description": "Period phrase ($1 = number of days, 30 or 90) inserted at the end of 'Who follows you' sentences and the share headline."
+  },
+  "history_periodPhraseDays_other": {
+    "message": "in the last $1 days",
+    "description": "Period phrase ($1 = number of days, 30 or 90) inserted at the end of 'Who follows you' sentences and the share headline."
+  },
+  "history_periodLabelDay": {
+    "message": "LAST 24 HOURS",
+    "description": "Period label in a pill at the top right of the share image (uppercase where the language has case). Keep short, about 20 characters."
+  },
+  "history_periodLabelWeek": {
+    "message": "THIS WEEK",
+    "description": "Period label in a pill at the top right of the share image (uppercase where the language has case). Keep short."
+  },
+  "history_periodLabelDays_one": {
+    "message": "LAST $1 DAY",
+    "description": "Period label on the share image; $1 = number of days (30 or 90). Uppercase where the language has case. Keep short."
+  },
+  "history_periodLabelDays_other": {
+    "message": "LAST $1 DAYS",
+    "description": "Period label on the share image; $1 = number of days (30 or 90). Uppercase where the language has case. Keep short."
+  },
+  "history_followNoneKnown": {
+    "message": "No known tracking company followed you $1.",
+    "description": "'Who follows you' headline when sites had blocks but no known company. $1 is a period phrase such as 'this week' or 'in the last 30 days'."
+  },
+  "history_followNothing": {
+    "message": "Nothing blocked $1 yet. Browse a few sites and come back.",
+    "description": "'Who follows you' headline when nothing was blocked. $1 is a period phrase such as 'this week'."
+  },
+  "history_followHeadline": {
+    "message": "$1 tried to follow you across $2 $3.",
+    "description": "'Who follows you' headline. $1 = company count (e.g. '39 companies', shown bold), $2 = site count (e.g. '134 sites'), $3 = period phrase (e.g. 'this week')."
+  },
+  "history_companyCount_one": {
+    "message": "$1 company",
+    "description": "Number of tracking companies; $1 is the number. Used in the 'Who follows you' headline and the share headline."
+  },
+  "history_companyCount_other": {
+    "message": "$1 companies",
+    "description": "Number of tracking companies; $1 is the number. Used in the 'Who follows you' headline and the share headline."
+  },
+  "history_siteCount_one": {
+    "message": "$1 site",
+    "description": "Number of websites; $1 is the number. Used in headlines and on the share image next to each company bar (keep short there)."
+  },
+  "history_siteCount_other": {
+    "message": "$1 sites",
+    "description": "Number of websites; $1 is the number. Used in headlines and on the share image next to each company bar (keep short there)."
+  },
+  "history_followTop_one": {
+    "message": "$2 was on $1 of them.",
+    "description": "Sentence after the 'Who follows you' headline and in the share post. $2 = company name, $1 = number of those sites it was on."
+  },
+  "history_followTop_other": {
+    "message": "$2 was on $1 of them.",
+    "description": "Sentence after the 'Who follows you' headline and in the share post. $2 = company name, $1 = number of those sites it was on."
+  },
+  "history_followReach_one": {
+    "message": "$2 of $1 site · $3",
+    "description": "Per-company row in 'Who follows you'. $2 = sites this company was on, $1 = all sites, $3 = percentage (e.g. '45%')."
+  },
+  "history_followReach_other": {
+    "message": "$2 of $1 sites · $3",
+    "description": "Per-company row in 'Who follows you'. $2 = sites this company was on, $1 = all sites, $3 = percentage (e.g. '45%')."
+  },
+  "history_followBlocks_one": {
+    "message": "$1 request blocked",
+    "description": "Tooltip on a company row: how many of its requests were blocked. $1 is the number."
+  },
+  "history_followBlocks_other": {
+    "message": "$1 requests blocked",
+    "description": "Tooltip on a company row: how many of its requests were blocked. $1 is the number."
+  },
+  "history_followShowAll_one": {
+    "message": "Show all $1 company",
+    "description": "Link that expands the 'Who follows you' list. $1 is the number of companies."
+  },
+  "history_followShowAll_other": {
+    "message": "Show all $1 companies",
+    "description": "Link that expands the 'Who follows you' list. $1 is the number of companies."
+  },
+  "history_followShowTop": {
+    "message": "Show top $1",
+    "description": "Link that collapses the 'Who follows you' list back to the first $1 (10) companies."
+  },
+  "history_followNote": {
+    "message": "Counted from the sites where Tracewall blocked something. Click a company to see the sites.",
+    "description": "Note under the 'Who follows you' list."
+  },
+  "history_category_Advertising": {
+    "message": "Advertising",
+    "description": "Tracker category shown next to company names."
+  },
+  "history_category_Analytics": {
+    "message": "Analytics",
+    "description": "Tracker category shown next to company names."
+  },
+  "history_category_Social": {
+    "message": "Social",
+    "description": "Tracker category (social networks) shown next to company names."
+  },
+  "history_category_SessionReplay": {
+    "message": "Session replay",
+    "description": "Tracker category: tools that record what you do on a page so it can be replayed."
+  },
+  "history_category_Marketing": {
+    "message": "Marketing",
+    "description": "Tracker category shown next to company names."
+  },
+  "history_category_ConsentManagement": {
+    "message": "Consent management",
+    "description": "Tracker category: cookie consent banners/platforms."
+  },
+  "history_category_AntiAdblock": {
+    "message": "Anti-adblock",
+    "description": "Tracker category: scripts that detect or fight ad blockers."
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "Error monitoring",
+    "description": "Tracker category: crash and error reporting services."
+  },
+  "history_owner": {
+    "message": "$1 · $2",
+    "description": "Owner column: $1 = company name, $2 = tracker category (e.g. 'Google · Advertising')."
+  },
+  "history_topCompaniesTitle": {
+    "message": "Most blocked companies",
+    "description": "Table heading."
+  },
+  "history_colCompany": {
+    "message": "Company",
+    "description": "Table column header."
+  },
+  "history_colTimes": {
+    "message": "Times",
+    "description": "Table column header: how many times blocked. Short."
+  },
+  "history_noCompanies": {
+    "message": "No known companies yet.",
+    "description": "Shown in the companies table when it is empty."
+  },
+  "history_topDomainsTitle": {
+    "message": "Most blocked domains",
+    "description": "Table heading."
+  },
+  "history_colBlockedDomain": {
+    "message": "Blocked domain",
+    "description": "Table column header."
+  },
+  "history_colOwner": {
+    "message": "Owner",
+    "description": "Table column header: the company that owns a blocked domain."
+  },
+  "history_nothingBlocked": {
+    "message": "Nothing blocked yet.",
+    "description": "Shown in an empty table."
+  },
+  "history_recentTitle": {
+    "message": "Recent activity",
+    "description": "Table heading."
+  },
+  "history_filterPlaceholder": {
+    "message": "Filter by site, blocked domain or owner",
+    "description": "Placeholder of the search box above the recent activity table."
+  },
+  "history_colWhen": {
+    "message": "When",
+    "description": "Table column header: date and time."
+  },
+  "history_colSite": {
+    "message": "On site",
+    "description": "Table column header: the site the user was on."
+  },
+  "history_unknownSite": {
+    "message": "(unknown)",
+    "description": "Shown in the 'On site' column when the site is not known."
+  },
+  "history_noMatches": {
+    "message": "No matches.",
+    "description": "Shown in the recent activity table when the filter matches nothing."
+  },
+  "history_showMore_one": {
+    "message": "Show more ($1 left)",
+    "description": "Button under the recent activity table. $1 is how many rows are not shown yet."
+  },
+  "history_showMore_other": {
+    "message": "Show more ($1 left)",
+    "description": "Button under the recent activity table. $1 is how many rows are not shown yet."
+  },
+  "history_shareTitle": {
+    "message": "Share your report",
+    "description": "Heading of the share dialog."
+  },
+  "history_shareImageAlt": {
+    "message": "Your Who follows you report as an image",
+    "description": "Alt text of the share image preview. 'Who follows you' is the report's name."
+  },
+  "history_sharePrivacy": {
+    "message": "The image shows only counts and company names, never the sites you visited. It was made on this device.",
+    "description": "Privacy note in the share dialog."
+  },
+  "history_shareTextLabel": {
+    "message": "Text to post with the image",
+    "description": "Accessible label of the post text box in the share dialog."
+  },
+  "history_shareHeadline": {
+    "message": "$1 tried to follow me across $2 $3.",
+    "description": "Headline on the share image and first line of the post, in the user's own voice. $1 = company count ('39 companies'), $2 = site count ('134 sites'), $3 = period phrase ('this week'). Drawn large on the image: at most two lines fit."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall blocked them and showed me who they were. Free, open source, and nothing leaves my device:",
+    "description": "Line in the post text, followed by the Chrome Web Store link on the next line."
+  },
+  "history_shareCardFooter": {
+    "message": "Blocked on my device by Tracewall, the free and open-source tracker blocker for Chrome",
+    "description": "Footer line drawn on the share image. One line, about 85 characters fit."
+  },
+  "history_shareNetworkBlocked": {
+    "message": "Your browser blocked the $1 window.",
+    "description": "Status after a share button when the popup window was blocked. $1 is a network name (X, Facebook, LinkedIn…)."
+  },
+  "history_shareNetworkCopied": {
+    "message": "Image copied: paste it into your $1 post.",
+    "description": "Status after a share button. $1 is a network name (X, Facebook, LinkedIn…)."
+  },
+  "history_shareNetworkDownload": {
+    "message": "Download the image and attach it to your $1 post.",
+    "description": "Status after a share button when the image could not be copied. $1 is a network name."
+  },
+  "history_shareMore": {
+    "message": "More…",
+    "description": "Share button that opens the system share sheet. Short."
+  },
+  "history_shareCopyImage": {
+    "message": "Copy image",
+    "description": "Share dialog button."
+  },
+  "history_shareDownload": {
+    "message": "Download image",
+    "description": "Share dialog button."
+  },
+  "history_shareCopyText": {
+    "message": "Copy text",
+    "description": "Share dialog button."
+  },
+  "history_shareClose": {
+    "message": "Close",
+    "description": "Share dialog button."
+  },
+  "history_shareImageCopied": {
+    "message": "Image copied. Paste it into your post.",
+    "description": "Status in the share dialog."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "Could not copy the image here. Use Download instead.",
+    "description": "Status in the share dialog."
+  },
+  "history_shareImageSaved": {
+    "message": "Image saved to your downloads.",
+    "description": "Status in the share dialog."
+  },
+  "history_shareTextCopied": {
+    "message": "Text copied.",
+    "description": "Status in the share dialog."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "Select the text and copy it.",
+    "description": "Status in the share dialog when copying failed; the text is now selected."
+  },
+  "history_privacyNote": {
+    "message": "Tracewall records the time, the site you were on and the blocked domain, so it can show you this page. It is stored only on this device, kept for 90 days, and never sent anywhere. Incognito tabs are not recorded. Switch off “Keep history” to stop recording. For the yearly recap, each finished month is also kept as a short summary of counts and company names, without any sites. “Clear history” deletes those too.",
+    "description": "Privacy note at the bottom of the history page. “Keep history” and “Clear history” refer to the buttons at the top; use the same wording as those messages."
+  },
+  "recap_bannerYearReady": {
+    "message": "Your $1 recap is ready",
+    "description": "Popup banner title in January, when last year's recap can be opened. $1 is the year, e.g. 2026."
+  },
+  "recap_bannerYearSub_one": {
+    "message": "$1 blocked last year",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts (formatted)."
+  },
+  "recap_bannerYearSub_other": {
+    "message": "$1 blocked last year",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts (formatted)."
+  },
+  "recap_bannerMonthReady": {
+    "message": "Your $1 recap is ready",
+    "description": "Popup banner title in the first week of a month, when last month's recap can be opened. $1 is the month name, e.g. November."
+  },
+  "recap_bannerMonthSub_one": {
+    "message": "$1 blocked in $2",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts, $2 the month name, e.g. November."
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$1 blocked in $2",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts, $2 the month name, e.g. November."
+  },
+  "recap_bannerCurrent": {
+    "message": "Your $1 recap",
+    "description": "Popup banner title for the month in progress. $1 is the month name, e.g. December."
+  },
+  "recap_bannerCurrentSub_one": {
+    "message": "$1 blocked this month",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts this month."
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "$1 blocked this month",
+    "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts this month."
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall recap",
+    "description": "Browser tab title of the recap page (story slides of a month or a year of blocking)."
+  },
+  "recap_heading": {
+    "message": "recap",
+    "description": "Word shown after the Tracewall logo wordmark in the recap page header (\"Tracewall recap\"). Short."
+  },
+  "recap_periodLabel": {
+    "message": "Period",
+    "description": "Label of the drop-down that picks the month or year to recap."
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (so far)",
+    "description": "Entry in the period drop-down for the month or year still in progress. $1 is e.g. \"December 2026\" or \"2026\"."
+  },
+  "recap_empty": {
+    "message": "Nothing to recap yet. Browse for a while with Tracewall on, then come back.",
+    "description": "Shown on the recap page when there is no data yet."
+  },
+  "recap_previousSlide": {
+    "message": "Previous slide",
+    "description": "Screen-reader label of the buttons that go back one slide."
+  },
+  "recap_nextSlide": {
+    "message": "Next slide",
+    "description": "Screen-reader label of the buttons that go forward one slide."
+  },
+  "recap_pause": {
+    "message": "Pause",
+    "description": "Small button that pauses the slide show. Keep short."
+  },
+  "recap_play": {
+    "message": "Play",
+    "description": "Small button that resumes the slide show. Keep short."
+  },
+  "recap_counter": {
+    "message": "$1 / $2",
+    "description": "Slide position next to the play button. $1 is the current slide number, $2 the number of slides."
+  },
+  "recap_saveHeading": {
+    "message": "Save",
+    "description": "Section heading for downloading slides."
+  },
+  "recap_downloadSlide": {
+    "message": "Download this slide",
+    "description": "Button that saves the current slide as a PNG image."
+  },
+  "recap_downloadAll": {
+    "message": "Download all",
+    "description": "Button that saves every slide as PNG images."
+  },
+  "recap_saveHint": {
+    "message": "Slides are 1080 × 1920, the size for Instagram and TikTok stories. Those apps have no web share link: download a slide and post it from your phone.",
+    "description": "Hint under the download buttons. Do not translate Instagram and TikTok."
+  },
+  "recap_savedAll_one": {
+    "message": "$1 slide saved to your downloads.",
+    "description": "Status message after Download all. $1 is the number of slides."
+  },
+  "recap_savedAll_other": {
+    "message": "$1 slides saved to your downloads.",
+    "description": "Status message after Download all. $1 is the number of slides."
+  },
+  "recap_shareHeading": {
+    "message": "Share",
+    "description": "Section heading for sharing the recap on social networks."
+  },
+  "recap_postText": {
+    "message": "Text to post",
+    "description": "Screen-reader label of the editable text box holding the post text."
+  },
+  "recap_shareHint": {
+    "message": "Each button copies this slide's image, then opens the site with your text filled in: paste the image into the post. The recap shows only counts and company names, never the sites you visited, and was made on this device.",
+    "description": "Hint under the share buttons."
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL RECAP",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. First slide. Do not translate the brand Tracewall."
+  },
+  "recap_introTitle": {
+    "message": "Your $1\nin trackers",
+    "description": "Big title of the first slide. $1 is the period, e.g. \"December 2026\" or \"2026\". \\n is a line break; keep the two lines short."
+  },
+  "recap_introCaption": {
+    "message": "Tap to see who tried to watch you.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Under the first slide's title, period finished."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "Tap to see who tried to watch you so far.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Under the first slide's title, while the period is still running."
+  },
+  "recap_monthKicker": {
+    "message": "THIS MONTH",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the number of blocked tracking attempts in a month recap."
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 SO FAR",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the number of blocked tracking attempts in a year recap still in progress. $1 is the year, e.g. 2026."
+  },
+  "recap_totalCaption_one": {
+    "message": "times a tracker tried\nto watch you, and got blocked.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number (the count, drawn separately above). \\n is a line break."
+  },
+  "recap_totalCaption_other": {
+    "message": "times a tracker tried\nto watch you, and got blocked.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number (the count, drawn separately above). \\n is a line break."
+  },
+  "recap_crowdKicker": {
+    "message": "THE CROWD",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the number of companies that tracked the user."
+  },
+  "recap_crowdMonthCaption_one": {
+    "message": "company followed you\nacross $2.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number of companies (drawn separately above; $1 is that number, usually not repeated). $2 is a site count such as \"4 sites\". \\n is a line break."
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "companies followed you\nacross $2.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number of companies (drawn separately above; $1 is that number, usually not repeated). $2 is a site count such as \"4 sites\". \\n is a line break."
+  },
+  "recap_crowdYearCaption_one": {
+    "message": "company tried to follow you\nin $2.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number of companies (drawn separately above; $1 is that number, usually not repeated). $2 is a month count such as \"3 months\". \\n is a line break."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "companies tried to follow you\nin $2.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Shown under a big number of companies (drawn separately above; $1 is that number, usually not repeated). $2 is a month count such as \"3 months\". \\n is a line break."
+  },
+  "recap_siteCount_one": {
+    "message": "$1 site",
+    "description": "Count of websites, used inside other recap texts and the leaderboard. $1 is the number."
+  },
+  "recap_siteCount_other": {
+    "message": "$1 sites",
+    "description": "Count of websites, used inside other recap texts and the leaderboard. $1 is the number."
+  },
+  "recap_monthCount_one": {
+    "message": "$1 month",
+    "description": "Count of months, used inside other recap texts. $1 is the number."
+  },
+  "recap_monthCount_other": {
+    "message": "$1 months",
+    "description": "Count of months, used inside other recap texts. $1 is the number."
+  },
+  "recap_topKicker": {
+    "message": "YOUR #1 FOLLOWER",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the name of the company that tracked the user the most."
+  },
+  "recap_topMonthCaption_one": {
+    "message": "was on $2 of your\n$1 site.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows a company name drawn above it, e.g. Google. $2 is the number of sites the company was on, $1 the user's total number of sites. \\n is a line break."
+  },
+  "recap_topMonthCaption_other": {
+    "message": "was on $2 of your\n$1 sites.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows a company name drawn above it, e.g. Google. $2 is the number of sites the company was on, $1 the user's total number of sites. \\n is a line break."
+  },
+  "recap_topYearCaption_one": {
+    "message": "followed you in $2\nof $1 month.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows a company name drawn above it, e.g. Google. $2 is the number of months the company was seen in, $1 the number of months in the recap. \\n is a line break."
+  },
+  "recap_topYearCaption_other": {
+    "message": "followed you in $2\nof $1 months.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows a company name drawn above it, e.g. Google. $2 is the number of months the company was seen in, $1 the number of months in the recap. \\n is a line break."
+  },
+  "recap_topQuip": {
+    "message": "It really wanted to get to know you.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Playful italic line under the top tracking company."
+  },
+  "recap_leaderboardKicker": {
+    "message": "THE LEADERBOARD",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the list of the five companies that tracked the user most."
+  },
+  "recap_leaderboardTitle": {
+    "message": "Who followed\nyou most",
+    "description": "Big title of the company list slide (canvas). \\n is a line break; keep both lines short."
+  },
+  "recap_blockCount_one": {
+    "message": "$1 block",
+    "description": "Number of blocked tracking attempts for one company, right-aligned in the year leaderboard. $1 is the number. Short."
+  },
+  "recap_blockCount_other": {
+    "message": "$1 blocks",
+    "description": "Number of blocked tracking attempts for one company, right-aligned in the year leaderboard. $1 is the number. Short."
+  },
+  "recap_categoriesKicker": {
+    "message": "WHAT THEY WANTED",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the list of tracker categories (Advertising, Analytics ...)."
+  },
+  "recap_categoriesTitle": {
+    "message": "Why they\nwere there",
+    "description": "Big title of the tracker category slide (canvas). \\n is a line break; keep both lines short."
+  },
+  "recap_peakKicker": {
+    "message": "PEAK TRACKING",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the weekday and hour when the most tracking was blocked."
+  },
+  "recap_peakDay0": {
+    "message": "Sundays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Sunday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay1": {
+    "message": "Mondays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Monday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay2": {
+    "message": "Tuesdays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Tuesday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay3": {
+    "message": "Wednesdays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Wednesday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay4": {
+    "message": "Thursdays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Thursday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay5": {
+    "message": "Fridays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Friday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_peakDay6": {
+    "message": "Saturdays\nat $1",
+    "description": "Big title of the peak-time slide (canvas): the weekday (in general, every Saturday) and hour when trackers were busiest. $1 is an hour such as \"9 PM\", \"21 Uhr\", or the words for noon / midnight. \\n is a line break."
+  },
+  "recap_hourMidnight": {
+    "message": "midnight",
+    "description": "Hour 0 in the peak-time title (\"Tuesdays at midnight\"). If your language has no usual word, write the hour as your clocks show it, e.g. \"0 Uhr\"."
+  },
+  "recap_hourNoon": {
+    "message": "noon",
+    "description": "Hour 12 in the peak-time title (\"Tuesdays at noon\"). If your language has no usual word, write the hour as your clocks show it, e.g. \"12 Uhr\"."
+  },
+  "recap_peakCaption": {
+    "message": "is when trackers tried hardest.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows the weekday and hour drawn above it."
+  },
+  "recap_savedKicker": {
+    "message": "DATA SAVED",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above the estimated amount of data not downloaded."
+  },
+  "recap_savedCaption": {
+    "message": "of tracking code and ads\nyou never had to download.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Follows an amount such as \"≈ 12.3 MB\" drawn above it. \\n is a line break."
+  },
+  "recap_savedNote": {
+    "message": "Estimated from typical file sizes.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Small note under the data-saved amount."
+  },
+  "recap_personaKicker": {
+    "message": "YOUR PRIVACY TYPE",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Above a playful title describing the user, based on what was blocked most."
+  },
+  "recap_personaAdDodger": {
+    "message": "The Ad Dodger",
+    "description": "Playful privacy-type title when advertising or marketing trackers were blocked most. Big canvas text: short, a few words."
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "Advertisers chased you hardest,\nand kept missing.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Ad Dodger\" when advertising led. \\n is a line break."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "Marketers chased you hardest,\nand kept missing.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Ad Dodger\" when marketing led. \\n is a line break."
+  },
+  "recap_personaUnmeasured": {
+    "message": "The Unmeasured",
+    "description": "Playful privacy-type title when analytics trackers were blocked most. Big canvas text: short."
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "Analytics firms tried to count your\nevery click. They lost count.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Unmeasured\". \\n is a line break."
+  },
+  "recap_personaOffGrid": {
+    "message": "The Off-Grid",
+    "description": "Playful privacy-type title when social network trackers were blocked most. Big canvas text: short."
+  },
+  "recap_personaOffGridLine": {
+    "message": "Social networks tried to follow you around\nthe web. You left no trail.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Off-Grid\". \\n is a line break."
+  },
+  "recap_personaUnrecorded": {
+    "message": "The Unrecorded",
+    "description": "Playful privacy-type title when session-replay (screen recording) scripts were blocked most. Big canvas text: short."
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "Some sites tried to record your\nscreen. The tape came out blank.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Unrecorded\". \\n is a line break."
+  },
+  "recap_personaGhost": {
+    "message": "The Ghost",
+    "description": "Playful privacy-type title for any other mix of trackers. Big canvas text: short."
+  },
+  "recap_personaGhostLine": {
+    "message": "They looked everywhere. You\nwere never there.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Centered line under \"The Ghost\". \\n is a line break."
+  },
+  "recap_outroKicker": {
+    "message": "THAT WAS YOUR RECAP",
+    "description": "Small uppercase label at the top of a story slide (canvas). Keep it short, about 25 characters; write it in capitals if your script has them. Last slide."
+  },
+  "recap_outroTitle": {
+    "message": "All of this stayed\non my device.",
+    "description": "Big title of the last slide (canvas), written as the user speaking, since the slide is shared. \\n is a line break."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: the free, open-source\ntracker blocker for Chrome.",
+    "description": "Canvas text on a 1080x1920 story slide; long text wraps, but keep it about as short as the English. Last slide. Do not translate Tracewall or Chrome. \\n is a line break."
+  },
+  "recap_footer": {
+    "message": "Recap · $1",
+    "description": "Small footer on every slide (canvas), under the Tracewall logo. $1 is the period, e.g. \"December 2026\" or \"2026\"."
+  },
+  "recap_attemptCount_one": {
+    "message": "$1 tracking attempt",
+    "description": "Count used inside the share post text. $1 is the number."
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 tracking attempts",
+    "description": "Count used inside the share post text. $1 is the number."
+  },
+  "recap_companyCount_one": {
+    "message": "$1 company",
+    "description": "Count used inside the share post text. $1 is the number."
+  },
+  "recap_companyCount_other": {
+    "message": "$1 companies",
+    "description": "Count used inside the share post text. $1 is the number."
+  },
+  "recap_postMonth": {
+    "message": "My $1 in trackers: $2 blocked, $3 across $4. $5 was on $6 of them. Made on my device with Tracewall.",
+    "description": "Share post text for a month, written as the user. $1 the month, e.g. \"December 2026\"; $2 e.g. \"50 tracking attempts\"; $3 e.g. \"3 companies\"; $4 e.g. \"4 sites\"; $5 a company name, e.g. Google; $6 the number of those sites it was on. A hashtag is added after it."
+  },
+  "recap_postTop": {
+    "message": "My $1 in trackers: $2 blocked. $3 followed me the most. Made on my device with Tracewall.",
+    "description": "Share post text, written as the user. $1 the period, e.g. \"2026\"; $2 e.g. \"50 tracking attempts\"; $3 a company name, e.g. Google. A hashtag is added after it."
+  },
+  "recap_postPlain": {
+    "message": "My $1 in trackers: $2 blocked. Made on my device with Tracewall.",
+    "description": "Share post text when no tracking company was identified, written as the user. $1 the period; $2 e.g. \"50 tracking attempts\". A hashtag is added after it."
+  },
+  "options_pageTitle": {
+    "message": "Tracewall settings",
+    "description": "Browser tab title of the settings page."
+  },
+  "options_heading": {
+    "message": "$1 settings",
+    "description": "Main heading of the settings page. $1 is the styled \"Tracewall\" wordmark (brand, not translated)."
+  },
+  "options_privacyHeading": {
+    "message": "Privacy",
+    "description": "Settings page section heading for the privacy switches."
+  },
+  "options_privacyIntro": {
+    "message": "Extra protections beyond blocking. They apply to every site while Tracewall is on, and are handed back to Chrome when you switch Tracewall off.",
+    "description": "Intro paragraph under the Privacy heading on the settings page."
+  },
+  "options_gpcTitle": {
+    "message": "Send Global Privacy Control",
+    "description": "Switch label on the settings page. \"Global Privacy Control\" is the name of a web standard (GPC); keep it recognisable."
+  },
+  "options_gpcDetail": {
+    "message": "Tells every site not to sell or share your data. Many US states require sites to honour it.",
+    "description": "Small explanation under the Global Privacy Control switch."
+  },
+  "options_webrtcTitle": {
+    "message": "Prevent WebRTC IP leaks",
+    "description": "Switch label on the settings page. WebRTC is a technology name."
+  },
+  "options_webrtcDetail": {
+    "message": "Stops sites using WebRTC to learn your local IP address, or your real one behind a VPN. Video calls keep working.",
+    "description": "Small explanation under the WebRTC switch."
+  },
+  "options_cookiesTitle": {
+    "message": "Block third-party cookies",
+    "description": "Switch label on the settings page."
+  },
+  "options_cookiesDetail": {
+    "message": "Cookies from other companies embedded in a page. Some sign-ins and embedded videos may stop working.",
+    "description": "Small explanation under the third-party cookies switch."
+  },
+  "options_linkAuditingTitle": {
+    "message": "Turn off link-click pings",
+    "description": "Switch label on the settings page (Chrome's hyperlink auditing setting)."
+  },
+  "options_linkAuditingDetail": {
+    "message": "Stops links reporting to the site which link you clicked (hyperlink auditing).",
+    "description": "Small explanation under the link-click pings switch."
+  },
+  "options_predictionTitle": {
+    "message": "Turn off page preloading",
+    "description": "Switch label on the settings page (Chrome's network prediction / preloading setting)."
+  },
+  "options_predictionDetail": {
+    "message": "Stops Chrome loading pages you have not opened yet, which tells those sites you might visit.",
+    "description": "Small explanation under the page preloading switch."
+  },
+  "options_controlledElsewhere": {
+    "message": "Another extension or your administrator controls: $1. Tracewall's switch has no effect there.",
+    "description": "Note in the Privacy section when other software overrides a switch. $1 is a list of switch labels (e.g. \"Block third-party cookies, Turn off page preloading\"), joined with options_listSeparator."
+  },
+  "options_listSeparator": {
+    "message": ", ",
+    "description": "Separator placed between switch labels in the list inside options_controlledElsewhere. Keep the trailing space if your language uses one."
+  },
+  "options_privacySaveFailed": {
+    "message": "Could not save that setting. Try again.",
+    "description": "Error note in the Privacy section when saving a switch fails."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome did not allow the change, so this setting stays as it was.",
+    "description": "Note in the Privacy section when the user declines Chrome's permission prompt."
+  },
+  "options_privacyPermissionNote": {
+    "message": "The last four change Chrome settings, so Chrome asks you once to allow Tracewall to \"change your privacy-related settings\".",
+    "description": "Note under the Privacy switches. The quoted words should match how Chrome phrases the \"privacy\" permission prompt in your language."
+  },
+  "options_exemptHeading": {
+    "message": "Exempt sites and pages",
+    "description": "Settings page section heading for the list of sites/pages Tracewall leaves alone."
+  },
+  "options_exemptIntro": {
+    "message": "Tracewall does nothing on these sites and pages: no blocking, no hiding, and tracking parameters are left alone. Use this for sites that refuse to load with a blocker, or sites you want to support.",
+    "description": "Intro paragraph under the Exempt sites and pages heading."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com or example.com/page",
+    "description": "Placeholder in the text box for adding an exempt site or page. Keep the example addresses; translate only \"or\" and \"page\" if it helps."
+  },
+  "options_siteLabel": {
+    "message": "Site or page to exempt",
+    "description": "Accessible label (screen readers) for the text box where the user types a site or page to exempt."
+  },
+  "options_add": {
+    "message": "Add",
+    "description": "Button that adds the typed site or page to the exempt list. Keep short."
+  },
+  "options_invalidEntry": {
+    "message": "Enter a site such as example.com, or a page such as example.com/article.",
+    "description": "Error when the typed text is not a valid site or page address. Keep the example addresses."
+  },
+  "options_alreadyExempt": {
+    "message": "$1 is already exempt.",
+    "description": "Error when the typed site or page is already in the list. $1 is the site (e.g. \"example.com\") or page address."
+  },
+  "options_saveFailed": {
+    "message": "Could not save that entry. Try again.",
+    "description": "Error when adding a site or page to the exempt list fails."
+  },
+  "options_wholeSite": {
+    "message": "Whole site",
+    "description": "Small tag next to an exempt list entry that covers a whole site (including subdomains)."
+  },
+  "options_pageOnly": {
+    "message": "This page only",
+    "description": "Small tag next to an exempt list entry that covers a single page."
+  },
+  "options_remove": {
+    "message": "Remove",
+    "description": "Button next to each exempt list entry that removes it. Keep short."
+  },
+  "options_removeLabel": {
+    "message": "Remove $1",
+    "description": "Accessible label (screen readers) for the Remove button. $1 is the site or page address being removed."
+  },
+  "options_removeFailed": {
+    "message": "Could not remove that entry. Try again.",
+    "description": "Error when removing an entry from the exempt list fails."
+  },
+  "options_emptyList": {
+    "message": "Nothing is exempt yet.",
+    "description": "Shown in the exempt list when it has no entries."
+  },
+  "options_exemptNote": {
+    "message": "Type a site (example.com) to exempt all of it, including its subdomains, or a full page address (example.com/article) to exempt only that page. The list is saved in this browser and stays until you remove an entry.",
+    "description": "Help note under the exempt list. Keep the example addresses."
+  }
+}

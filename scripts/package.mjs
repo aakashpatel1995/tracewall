@@ -18,7 +18,7 @@ mkdirSync(path.join(root, 'dist'), { recursive: true });
 rmSync(path.join(root, out), { force: true });
 execFileSync(
   'zip',
-  ['-r', '-q', out, 'manifest.json', 'LICENSE', 'src', 'rules', 'data', 'icons', '-x', '*.DS_Store', 'icons/logo.svg'],
+  ['-r', '-q', out, 'manifest.json', 'LICENSE', '_locales', 'src', 'rules', 'data', 'icons', '-x', '*.DS_Store', 'icons/logo.svg'],
   { cwd: root, stdio: 'inherit' },
 );
 console.log(`wrote ${out}`);

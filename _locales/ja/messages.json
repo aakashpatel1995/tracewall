@@ -1,0 +1,722 @@
+{
+  "extDescription": {
+    "message": "広告とトラッカーをブロックし、誰があなたを追跡していたかを表示。履歴はあなたのデバイスにだけ保存します。無料でオープンソース。"
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Tracewall をオンまたはオフにする"
+  },
+  "popup_statusOff": {
+    "message": "オフ"
+  },
+  "popup_statusExempt": {
+    "message": "除外中"
+  },
+  "popup_statusProtected": {
+    "message": "保護中"
+  },
+  "popup_notWebPage": {
+    "message": "ウェブページではありません"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall はオフになっています。"
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall は http と https のページでのみ動作します。"
+  },
+  "popup_siteExempt": {
+    "message": "このサイトは除外されています。ここでは何もブロックしません。"
+  },
+  "popup_pageExempt": {
+    "message": "このページは除外されています。ここでは何もブロックしません。"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "件のリクエストをこのページでブロック"
+  },
+  "popup_bytesSaved": {
+    "message": " · 約 $1 節約"
+  },
+  "popup_bytesSavedHint": {
+    "message": "一般的なファイルサイズからの推定値です。ブロックしたリクエストはダウンロードされないため、実際のサイズはわかりません。"
+  },
+  "popup_exemptSite": {
+    "message": "このサイトを除外"
+  },
+  "popup_unexemptSite": {
+    "message": "サイトの除外を解除"
+  },
+  "popup_exemptPage": {
+    "message": "このページを除外"
+  },
+  "popup_unexemptPage": {
+    "message": "ページの除外を解除"
+  },
+  "popup_pickElement": {
+    "message": "要素を非表示にする…"
+  },
+  "popup_reloadToApply": {
+    "message": "再読み込みして適用"
+  },
+  "popup_restoreHidden_other": {
+    "message": "このサイトで非表示にした $1 個の要素を元に戻す"
+  },
+  "popup_recapTitle": {
+    "message": "あなたのまとめ"
+  },
+  "popup_recapShare": {
+    "message": "シェア ›"
+  },
+  "popup_blockedHeading": {
+    "message": "このページでブロックしたもの"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "まだ何もブロックしていません。"
+  },
+  "popup_protectionHeading": {
+    "message": "保護"
+  },
+  "popup_blockAds": {
+    "message": "広告をブロック"
+  },
+  "popup_blockTrackers": {
+    "message": "トラッカーをブロック"
+  },
+  "popup_stripParams": {
+    "message": "URL からトラッキング用パラメータを削除"
+  },
+  "popup_hideCookieBanners": {
+    "message": "Cookie バナーを非表示"
+  },
+  "popup_rateQuestion": {
+    "message": "Tracewall を気に入っていただけましたか？"
+  },
+  "popup_rateOpen": {
+    "message": "評価する"
+  },
+  "popup_rateDismiss": {
+    "message": "今後は表示しない"
+  },
+  "popup_openHistory": {
+    "message": "すべての履歴を見る"
+  },
+  "popup_openRecap": {
+    "message": "まとめ"
+  },
+  "popup_openSettings": {
+    "message": "設定"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "v$1 に更新"
+  },
+  "popup_updateHint": {
+    "message": "新しいバージョンをダウンロードしました。クリックすると使い始められます。"
+  },
+  "popup_pickerHint": {
+    "message": "クリックした要素を非表示にします · Esc でキャンセル"
+  },
+  "popup_badgeOff": {
+    "message": "オフ"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall の履歴"
+  },
+  "history_heading": {
+    "message": "$1 の履歴"
+  },
+  "history_openRecap": {
+    "message": "あなたのまとめ"
+  },
+  "history_keepHistory": {
+    "message": "履歴を保存"
+  },
+  "history_clearHistory": {
+    "message": "履歴を消去"
+  },
+  "history_statTotal": {
+    "message": "件のリクエストをブロック"
+  },
+  "history_statCompanies": {
+    "message": "社の既知の企業が背後に"
+  },
+  "history_statDomains": {
+    "message": "種類のドメイン"
+  },
+  "history_statSaved": {
+    "message": "節約したデータ（推定）"
+  },
+  "history_savedHow": {
+    "message": "計算方法"
+  },
+  "history_savedValue": {
+    "message": "約 $1"
+  },
+  "history_savedExplain": {
+    "message": "ブロックしたリクエストはダウンロードされないため、実際のサイズはわかりません。Tracewall は種類ごとの一般的なサイズを少なめに見積もって数えています。スクリプトは 15 KB、画像は 8 KB、広告フレームは 20 KB、トラッキング通信は 1 KB などです（HTTP Archive の Web Almanac に基づく）。ブロックした広告フレームが内部で読み込むはずだったものは数えていないため、実際の節約量はたいていもっと多くなります。"
+  },
+  "history_savedSince": {
+    "message": "この推定機能が追加された $1 から数えています。"
+  },
+  "history_summary": {
+    "message": "$1 から集計。このデバイスにのみ保存されています。"
+  },
+  "history_summaryEmpty": {
+    "message": "まだリクエストをブロックしていません。いくつかページを見てから戻ってきてください。"
+  },
+  "history_followTitle": {
+    "message": "あなたを追跡する企業"
+  },
+  "history_periodGroup": {
+    "message": "期間"
+  },
+  "history_period1": {
+    "message": "24 時間"
+  },
+  "history_period7": {
+    "message": "7 日間"
+  },
+  "history_period30": {
+    "message": "30 日間"
+  },
+  "history_period90": {
+    "message": "90 日間"
+  },
+  "history_share": {
+    "message": "シェア"
+  },
+  "history_periodPhraseDay": {
+    "message": "過去 24 時間"
+  },
+  "history_periodPhraseWeek": {
+    "message": "今週"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "過去 $1 日間"
+  },
+  "history_periodLabelDay": {
+    "message": "過去 24 時間"
+  },
+  "history_periodLabelWeek": {
+    "message": "今週"
+  },
+  "history_periodLabelDays_other": {
+    "message": "過去 $1 日間"
+  },
+  "history_followNoneKnown": {
+    "message": "$1、あなたを追跡した既知のトラッキング企業はありません。"
+  },
+  "history_followNothing": {
+    "message": "$1はまだ何もブロックしていません。いくつかサイトを見てから戻ってきてください。"
+  },
+  "history_followHeadline": {
+    "message": "$3、$1が $2にわたってあなたを追跡しようとしました。"
+  },
+  "history_companyCount_other": {
+    "message": "$1 社"
+  },
+  "history_siteCount_other": {
+    "message": "$1 サイト"
+  },
+  "history_followTop_other": {
+    "message": "そのうち $1 サイトに $2 がいました。"
+  },
+  "history_followReach_other": {
+    "message": "$1 サイト中 $2 · $3"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 件のリクエストをブロック"
+  },
+  "history_followShowAll_other": {
+    "message": "全 $1 社を表示"
+  },
+  "history_followShowTop": {
+    "message": "上位 $1 社を表示"
+  },
+  "history_followNote": {
+    "message": "Tracewall が何かをブロックしたサイトから集計しています。企業をクリックするとサイトが表示されます。"
+  },
+  "history_category_Advertising": {
+    "message": "広告"
+  },
+  "history_category_Analytics": {
+    "message": "アクセス解析"
+  },
+  "history_category_Social": {
+    "message": "ソーシャル"
+  },
+  "history_category_SessionReplay": {
+    "message": "セッションリプレイ"
+  },
+  "history_category_Marketing": {
+    "message": "マーケティング"
+  },
+  "history_category_ConsentManagement": {
+    "message": "同意管理"
+  },
+  "history_category_AntiAdblock": {
+    "message": "広告ブロック対策"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "エラー監視"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "ブロック回数の多い企業"
+  },
+  "history_colCompany": {
+    "message": "企業"
+  },
+  "history_colTimes": {
+    "message": "回数"
+  },
+  "history_noCompanies": {
+    "message": "既知の企業はまだありません。"
+  },
+  "history_topDomainsTitle": {
+    "message": "ブロック回数の多いドメイン"
+  },
+  "history_colBlockedDomain": {
+    "message": "ブロックしたドメイン"
+  },
+  "history_colOwner": {
+    "message": "所有企業"
+  },
+  "history_nothingBlocked": {
+    "message": "まだ何もブロックしていません。"
+  },
+  "history_recentTitle": {
+    "message": "最近のアクティビティ"
+  },
+  "history_filterPlaceholder": {
+    "message": "サイト、ブロックしたドメイン、所有企業で絞り込む"
+  },
+  "history_colWhen": {
+    "message": "日時"
+  },
+  "history_colSite": {
+    "message": "閲覧中のサイト"
+  },
+  "history_unknownSite": {
+    "message": "（不明）"
+  },
+  "history_noMatches": {
+    "message": "一致するものはありません。"
+  },
+  "history_showMore_other": {
+    "message": "さらに表示（残り $1 件）"
+  },
+  "history_shareTitle": {
+    "message": "レポートをシェア"
+  },
+  "history_shareImageAlt": {
+    "message": "「あなたを追跡する企業」レポートの画像"
+  },
+  "history_sharePrivacy": {
+    "message": "画像に含まれるのは件数と企業名だけで、あなたが訪れたサイトは含まれません。画像はこのデバイス上で作成されました。"
+  },
+  "history_shareTextLabel": {
+    "message": "画像と一緒に投稿するテキスト"
+  },
+  "history_shareHeadline": {
+    "message": "$3、$1が $2にわたって私を追跡しようとしました。"
+  },
+  "history_sharePitch": {
+    "message": "Tracewall がそれをブロックして、正体を見せてくれました。無料でオープンソース、データはデバイスの外に出ません："
+  },
+  "history_shareCardFooter": {
+    "message": "Tracewall がデバイス上でブロック。Chrome 用の無料オープンソースのトラッカーブロッカー"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "ブラウザが $1 のウィンドウをブロックしました。"
+  },
+  "history_shareNetworkCopied": {
+    "message": "画像をコピーしました。$1 の投稿に貼り付けてください。"
+  },
+  "history_shareNetworkDownload": {
+    "message": "画像をダウンロードして、$1 の投稿に添付してください。"
+  },
+  "history_shareMore": {
+    "message": "その他…"
+  },
+  "history_shareCopyImage": {
+    "message": "画像をコピー"
+  },
+  "history_shareDownload": {
+    "message": "画像をダウンロード"
+  },
+  "history_shareCopyText": {
+    "message": "テキストをコピー"
+  },
+  "history_shareClose": {
+    "message": "閉じる"
+  },
+  "history_shareImageCopied": {
+    "message": "画像をコピーしました。投稿に貼り付けてください。"
+  },
+  "history_shareImageCopyFailed": {
+    "message": "ここでは画像をコピーできません。ダウンロードを使ってください。"
+  },
+  "history_shareImageSaved": {
+    "message": "画像をダウンロードフォルダに保存しました。"
+  },
+  "history_shareTextCopied": {
+    "message": "テキストをコピーしました。"
+  },
+  "history_shareTextCopyFailed": {
+    "message": "テキストを選択してコピーしてください。"
+  },
+  "history_privacyNote": {
+    "message": "このページを表示するために、Tracewall は日時、閲覧中のサイト、ブロックしたドメインを記録します。記録はこのデバイスにのみ保存され、90 日間保持され、どこにも送信されません。シークレット タブは記録されません。記録を止めるには「履歴を保存」をオフにしてください。年間のまとめのために、終わった月はそれぞれ件数と企業名だけの短い集計としても保存されます（サイトは含みません）。「履歴を消去」でこれも削除されます。"
+  },
+  "recap_bannerYearReady": {
+    "message": "$1 年のまとめができました"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "昨年は $1 件をブロック"
+  },
+  "recap_bannerMonthReady": {
+    "message": "$1のまとめができました"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$2は $1 件をブロック"
+  },
+  "recap_bannerCurrent": {
+    "message": "$1のまとめ"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "今月は $1 件をブロック"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall まとめ"
+  },
+  "recap_heading": {
+    "message": "まとめ"
+  },
+  "recap_periodLabel": {
+    "message": "期間"
+  },
+  "recap_periodSoFar": {
+    "message": "$1（途中経過）"
+  },
+  "recap_empty": {
+    "message": "まだまとめるデータがありません。Tracewall をオンにしてしばらくブラウジングしてから、また来てください。"
+  },
+  "recap_previousSlide": {
+    "message": "前のスライド"
+  },
+  "recap_nextSlide": {
+    "message": "次のスライド"
+  },
+  "recap_pause": {
+    "message": "一時停止"
+  },
+  "recap_play": {
+    "message": "再生"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "保存"
+  },
+  "recap_downloadSlide": {
+    "message": "このスライドをダウンロード"
+  },
+  "recap_downloadAll": {
+    "message": "すべてダウンロード"
+  },
+  "recap_saveHint": {
+    "message": "スライドは 1080 × 1920 で、Instagram と TikTok のストーリーズのサイズです。これらのアプリにはウェブ用のシェアリンクがないため、スライドをダウンロードしてスマートフォンから投稿してください。"
+  },
+  "recap_savedAll_other": {
+    "message": "$1 枚のスライドをダウンロードフォルダに保存しました。"
+  },
+  "recap_shareHeading": {
+    "message": "シェア"
+  },
+  "recap_postText": {
+    "message": "投稿するテキスト"
+  },
+  "recap_shareHint": {
+    "message": "各ボタンはこのスライドの画像をコピーしてから、テキストが入力された状態でサイトを開きます。画像は投稿に貼り付けてください。まとめに含まれるのは件数と企業名だけで、あなたが訪れたサイトは含まれません。このデバイス上で作成されました。"
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL まとめ"
+  },
+  "recap_introTitle": {
+    "message": "$1の\nトラッカー記録"
+  },
+  "recap_introCaption": {
+    "message": "タップして、誰が見ていたかを確認しましょう。"
+  },
+  "recap_introCaptionSoFar": {
+    "message": "タップして、これまで誰が見ていたかを確認しましょう。"
+  },
+  "recap_monthKicker": {
+    "message": "今月"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 年（途中経過）"
+  },
+  "recap_totalCaption_other": {
+    "message": "回、トラッカーがあなたを見ようとして\nブロックされました。"
+  },
+  "recap_crowdKicker": {
+    "message": "追跡してきた企業"
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "社が $2にわたって\nあなたを追跡しました。"
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "社が $2の間\nあなたを追跡しようとしました。"
+  },
+  "recap_siteCount_other": {
+    "message": "$1 サイト"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 か月"
+  },
+  "recap_topKicker": {
+    "message": "追跡ナンバーワン"
+  },
+  "recap_topMonthCaption_other": {
+    "message": "あなたが訪れた $1 サイトのうち\n$2 サイトにいました。"
+  },
+  "recap_topYearCaption_other": {
+    "message": "$1 か月のうち\n$2 か月あなたを追跡しました。"
+  },
+  "recap_topQuip": {
+    "message": "よほどあなたのことを知りたかったようです。"
+  },
+  "recap_leaderboardKicker": {
+    "message": "ランキング"
+  },
+  "recap_leaderboardTitle": {
+    "message": "いちばん追跡して\nきたのは"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 件"
+  },
+  "recap_categoriesKicker": {
+    "message": "彼らの目的"
+  },
+  "recap_categoriesTitle": {
+    "message": "なぜ\nそこにいたのか"
+  },
+  "recap_peakKicker": {
+    "message": "追跡のピーク"
+  },
+  "recap_peakDay0": {
+    "message": "毎週日曜日\n$1"
+  },
+  "recap_peakDay1": {
+    "message": "毎週月曜日\n$1"
+  },
+  "recap_peakDay2": {
+    "message": "毎週火曜日\n$1"
+  },
+  "recap_peakDay3": {
+    "message": "毎週水曜日\n$1"
+  },
+  "recap_peakDay4": {
+    "message": "毎週木曜日\n$1"
+  },
+  "recap_peakDay5": {
+    "message": "毎週金曜日\n$1"
+  },
+  "recap_peakDay6": {
+    "message": "毎週土曜日\n$1"
+  },
+  "recap_hourMidnight": {
+    "message": "午前 0 時"
+  },
+  "recap_hourNoon": {
+    "message": "正午"
+  },
+  "recap_peakCaption": {
+    "message": "トラッカーが最も活発だった時間です。"
+  },
+  "recap_savedKicker": {
+    "message": "節約したデータ"
+  },
+  "recap_savedCaption": {
+    "message": "分のトラッキングコードと広告を\nダウンロードせずに済みました。"
+  },
+  "recap_savedNote": {
+    "message": "一般的なファイルサイズからの推定値です。"
+  },
+  "recap_personaKicker": {
+    "message": "あなたのプライバシータイプ"
+  },
+  "recap_personaAdDodger": {
+    "message": "広告かわし名人"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "広告主がいちばん追いかけてきましたが、一度も捕まりませんでした。"
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "マーケターがいちばん追いかけてきましたが、一度も捕まりませんでした。"
+  },
+  "recap_personaUnmeasured": {
+    "message": "計測不能"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "解析企業がクリックを全部数えようとして、数えきれませんでした。"
+  },
+  "recap_personaOffGrid": {
+    "message": "オフグリッド"
+  },
+  "recap_personaOffGridLine": {
+    "message": "SNS がウェブ中であなたを追おうとしましたが、足跡はひとつも残りませんでした。"
+  },
+  "recap_personaUnrecorded": {
+    "message": "録画不能"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "画面を録画しようとしたサイトもありましたが、映っていたのは真っ白な画面でした。"
+  },
+  "recap_personaGhost": {
+    "message": "ゴースト"
+  },
+  "recap_personaGhostLine": {
+    "message": "彼らはあちこち探しましたが、あなたはどこにもいませんでした。"
+  },
+  "recap_outroKicker": {
+    "message": "まとめは以上です"
+  },
+  "recap_outroTitle": {
+    "message": "これはすべて\n私のデバイスの中だけ。"
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall：Chrome 用の無料で\nオープンソースのトラッカーブロッカー"
+  },
+  "recap_footer": {
+    "message": "まとめ · $1"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 件の追跡"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 社"
+  },
+  "recap_postMonth": {
+    "message": "私の$1のトラッカー記録：$2をブロック、$3が $4にわたって追跡。そのうち $6 サイトに $5 がいました。Tracewall でデバイス上で作成。"
+  },
+  "recap_postTop": {
+    "message": "私の$1のトラッカー記録：$2をブロック。いちばん追跡してきたのは $3 でした。Tracewall でデバイス上で作成。"
+  },
+  "recap_postPlain": {
+    "message": "私の$1のトラッカー記録：$2をブロック。Tracewall でデバイス上で作成。"
+  },
+  "options_pageTitle": {
+    "message": "Tracewall の設定"
+  },
+  "options_heading": {
+    "message": "$1 の設定"
+  },
+  "options_privacyHeading": {
+    "message": "プライバシー"
+  },
+  "options_privacyIntro": {
+    "message": "ブロック以外の追加の保護機能です。Tracewall がオンの間はすべてのサイトに適用され、Tracewall をオフにすると Chrome に制御が戻ります。"
+  },
+  "options_gpcTitle": {
+    "message": "Global Privacy Control を送信"
+  },
+  "options_gpcDetail": {
+    "message": "あなたのデータを販売・共有しないよう、すべてのサイトに伝えます。米国の多くの州では、サイトがこれに従うことを義務付けています。"
+  },
+  "options_webrtcTitle": {
+    "message": "WebRTC による IP 漏洩を防止"
+  },
+  "options_webrtcDetail": {
+    "message": "サイトが WebRTC を使ってローカル IP アドレスや、VPN の背後にある本当の IP アドレスを知ることを防ぎます。ビデオ通話はそのまま使えます。"
+  },
+  "options_cookiesTitle": {
+    "message": "サードパーティ Cookie をブロック"
+  },
+  "options_cookiesDetail": {
+    "message": "ページに埋め込まれた他社の Cookie です。一部のログインや埋め込み動画が動かなくなる場合があります。"
+  },
+  "options_linkAuditingTitle": {
+    "message": "リンククリック時の通知をオフ"
+  },
+  "options_linkAuditingDetail": {
+    "message": "どのリンクをクリックしたかをリンクがサイトに報告するのを防ぎます（ハイパーリンク監査）。"
+  },
+  "options_predictionTitle": {
+    "message": "ページのプリロードをオフ"
+  },
+  "options_predictionDetail": {
+    "message": "まだ開いていないページを Chrome が読み込むのを防ぎます。読み込むと、訪問するかもしれないことがそのサイトに伝わってしまいます。"
+  },
+  "options_controlledElsewhere": {
+    "message": "次の設定は別の拡張機能または管理者が制御しています：$1。Tracewall のスイッチはそこには効きません。"
+  },
+  "options_listSeparator": {
+    "message": "、"
+  },
+  "options_privacySaveFailed": {
+    "message": "設定を保存できませんでした。もう一度お試しください。"
+  },
+  "options_permissionDenied": {
+    "message": "Chrome が変更を許可しなかったため、この設定は元のままです。"
+  },
+  "options_privacyPermissionNote": {
+    "message": "最後の 4 つは Chrome の設定を変更するため、Tracewall に「プライバシー関連の設定の変更」を許可するよう Chrome が一度だけ確認します。"
+  },
+  "options_exemptHeading": {
+    "message": "除外するサイトとページ"
+  },
+  "options_exemptIntro": {
+    "message": "これらのサイトとページでは Tracewall は何もしません。ブロックも非表示も行わず、トラッキング用パラメータもそのままです。ブロッカーがあると読み込まれないサイトや、応援したいサイトに使ってください。"
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com または example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "除外するサイトまたはページ"
+  },
+  "options_add": {
+    "message": "追加"
+  },
+  "options_invalidEntry": {
+    "message": "example.com のようなサイトか、example.com/article のようなページを入力してください。"
+  },
+  "options_alreadyExempt": {
+    "message": "$1 はすでに除外されています。"
+  },
+  "options_saveFailed": {
+    "message": "この項目を保存できませんでした。もう一度お試しください。"
+  },
+  "options_wholeSite": {
+    "message": "サイト全体"
+  },
+  "options_pageOnly": {
+    "message": "このページのみ"
+  },
+  "options_remove": {
+    "message": "削除"
+  },
+  "options_removeLabel": {
+    "message": "$1 を削除"
+  },
+  "options_removeFailed": {
+    "message": "この項目を削除できませんでした。もう一度お試しください。"
+  },
+  "options_emptyList": {
+    "message": "除外しているものはまだありません。"
+  },
+  "options_exemptNote": {
+    "message": "サイト（example.com）を入力するとサブドメインを含むサイト全体が、ページの完全なアドレス（example.com/article）を入力するとそのページだけが除外されます。リストはこのブラウザに保存され、項目を削除するまで残ります。"
+  }
+}

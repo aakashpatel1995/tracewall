@@ -1,0 +1,797 @@
+{
+  "extDescription": {
+    "message": "विज्ञापन और ट्रैकर ब्लॉक करता है, दिखाता है कि कौन आप पर नज़र रख रहा था, और इतिहास आपके डिवाइस पर ही रखता है। मुफ़्त और ओपन सोर्स।"
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Tracewall चालू या बंद करें"
+  },
+  "popup_statusOff": {
+    "message": "बंद"
+  },
+  "popup_statusExempt": {
+    "message": "छूट"
+  },
+  "popup_statusProtected": {
+    "message": "सुरक्षित"
+  },
+  "popup_notWebPage": {
+    "message": "वेब पेज नहीं है"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall बंद है।"
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall सिर्फ़ http और https पेजों पर चलता है।"
+  },
+  "popup_siteExempt": {
+    "message": "इस साइट को छूट दी गई है। यहाँ कुछ भी ब्लॉक नहीं होता।"
+  },
+  "popup_pageExempt": {
+    "message": "इस पेज को छूट दी गई है। यहाँ कुछ भी ब्लॉक नहीं होता।"
+  },
+  "popup_blockedOnPage_one": {
+    "message": "अनुरोध इस पेज पर ब्लॉक हुआ"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "अनुरोध इस पेज पर ब्लॉक हुए"
+  },
+  "popup_bytesSaved": {
+    "message": " · ≈ $1 की बचत"
+  },
+  "popup_bytesSavedHint": {
+    "message": "सामान्य फ़ाइल आकारों से अनुमानित: ब्लॉक किए गए अनुरोध कभी डाउनलोड नहीं होते, इसलिए उनका असली आकार पता नहीं होता।"
+  },
+  "popup_exemptSite": {
+    "message": "इस साइट को छूट दें"
+  },
+  "popup_unexemptSite": {
+    "message": "साइट की छूट हटाएँ"
+  },
+  "popup_exemptPage": {
+    "message": "इस पेज को छूट दें"
+  },
+  "popup_unexemptPage": {
+    "message": "पेज की छूट हटाएँ"
+  },
+  "popup_pickElement": {
+    "message": "कोई एलिमेंट छिपाएँ…"
+  },
+  "popup_reloadToApply": {
+    "message": "लागू करने के लिए पेज रीलोड करें"
+  },
+  "popup_restoreHidden_one": {
+    "message": "यहाँ छिपाया गया $1 एलिमेंट वापस लाएँ"
+  },
+  "popup_restoreHidden_other": {
+    "message": "यहाँ छिपाए गए $1 एलिमेंट वापस लाएँ"
+  },
+  "popup_recapTitle": {
+    "message": "आपका सारांश"
+  },
+  "popup_recapShare": {
+    "message": "शेयर करें ›"
+  },
+  "popup_blockedHeading": {
+    "message": "इस पेज पर ब्लॉक किए गए"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "अभी तक कुछ ब्लॉक नहीं हुआ।"
+  },
+  "popup_protectionHeading": {
+    "message": "सुरक्षा"
+  },
+  "popup_blockAds": {
+    "message": "विज्ञापन ब्लॉक करें"
+  },
+  "popup_blockTrackers": {
+    "message": "ट्रैकर ब्लॉक करें"
+  },
+  "popup_stripParams": {
+    "message": "URL से ट्रैकिंग पैरामीटर हटाएँ"
+  },
+  "popup_hideCookieBanners": {
+    "message": "कुकी बैनर छिपाएँ"
+  },
+  "popup_rateQuestion": {
+    "message": "Tracewall पसंद आ रहा है?"
+  },
+  "popup_rateOpen": {
+    "message": "रेटिंग दें"
+  },
+  "popup_rateDismiss": {
+    "message": "फिर से न पूछें"
+  },
+  "popup_openHistory": {
+    "message": "पूरा इतिहास देखें"
+  },
+  "popup_openRecap": {
+    "message": "सारांश"
+  },
+  "popup_openSettings": {
+    "message": "सेटिंग"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "v$1 पर अपडेट करें"
+  },
+  "popup_updateHint": {
+    "message": "नया वर्शन डाउनलोड हो चुका है। इस्तेमाल शुरू करने के लिए क्लिक करें।"
+  },
+  "popup_pickerHint": {
+    "message": "छिपाने के लिए किसी एलिमेंट पर क्लिक करें · रद्द करने के लिए Esc"
+  },
+  "popup_badgeOff": {
+    "message": "बंद"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall इतिहास"
+  },
+  "history_heading": {
+    "message": "$1 इतिहास"
+  },
+  "history_openRecap": {
+    "message": "आपका सारांश"
+  },
+  "history_keepHistory": {
+    "message": "इतिहास रखें"
+  },
+  "history_clearHistory": {
+    "message": "इतिहास मिटाएँ"
+  },
+  "history_statTotal": {
+    "message": "अनुरोध ब्लॉक हुए"
+  },
+  "history_statCompanies": {
+    "message": "इनके पीछे की जानी-मानी कंपनियाँ"
+  },
+  "history_statDomains": {
+    "message": "अलग-अलग डोमेन"
+  },
+  "history_statSaved": {
+    "message": "डेटा की बचत, अनुमानित"
+  },
+  "history_savedHow": {
+    "message": "कैसे?"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "ब्लॉक किए गए अनुरोध कभी डाउनलोड नहीं होते, इसलिए उनका असली आकार पता नहीं होता। Tracewall हर अनुरोध को उसके प्रकार के सामान्य आकार से गिनता है, और वह भी कम करके: स्क्रिप्ट के लिए 15 KB, इमेज के लिए 8 KB, विज्ञापन फ़्रेम के लिए 20 KB, ट्रैकिंग कॉल के लिए 1 KB, वगैरह (HTTP Archive Web Almanac के आधार पर)। ब्लॉक किया गया विज्ञापन फ़्रेम अपने अंदर जो कुछ लोड करता, वह नहीं गिना जाता, इसलिए असली बचत आमतौर पर इससे ज़्यादा होती है।"
+  },
+  "history_savedSince": {
+    "message": "$1 से गिनती, जब यह अनुमान जोड़ा गया था।"
+  },
+  "history_summary": {
+    "message": "$1 से गिनती। सिर्फ़ इसी डिवाइस पर सेव है।"
+  },
+  "history_summaryEmpty": {
+    "message": "अभी तक कोई अनुरोध ब्लॉक नहीं हुआ। कुछ पेज देखें और फिर वापस आएँ।"
+  },
+  "history_followTitle": {
+    "message": "कौन आपका पीछा करता है"
+  },
+  "history_periodGroup": {
+    "message": "अवधि"
+  },
+  "history_period1": {
+    "message": "24 घंटे"
+  },
+  "history_period7": {
+    "message": "7 दिन"
+  },
+  "history_period30": {
+    "message": "30 दिन"
+  },
+  "history_period90": {
+    "message": "90 दिन"
+  },
+  "history_share": {
+    "message": "शेयर करें"
+  },
+  "history_periodPhraseDay": {
+    "message": "पिछले 24 घंटों में"
+  },
+  "history_periodPhraseWeek": {
+    "message": "इस हफ़्ते"
+  },
+  "history_periodPhraseDays_one": {
+    "message": "पिछले $1 दिन में"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "पिछले $1 दिनों में"
+  },
+  "history_periodLabelDay": {
+    "message": "पिछले 24 घंटे"
+  },
+  "history_periodLabelWeek": {
+    "message": "यह हफ़्ता"
+  },
+  "history_periodLabelDays_one": {
+    "message": "पिछला $1 दिन"
+  },
+  "history_periodLabelDays_other": {
+    "message": "पिछले $1 दिन"
+  },
+  "history_followNoneKnown": {
+    "message": "$1 किसी जानी-मानी ट्रैकिंग कंपनी ने आपका पीछा नहीं किया।"
+  },
+  "history_followNothing": {
+    "message": "$1 अभी तक कुछ ब्लॉक नहीं हुआ। कुछ साइटें देखें और फिर वापस आएँ।"
+  },
+  "history_followHeadline": {
+    "message": "$1 ने $3 $2 आपका पीछा करने की कोशिश की।"
+  },
+  "history_companyCount_one": {
+    "message": "$1 कंपनी"
+  },
+  "history_companyCount_other": {
+    "message": "$1 कंपनियों"
+  },
+  "history_siteCount_one": {
+    "message": "$1 साइट पर"
+  },
+  "history_siteCount_other": {
+    "message": "$1 साइटों पर"
+  },
+  "history_followTop_one": {
+    "message": "$2 इनमें से $1 पर था।"
+  },
+  "history_followTop_other": {
+    "message": "$2 इनमें से $1 पर था।"
+  },
+  "history_followReach_one": {
+    "message": "$1 साइट में से $2 · $3"
+  },
+  "history_followReach_other": {
+    "message": "$1 साइटों में से $2 · $3"
+  },
+  "history_followBlocks_one": {
+    "message": "$1 अनुरोध ब्लॉक हुआ"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 अनुरोध ब्लॉक हुए"
+  },
+  "history_followShowAll_one": {
+    "message": "सभी $1 कंपनी दिखाएँ"
+  },
+  "history_followShowAll_other": {
+    "message": "सभी $1 कंपनियाँ दिखाएँ"
+  },
+  "history_followShowTop": {
+    "message": "शीर्ष $1 दिखाएँ"
+  },
+  "history_followNote": {
+    "message": "उन साइटों से गिना गया जहाँ Tracewall ने कुछ ब्लॉक किया। साइटें देखने के लिए किसी कंपनी पर क्लिक करें।"
+  },
+  "history_category_Advertising": {
+    "message": "विज्ञापन"
+  },
+  "history_category_Analytics": {
+    "message": "एनालिटिक्स"
+  },
+  "history_category_Social": {
+    "message": "सोशल"
+  },
+  "history_category_SessionReplay": {
+    "message": "सेशन रीप्ले"
+  },
+  "history_category_Marketing": {
+    "message": "मार्केटिंग"
+  },
+  "history_category_ConsentManagement": {
+    "message": "सहमति प्रबंधन"
+  },
+  "history_category_AntiAdblock": {
+    "message": "एंटी-एडब्लॉक"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "एरर मॉनिटरिंग"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "सबसे ज़्यादा ब्लॉक हुई कंपनियाँ"
+  },
+  "history_colCompany": {
+    "message": "कंपनी"
+  },
+  "history_colTimes": {
+    "message": "बार"
+  },
+  "history_noCompanies": {
+    "message": "अभी तक कोई जानी-मानी कंपनी नहीं।"
+  },
+  "history_topDomainsTitle": {
+    "message": "सबसे ज़्यादा ब्लॉक हुए डोमेन"
+  },
+  "history_colBlockedDomain": {
+    "message": "ब्लॉक हुआ डोमेन"
+  },
+  "history_colOwner": {
+    "message": "मालिक"
+  },
+  "history_nothingBlocked": {
+    "message": "अभी तक कुछ ब्लॉक नहीं हुआ।"
+  },
+  "history_recentTitle": {
+    "message": "हाल की गतिविधि"
+  },
+  "history_filterPlaceholder": {
+    "message": "साइट, ब्लॉक हुए डोमेन या मालिक से फ़िल्टर करें"
+  },
+  "history_colWhen": {
+    "message": "कब"
+  },
+  "history_colSite": {
+    "message": "किस साइट पर"
+  },
+  "history_unknownSite": {
+    "message": "(अज्ञात)"
+  },
+  "history_noMatches": {
+    "message": "कोई मेल नहीं मिला।"
+  },
+  "history_showMore_one": {
+    "message": "और दिखाएँ ($1 बाकी)"
+  },
+  "history_showMore_other": {
+    "message": "और दिखाएँ ($1 बाकी)"
+  },
+  "history_shareTitle": {
+    "message": "अपनी रिपोर्ट शेयर करें"
+  },
+  "history_shareImageAlt": {
+    "message": "इमेज के रूप में आपकी \"कौन आपका पीछा करता है\" रिपोर्ट"
+  },
+  "history_sharePrivacy": {
+    "message": "इमेज में सिर्फ़ गिनती और कंपनियों के नाम हैं, आपकी देखी गई साइटें कभी नहीं। इसे इसी डिवाइस पर बनाया गया है।"
+  },
+  "history_shareTextLabel": {
+    "message": "इमेज के साथ पोस्ट करने के लिए टेक्स्ट"
+  },
+  "history_shareHeadline": {
+    "message": "$1 ने $3 $2 मेरा पीछा करने की कोशिश की।"
+  },
+  "history_sharePitch": {
+    "message": "Tracewall ने उन्हें ब्लॉक किया और मुझे दिखाया कि वे कौन थे। मुफ़्त, ओपन सोर्स, और मेरे डिवाइस से कुछ भी बाहर नहीं जाता:"
+  },
+  "history_shareCardFooter": {
+    "message": "मेरे डिवाइस पर Tracewall ने ब्लॉक किया, Chrome के लिए मुफ़्त और ओपन-सोर्स ट्रैकर ब्लॉकर"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "आपके ब्राउज़र ने $1 विंडो ब्लॉक कर दी।"
+  },
+  "history_shareNetworkCopied": {
+    "message": "इमेज कॉपी हो गई: इसे अपनी $1 पोस्ट में पेस्ट करें।"
+  },
+  "history_shareNetworkDownload": {
+    "message": "इमेज डाउनलोड करें और उसे अपनी $1 पोस्ट में जोड़ें।"
+  },
+  "history_shareMore": {
+    "message": "और…"
+  },
+  "history_shareCopyImage": {
+    "message": "इमेज कॉपी करें"
+  },
+  "history_shareDownload": {
+    "message": "इमेज डाउनलोड करें"
+  },
+  "history_shareCopyText": {
+    "message": "टेक्स्ट कॉपी करें"
+  },
+  "history_shareClose": {
+    "message": "बंद करें"
+  },
+  "history_shareImageCopied": {
+    "message": "इमेज कॉपी हो गई। इसे अपनी पोस्ट में पेस्ट करें।"
+  },
+  "history_shareImageCopyFailed": {
+    "message": "यहाँ इमेज कॉपी नहीं हो सकी। इसके बजाय डाउनलोड करें।"
+  },
+  "history_shareImageSaved": {
+    "message": "इमेज आपके डाउनलोड में सेव हो गई।"
+  },
+  "history_shareTextCopied": {
+    "message": "टेक्स्ट कॉपी हो गया।"
+  },
+  "history_shareTextCopyFailed": {
+    "message": "टेक्स्ट चुनें और उसे कॉपी करें।"
+  },
+  "history_privacyNote": {
+    "message": "यह पेज दिखाने के लिए Tracewall समय, आप जिस साइट पर थे और ब्लॉक हुआ डोमेन रिकॉर्ड करता है। यह सिर्फ़ इसी डिवाइस पर सेव होता है, 90 दिन तक रखा जाता है और कहीं नहीं भेजा जाता। इनकॉग्निटो टैब रिकॉर्ड नहीं होते। रिकॉर्डिंग रोकने के लिए “इतिहास रखें” बंद करें। सालाना सारांश के लिए हर पूरा हुआ महीना भी गिनती और कंपनियों के नामों के एक छोटे सारांश के रूप में रखा जाता है, बिना किसी साइट के। “इतिहास मिटाएँ” इन्हें भी मिटा देता है।"
+  },
+  "recap_bannerYearReady": {
+    "message": "आपका $1 सारांश तैयार है"
+  },
+  "recap_bannerYearSub_one": {
+    "message": "पिछले साल $1 ब्लॉक हुआ"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "पिछले साल $1 ब्लॉक हुए"
+  },
+  "recap_bannerMonthReady": {
+    "message": "आपका $1 सारांश तैयार है"
+  },
+  "recap_bannerMonthSub_one": {
+    "message": "$2 में $1 ब्लॉक हुआ"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$2 में $1 ब्लॉक हुए"
+  },
+  "recap_bannerCurrent": {
+    "message": "आपका $1 सारांश"
+  },
+  "recap_bannerCurrentSub_one": {
+    "message": "इस महीने $1 ब्लॉक हुआ"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "इस महीने $1 ब्लॉक हुए"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall सारांश"
+  },
+  "recap_heading": {
+    "message": "सारांश"
+  },
+  "recap_periodLabel": {
+    "message": "अवधि"
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (अब तक)"
+  },
+  "recap_empty": {
+    "message": "अभी सारांश के लिए कुछ नहीं है। Tracewall चालू रखकर कुछ देर ब्राउज़ करें, फिर वापस आएँ।"
+  },
+  "recap_previousSlide": {
+    "message": "पिछली स्लाइड"
+  },
+  "recap_nextSlide": {
+    "message": "अगली स्लाइड"
+  },
+  "recap_pause": {
+    "message": "रोकें"
+  },
+  "recap_play": {
+    "message": "चलाएँ"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "सेव करें"
+  },
+  "recap_downloadSlide": {
+    "message": "यह स्लाइड डाउनलोड करें"
+  },
+  "recap_downloadAll": {
+    "message": "सभी डाउनलोड करें"
+  },
+  "recap_saveHint": {
+    "message": "स्लाइडें 1080 × 1920 की हैं, जो Instagram और TikTok स्टोरी का साइज़ है। इन ऐप्स में वेब से शेयर करने का लिंक नहीं होता: स्लाइड डाउनलोड करें और अपने फ़ोन से पोस्ट करें।"
+  },
+  "recap_savedAll_one": {
+    "message": "$1 स्लाइड आपके डाउनलोड में सेव हुई।"
+  },
+  "recap_savedAll_other": {
+    "message": "$1 स्लाइडें आपके डाउनलोड में सेव हुईं।"
+  },
+  "recap_shareHeading": {
+    "message": "शेयर करें"
+  },
+  "recap_postText": {
+    "message": "पोस्ट का टेक्स्ट"
+  },
+  "recap_shareHint": {
+    "message": "हर बटन इस स्लाइड की इमेज कॉपी करता है, फिर आपके टेक्स्ट के साथ साइट खोलता है: इमेज को पोस्ट में पेस्ट करें। सारांश में सिर्फ़ गिनती और कंपनियों के नाम हैं, आपकी देखी गई साइटें कभी नहीं, और इसे इसी डिवाइस पर बनाया गया है।"
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL सारांश"
+  },
+  "recap_introTitle": {
+    "message": "ट्रैकरों के बीच\nआपका $1"
+  },
+  "recap_introCaption": {
+    "message": "टैप करें और देखें किसने आप पर नज़र रखनी चाही।"
+  },
+  "recap_introCaptionSoFar": {
+    "message": "टैप करें और देखें अब तक किसने आप पर नज़र रखनी चाही।"
+  },
+  "recap_monthKicker": {
+    "message": "इस महीने"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 में अब तक"
+  },
+  "recap_totalCaption_one": {
+    "message": "बार किसी ट्रैकर ने आप पर नज़र रखनी चाही,\nऔर ब्लॉक हो गया।"
+  },
+  "recap_totalCaption_other": {
+    "message": "बार किसी ट्रैकर ने आप पर नज़र रखनी चाही,\nऔर ब्लॉक हो गया।"
+  },
+  "recap_crowdKicker": {
+    "message": "पूरी भीड़"
+  },
+  "recap_crowdMonthCaption_one": {
+    "message": "कंपनी ने $2\nआपका पीछा किया।"
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "कंपनियों ने $2\nआपका पीछा किया।"
+  },
+  "recap_crowdYearCaption_one": {
+    "message": "कंपनी ने $2\nआपका पीछा करना चाहा।"
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "कंपनियों ने $2\nआपका पीछा करना चाहा।"
+  },
+  "recap_siteCount_one": {
+    "message": "$1 साइट पर"
+  },
+  "recap_siteCount_other": {
+    "message": "$1 साइटों पर"
+  },
+  "recap_monthCount_one": {
+    "message": "$1 महीने में"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 महीनों में"
+  },
+  "recap_topKicker": {
+    "message": "आपका नंबर 1 फ़ॉलोअर"
+  },
+  "recap_topMonthCaption_one": {
+    "message": "आपकी $1 साइट में से\n$2 पर था।"
+  },
+  "recap_topMonthCaption_other": {
+    "message": "आपकी $1 साइटों में से\n$2 पर था।"
+  },
+  "recap_topYearCaption_one": {
+    "message": "$1 महीने में से $2 में\nआपके पीछे था।"
+  },
+  "recap_topYearCaption_other": {
+    "message": "$1 महीनों में से $2 में\nआपके पीछे था।"
+  },
+  "recap_topQuip": {
+    "message": "यह सच में आपको जानना चाहता था।"
+  },
+  "recap_leaderboardKicker": {
+    "message": "लीडरबोर्ड"
+  },
+  "recap_leaderboardTitle": {
+    "message": "सबसे ज़्यादा\nकिसने पीछा किया"
+  },
+  "recap_blockCount_one": {
+    "message": "$1 ब्लॉक"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 ब्लॉक"
+  },
+  "recap_categoriesKicker": {
+    "message": "उन्हें क्या चाहिए था"
+  },
+  "recap_categoriesTitle": {
+    "message": "वे वहाँ\nक्यों थे"
+  },
+  "recap_peakKicker": {
+    "message": "सबसे ज़्यादा ट्रैकिंग"
+  },
+  "recap_peakDay0": {
+    "message": "हर रविवार\n$1"
+  },
+  "recap_peakDay1": {
+    "message": "हर सोमवार\n$1"
+  },
+  "recap_peakDay2": {
+    "message": "हर मंगलवार\n$1"
+  },
+  "recap_peakDay3": {
+    "message": "हर बुधवार\n$1"
+  },
+  "recap_peakDay4": {
+    "message": "हर गुरुवार\n$1"
+  },
+  "recap_peakDay5": {
+    "message": "हर शुक्रवार\n$1"
+  },
+  "recap_peakDay6": {
+    "message": "हर शनिवार\n$1"
+  },
+  "recap_hourMidnight": {
+    "message": "आधी रात"
+  },
+  "recap_hourNoon": {
+    "message": "दोपहर 12 बजे"
+  },
+  "recap_peakCaption": {
+    "message": "वह समय जब ट्रैकरों ने सबसे ज़्यादा ज़ोर लगाया।"
+  },
+  "recap_savedKicker": {
+    "message": "डेटा की बचत"
+  },
+  "recap_savedCaption": {
+    "message": "ट्रैकिंग कोड और विज्ञापन,\nजो आपको कभी डाउनलोड नहीं करने पड़े।"
+  },
+  "recap_savedNote": {
+    "message": "सामान्य फ़ाइल आकारों से अनुमानित।"
+  },
+  "recap_personaKicker": {
+    "message": "आपका प्राइवेसी टाइप"
+  },
+  "recap_personaAdDodger": {
+    "message": "विज्ञापनों का चकमेबाज़"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "विज्ञापनदाताओं ने सबसे ज़्यादा पीछा किया, पर हर बार चूक गए।"
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "मार्केटरों ने सबसे ज़्यादा पीछा किया, पर हर बार चूक गए।"
+  },
+  "recap_personaUnmeasured": {
+    "message": "बेहिसाब"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "एनालिटिक्स कंपनियों ने आपका हर क्लिक गिनना चाहा। गिनती ही भूल गईं।"
+  },
+  "recap_personaOffGrid": {
+    "message": "ऑफ़-ग्रिड"
+  },
+  "recap_personaOffGridLine": {
+    "message": "सोशल नेटवर्कों ने वेब पर आपका पीछा करना चाहा। आपने कोई निशान नहीं छोड़ा।"
+  },
+  "recap_personaUnrecorded": {
+    "message": "बिना रिकॉर्डिंग"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "कुछ साइटों ने आपकी स्क्रीन रिकॉर्ड करनी चाही। टेप खाली निकला।"
+  },
+  "recap_personaGhost": {
+    "message": "छलावा"
+  },
+  "recap_personaGhostLine": {
+    "message": "उन्होंने हर जगह ढूँढा। आप कभी वहाँ थे ही नहीं।"
+  },
+  "recap_outroKicker": {
+    "message": "यह था आपका सारांश"
+  },
+  "recap_outroTitle": {
+    "message": "यह सब मेरे\nडिवाइस पर ही रहा।"
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: Chrome के लिए मुफ़्त,\nओपन-सोर्स ट्रैकर ब्लॉकर।"
+  },
+  "recap_footer": {
+    "message": "सारांश · $1"
+  },
+  "recap_attemptCount_one": {
+    "message": "$1 ट्रैकिंग कोशिश"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 ट्रैकिंग कोशिशें"
+  },
+  "recap_companyCount_one": {
+    "message": "$1 कंपनी"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 कंपनियों"
+  },
+  "recap_postMonth": {
+    "message": "ट्रैकरों के बीच मेरा $1: $2 ब्लॉक, $4 $3 ने मेरा पीछा किया। $5 इनमें से $6 पर था। Tracewall के साथ मेरे डिवाइस पर बना।"
+  },
+  "recap_postTop": {
+    "message": "ट्रैकरों के बीच मेरा $1: $2 ब्लॉक। सबसे ज़्यादा पीछा $3 ने किया। Tracewall के साथ मेरे डिवाइस पर बना।"
+  },
+  "recap_postPlain": {
+    "message": "ट्रैकरों के बीच मेरा $1: $2 ब्लॉक। Tracewall के साथ मेरे डिवाइस पर बना।"
+  },
+  "options_pageTitle": {
+    "message": "Tracewall सेटिंग"
+  },
+  "options_heading": {
+    "message": "$1 सेटिंग"
+  },
+  "options_privacyHeading": {
+    "message": "निजता"
+  },
+  "options_privacyIntro": {
+    "message": "ब्लॉक करने के अलावा अतिरिक्त सुरक्षा। Tracewall चालू रहने पर ये हर साइट पर लागू होती हैं, और Tracewall बंद करने पर नियंत्रण वापस Chrome को सौंप दिया जाता है।"
+  },
+  "options_gpcTitle": {
+    "message": "Global Privacy Control भेजें"
+  },
+  "options_gpcDetail": {
+    "message": "हर साइट से कहता है कि आपका डेटा न बेचे और न शेयर करे। अमेरिका के कई राज्यों में साइटों के लिए इसका पालन करना ज़रूरी है।"
+  },
+  "options_webrtcTitle": {
+    "message": "WebRTC IP लीक रोकें"
+  },
+  "options_webrtcDetail": {
+    "message": "साइटों को WebRTC से आपका लोकल IP पता, या VPN के पीछे आपका असली पता जानने से रोकता है। वीडियो कॉल चलते रहते हैं।"
+  },
+  "options_cookiesTitle": {
+    "message": "थर्ड-पार्टी कुकी ब्लॉक करें"
+  },
+  "options_cookiesDetail": {
+    "message": "पेज में जुड़ी दूसरी कंपनियों की कुकी। कुछ साइन-इन और एम्बेड किए गए वीडियो काम करना बंद कर सकते हैं।"
+  },
+  "options_linkAuditingTitle": {
+    "message": "लिंक-क्लिक पिंग बंद करें"
+  },
+  "options_linkAuditingDetail": {
+    "message": "लिंक को साइट को यह बताने से रोकता है कि आपने कौन-सा लिंक क्लिक किया (हाइपरलिंक ऑडिटिंग)।"
+  },
+  "options_predictionTitle": {
+    "message": "पेज प्रीलोडिंग बंद करें"
+  },
+  "options_predictionDetail": {
+    "message": "Chrome को वे पेज पहले से लोड करने से रोकता है जो आपने अभी खोले नहीं हैं, क्योंकि इससे उन साइटों को पता चलता है कि आप वहाँ जा सकते हैं।"
+  },
+  "options_controlledElsewhere": {
+    "message": "कोई दूसरा एक्सटेंशन या आपका एडमिनिस्ट्रेटर इन्हें नियंत्रित करता है: $1। वहाँ Tracewall के स्विच का कोई असर नहीं होता।"
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "यह सेटिंग सेव नहीं हो सकी। फिर से कोशिश करें।"
+  },
+  "options_permissionDenied": {
+    "message": "Chrome ने बदलाव की अनुमति नहीं दी, इसलिए यह सेटिंग पहले जैसी ही है।"
+  },
+  "options_privacyPermissionNote": {
+    "message": "आखिरी चार स्विच Chrome की सेटिंग बदलते हैं, इसलिए Chrome एक बार आपसे पूछेगा कि Tracewall को \"निजता से जुड़ी आपकी सेटिंग बदलने\" की अनुमति दें या नहीं।"
+  },
+  "options_exemptHeading": {
+    "message": "छूट वाली साइटें और पेज"
+  },
+  "options_exemptIntro": {
+    "message": "इन साइटों और पेजों पर Tracewall कुछ नहीं करता: न ब्लॉक करना, न छिपाना, और ट्रैकिंग पैरामीटर भी नहीं छेड़े जाते। इसे उन साइटों के लिए इस्तेमाल करें जो ब्लॉकर के साथ लोड नहीं होतीं, या जिन साइटों को आप सपोर्ट करना चाहते हैं।"
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com या example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "छूट देने के लिए साइट या पेज"
+  },
+  "options_add": {
+    "message": "जोड़ें"
+  },
+  "options_invalidEntry": {
+    "message": "example.com जैसी कोई साइट, या example.com/article जैसा कोई पेज डालें।"
+  },
+  "options_alreadyExempt": {
+    "message": "$1 को पहले से छूट मिली हुई है।"
+  },
+  "options_saveFailed": {
+    "message": "यह एंट्री सेव नहीं हो सकी। फिर से कोशिश करें।"
+  },
+  "options_wholeSite": {
+    "message": "पूरी साइट"
+  },
+  "options_pageOnly": {
+    "message": "सिर्फ़ यह पेज"
+  },
+  "options_remove": {
+    "message": "हटाएँ"
+  },
+  "options_removeLabel": {
+    "message": "$1 हटाएँ"
+  },
+  "options_removeFailed": {
+    "message": "यह एंट्री हटाई नहीं जा सकी। फिर से कोशिश करें।"
+  },
+  "options_emptyList": {
+    "message": "अभी किसी को छूट नहीं दी गई है।"
+  },
+  "options_exemptNote": {
+    "message": "किसी साइट को उसके सबडोमेन समेत पूरी छूट देने के लिए साइट (example.com) लिखें, या सिर्फ़ एक पेज को छूट देने के लिए पेज का पूरा पता (example.com/article) लिखें। यह सूची इसी ब्राउज़र में सेव रहती है और तब तक बनी रहती है जब तक आप कोई एंट्री हटा न दें।"
+  }
+}

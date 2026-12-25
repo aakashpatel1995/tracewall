@@ -1,0 +1,797 @@
+{
+  "extDescription": {
+    "message": "Reklamları ve takipçileri engeller, sizi kimlerin takip ettiğini gösterir, geçmişinizi cihazınızda tutar. Ücretsiz ve açık kaynak."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Tracewall'u aç veya kapat"
+  },
+  "popup_statusOff": {
+    "message": "Kapalı"
+  },
+  "popup_statusExempt": {
+    "message": "Muaf"
+  },
+  "popup_statusProtected": {
+    "message": "Korunuyor"
+  },
+  "popup_notWebPage": {
+    "message": "Web sayfası değil"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall kapalı."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall yalnızca http ve https sayfalarında çalışır."
+  },
+  "popup_siteExempt": {
+    "message": "Bu site muaf. Burada hiçbir şey engellenmiyor."
+  },
+  "popup_pageExempt": {
+    "message": "Bu sayfa muaf. Burada hiçbir şey engellenmiyor."
+  },
+  "popup_blockedOnPage_one": {
+    "message": "istek bu sayfada engellendi"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "istek bu sayfada engellendi"
+  },
+  "popup_bytesSaved": {
+    "message": " · ≈ $1 tasarruf"
+  },
+  "popup_bytesSavedHint": {
+    "message": "Tipik dosya boyutlarına göre tahmin: engellenen istekler hiç indirilmez, bu yüzden gerçek boyutları bilinmez."
+  },
+  "popup_exemptSite": {
+    "message": "Bu siteyi muaf tut"
+  },
+  "popup_unexemptSite": {
+    "message": "Site muafiyetini kaldır"
+  },
+  "popup_exemptPage": {
+    "message": "Bu sayfayı muaf tut"
+  },
+  "popup_unexemptPage": {
+    "message": "Sayfa muafiyetini kaldır"
+  },
+  "popup_pickElement": {
+    "message": "Bir öğeyi gizle…"
+  },
+  "popup_reloadToApply": {
+    "message": "Uygulamak için yeniden yükle"
+  },
+  "popup_restoreHidden_one": {
+    "message": "Burada gizlediğiniz $1 öğeyi geri getir"
+  },
+  "popup_restoreHidden_other": {
+    "message": "Burada gizlediğiniz $1 öğeyi geri getir"
+  },
+  "popup_recapTitle": {
+    "message": "Özetiniz"
+  },
+  "popup_recapShare": {
+    "message": "Paylaş ›"
+  },
+  "popup_blockedHeading": {
+    "message": "Bu sayfada engellenenler"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "Henüz hiçbir şey engellenmedi."
+  },
+  "popup_protectionHeading": {
+    "message": "Koruma"
+  },
+  "popup_blockAds": {
+    "message": "Reklamları engelle"
+  },
+  "popup_blockTrackers": {
+    "message": "Takipçileri engelle"
+  },
+  "popup_stripParams": {
+    "message": "URL'lerden takip parametrelerini kaldır"
+  },
+  "popup_hideCookieBanners": {
+    "message": "Çerez bildirimlerini gizle"
+  },
+  "popup_rateQuestion": {
+    "message": "Tracewall'u beğendiniz mi?"
+  },
+  "popup_rateOpen": {
+    "message": "Puan verin"
+  },
+  "popup_rateDismiss": {
+    "message": "Bir daha sorma"
+  },
+  "popup_openHistory": {
+    "message": "Tüm geçmişi görüntüle"
+  },
+  "popup_openRecap": {
+    "message": "Özet"
+  },
+  "popup_openSettings": {
+    "message": "Ayarlar"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "v$1 sürümüne güncelle"
+  },
+  "popup_updateHint": {
+    "message": "Yeni bir sürüm indirildi. Kullanmaya başlamak için tıklayın."
+  },
+  "popup_pickerHint": {
+    "message": "Gizlemek için bir öğeye tıklayın · İptal için Esc"
+  },
+  "popup_badgeOff": {
+    "message": "off"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall geçmişi"
+  },
+  "history_heading": {
+    "message": "$1 geçmişi"
+  },
+  "history_openRecap": {
+    "message": "Özetiniz"
+  },
+  "history_keepHistory": {
+    "message": "Geçmişi sakla"
+  },
+  "history_clearHistory": {
+    "message": "Geçmişi temizle"
+  },
+  "history_statTotal": {
+    "message": "engellenen istek"
+  },
+  "history_statCompanies": {
+    "message": "arkalarındaki bilinen şirket"
+  },
+  "history_statDomains": {
+    "message": "farklı alan adı"
+  },
+  "history_statSaved": {
+    "message": "tasarruf edilen veri (tahmini)"
+  },
+  "history_savedHow": {
+    "message": "Nasıl?"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "Engellenen istekler hiç indirilmez, bu yüzden gerçek boyutları bilinmez. Tracewall her birini türüne göre tipik ve düşük tutulmuş bir boyutla sayar: komut dosyası için 15 KB, görsel için 8 KB, reklam çerçevesi için 20 KB, takip çağrısı için 1 KB vb. (HTTP Archive Web Almanac verilerine göre). Engellenen bir reklam çerçevesinin kendi içinde yükleyeceği şeyler sayılmaz, bu yüzden gerçek tasarruf genellikle daha yüksektir."
+  },
+  "history_savedSince": {
+    "message": "Bu tahmin $1 tarihinde eklendi ve o zamandan beri sayılıyor."
+  },
+  "history_summary": {
+    "message": "Sayım başlangıcı: $1. Yalnızca bu cihazda saklanır."
+  },
+  "history_summaryEmpty": {
+    "message": "Henüz hiçbir istek engellenmedi. Birkaç sayfa gezip geri gelin."
+  },
+  "history_followTitle": {
+    "message": "Sizi kimler takip ediyor"
+  },
+  "history_periodGroup": {
+    "message": "Dönem"
+  },
+  "history_period1": {
+    "message": "24 saat"
+  },
+  "history_period7": {
+    "message": "7 gün"
+  },
+  "history_period30": {
+    "message": "30 gün"
+  },
+  "history_period90": {
+    "message": "90 gün"
+  },
+  "history_share": {
+    "message": "Paylaş"
+  },
+  "history_periodPhraseDay": {
+    "message": "son 24 saatte"
+  },
+  "history_periodPhraseWeek": {
+    "message": "bu hafta"
+  },
+  "history_periodPhraseDays_one": {
+    "message": "son $1 günde"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "son $1 günde"
+  },
+  "history_periodLabelDay": {
+    "message": "SON 24 SAAT"
+  },
+  "history_periodLabelWeek": {
+    "message": "BU HAFTA"
+  },
+  "history_periodLabelDays_one": {
+    "message": "SON $1 GÜN"
+  },
+  "history_periodLabelDays_other": {
+    "message": "SON $1 GÜN"
+  },
+  "history_followNoneKnown": {
+    "message": "Bilinen hiçbir takip şirketi $1 sizi takip etmedi."
+  },
+  "history_followNothing": {
+    "message": "Henüz $1 hiçbir şey engellenmedi. Birkaç site gezip geri gelin."
+  },
+  "history_followHeadline": {
+    "message": "$1 $3 $2 genelinde sizi takip etmeye çalıştı."
+  },
+  "history_companyCount_one": {
+    "message": "$1 şirket"
+  },
+  "history_companyCount_other": {
+    "message": "$1 şirket"
+  },
+  "history_siteCount_one": {
+    "message": "$1 site"
+  },
+  "history_siteCount_other": {
+    "message": "$1 site"
+  },
+  "history_followTop_one": {
+    "message": "$2, bunların $1 tanesinde vardı."
+  },
+  "history_followTop_other": {
+    "message": "$2, bunların $1 tanesinde vardı."
+  },
+  "history_followReach_one": {
+    "message": "$2/$1 site · $3"
+  },
+  "history_followReach_other": {
+    "message": "$2/$1 site · $3"
+  },
+  "history_followBlocks_one": {
+    "message": "$1 istek engellendi"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 istek engellendi"
+  },
+  "history_followShowAll_one": {
+    "message": "Tümünü göster ($1 şirket)"
+  },
+  "history_followShowAll_other": {
+    "message": "Tümünü göster ($1 şirket)"
+  },
+  "history_followShowTop": {
+    "message": "Yalnızca ilk $1 şirketi göster"
+  },
+  "history_followNote": {
+    "message": "Tracewall'un bir şey engellediği sitelere göre sayılır. Siteleri görmek için bir şirkete tıklayın."
+  },
+  "history_category_Advertising": {
+    "message": "Reklam"
+  },
+  "history_category_Analytics": {
+    "message": "Analiz"
+  },
+  "history_category_Social": {
+    "message": "Sosyal medya"
+  },
+  "history_category_SessionReplay": {
+    "message": "Oturum kaydı"
+  },
+  "history_category_Marketing": {
+    "message": "Pazarlama"
+  },
+  "history_category_ConsentManagement": {
+    "message": "İzin yönetimi"
+  },
+  "history_category_AntiAdblock": {
+    "message": "Engelleyici karşıtı"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "Hata izleme"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "En çok engellenen şirketler"
+  },
+  "history_colCompany": {
+    "message": "Şirket"
+  },
+  "history_colTimes": {
+    "message": "Kez"
+  },
+  "history_noCompanies": {
+    "message": "Henüz bilinen şirket yok."
+  },
+  "history_topDomainsTitle": {
+    "message": "En çok engellenen alan adları"
+  },
+  "history_colBlockedDomain": {
+    "message": "Engellenen alan adı"
+  },
+  "history_colOwner": {
+    "message": "Sahibi"
+  },
+  "history_nothingBlocked": {
+    "message": "Henüz hiçbir şey engellenmedi."
+  },
+  "history_recentTitle": {
+    "message": "Son etkinlik"
+  },
+  "history_filterPlaceholder": {
+    "message": "Siteye, engellenen alan adına veya sahibine göre filtrele"
+  },
+  "history_colWhen": {
+    "message": "Ne zaman"
+  },
+  "history_colSite": {
+    "message": "Site"
+  },
+  "history_unknownSite": {
+    "message": "(bilinmiyor)"
+  },
+  "history_noMatches": {
+    "message": "Eşleşme yok."
+  },
+  "history_showMore_one": {
+    "message": "Daha fazla göster ($1 kaldı)"
+  },
+  "history_showMore_other": {
+    "message": "Daha fazla göster ($1 kaldı)"
+  },
+  "history_shareTitle": {
+    "message": "Raporunuzu paylaşın"
+  },
+  "history_shareImageAlt": {
+    "message": "Sizi kimler takip ediyor raporunuzun görseli"
+  },
+  "history_sharePrivacy": {
+    "message": "Görselde yalnızca sayılar ve şirket adları yer alır, ziyaret ettiğiniz siteler asla yer almaz. Görsel bu cihazda oluşturuldu."
+  },
+  "history_shareTextLabel": {
+    "message": "Görselle paylaşılacak metin"
+  },
+  "history_shareHeadline": {
+    "message": "$1 $3 $2 genelinde beni takip etmeye çalıştı."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall onları engelledi ve kim olduklarını bana gösterdi. Ücretsiz, açık kaynak ve hiçbir veri cihazımdan çıkmıyor:"
+  },
+  "history_shareCardFooter": {
+    "message": "Cihazımda Tracewall ile engellendi · Chrome için ücretsiz, açık kaynak engelleyici"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "Tarayıcınız $1 penceresini engelledi."
+  },
+  "history_shareNetworkCopied": {
+    "message": "Görsel kopyalandı: $1 gönderinize yapıştırın."
+  },
+  "history_shareNetworkDownload": {
+    "message": "Görseli indirip $1 gönderinize ekleyin."
+  },
+  "history_shareMore": {
+    "message": "Diğer…"
+  },
+  "history_shareCopyImage": {
+    "message": "Görseli kopyala"
+  },
+  "history_shareDownload": {
+    "message": "Görseli indir"
+  },
+  "history_shareCopyText": {
+    "message": "Metni kopyala"
+  },
+  "history_shareClose": {
+    "message": "Kapat"
+  },
+  "history_shareImageCopied": {
+    "message": "Görsel kopyalandı. Gönderinize yapıştırın."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "Görsel burada kopyalanamadı. Bunun yerine İndir'i kullanın."
+  },
+  "history_shareImageSaved": {
+    "message": "Görsel indirilenlere kaydedildi."
+  },
+  "history_shareTextCopied": {
+    "message": "Metin kopyalandı."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "Metni seçip kopyalayın."
+  },
+  "history_privacyNote": {
+    "message": "Tracewall bu sayfayı size gösterebilmek için saati, bulunduğunuz siteyi ve engellenen alan adını kaydeder. Bu bilgiler yalnızca bu cihazda saklanır, 90 gün tutulur ve hiçbir yere gönderilmez. Gizli sekmeler kaydedilmez. Kaydı durdurmak için “Geçmişi sakla” seçeneğini kapatın. Yıllık özet için biten her ay ayrıca site içermeyen, sayılardan ve şirket adlarından oluşan kısa bir özet olarak saklanır. “Geçmişi temizle” bunları da siler."
+  },
+  "recap_bannerYearReady": {
+    "message": "$1 özetiniz hazır"
+  },
+  "recap_bannerYearSub_one": {
+    "message": "Geçen yıl $1 takipçi engellendi"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "Geçen yıl $1 takipçi engellendi"
+  },
+  "recap_bannerMonthReady": {
+    "message": "$1 özetiniz hazır"
+  },
+  "recap_bannerMonthSub_one": {
+    "message": "$2 ayında $1 takipçi engellendi"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$2 ayında $1 takipçi engellendi"
+  },
+  "recap_bannerCurrent": {
+    "message": "$1 özetiniz"
+  },
+  "recap_bannerCurrentSub_one": {
+    "message": "Bu ay $1 takipçi engellendi"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "Bu ay $1 takipçi engellendi"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall özeti"
+  },
+  "recap_heading": {
+    "message": "özet"
+  },
+  "recap_periodLabel": {
+    "message": "Dönem"
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (şu ana kadar)"
+  },
+  "recap_empty": {
+    "message": "Henüz özetlenecek bir şey yok. Tracewall açıkken bir süre gezinin, sonra geri gelin."
+  },
+  "recap_previousSlide": {
+    "message": "Önceki slayt"
+  },
+  "recap_nextSlide": {
+    "message": "Sonraki slayt"
+  },
+  "recap_pause": {
+    "message": "Duraklat"
+  },
+  "recap_play": {
+    "message": "Oynat"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "Kaydet"
+  },
+  "recap_downloadSlide": {
+    "message": "Bu slaytı indir"
+  },
+  "recap_downloadAll": {
+    "message": "Tümünü indir"
+  },
+  "recap_saveHint": {
+    "message": "Slaytlar 1080 × 1920 boyutundadır, yani Instagram ve TikTok hikâyelerinin boyutu. Bu uygulamaların web paylaşım bağlantısı yok: bir slaytı indirip telefonunuzdan paylaşın."
+  },
+  "recap_savedAll_one": {
+    "message": "$1 slayt indirilenlere kaydedildi."
+  },
+  "recap_savedAll_other": {
+    "message": "$1 slayt indirilenlere kaydedildi."
+  },
+  "recap_shareHeading": {
+    "message": "Paylaş"
+  },
+  "recap_postText": {
+    "message": "Paylaşılacak metin"
+  },
+  "recap_shareHint": {
+    "message": "Her düğme bu slaytın görselini kopyalar, ardından siteyi metniniz doldurulmuş olarak açar: görseli gönderiye yapıştırın. Özette yalnızca sayılar ve şirket adları yer alır, ziyaret ettiğiniz siteler asla yer almaz; özet bu cihazda oluşturuldu."
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL ÖZETİ"
+  },
+  "recap_introTitle": {
+    "message": "Takipçilerle\ngeçen $1"
+  },
+  "recap_introCaption": {
+    "message": "Sizi kimlerin izlemeye çalıştığını görmek için dokunun."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "Şu ana kadar sizi kimlerin izlemeye çalıştığını görmek için dokunun."
+  },
+  "recap_monthKicker": {
+    "message": "BU AY"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 YILI, ŞU ANA KADAR"
+  },
+  "recap_totalCaption_one": {
+    "message": "kez bir takipçi sizi izlemeye\nçalıştı ve engellendi."
+  },
+  "recap_totalCaption_other": {
+    "message": "kez bir takipçi sizi izlemeye\nçalıştı ve engellendi."
+  },
+  "recap_crowdKicker": {
+    "message": "KALABALIK"
+  },
+  "recap_crowdMonthCaption_one": {
+    "message": "şirket sizi $2\ngenelinde takip etti."
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "şirket sizi $2\ngenelinde takip etti."
+  },
+  "recap_crowdYearCaption_one": {
+    "message": "şirket $2 boyunca\nsizi takip etmeye çalıştı."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "şirket $2 boyunca\nsizi takip etmeye çalıştı."
+  },
+  "recap_siteCount_one": {
+    "message": "$1 site"
+  },
+  "recap_siteCount_other": {
+    "message": "$1 site"
+  },
+  "recap_monthCount_one": {
+    "message": "$1 ay"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 ay"
+  },
+  "recap_topKicker": {
+    "message": "1 NUMARALI TAKİPÇİNİZ"
+  },
+  "recap_topMonthCaption_one": {
+    "message": "ziyaret ettiğiniz $1 sitenin\n$2 tanesinde vardı."
+  },
+  "recap_topMonthCaption_other": {
+    "message": "ziyaret ettiğiniz $1 sitenin\n$2 tanesinde vardı."
+  },
+  "recap_topYearCaption_one": {
+    "message": "$1 ayın $2 tanesinde\nsizi takip etti."
+  },
+  "recap_topYearCaption_other": {
+    "message": "$1 ayın $2 tanesinde\nsizi takip etti."
+  },
+  "recap_topQuip": {
+    "message": "Sizi gerçekten tanımak istiyordu."
+  },
+  "recap_leaderboardKicker": {
+    "message": "SIRALAMA"
+  },
+  "recap_leaderboardTitle": {
+    "message": "Sizi en çok\nkim takip etti"
+  },
+  "recap_blockCount_one": {
+    "message": "$1 engelleme"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 engelleme"
+  },
+  "recap_categoriesKicker": {
+    "message": "NE İSTİYORLARDI"
+  },
+  "recap_categoriesTitle": {
+    "message": "Neden\noradaydılar"
+  },
+  "recap_peakKicker": {
+    "message": "EN YOĞUN TAKİP"
+  },
+  "recap_peakDay0": {
+    "message": "Pazar günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay1": {
+    "message": "Pazartesi günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay2": {
+    "message": "Salı günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay3": {
+    "message": "Çarşamba günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay4": {
+    "message": "Perşembe günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay5": {
+    "message": "Cuma günleri\nsaat $1 civarı"
+  },
+  "recap_peakDay6": {
+    "message": "Cumartesi günleri\nsaat $1 civarı"
+  },
+  "recap_hourMidnight": {
+    "message": "00"
+  },
+  "recap_hourNoon": {
+    "message": "12"
+  },
+  "recap_peakCaption": {
+    "message": "takipçilerin en çok uğraştığı zaman."
+  },
+  "recap_savedKicker": {
+    "message": "TASARRUF EDİLEN VERİ"
+  },
+  "recap_savedCaption": {
+    "message": "takip kodu ve reklamı\nhiç indirmeniz gerekmedi."
+  },
+  "recap_savedNote": {
+    "message": "Tipik dosya boyutlarına göre tahmin."
+  },
+  "recap_personaKicker": {
+    "message": "GİZLİLİK TİPİNİZ"
+  },
+  "recap_personaAdDodger": {
+    "message": "Reklam Kaçkını"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "Reklamcılar peşinizden koştu, ama hep ıskaladı."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "Pazarlamacılar peşinizden koştu, ama hep ıskaladı."
+  },
+  "recap_personaUnmeasured": {
+    "message": "Ölçülemeyen"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "Analiz şirketleri her tıklamanızı saymaya çalıştı. Sayıyı şaşırdılar."
+  },
+  "recap_personaOffGrid": {
+    "message": "Radar Dışı"
+  },
+  "recap_personaOffGridLine": {
+    "message": "Sosyal ağlar sizi web'de takip etmeye çalıştı. Hiç iz bırakmadınız."
+  },
+  "recap_personaUnrecorded": {
+    "message": "Kayıt Dışı"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "Bazı siteler ekranınızı kaydetmeye çalıştı. Kayıt boş çıktı."
+  },
+  "recap_personaGhost": {
+    "message": "Hayalet"
+  },
+  "recap_personaGhostLine": {
+    "message": "Her yere baktılar. Siz hiç orada değildiniz."
+  },
+  "recap_outroKicker": {
+    "message": "ÖZETİNİZ BU KADAR"
+  },
+  "recap_outroTitle": {
+    "message": "Bunların hepsi\ncihazımda kaldı."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: Chrome için ücretsiz,\naçık kaynak takipçi engelleyici."
+  },
+  "recap_footer": {
+    "message": "Özet · $1"
+  },
+  "recap_attemptCount_one": {
+    "message": "$1 takip girişimi"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 takip girişimi"
+  },
+  "recap_companyCount_one": {
+    "message": "$1 şirket"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 şirket"
+  },
+  "recap_postMonth": {
+    "message": "Takipçilerle geçen $1: $2 engellendi; $4 genelinde $3. $5 bunların $6 tanesinde vardı. Tracewall ile cihazımda oluşturuldu."
+  },
+  "recap_postTop": {
+    "message": "Takipçilerle geçen $1: $2 engellendi. Beni en çok $3 takip etti. Tracewall ile cihazımda oluşturuldu."
+  },
+  "recap_postPlain": {
+    "message": "Takipçilerle geçen $1: $2 engellendi. Tracewall ile cihazımda oluşturuldu."
+  },
+  "options_pageTitle": {
+    "message": "Tracewall ayarları"
+  },
+  "options_heading": {
+    "message": "$1 ayarları"
+  },
+  "options_privacyHeading": {
+    "message": "Gizlilik"
+  },
+  "options_privacyIntro": {
+    "message": "Engellemenin ötesinde ek korumalar. Tracewall açıkken tüm sitelerde geçerlidir; Tracewall'u kapattığınızda kontrol Chrome'a geri verilir."
+  },
+  "options_gpcTitle": {
+    "message": "Global Privacy Control gönder"
+  },
+  "options_gpcDetail": {
+    "message": "Her siteye verilerinizi satmamasını veya paylaşmamasını söyler. ABD'de birçok eyalet, sitelerin buna uymasını zorunlu tutar."
+  },
+  "options_webrtcTitle": {
+    "message": "WebRTC IP sızıntılarını önle"
+  },
+  "options_webrtcDetail": {
+    "message": "Sitelerin WebRTC ile yerel IP adresinizi veya VPN arkasındaki gerçek adresinizi öğrenmesini engeller. Görüntülü aramalar çalışmaya devam eder."
+  },
+  "options_cookiesTitle": {
+    "message": "Üçüncü taraf çerezlerini engelle"
+  },
+  "options_cookiesDetail": {
+    "message": "Bir sayfaya yerleştirilmiş başka şirketlere ait çerezler. Bazı oturum açma işlemleri ve yerleşik videolar çalışmayabilir."
+  },
+  "options_linkAuditingTitle": {
+    "message": "Bağlantı tıklama ping'lerini kapat"
+  },
+  "options_linkAuditingDetail": {
+    "message": "Bağlantıların, hangi bağlantıya tıkladığınızı siteye bildirmesini engeller (köprü denetimi)."
+  },
+  "options_predictionTitle": {
+    "message": "Sayfa önyüklemeyi kapat"
+  },
+  "options_predictionDetail": {
+    "message": "Chrome'un henüz açmadığınız sayfaları yüklemesini engeller. Bu yükleme, o sitelere onları ziyaret edebileceğinizi bildirir."
+  },
+  "options_controlledElsewhere": {
+    "message": "Başka bir uzantı veya yöneticiniz şunları kontrol ediyor: $1. Tracewall'un düğmesinin burada etkisi yok."
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "Bu ayar kaydedilemedi. Tekrar deneyin."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome bu değişikliğe izin vermedi, bu yüzden ayar olduğu gibi kalıyor."
+  },
+  "options_privacyPermissionNote": {
+    "message": "Son dördü Chrome ayarlarını değiştirir. Bu yüzden Chrome, Tracewall'un “gizlilikle ilgili ayarlarınızı değiştirmesine” izin vermeniz için bir kez sorar."
+  },
+  "options_exemptHeading": {
+    "message": "Muaf siteler ve sayfalar"
+  },
+  "options_exemptIntro": {
+    "message": "Tracewall bu site ve sayfalarda hiçbir şey yapmaz: engelleme yok, gizleme yok, takip parametrelerine de dokunulmaz. Bunu, engelleyiciyle açılmayan siteler veya desteklemek istediğiniz siteler için kullanın."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com veya example.com/sayfa"
+  },
+  "options_siteLabel": {
+    "message": "Muaf tutulacak site veya sayfa"
+  },
+  "options_add": {
+    "message": "Ekle"
+  },
+  "options_invalidEntry": {
+    "message": "example.com gibi bir site veya example.com/article gibi bir sayfa girin."
+  },
+  "options_alreadyExempt": {
+    "message": "$1 zaten muaf."
+  },
+  "options_saveFailed": {
+    "message": "Bu giriş kaydedilemedi. Tekrar deneyin."
+  },
+  "options_wholeSite": {
+    "message": "Tüm site"
+  },
+  "options_pageOnly": {
+    "message": "Yalnızca bu sayfa"
+  },
+  "options_remove": {
+    "message": "Kaldır"
+  },
+  "options_removeLabel": {
+    "message": "Kaldır: $1"
+  },
+  "options_removeFailed": {
+    "message": "Bu giriş kaldırılamadı. Tekrar deneyin."
+  },
+  "options_emptyList": {
+    "message": "Henüz muaf bir şey yok."
+  },
+  "options_exemptNote": {
+    "message": "Bir siteyi alt alan adlarıyla birlikte tamamen muaf tutmak için site adını (example.com), yalnızca tek bir sayfayı muaf tutmak için tam sayfa adresini (example.com/article) yazın. Liste bu tarayıcıda kaydedilir ve siz bir girişi kaldırana kadar kalır."
+  }
+}

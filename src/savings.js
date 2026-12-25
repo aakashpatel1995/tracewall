@@ -15,6 +15,8 @@
 // none of that is counted, which is another reason the total is an estimate
 // on the low side.
 
+import { num } from './i18n.js';
+
 const KB = 1024;
 
 export const TYPICAL_BYTES = {
@@ -37,9 +39,14 @@ export function estimateBytes(type) {
   return TYPICAL_BYTES[type] ?? TYPICAL_BYTES.other;
 }
 
+// Numbers follow the UI language ("1,5 MB" in German); no thousands
+// separator, as before.
+const whole = (n) => num(n, { useGrouping: false, maximumFractionDigits: 0 });
+const oneDecimal = (n) => num(n, { useGrouping: false, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 /** "840 KB", "12.4 MB", "1.3 GB". */
 export function formatBytes(bytes) {
-  if (bytes < 1000 * KB) return `${Math.round(bytes / KB) || (bytes > 0 ? 1 : 0)} KB`;
-  if (bytes < 1000 * KB * KB) return `${(bytes / KB / KB).toFixed(1)} MB`;
-  return `${(bytes / KB / KB / KB).toFixed(1)} GB`;
+  if (bytes < 1000 * KB) return `${whole(Math.round(bytes / KB) || (bytes > 0 ? 1 : 0))} KB`;
+  if (bytes < 1000 * KB * KB) return `${oneDecimal(bytes / KB / KB)} MB`;
+  return `${oneDecimal(bytes / KB / KB / KB)} GB`;
 }

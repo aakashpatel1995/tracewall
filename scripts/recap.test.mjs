@@ -5,6 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summarize, combineMonths, averageBlockBytes } from '../src/recap/summary.js';
 import { buildSlides, recapText, monthName } from '../src/recap/slides.js';
+import { setMessages } from '../src/i18n.js';
+import { loadEnglishMessages } from './lib/messages.mjs';
+
+setMessages(loadEnglishMessages());
 
 const trackers = new Map([
   ['doubleclick.net', { company: 'Google', category: 'Advertising' }],

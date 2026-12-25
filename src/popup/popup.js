@@ -1,11 +1,15 @@
 // Copyright (C) 2026 Aakash Patel. Part of Tracewall.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { categoryLabel } from '../history/follow.js';
 import { showVersion } from '../version.js';
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
 import { recapBanner } from '../recap/banner.js';
+import { t, tp, num, localize } from '../i18n.js';
+
+localize(document);
 
 const hostEl = document.getElementById('host');
 const countEl = document.getElementById('count');
@@ -58,41 +62,42 @@ function render() {
   power.checked = state.enabled;
   document.body.classList.toggle('off', !state.enabled);
 
-  statusPill.textContent = { off: 'Off', paused: 'Exempt', protected: 'Protected' }[status];
+  statusPill.textContent = { off: t('popup_statusOff'), paused: t('popup_statusExempt'), protected: t('popup_statusProtected') }[status];
   statusPill.className = `pill ${status}`;
   statusPill.hidden = !host && state.enabled;
 
-  hostEl.textContent = host ?? 'Not a web page';
+  hostEl.textContent = host ?? t('popup_notWebPage');
   countNumber.hidden = true;
   if (!state.enabled) {
-    countEl.textContent = 'Tracewall is turned off.';
+    countEl.textContent = t('popup_turnedOff');
   } else if (!host) {
-    countEl.textContent = 'Tracewall only runs on http and https pages.';
+    countEl.textContent = t('popup_onlyWebPages');
   } else if (paused) {
-    countEl.textContent = `This ${siteExempt ? 'site' : 'page'} is exempt. Nothing is blocked here.`;
+    countEl.textContent = t(siteExempt ? 'popup_siteExempt' : 'popup_pageExempt');
   } else {
     const n = record?.total ?? 0;
-    countNumber.textContent = n.toLocaleString();
+    countNumber.textContent = num(n);
     countNumber.hidden = false;
-    countEl.textContent = `request${n === 1 ? '' : 's'} blocked on this page`;
+    // The big number above is n; this is the rest of the sentence after it.
+    countEl.textContent = tp('popup_blockedOnPage', n);
     if (record?.bytes) {
-      countEl.append(` · ≈ ${formatBytes(record.bytes)} saved`);
-      countEl.title = 'Estimated from typical file sizes: blocked requests are never downloaded, so their real size is unknown.';
+      countEl.append(t('popup_bytesSaved', formatBytes(record.bytes)));
+      countEl.title = t('popup_bytesSavedHint');
     }
   }
 
   const siteControls = Boolean(host) && state.enabled;
   actions.hidden = !siteControls;
-  toggleSite.textContent = siteExempt ? 'Stop exempting site' : 'Exempt this site';
+  toggleSite.textContent = siteExempt ? t('popup_unexemptSite') : t('popup_exemptSite');
   toggleSite.classList.toggle('primary', siteExempt);
   // The page button is pointless once the whole site is exempt.
   togglePage.hidden = siteExempt || !page;
-  togglePage.textContent = pageExempt ? 'Stop exempting page' : 'Exempt this page';
+  togglePage.textContent = pageExempt ? t('popup_unexemptPage') : t('popup_exemptPage');
   togglePage.classList.toggle('primary', pageExempt);
 
   const hidden = host ? (state.customSelectors[host]?.length ?? 0) : 0;
   resetCustom.hidden = !siteControls || !hidden;
-  resetCustom.textContent = `Restore ${hidden} element${hidden === 1 ? '' : 's'} you hid here`;
+  resetCustom.textContent = tp('popup_restoreHidden', hidden);
 
   reloadButton.hidden = !(state.needsReload && host);
 }
@@ -182,19 +187,19 @@ for (const [domain, n] of blockedDomains) {
   name.textContent = name.title = domain;
   if (owner) {
     const label = document.createElement('small');
-    label.textContent = `${owner.company} · ${owner.category}`;
+    label.textContent = t('popup_trackerOwner', owner.company, categoryLabel(owner.category));
     name.append(label);
   }
   const count = document.createElement('span');
   count.className = 'n';
-  count.textContent = n;
+  count.textContent = num(n);
   li.append(dot, name, count);
   blockedList.append(li);
 }
 if (!blockedDomains.length) {
   const li = document.createElement('li');
   li.className = 'empty';
-  li.textContent = 'Nothing blocked yet.';
+  li.textContent = t('popup_nothingBlocked');
   blockedList.append(li);
 }
 

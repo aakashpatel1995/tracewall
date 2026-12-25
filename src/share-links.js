@@ -6,6 +6,8 @@
 // clipboard first and the user pastes it into the post. Opening one of these
 // addresses is something the user clicks; Tracewall sends nothing itself.
 
+import { t } from './i18n.js';
+
 const enc = encodeURIComponent;
 
 /** { id, name, url(text, link) } for each network, in display order. */
@@ -33,7 +35,7 @@ export function renderShareButtons(container, { getImage, getText, link, say }) 
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `btn share-net share-${id}`;
-    button.textContent = name;
+    button.textContent = name; // brand names, not translated
     button.addEventListener('click', async () => {
       // Copy before opening the tab: the clipboard only accepts writes from
       // the focused page. The click still counts as the user's a moment
@@ -41,8 +43,8 @@ export function renderShareButtons(container, { getImage, getText, link, say }) 
       const copied = await copyImage(await getImage());
       const opened = window.open(url(getText(), link), '_blank');
       if (opened) opened.opener = null;
-      if (!opened) say(`Your browser blocked the ${name} window.`);
-      else say(copied ? `Image copied: paste it into your ${name} post.` : `Download the image and attach it to your ${name} post.`);
+      if (!opened) say(t('history_shareNetworkBlocked', name));
+      else say(copied ? t('history_shareNetworkCopied', name) : t('history_shareNetworkDownload', name));
     });
     return button;
   });
@@ -50,7 +52,7 @@ export function renderShareButtons(container, { getImage, getText, link, say }) 
   const more = document.createElement('button');
   more.type = 'button';
   more.className = 'btn share-net share-more';
-  more.textContent = 'More…';
+  more.textContent = t('history_shareMore');
   more.hidden = true;
   more.addEventListener('click', async () => {
     const file = new File([await getImage()], 'tracewall.png', { type: 'image/png' });

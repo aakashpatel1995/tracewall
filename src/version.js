@@ -8,6 +8,8 @@
 // Installed from the store, Chrome also updates extensions by itself within
 // a few hours; this only lets the user see it and apply it sooner.
 
+import { t } from './i18n.js';
+
 const CHECK_EVERY_MS = 12 * 60 * 60 * 1000;
 
 /** Is version `a` newer than `b`? Versions are dotted numbers, e.g. "1.4.0". */
@@ -26,7 +28,7 @@ export function isNewer(a, b) {
  */
 export async function showVersion(versionEl, updateEl) {
   const current = chrome.runtime.getManifest().version;
-  versionEl.textContent = `v${current}`;
+  versionEl.textContent = t('popup_version', current);
 
   let { updateReady, updateCheckedAt = 0 } = await chrome.storage.local.get(['updateReady', 'updateCheckedAt']);
   if (Date.now() - updateCheckedAt > CHECK_EVERY_MS) {
@@ -44,8 +46,8 @@ export async function showVersion(versionEl, updateEl) {
 
   if (updateReady && isNewer(updateReady, current)) {
     updateEl.hidden = false;
-    updateEl.textContent = `Update to v${updateReady}`;
-    updateEl.title = 'A newer version has been downloaded. Click to start using it.';
+    updateEl.textContent = t('popup_updateTo', updateReady);
+    updateEl.title = t('popup_updateHint');
     updateEl.addEventListener('click', () => chrome.runtime.reload());
   } else {
     updateEl.hidden = true;

@@ -18,6 +18,7 @@
 
 import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
+import { t } from './i18n.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const COOKIE_SCRIPT_ID = 'tracewall-cookies';
@@ -163,7 +164,7 @@ async function applyStateNow() {
 
   // 3. Toolbar badge: the per-tab blocked count when on (set by src/blocklog.js), "off" when off.
   await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: false });
-  await chrome.action.setBadgeText({ text: enabled ? '' : 'off' });
+  await chrome.action.setBadgeText({ text: enabled ? '' : t('popup_badgeOff') });
   await refreshBadges(enabled);
 }
 

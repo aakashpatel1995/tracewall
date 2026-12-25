@@ -32,7 +32,7 @@ WHAT IT DOES
 SEE WHO WAS TRACKING YOU
 • The popup lists every domain stopped on the current page, with the company behind it and what it does: advertising, analytics, session replay and more
 • "Who follows you" ranks the companies that tried to follow you across the most sites today, this week, this month or over 90 days, and lists the sites. Share it as an image made on your device, showing only counts and company names
-- Your recap: a story of your month or year in trackers, ready for Instagram and TikTok stories or to share on X, Facebook, LinkedIn, Reddit, WhatsApp and more
+• Your recap: a story of your month or year in trackers, ready for Instagram and TikTok stories or to share on X, Facebook, LinkedIn, Reddit, WhatsApp and more
 • An estimate of the data saved, on each page and in total
 • The history page shows your totals, the companies and domains stopped most often, and recent activity you can search
 

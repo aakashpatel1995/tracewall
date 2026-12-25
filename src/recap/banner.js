@@ -7,7 +7,9 @@
 //   1st-7th of a month: "Your November recap is ready"       until it is opened
 //   otherwise:          "Your December recap · 6,173 blocked this month"
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+import { t, tp, uiLocale } from '../i18n.js';
+
+const monthName = (year, month) => new Intl.DateTimeFormat(uiLocale(), { month: 'long' }).format(new Date(year, month, 1)); // month 0-11
 const READY_DAYS = 7; // a finished month is offered for the first week of the next
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -35,20 +37,20 @@ export function recapBanner(now, all, seen = []) {
   const lastYear = String(year - 1);
   if (month === 0 && !seen.includes(lastYear)) {
     const blocks = blocksIn(all, lastYear);
-    if (blocks) return { period: lastYear, title: `Your ${lastYear} recap is ready`, sub: `${blocks.toLocaleString('en-US')} blocked last year`, ready: true };
+    if (blocks) return { period: lastYear, title: t('recap_bannerYearReady', lastYear), sub: tp('recap_bannerYearSub', blocks), ready: true };
   }
 
   if (now.getDate() <= READY_DAYS) {
     const prev = month === 0 ? `${year - 1}-12` : `${year}-${pad(month)}`;
     const blocks = blocksIn(all, prev);
     if (blocks && !seen.includes(prev)) {
-      const name = MONTHS[Number(prev.slice(5)) - 1];
-      return { period: prev, title: `Your ${name} recap is ready`, sub: `${blocks.toLocaleString('en-US')} blocked in ${name}`, ready: true };
+      const name = monthName(Number(prev.slice(0, 4)), Number(prev.slice(5)) - 1);
+      return { period: prev, title: t('recap_bannerMonthReady', name), sub: tp('recap_bannerMonthSub', blocks, name), ready: true };
     }
   }
 
   const current = `${year}-${pad(month + 1)}`;
   const blocks = blocksIn(all, current);
   if (!blocks) return null;
-  return { period: current, title: `Your ${MONTHS[month]} recap`, sub: `${blocks.toLocaleString('en-US')} blocked this month`, ready: false };
+  return { period: current, title: t('recap_bannerCurrent', monthName(year, month)), sub: tp('recap_bannerCurrentSub', blocks), ready: false };
 }

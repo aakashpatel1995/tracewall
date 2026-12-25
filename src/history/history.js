@@ -2,10 +2,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { loadTrackers, lookupTracker } from '../trackers.js';
-import { whoFollows } from './follow.js';
+import { categoryLabel, whoFollows } from './follow.js';
 import { formatBytes } from '../savings.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
+import { localize, num, t, tp, uiLocale } from '../i18n.js';
+
+localize(document);
+
+// A message with element placeholders: mark(i) goes into t()/tp() as a
+// substitution, and fillRich() swaps each mark for nodes[i]. This keeps one
+// whole sentence per message even when part of it is bold.
+const mark = (i) => `\u0001${i}\u0001`;
+function fillRich(parent, text, nodes) {
+  text.split(/\u0001(\d)\u0001/).forEach((part, i) => {
+    if (i % 2) parent.append(nodes[Number(part)]);
+    else if (part) parent.append(part);
+  });
+}
+
+// "<Tracewall wordmark> history": the wordmark keeps its markup.
+{
+  const heading = document.getElementById('heading');
+  const wordmark = heading.querySelector('.wordmark');
+  heading.replaceChildren();
+  fillRich(heading, t('history_heading', mark(0)), [wordmark]);
+}
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
@@ -21,7 +43,7 @@ const moreButton = document.getElementById('more');
 const trackers = await loadTrackers();
 const ownerOf = (host) => {
   const match = lookupTracker(trackers, host);
-  return match ? `${match.company} · ${match.category}` : '—';
+  return match ? t('history_owner', match.company, categoryLabel(match.category)) : '—';
 };
 
 let rows = []; // every stored row, newest first
@@ -55,19 +77,19 @@ function renderRecent() {
     ...(visible.length
       ? visible.map((e) =>
           row([
-            [new Date(e.t).toLocaleString(), 'num'],
-            [e.site || '(unknown)'],
+            [new Date(e.t).toLocaleString(uiLocale()), 'num'],
+            [e.site || t('history_unknownSite')],
             [e.host],
             [e.owner],
-            [e.n.toLocaleString(), 'num'],
+            [num(e.n), 'num'],
           ]),
         )
-      : [emptyRow(5, query ? 'No matches.' : 'Nothing blocked yet.')]),
+      : [emptyRow(5, query ? t('history_noMatches') : t('history_nothingBlocked'))]),
   );
 
   const remaining = matching.length - visible.length;
   moreButton.hidden = remaining <= 0;
-  moreButton.textContent = `Show more (${remaining.toLocaleString()} left)`;
+  moreButton.textContent = tp('history_showMore', remaining);
 }
 
 async function load() {
@@ -82,8 +104,8 @@ async function load() {
     .map((e) => ({ ...e, owner: ownerOf(e.host) }));
 
   summary.textContent = stats?.total
-    ? `Counting since ${new Date(stats.since).toLocaleDateString()}. Stored only on this device.`
-    : 'No requests blocked yet. Browse a few pages and come back.';
+    ? t('history_summary', new Date(stats.since).toLocaleDateString(uiLocale()))
+    : t('history_summaryEmpty');
 
   const byCount = (a, b) => b[1] - a[1];
   const domains = Object.entries(stats?.domains ?? {}).sort(byCount);
@@ -97,30 +119,30 @@ async function load() {
   }
   const companies = [...companyTotals].sort(byCount).slice(0, TOP_LIMIT);
 
-  document.getElementById('stat-total').textContent = (stats?.total ?? 0).toLocaleString();
-  document.getElementById('stat-domains').textContent = domains.length.toLocaleString();
-  document.getElementById('stat-companies').textContent = companyTotals.size.toLocaleString();
-  document.getElementById('stat-saved').textContent = `≈ ${formatBytes(stats?.bytes ?? 0)}`;
+  document.getElementById('stat-total').textContent = num(stats?.total ?? 0);
+  document.getElementById('stat-domains').textContent = num(domains.length);
+  document.getElementById('stat-companies').textContent = num(companyTotals.size);
+  document.getElementById('stat-saved').textContent = t('history_savedValue', formatBytes(stats?.bytes ?? 0));
   // Installs from before 1.2.0 have blocks from before the estimate existed.
   const since = stats?.bytesSince && stats.since && stats.bytesSince - stats.since > 86_400_000 ? stats.bytesSince : null;
   document.getElementById('saved-since').textContent = since
-    ? ` Counting since ${new Date(since).toLocaleDateString()}, when this estimate was added.`
+    ? ` ${t('history_savedSince', new Date(since).toLocaleDateString(uiLocale()))}`
     : '';
 
   const most = companies[0]?.[1] ?? 1;
   companiesBody.replaceChildren(
     ...(companies.length
       ? companies.map(([company, n]) => {
-          const tr = row([[company, 'bar'], [n.toLocaleString(), 'num']]);
+          const tr = row([[company, 'bar'], [num(n), 'num']]);
           tr.firstChild.style.setProperty('--share', `${(n / most) * 100}%`); // bar length
           return tr;
         })
-      : [emptyRow(2, 'No known companies yet.')]),
+      : [emptyRow(2, t('history_noCompanies'))]),
   );
   topBody.replaceChildren(
     ...(domains.length
-      ? domains.slice(0, TOP_LIMIT).map(([host, n]) => row([[host], [ownerOf(host)], [n.toLocaleString(), 'num']]))
-      : [emptyRow(3, 'Nothing blocked yet.')]),
+      ? domains.slice(0, TOP_LIMIT).map(([host, n]) => row([[host], [ownerOf(host)], [num(n), 'num']]))
+      : [emptyRow(3, t('history_nothingBlocked'))]),
   );
 
   renderRecent();
@@ -146,11 +168,10 @@ function el(tag, className, text) {
   return node;
 }
 
-const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
-
 const periodPhrase = (days) =>
-  days === 1 ? 'in the last 24 hours' : days === 7 ? 'this week' : `in the last ${days} days`;
-const periodLabel = (days) => (days === 1 ? 'LAST 24 HOURS' : days === 7 ? 'THIS WEEK' : `LAST ${days} DAYS`);
+  days === 1 ? t('history_periodPhraseDay') : days === 7 ? t('history_periodPhraseWeek') : tp('history_periodPhraseDays', days);
+const periodLabel = (days) =>
+  days === 1 ? t('history_periodLabelDay') : days === 7 ? t('history_periodLabelWeek') : tp('history_periodLabelDays', days);
 
 function renderFollow() {
   const since = Date.now() - followDays * 86_400_000;
@@ -162,16 +183,19 @@ function renderFollow() {
   followHeadline.replaceChildren();
   if (!companies.length) {
     followHeadline.textContent = siteCount
-      ? `No known tracking company followed you ${period}.`
-      : `Nothing blocked ${period} yet. Browse a few sites and come back.`;
+      ? t('history_followNoneKnown', period)
+      : t('history_followNothing', period);
   } else {
     const [top] = companies;
-    followHeadline.append(
-      el('strong', '', companies.length === 1 ? '1 company' : `${companies.length.toLocaleString()} companies`),
-      ` tried to follow you across ${plural(siteCount, 'site')} ${period}. `,
+    const text = `${t('history_followHeadline', mark(0), tp('history_siteCount', siteCount), period)} ${tp(
+      'history_followTop',
+      top.sites.length,
+      mark(1),
+    )}`;
+    fillRich(followHeadline, text, [
+      el('strong', '', tp('history_companyCount', companies.length)),
       el('strong', '', top.company),
-      ` was on ${top.sites.length.toLocaleString()} of them.`,
-    );
+    ]);
   }
 
   const visible = followExpanded ? companies : companies.slice(0, FOLLOW_SHOWN);
@@ -179,7 +203,7 @@ function renderFollow() {
     ...visible.map(({ company, categories, sites, blocks }) => {
       const share = siteCount ? sites.length / siteCount : 0;
       const who = el('span', 'who', company);
-      who.append(el('small', '', categories.join(', ')));
+      who.append(el('small', '', categories.map(categoryLabel).join(', ')));
       const meter = el('span', 'meter');
       const fill = el('span');
       fill.style.width = `${Math.max(share * 100, 2)}%`;
@@ -187,9 +211,9 @@ function renderFollow() {
       const reach = el(
         'span',
         'reach',
-        `${sites.length.toLocaleString()} of ${plural(siteCount, 'site')} · ${Math.round(share * 100)}%`,
+        tp('history_followReach', siteCount, num(sites.length), num(share, { style: 'percent', maximumFractionDigits: 0 })),
       );
-      reach.title = `${plural(blocks, 'request')} blocked`;
+      reach.title = tp('history_followBlocks', blocks);
 
       const summaryEl = el('summary');
       summaryEl.append(who, meter, reach);
@@ -202,7 +226,9 @@ function renderFollow() {
   );
 
   followAll.hidden = companies.length <= FOLLOW_SHOWN;
-  followAll.textContent = followExpanded ? 'Show top 10' : `Show all ${companies.length.toLocaleString()} companies`;
+  followAll.textContent = followExpanded
+    ? t('history_followShowTop', num(FOLLOW_SHOWN))
+    : tp('history_followShowAll', companies.length);
 }
 
 for (const button of periodButtons) {
@@ -256,9 +282,9 @@ shareButton.addEventListener('click', async () => {
 document.getElementById('share-copy-image').addEventListener('click', async () => {
   try {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareBlob })]);
-    say('Image copied. Paste it into your post.');
+    say(t('history_shareImageCopied'));
   } catch {
-    say('Could not copy the image here. Use Download instead.');
+    say(t('history_shareImageCopyFailed'));
   }
 });
 
@@ -267,16 +293,16 @@ document.getElementById('share-download').addEventListener('click', () => {
   link.href = shareImage.src;
   link.download = 'tracewall-who-follows-me.png';
   link.click();
-  say('Image saved to your downloads.');
+  say(t('history_shareImageSaved'));
 });
 
 document.getElementById('share-copy-text').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(shareTextArea.value);
-    say('Text copied.');
+    say(t('history_shareTextCopied'));
   } catch {
     shareTextArea.select();
-    say('Select the text and copy it.');
+    say(t('history_shareTextCopyFailed'));
   }
 });
 

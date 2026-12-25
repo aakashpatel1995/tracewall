@@ -1,0 +1,722 @@
+{
+  "extDescription": {
+    "message": "Memblokir iklan dan pelacak, menunjukkan siapa yang melacak Anda, dan menyimpan riwayat di perangkat Anda. Gratis dan open source."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Aktifkan atau nonaktifkan Tracewall"
+  },
+  "popup_statusOff": {
+    "message": "Mati"
+  },
+  "popup_statusExempt": {
+    "message": "Dikecualikan"
+  },
+  "popup_statusProtected": {
+    "message": "Terlindungi"
+  },
+  "popup_notWebPage": {
+    "message": "Bukan halaman web"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall sedang nonaktif."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall hanya berjalan di halaman http dan https."
+  },
+  "popup_siteExempt": {
+    "message": "Situs ini dikecualikan. Tidak ada yang diblokir di sini."
+  },
+  "popup_pageExempt": {
+    "message": "Halaman ini dikecualikan. Tidak ada yang diblokir di sini."
+  },
+  "popup_blockedOnPage_other": {
+    "message": "permintaan diblokir di halaman ini"
+  },
+  "popup_bytesSaved": {
+    "message": " · ≈ $1 dihemat"
+  },
+  "popup_bytesSavedHint": {
+    "message": "Perkiraan dari ukuran file pada umumnya: permintaan yang diblokir tidak pernah diunduh, jadi ukuran sebenarnya tidak diketahui."
+  },
+  "popup_exemptSite": {
+    "message": "Kecualikan situs ini"
+  },
+  "popup_unexemptSite": {
+    "message": "Batalkan pengecualian situs"
+  },
+  "popup_exemptPage": {
+    "message": "Kecualikan halaman ini"
+  },
+  "popup_unexemptPage": {
+    "message": "Batalkan pengecualian halaman"
+  },
+  "popup_pickElement": {
+    "message": "Sembunyikan elemen…"
+  },
+  "popup_reloadToApply": {
+    "message": "Muat ulang untuk menerapkan"
+  },
+  "popup_restoreHidden_other": {
+    "message": "Pulihkan $1 elemen yang Anda sembunyikan di sini"
+  },
+  "popup_recapTitle": {
+    "message": "Rekap Anda"
+  },
+  "popup_recapShare": {
+    "message": "Bagikan ›"
+  },
+  "popup_blockedHeading": {
+    "message": "Diblokir di halaman ini"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "Belum ada yang diblokir."
+  },
+  "popup_protectionHeading": {
+    "message": "Perlindungan"
+  },
+  "popup_blockAds": {
+    "message": "Blokir iklan"
+  },
+  "popup_blockTrackers": {
+    "message": "Blokir pelacak"
+  },
+  "popup_stripParams": {
+    "message": "Hapus parameter pelacakan dari URL"
+  },
+  "popup_hideCookieBanners": {
+    "message": "Sembunyikan banner cookie"
+  },
+  "popup_rateQuestion": {
+    "message": "Suka Tracewall?"
+  },
+  "popup_rateOpen": {
+    "message": "Beri nilai"
+  },
+  "popup_rateDismiss": {
+    "message": "Jangan tanya lagi"
+  },
+  "popup_openHistory": {
+    "message": "Lihat riwayat lengkap"
+  },
+  "popup_openRecap": {
+    "message": "Rekap"
+  },
+  "popup_openSettings": {
+    "message": "Setelan"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "Perbarui ke v$1"
+  },
+  "popup_updateHint": {
+    "message": "Versi baru sudah diunduh. Klik untuk mulai menggunakannya."
+  },
+  "popup_pickerHint": {
+    "message": "Klik elemen untuk menyembunyikannya · Esc untuk batal"
+  },
+  "popup_badgeOff": {
+    "message": "mati"
+  },
+  "history_pageTitle": {
+    "message": "Riwayat Tracewall"
+  },
+  "history_heading": {
+    "message": "Riwayat $1"
+  },
+  "history_openRecap": {
+    "message": "Rekap Anda"
+  },
+  "history_keepHistory": {
+    "message": "Simpan riwayat"
+  },
+  "history_clearHistory": {
+    "message": "Hapus riwayat"
+  },
+  "history_statTotal": {
+    "message": "permintaan diblokir"
+  },
+  "history_statCompanies": {
+    "message": "perusahaan dikenal di baliknya"
+  },
+  "history_statDomains": {
+    "message": "domain berbeda"
+  },
+  "history_statSaved": {
+    "message": "data dihemat, perkiraan"
+  },
+  "history_savedHow": {
+    "message": "Caranya?"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "Permintaan yang diblokir tidak pernah diunduh, jadi ukuran sebenarnya tidak diketahui. Tracewall menghitung masing-masing dengan ukuran umum untuk jenisnya, dan sengaja dibuat rendah: 15 KB untuk skrip, 8 KB untuk gambar, 20 KB untuk bingkai iklan, 1 KB untuk panggilan pelacakan, dan seterusnya (berdasarkan HTTP Archive Web Almanac). Apa pun yang akan dimuat di dalam bingkai iklan yang diblokir tidak dihitung, jadi penghematan sebenarnya biasanya lebih besar."
+  },
+  "history_savedSince": {
+    "message": "Dihitung sejak $1, saat perkiraan ini ditambahkan."
+  },
+  "history_summary": {
+    "message": "Dihitung sejak $1. Hanya disimpan di perangkat ini."
+  },
+  "history_summaryEmpty": {
+    "message": "Belum ada permintaan yang diblokir. Jelajahi beberapa halaman, lalu kembali lagi."
+  },
+  "history_followTitle": {
+    "message": "Siapa yang mengikuti Anda"
+  },
+  "history_periodGroup": {
+    "message": "Periode"
+  },
+  "history_period1": {
+    "message": "24 jam"
+  },
+  "history_period7": {
+    "message": "7 hari"
+  },
+  "history_period30": {
+    "message": "30 hari"
+  },
+  "history_period90": {
+    "message": "90 hari"
+  },
+  "history_share": {
+    "message": "Bagikan"
+  },
+  "history_periodPhraseDay": {
+    "message": "dalam 24 jam terakhir"
+  },
+  "history_periodPhraseWeek": {
+    "message": "minggu ini"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "dalam $1 hari terakhir"
+  },
+  "history_periodLabelDay": {
+    "message": "24 JAM TERAKHIR"
+  },
+  "history_periodLabelWeek": {
+    "message": "MINGGU INI"
+  },
+  "history_periodLabelDays_other": {
+    "message": "$1 HARI TERAKHIR"
+  },
+  "history_followNoneKnown": {
+    "message": "Tidak ada perusahaan pelacak yang dikenal mengikuti Anda $1."
+  },
+  "history_followNothing": {
+    "message": "Belum ada yang diblokir $1. Jelajahi beberapa situs, lalu kembali lagi."
+  },
+  "history_followHeadline": {
+    "message": "$1 mencoba mengikuti Anda di $2 $3."
+  },
+  "history_companyCount_other": {
+    "message": "$1 perusahaan"
+  },
+  "history_siteCount_other": {
+    "message": "$1 situs"
+  },
+  "history_followTop_other": {
+    "message": "$2 ada di $1 di antaranya."
+  },
+  "history_followReach_other": {
+    "message": "$2 dari $1 situs · $3"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 permintaan diblokir"
+  },
+  "history_followShowAll_other": {
+    "message": "Tampilkan semua $1 perusahaan"
+  },
+  "history_followShowTop": {
+    "message": "Tampilkan $1 teratas"
+  },
+  "history_followNote": {
+    "message": "Dihitung dari situs tempat Tracewall memblokir sesuatu. Klik perusahaan untuk melihat situsnya."
+  },
+  "history_category_Advertising": {
+    "message": "Iklan"
+  },
+  "history_category_Analytics": {
+    "message": "Analitik"
+  },
+  "history_category_Social": {
+    "message": "Sosial"
+  },
+  "history_category_SessionReplay": {
+    "message": "Rekaman sesi"
+  },
+  "history_category_Marketing": {
+    "message": "Pemasaran"
+  },
+  "history_category_ConsentManagement": {
+    "message": "Manajemen persetujuan"
+  },
+  "history_category_AntiAdblock": {
+    "message": "Anti-adblock"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "Pemantauan error"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "Perusahaan yang paling sering diblokir"
+  },
+  "history_colCompany": {
+    "message": "Perusahaan"
+  },
+  "history_colTimes": {
+    "message": "Kali"
+  },
+  "history_noCompanies": {
+    "message": "Belum ada perusahaan yang dikenal."
+  },
+  "history_topDomainsTitle": {
+    "message": "Domain yang paling sering diblokir"
+  },
+  "history_colBlockedDomain": {
+    "message": "Domain diblokir"
+  },
+  "history_colOwner": {
+    "message": "Pemilik"
+  },
+  "history_nothingBlocked": {
+    "message": "Belum ada yang diblokir."
+  },
+  "history_recentTitle": {
+    "message": "Aktivitas terbaru"
+  },
+  "history_filterPlaceholder": {
+    "message": "Filter menurut situs, domain diblokir, atau pemilik"
+  },
+  "history_colWhen": {
+    "message": "Waktu"
+  },
+  "history_colSite": {
+    "message": "Di situs"
+  },
+  "history_unknownSite": {
+    "message": "(tidak diketahui)"
+  },
+  "history_noMatches": {
+    "message": "Tidak ada yang cocok."
+  },
+  "history_showMore_other": {
+    "message": "Tampilkan lagi ($1 tersisa)"
+  },
+  "history_shareTitle": {
+    "message": "Bagikan laporan Anda"
+  },
+  "history_shareImageAlt": {
+    "message": "Laporan Siapa yang mengikuti Anda dalam bentuk gambar"
+  },
+  "history_sharePrivacy": {
+    "message": "Gambar ini hanya menampilkan jumlah dan nama perusahaan, tidak pernah situs yang Anda kunjungi. Gambar ini dibuat di perangkat ini."
+  },
+  "history_shareTextLabel": {
+    "message": "Teks untuk diposting bersama gambar"
+  },
+  "history_shareHeadline": {
+    "message": "$1 mencoba mengikuti saya di $2 $3."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall memblokir mereka dan menunjukkan siapa mereka. Gratis, open source, dan tidak ada yang keluar dari perangkat saya:"
+  },
+  "history_shareCardFooter": {
+    "message": "Diblokir di perangkat saya oleh Tracewall, pemblokir pelacak open source untuk Chrome"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "Browser Anda memblokir jendela $1."
+  },
+  "history_shareNetworkCopied": {
+    "message": "Gambar disalin: tempelkan ke postingan $1 Anda."
+  },
+  "history_shareNetworkDownload": {
+    "message": "Unduh gambar lalu lampirkan ke postingan $1 Anda."
+  },
+  "history_shareMore": {
+    "message": "Lainnya…"
+  },
+  "history_shareCopyImage": {
+    "message": "Salin gambar"
+  },
+  "history_shareDownload": {
+    "message": "Unduh gambar"
+  },
+  "history_shareCopyText": {
+    "message": "Salin teks"
+  },
+  "history_shareClose": {
+    "message": "Tutup"
+  },
+  "history_shareImageCopied": {
+    "message": "Gambar disalin. Tempelkan ke postingan Anda."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "Gambar tidak dapat disalin di sini. Gunakan Unduh."
+  },
+  "history_shareImageSaved": {
+    "message": "Gambar disimpan ke folder unduhan."
+  },
+  "history_shareTextCopied": {
+    "message": "Teks disalin."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "Pilih teks lalu salin."
+  },
+  "history_privacyNote": {
+    "message": "Tracewall mencatat waktu, situs yang Anda buka, dan domain yang diblokir agar bisa menampilkan halaman ini. Data hanya disimpan di perangkat ini, disimpan selama 90 hari, dan tidak pernah dikirim ke mana pun. Tab Samaran tidak dicatat. Matikan “Simpan riwayat” untuk berhenti mencatat. Untuk rekap tahunan, setiap bulan yang sudah selesai juga disimpan sebagai ringkasan singkat berisi jumlah dan nama perusahaan, tanpa situs apa pun. “Hapus riwayat” juga menghapusnya."
+  },
+  "recap_bannerYearReady": {
+    "message": "Rekap $1 Anda sudah siap"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "$1 diblokir tahun lalu"
+  },
+  "recap_bannerMonthReady": {
+    "message": "Rekap $1 Anda sudah siap"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$1 diblokir pada bulan $2"
+  },
+  "recap_bannerCurrent": {
+    "message": "Rekap $1 Anda"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "$1 diblokir bulan ini"
+  },
+  "recap_pageTitle": {
+    "message": "Rekap Tracewall"
+  },
+  "recap_heading": {
+    "message": "rekap"
+  },
+  "recap_periodLabel": {
+    "message": "Periode"
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (sejauh ini)"
+  },
+  "recap_empty": {
+    "message": "Belum ada yang bisa direkap. Jelajahi web sebentar dengan Tracewall aktif, lalu kembali lagi."
+  },
+  "recap_previousSlide": {
+    "message": "Slide sebelumnya"
+  },
+  "recap_nextSlide": {
+    "message": "Slide berikutnya"
+  },
+  "recap_pause": {
+    "message": "Jeda"
+  },
+  "recap_play": {
+    "message": "Putar"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "Simpan"
+  },
+  "recap_downloadSlide": {
+    "message": "Unduh slide ini"
+  },
+  "recap_downloadAll": {
+    "message": "Unduh semua"
+  },
+  "recap_saveHint": {
+    "message": "Ukuran slide 1080 × 1920, sesuai untuk story Instagram dan TikTok. Aplikasi tersebut tidak punya tautan berbagi di web: unduh slide lalu posting dari ponsel Anda."
+  },
+  "recap_savedAll_other": {
+    "message": "$1 slide disimpan ke folder unduhan."
+  },
+  "recap_shareHeading": {
+    "message": "Bagikan"
+  },
+  "recap_postText": {
+    "message": "Teks postingan"
+  },
+  "recap_shareHint": {
+    "message": "Setiap tombol menyalin gambar slide ini, lalu membuka situsnya dengan teks Anda sudah terisi: tempelkan gambar ke postingan. Rekap hanya menampilkan jumlah dan nama perusahaan, tidak pernah situs yang Anda kunjungi, dan dibuat di perangkat ini."
+  },
+  "recap_introKicker": {
+    "message": "REKAP TRACEWALL"
+  },
+  "recap_introTitle": {
+    "message": "Rekap pelacak\n$1 Anda"
+  },
+  "recap_introCaption": {
+    "message": "Ketuk untuk melihat siapa yang mencoba mengawasi Anda."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "Ketuk untuk melihat siapa yang sejauh ini mencoba mengawasi Anda."
+  },
+  "recap_monthKicker": {
+    "message": "BULAN INI"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 SEJAUH INI"
+  },
+  "recap_totalCaption_other": {
+    "message": "kali pelacak mencoba\nmengawasi Anda, dan diblokir."
+  },
+  "recap_crowdKicker": {
+    "message": "KERUMUNAN"
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "perusahaan mengikuti Anda\ndi $2."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "perusahaan mencoba mengikuti Anda\ndalam $2."
+  },
+  "recap_siteCount_other": {
+    "message": "$1 situs"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 bulan"
+  },
+  "recap_topKicker": {
+    "message": "PENGIKUT NO. 1 ANDA"
+  },
+  "recap_topMonthCaption_other": {
+    "message": "ada di $2 dari\n$1 situs Anda."
+  },
+  "recap_topYearCaption_other": {
+    "message": "mengikuti Anda selama $2\ndari $1 bulan."
+  },
+  "recap_topQuip": {
+    "message": "Sepertinya ia sangat ingin mengenal Anda."
+  },
+  "recap_leaderboardKicker": {
+    "message": "PAPAN PERINGKAT"
+  },
+  "recap_leaderboardTitle": {
+    "message": "Siapa yang paling\nsering mengikuti"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 blokir"
+  },
+  "recap_categoriesKicker": {
+    "message": "APA YANG MEREKA MAU"
+  },
+  "recap_categoriesTitle": {
+    "message": "Kenapa mereka\nada di sana"
+  },
+  "recap_peakKicker": {
+    "message": "PUNCAK PELACAKAN"
+  },
+  "recap_peakDay0": {
+    "message": "Setiap Minggu\npukul $1.00"
+  },
+  "recap_peakDay1": {
+    "message": "Setiap Senin\npukul $1.00"
+  },
+  "recap_peakDay2": {
+    "message": "Setiap Selasa\npukul $1.00"
+  },
+  "recap_peakDay3": {
+    "message": "Setiap Rabu\npukul $1.00"
+  },
+  "recap_peakDay4": {
+    "message": "Setiap Kamis\npukul $1.00"
+  },
+  "recap_peakDay5": {
+    "message": "Setiap Jumat\npukul $1.00"
+  },
+  "recap_peakDay6": {
+    "message": "Setiap Sabtu\npukul $1.00"
+  },
+  "recap_hourMidnight": {
+    "message": "00"
+  },
+  "recap_hourNoon": {
+    "message": "12"
+  },
+  "recap_peakCaption": {
+    "message": "adalah saat pelacak paling gencar."
+  },
+  "recap_savedKicker": {
+    "message": "DATA DIHEMAT"
+  },
+  "recap_savedCaption": {
+    "message": "kode pelacak dan iklan\nyang tidak perlu Anda unduh."
+  },
+  "recap_savedNote": {
+    "message": "Perkiraan dari ukuran file pada umumnya."
+  },
+  "recap_personaKicker": {
+    "message": "TIPE PRIVASI ANDA"
+  },
+  "recap_personaAdDodger": {
+    "message": "Si Penghindar Iklan"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "Pengiklan paling gigih mengejar Anda, dan terus meleset."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "Pemasar paling gigih mengejar Anda, dan terus meleset."
+  },
+  "recap_personaUnmeasured": {
+    "message": "Si Tak Terukur"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "Perusahaan analitik mencoba menghitung setiap klik Anda. Mereka kehilangan hitungan."
+  },
+  "recap_personaOffGrid": {
+    "message": "Si Tak Terlacak"
+  },
+  "recap_personaOffGridLine": {
+    "message": "Jejaring sosial mencoba mengikuti Anda di seluruh web. Anda tak meninggalkan jejak."
+  },
+  "recap_personaUnrecorded": {
+    "message": "Si Tak Terekam"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "Beberapa situs mencoba merekam layar Anda. Rekamannya kosong."
+  },
+  "recap_personaGhost": {
+    "message": "Si Hantu"
+  },
+  "recap_personaGhostLine": {
+    "message": "Mereka mencari ke mana-mana. Anda tak pernah ada di sana."
+  },
+  "recap_outroKicker": {
+    "message": "ITULAH REKAP ANDA"
+  },
+  "recap_outroTitle": {
+    "message": "Semua ini tetap\ndi perangkat saya."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: pemblokir pelacak gratis\ndan open source untuk Chrome."
+  },
+  "recap_footer": {
+    "message": "Rekap · $1"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 upaya pelacakan"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 perusahaan"
+  },
+  "recap_postMonth": {
+    "message": "Rekap pelacak saya untuk $1: $2 diblokir, $3 di $4. $5 ada di $6 di antaranya. Dibuat di perangkat saya dengan Tracewall."
+  },
+  "recap_postTop": {
+    "message": "Rekap pelacak saya untuk $1: $2 diblokir. $3 paling sering mengikuti saya. Dibuat di perangkat saya dengan Tracewall."
+  },
+  "recap_postPlain": {
+    "message": "Rekap pelacak saya untuk $1: $2 diblokir. Dibuat di perangkat saya dengan Tracewall."
+  },
+  "options_pageTitle": {
+    "message": "Setelan Tracewall"
+  },
+  "options_heading": {
+    "message": "Setelan $1"
+  },
+  "options_privacyHeading": {
+    "message": "Privasi"
+  },
+  "options_privacyIntro": {
+    "message": "Perlindungan tambahan selain pemblokiran. Berlaku di semua situs selama Tracewall aktif, dan kendalinya dikembalikan ke Chrome saat Anda menonaktifkan Tracewall."
+  },
+  "options_gpcTitle": {
+    "message": "Kirim Global Privacy Control"
+  },
+  "options_gpcDetail": {
+    "message": "Meminta setiap situs untuk tidak menjual atau membagikan data Anda. Banyak negara bagian AS mewajibkan situs untuk mematuhinya."
+  },
+  "options_webrtcTitle": {
+    "message": "Cegah kebocoran IP lewat WebRTC"
+  },
+  "options_webrtcDetail": {
+    "message": "Mencegah situs memakai WebRTC untuk mengetahui alamat IP lokal Anda, atau IP asli Anda di balik VPN. Panggilan video tetap berfungsi."
+  },
+  "options_cookiesTitle": {
+    "message": "Blokir cookie pihak ketiga"
+  },
+  "options_cookiesDetail": {
+    "message": "Cookie dari perusahaan lain yang disematkan di halaman. Beberapa proses login dan video sematan mungkin berhenti berfungsi."
+  },
+  "options_linkAuditingTitle": {
+    "message": "Matikan ping klik tautan"
+  },
+  "options_linkAuditingDetail": {
+    "message": "Mencegah tautan melaporkan ke situs tautan mana yang Anda klik (audit hyperlink)."
+  },
+  "options_predictionTitle": {
+    "message": "Matikan pramuat halaman"
+  },
+  "options_predictionDetail": {
+    "message": "Mencegah Chrome memuat halaman yang belum Anda buka, karena hal itu memberi tahu situs tersebut bahwa Anda mungkin akan berkunjung."
+  },
+  "options_controlledElsewhere": {
+    "message": "Ekstensi lain atau administrator Anda mengendalikan: $1. Tombol Tracewall tidak berpengaruh di sana."
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "Setelan tidak dapat disimpan. Coba lagi."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome tidak mengizinkan perubahan ini, jadi setelan tetap seperti sebelumnya."
+  },
+  "options_privacyPermissionNote": {
+    "message": "Empat setelan terakhir mengubah setelan Chrome, jadi Chrome akan meminta Anda sekali untuk mengizinkan Tracewall \"mengubah setelan terkait privasi Anda\"."
+  },
+  "options_exemptHeading": {
+    "message": "Situs dan halaman yang dikecualikan"
+  },
+  "options_exemptIntro": {
+    "message": "Tracewall tidak melakukan apa pun di situs dan halaman ini: tidak memblokir, tidak menyembunyikan, dan parameter pelacakan dibiarkan. Gunakan ini untuk situs yang tidak mau dimuat jika ada pemblokir, atau situs yang ingin Anda dukung."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com atau example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "Situs atau halaman yang akan dikecualikan"
+  },
+  "options_add": {
+    "message": "Tambah"
+  },
+  "options_invalidEntry": {
+    "message": "Masukkan situs seperti example.com, atau halaman seperti example.com/article."
+  },
+  "options_alreadyExempt": {
+    "message": "$1 sudah dikecualikan."
+  },
+  "options_saveFailed": {
+    "message": "Entri tidak dapat disimpan. Coba lagi."
+  },
+  "options_wholeSite": {
+    "message": "Seluruh situs"
+  },
+  "options_pageOnly": {
+    "message": "Hanya halaman ini"
+  },
+  "options_remove": {
+    "message": "Hapus"
+  },
+  "options_removeLabel": {
+    "message": "Hapus $1"
+  },
+  "options_removeFailed": {
+    "message": "Entri tidak dapat dihapus. Coba lagi."
+  },
+  "options_emptyList": {
+    "message": "Belum ada yang dikecualikan."
+  },
+  "options_exemptNote": {
+    "message": "Ketik situs (example.com) untuk mengecualikan seluruhnya, termasuk subdomainnya, atau alamat halaman lengkap (example.com/article) untuk mengecualikan halaman itu saja. Daftar ini disimpan di browser ini dan tetap ada sampai Anda menghapus entri."
+  }
+}

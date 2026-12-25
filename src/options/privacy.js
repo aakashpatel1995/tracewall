@@ -10,6 +10,8 @@
 //     The wishes are saved by the service worker ("setPrivacy"), which applies
 //     them (applyPrivacySettings in src/background.js).
 
+import { t } from '../i18n.js';
+
 const note = document.getElementById('privacy-note');
 const privacyBoxes = [...document.querySelectorAll('input[data-privacy]')];
 
@@ -57,9 +59,7 @@ async function render() {
     }
   }
   showNote(
-    blocked.length
-      ? `Another extension or your administrator controls: ${blocked.join(', ')}. Tracewall's switch has no effect there.`
-      : '',
+    blocked.length ? t('options_controlledElsewhere', blocked.join(t('options_listSeparator'))) : '',
   );
 }
 
@@ -77,7 +77,7 @@ function settingFor(key) {
 async function save() {
   const privacy = Object.fromEntries(privacyBoxes.map((box) => [box.dataset.privacy, box.checked]));
   const response = await chrome.runtime.sendMessage({ type: 'setPrivacy', privacy }).catch(() => null);
-  if (response?.ok !== true) showNote('Could not save that setting. Try again.');
+  if (response?.ok !== true) showNote(t('options_privacySaveFailed'));
 }
 
 for (const box of privacyBoxes) {
@@ -85,7 +85,7 @@ for (const box of privacyBoxes) {
     // Must be called straight from the click, before any other await.
     if (box.checked && !(await chrome.permissions.request(PERMISSION).catch(() => false))) {
       box.checked = false;
-      showNote('Chrome did not allow the change, so this setting stays as it was.');
+      showNote(t('options_permissionDenied'));
       return;
     }
     await save();

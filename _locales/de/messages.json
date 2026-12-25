@@ -1,0 +1,797 @@
+{
+  "extDescription": {
+    "message": "Blockiert Werbung und Tracker, zeigt, wer dich verfolgt hat, und speichert deinen Verlauf auf deinem Gerät. Kostenlos, Open Source."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Tracewall ein- oder ausschalten"
+  },
+  "popup_statusOff": {
+    "message": "Aus"
+  },
+  "popup_statusExempt": {
+    "message": "Ausnahme"
+  },
+  "popup_statusProtected": {
+    "message": "Geschützt"
+  },
+  "popup_notWebPage": {
+    "message": "Keine Webseite"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall ist ausgeschaltet."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall läuft nur auf http- und https-Seiten."
+  },
+  "popup_siteExempt": {
+    "message": "Diese Website ist ausgenommen. Hier wird nichts blockiert."
+  },
+  "popup_pageExempt": {
+    "message": "Diese Seite ist ausgenommen. Hier wird nichts blockiert."
+  },
+  "popup_blockedOnPage_one": {
+    "message": "Anfrage auf dieser Seite blockiert"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "Anfragen auf dieser Seite blockiert"
+  },
+  "popup_bytesSaved": {
+    "message": " · ≈ $1 gespart"
+  },
+  "popup_bytesSavedHint": {
+    "message": "Geschätzt anhand typischer Dateigrößen: Blockierte Anfragen werden nie heruntergeladen, ihre echte Größe ist also unbekannt."
+  },
+  "popup_exemptSite": {
+    "message": "Website ausnehmen"
+  },
+  "popup_unexemptSite": {
+    "message": "Website nicht mehr ausnehmen"
+  },
+  "popup_exemptPage": {
+    "message": "Seite ausnehmen"
+  },
+  "popup_unexemptPage": {
+    "message": "Seite nicht mehr ausnehmen"
+  },
+  "popup_pickElement": {
+    "message": "Element ausblenden…"
+  },
+  "popup_reloadToApply": {
+    "message": "Neu laden zum Übernehmen"
+  },
+  "popup_restoreHidden_one": {
+    "message": "$1 ausgeblendetes Element wiederherstellen"
+  },
+  "popup_restoreHidden_other": {
+    "message": "$1 ausgeblendete Elemente wiederherstellen"
+  },
+  "popup_recapTitle": {
+    "message": "Dein Rückblick"
+  },
+  "popup_recapShare": {
+    "message": "Teilen ›"
+  },
+  "popup_blockedHeading": {
+    "message": "Auf dieser Seite blockiert"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "Noch nichts blockiert."
+  },
+  "popup_protectionHeading": {
+    "message": "Schutz"
+  },
+  "popup_blockAds": {
+    "message": "Werbung blockieren"
+  },
+  "popup_blockTrackers": {
+    "message": "Tracker blockieren"
+  },
+  "popup_stripParams": {
+    "message": "Tracking-Parameter aus URLs entfernen"
+  },
+  "popup_hideCookieBanners": {
+    "message": "Cookie-Banner ausblenden"
+  },
+  "popup_rateQuestion": {
+    "message": "Gefällt dir Tracewall?"
+  },
+  "popup_rateOpen": {
+    "message": "Bewerten"
+  },
+  "popup_rateDismiss": {
+    "message": "Nicht mehr fragen"
+  },
+  "popup_openHistory": {
+    "message": "Ganzen Verlauf ansehen"
+  },
+  "popup_openRecap": {
+    "message": "Rückblick"
+  },
+  "popup_openSettings": {
+    "message": "Einstellungen"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "Auf v$1 aktualisieren"
+  },
+  "popup_updateHint": {
+    "message": "Eine neuere Version wurde heruntergeladen. Klicke, um sie zu verwenden."
+  },
+  "popup_pickerHint": {
+    "message": "Klicke auf ein Element, um es auszublenden · Esc zum Abbrechen"
+  },
+  "popup_badgeOff": {
+    "message": "aus"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall-Verlauf"
+  },
+  "history_heading": {
+    "message": "$1-Verlauf"
+  },
+  "history_openRecap": {
+    "message": "Dein Rückblick"
+  },
+  "history_keepHistory": {
+    "message": "Verlauf speichern"
+  },
+  "history_clearHistory": {
+    "message": "Verlauf löschen"
+  },
+  "history_statTotal": {
+    "message": "Anfragen blockiert"
+  },
+  "history_statCompanies": {
+    "message": "bekannte Unternehmen dahinter"
+  },
+  "history_statDomains": {
+    "message": "verschiedene Domains"
+  },
+  "history_statSaved": {
+    "message": "Daten gespart, geschätzt"
+  },
+  "history_savedHow": {
+    "message": "Wie?"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "Blockierte Anfragen werden nie heruntergeladen, ihre echte Größe ist also unbekannt. Tracewall zählt jede mit einer typischen Größe für ihre Art, eher niedrig angesetzt: 15 KB für ein Skript, 8 KB für ein Bild, 20 KB für einen Werbe-Frame, 1 KB für einen Tracking-Aufruf und so weiter (nach dem Web Almanac des HTTP Archive). Was ein blockierter Werbe-Frame selbst noch geladen hätte, wird nicht gezählt, die echte Ersparnis ist also meist höher."
+  },
+  "history_savedSince": {
+    "message": "Gezählt seit $1, als diese Schätzung hinzukam."
+  },
+  "history_summary": {
+    "message": "Gezählt seit $1. Nur auf diesem Gerät gespeichert."
+  },
+  "history_summaryEmpty": {
+    "message": "Noch keine Anfragen blockiert. Surf ein paar Seiten an und komm dann wieder."
+  },
+  "history_followTitle": {
+    "message": "Wer dir folgt"
+  },
+  "history_periodGroup": {
+    "message": "Zeitraum"
+  },
+  "history_period1": {
+    "message": "24 Stunden"
+  },
+  "history_period7": {
+    "message": "7 Tage"
+  },
+  "history_period30": {
+    "message": "30 Tage"
+  },
+  "history_period90": {
+    "message": "90 Tage"
+  },
+  "history_share": {
+    "message": "Teilen"
+  },
+  "history_periodPhraseDay": {
+    "message": "in den letzten 24 Stunden"
+  },
+  "history_periodPhraseWeek": {
+    "message": "diese Woche"
+  },
+  "history_periodPhraseDays_one": {
+    "message": "am letzten Tag"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "in den letzten $1 Tagen"
+  },
+  "history_periodLabelDay": {
+    "message": "LETZTE 24 STUNDEN"
+  },
+  "history_periodLabelWeek": {
+    "message": "DIESE WOCHE"
+  },
+  "history_periodLabelDays_one": {
+    "message": "LETZTER TAG"
+  },
+  "history_periodLabelDays_other": {
+    "message": "LETZTE $1 TAGE"
+  },
+  "history_followNoneKnown": {
+    "message": "Kein bekanntes Tracking-Unternehmen ist dir $1 gefolgt."
+  },
+  "history_followNothing": {
+    "message": "Bisher wurde $1 nichts blockiert. Besuche ein paar Websites und komm dann wieder."
+  },
+  "history_followHeadline": {
+    "message": "$1 auf deiner Spur – auf $2 $3."
+  },
+  "history_companyCount_one": {
+    "message": "$1 Unternehmen"
+  },
+  "history_companyCount_other": {
+    "message": "$1 Unternehmen"
+  },
+  "history_siteCount_one": {
+    "message": "$1 Website"
+  },
+  "history_siteCount_other": {
+    "message": "$1 Websites"
+  },
+  "history_followTop_one": {
+    "message": "$2 war auf $1 davon."
+  },
+  "history_followTop_other": {
+    "message": "$2 war auf $1 davon."
+  },
+  "history_followReach_one": {
+    "message": "$2 von $1 Website · $3"
+  },
+  "history_followReach_other": {
+    "message": "$2 von $1 Websites · $3"
+  },
+  "history_followBlocks_one": {
+    "message": "$1 Anfrage blockiert"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 Anfragen blockiert"
+  },
+  "history_followShowAll_one": {
+    "message": "Alle anzeigen ($1 Unternehmen)"
+  },
+  "history_followShowAll_other": {
+    "message": "Alle $1 Unternehmen anzeigen"
+  },
+  "history_followShowTop": {
+    "message": "Nur Top $1 anzeigen"
+  },
+  "history_followNote": {
+    "message": "Gezählt auf den Websites, auf denen Tracewall etwas blockiert hat. Klicke auf ein Unternehmen, um die Websites zu sehen."
+  },
+  "history_category_Advertising": {
+    "message": "Werbung"
+  },
+  "history_category_Analytics": {
+    "message": "Analyse"
+  },
+  "history_category_Social": {
+    "message": "Soziale Netzwerke"
+  },
+  "history_category_SessionReplay": {
+    "message": "Sitzungsaufzeichnung"
+  },
+  "history_category_Marketing": {
+    "message": "Marketing"
+  },
+  "history_category_ConsentManagement": {
+    "message": "Einwilligungsverwaltung"
+  },
+  "history_category_AntiAdblock": {
+    "message": "Anti-Adblock"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "Fehlerüberwachung"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "Am häufigsten blockierte Unternehmen"
+  },
+  "history_colCompany": {
+    "message": "Unternehmen"
+  },
+  "history_colTimes": {
+    "message": "Anzahl"
+  },
+  "history_noCompanies": {
+    "message": "Noch keine bekannten Unternehmen."
+  },
+  "history_topDomainsTitle": {
+    "message": "Am häufigsten blockierte Domains"
+  },
+  "history_colBlockedDomain": {
+    "message": "Blockierte Domain"
+  },
+  "history_colOwner": {
+    "message": "Inhaber"
+  },
+  "history_nothingBlocked": {
+    "message": "Noch nichts blockiert."
+  },
+  "history_recentTitle": {
+    "message": "Letzte Aktivität"
+  },
+  "history_filterPlaceholder": {
+    "message": "Nach Website, blockierter Domain oder Inhaber filtern"
+  },
+  "history_colWhen": {
+    "message": "Wann"
+  },
+  "history_colSite": {
+    "message": "Auf Website"
+  },
+  "history_unknownSite": {
+    "message": "(unbekannt)"
+  },
+  "history_noMatches": {
+    "message": "Keine Treffer."
+  },
+  "history_showMore_one": {
+    "message": "Mehr anzeigen (noch $1)"
+  },
+  "history_showMore_other": {
+    "message": "Mehr anzeigen (noch $1)"
+  },
+  "history_shareTitle": {
+    "message": "Bericht teilen"
+  },
+  "history_shareImageAlt": {
+    "message": "Dein Bericht „Wer dir folgt“ als Bild"
+  },
+  "history_sharePrivacy": {
+    "message": "Das Bild zeigt nur Zahlen und Unternehmensnamen, nie die Websites, die du besucht hast. Es wurde auf diesem Gerät erstellt."
+  },
+  "history_shareTextLabel": {
+    "message": "Text zum Bild"
+  },
+  "history_shareHeadline": {
+    "message": "$1 auf meiner Spur – auf $2 $3."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall hat sie blockiert und mir gezeigt, wer sie sind. Kostenlos, Open Source, und nichts verlässt mein Gerät:"
+  },
+  "history_shareCardFooter": {
+    "message": "Blockiert auf meinem Gerät von Tracewall – kostenlos, Open Source, für Chrome"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "Dein Browser hat das $1-Fenster blockiert."
+  },
+  "history_shareNetworkCopied": {
+    "message": "Bild kopiert: Füge es in deinen $1-Beitrag ein."
+  },
+  "history_shareNetworkDownload": {
+    "message": "Lade das Bild herunter und hänge es an deinen $1-Beitrag an."
+  },
+  "history_shareMore": {
+    "message": "Mehr…"
+  },
+  "history_shareCopyImage": {
+    "message": "Bild kopieren"
+  },
+  "history_shareDownload": {
+    "message": "Bild herunterladen"
+  },
+  "history_shareCopyText": {
+    "message": "Text kopieren"
+  },
+  "history_shareClose": {
+    "message": "Schließen"
+  },
+  "history_shareImageCopied": {
+    "message": "Bild kopiert. Füge es in deinen Beitrag ein."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "Das Bild lässt sich hier nicht kopieren. Nutze stattdessen Herunterladen."
+  },
+  "history_shareImageSaved": {
+    "message": "Bild in deinen Downloads gespeichert."
+  },
+  "history_shareTextCopied": {
+    "message": "Text kopiert."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "Markiere den Text und kopiere ihn."
+  },
+  "history_privacyNote": {
+    "message": "Tracewall speichert die Uhrzeit, die Website, auf der du warst, und die blockierte Domain, damit es dir diese Seite zeigen kann. Das bleibt nur auf diesem Gerät, wird 90 Tage aufbewahrt und nie irgendwohin gesendet. Inkognito-Tabs werden nicht erfasst. Schalte „Verlauf speichern“ aus, um die Aufzeichnung zu beenden. Für den Jahresrückblick wird jeder abgeschlossene Monat außerdem als kurze Zusammenfassung aus Zahlen und Unternehmensnamen aufbewahrt, ohne Websites. „Verlauf löschen“ löscht auch diese."
+  },
+  "recap_bannerYearReady": {
+    "message": "Dein Jahresrückblick $1 ist fertig"
+  },
+  "recap_bannerYearSub_one": {
+    "message": "Letztes Jahr $1 Tracker blockiert"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "Letztes Jahr $1 Tracker blockiert"
+  },
+  "recap_bannerMonthReady": {
+    "message": "Dein $1-Rückblick ist fertig"
+  },
+  "recap_bannerMonthSub_one": {
+    "message": "Im $2 $1 Tracker blockiert"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "Im $2 $1 Tracker blockiert"
+  },
+  "recap_bannerCurrent": {
+    "message": "Dein $1-Rückblick"
+  },
+  "recap_bannerCurrentSub_one": {
+    "message": "Diesen Monat $1 Tracker blockiert"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "Diesen Monat $1 Tracker blockiert"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall-Rückblick"
+  },
+  "recap_heading": {
+    "message": "Rückblick"
+  },
+  "recap_periodLabel": {
+    "message": "Zeitraum"
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (bisher)"
+  },
+  "recap_empty": {
+    "message": "Noch nichts für einen Rückblick. Surf eine Weile mit eingeschaltetem Tracewall und komm dann wieder."
+  },
+  "recap_previousSlide": {
+    "message": "Vorherige Folie"
+  },
+  "recap_nextSlide": {
+    "message": "Nächste Folie"
+  },
+  "recap_pause": {
+    "message": "Pause"
+  },
+  "recap_play": {
+    "message": "Abspielen"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "Speichern"
+  },
+  "recap_downloadSlide": {
+    "message": "Diese Folie herunterladen"
+  },
+  "recap_downloadAll": {
+    "message": "Alle herunterladen"
+  },
+  "recap_saveHint": {
+    "message": "Die Folien sind 1080 × 1920 groß, das Format für Instagram- und TikTok-Storys. Diese Apps haben keinen Link zum Teilen im Web: Lade eine Folie herunter und poste sie vom Smartphone aus."
+  },
+  "recap_savedAll_one": {
+    "message": "$1 Folie in deinen Downloads gespeichert."
+  },
+  "recap_savedAll_other": {
+    "message": "$1 Folien in deinen Downloads gespeichert."
+  },
+  "recap_shareHeading": {
+    "message": "Teilen"
+  },
+  "recap_postText": {
+    "message": "Text zum Posten"
+  },
+  "recap_shareHint": {
+    "message": "Jede Schaltfläche kopiert das Bild dieser Folie und öffnet dann die Website mit deinem Text: Füge das Bild in den Beitrag ein. Der Rückblick zeigt nur Zahlen und Unternehmensnamen, nie die Websites, die du besucht hast, und wurde auf diesem Gerät erstellt."
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL-RÜCKBLICK"
+  },
+  "recap_introTitle": {
+    "message": "Dein $1\nin Trackern"
+  },
+  "recap_introCaption": {
+    "message": "Tippe, um zu sehen, wer dich beobachten wollte."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "Tippe, um zu sehen, wer dich bisher beobachten wollte."
+  },
+  "recap_monthKicker": {
+    "message": "DIESEN MONAT"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 BISHER"
+  },
+  "recap_totalCaption_one": {
+    "message": "Mal hat ein Tracker versucht,\ndich zu beobachten – vergeblich."
+  },
+  "recap_totalCaption_other": {
+    "message": "Mal hat ein Tracker versucht,\ndich zu beobachten – vergeblich."
+  },
+  "recap_crowdKicker": {
+    "message": "DAS GEDRÄNGE"
+  },
+  "recap_crowdMonthCaption_one": {
+    "message": "Unternehmen ist dir\nauf $2 gefolgt."
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "Unternehmen sind dir\nauf $2 gefolgt."
+  },
+  "recap_crowdYearCaption_one": {
+    "message": "Unternehmen wollte dir\nin $2 folgen."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "Unternehmen wollten dir\nin $2 folgen."
+  },
+  "recap_siteCount_one": {
+    "message": "$1 Website"
+  },
+  "recap_siteCount_other": {
+    "message": "$1 Websites"
+  },
+  "recap_monthCount_one": {
+    "message": "$1 Monat"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 Monaten"
+  },
+  "recap_topKicker": {
+    "message": "DEIN FAN NR. 1"
+  },
+  "recap_topMonthCaption_one": {
+    "message": "war auf $2 von\n$1 Website."
+  },
+  "recap_topMonthCaption_other": {
+    "message": "war auf $2 deiner\n$1 Websites."
+  },
+  "recap_topYearCaption_one": {
+    "message": "ist dir in $2 von\n$1 Monat gefolgt."
+  },
+  "recap_topYearCaption_other": {
+    "message": "ist dir in $2 von\n$1 Monaten gefolgt."
+  },
+  "recap_topQuip": {
+    "message": "Es wollte dich wirklich kennenlernen."
+  },
+  "recap_leaderboardKicker": {
+    "message": "DIE RANGLISTE"
+  },
+  "recap_leaderboardTitle": {
+    "message": "Wer dir am\nmeisten folgte"
+  },
+  "recap_blockCount_one": {
+    "message": "$1 Block"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 Blocks"
+  },
+  "recap_categoriesKicker": {
+    "message": "WAS SIE WOLLTEN"
+  },
+  "recap_categoriesTitle": {
+    "message": "Warum sie\nda waren"
+  },
+  "recap_peakKicker": {
+    "message": "HOCHBETRIEB"
+  },
+  "recap_peakDay0": {
+    "message": "Sonntags\num $1"
+  },
+  "recap_peakDay1": {
+    "message": "Montags\num $1"
+  },
+  "recap_peakDay2": {
+    "message": "Dienstags\num $1"
+  },
+  "recap_peakDay3": {
+    "message": "Mittwochs\num $1"
+  },
+  "recap_peakDay4": {
+    "message": "Donnerstags\num $1"
+  },
+  "recap_peakDay5": {
+    "message": "Freitags\num $1"
+  },
+  "recap_peakDay6": {
+    "message": "Samstags\num $1"
+  },
+  "recap_hourMidnight": {
+    "message": "Mitternacht"
+  },
+  "recap_hourNoon": {
+    "message": "12 Uhr"
+  },
+  "recap_peakCaption": {
+    "message": "gaben sich die Tracker die meiste Mühe."
+  },
+  "recap_savedKicker": {
+    "message": "DATEN GESPART"
+  },
+  "recap_savedCaption": {
+    "message": "an Tracking-Code und Werbung,\ndie du nie laden musstest."
+  },
+  "recap_savedNote": {
+    "message": "Geschätzt anhand typischer Dateigrößen."
+  },
+  "recap_personaKicker": {
+    "message": "DEIN PRIVATSPHÄRE-TYP"
+  },
+  "recap_personaAdDodger": {
+    "message": "Werbe-Ninja"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "Werbefirmen waren dir dicht auf den Fersen und haben dich nie erwischt."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "Marketingfirmen waren dir dicht auf den Fersen und haben dich nie erwischt."
+  },
+  "recap_personaUnmeasured": {
+    "message": "Unmessbar"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "Analysefirmen wollten jeden deiner Klicks zählen. Sie haben sich verzählt."
+  },
+  "recap_personaOffGrid": {
+    "message": "Unter dem Radar"
+  },
+  "recap_personaOffGridLine": {
+    "message": "Soziale Netzwerke wollten dir durchs Web folgen. Du hast keine Spur hinterlassen."
+  },
+  "recap_personaUnrecorded": {
+    "message": "Nicht im Bild"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "Manche Websites wollten deinen Bildschirm aufzeichnen. Das Band blieb leer."
+  },
+  "recap_personaGhost": {
+    "message": "Das Phantom"
+  },
+  "recap_personaGhostLine": {
+    "message": "Sie haben überall gesucht. Du warst nie da."
+  },
+  "recap_outroKicker": {
+    "message": "DAS WAR DEIN RÜCKBLICK"
+  },
+  "recap_outroTitle": {
+    "message": "Das alles blieb\nauf meinem Gerät."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: der kostenlose Open-Source-\nTrackerblocker für Chrome."
+  },
+  "recap_footer": {
+    "message": "Rückblick · $1"
+  },
+  "recap_attemptCount_one": {
+    "message": "$1 Tracking-Versuch"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 Tracking-Versuche"
+  },
+  "recap_companyCount_one": {
+    "message": "$1 Unternehmen"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 Unternehmen"
+  },
+  "recap_postMonth": {
+    "message": "Mein $1 in Trackern: $2 blockiert, $3 auf $4. $5 war auf $6 davon. Erstellt auf meinem Gerät mit Tracewall."
+  },
+  "recap_postTop": {
+    "message": "Mein $1 in Trackern: $2 blockiert. Am häufigsten folgte mir $3. Erstellt auf meinem Gerät mit Tracewall."
+  },
+  "recap_postPlain": {
+    "message": "Mein $1 in Trackern: $2 blockiert. Erstellt auf meinem Gerät mit Tracewall."
+  },
+  "options_pageTitle": {
+    "message": "Tracewall-Einstellungen"
+  },
+  "options_heading": {
+    "message": "$1-Einstellungen"
+  },
+  "options_privacyHeading": {
+    "message": "Datenschutz"
+  },
+  "options_privacyIntro": {
+    "message": "Zusätzlicher Schutz über das Blockieren hinaus. Er gilt auf allen Websites, solange Tracewall an ist, und geht an Chrome zurück, wenn du Tracewall ausschaltest."
+  },
+  "options_gpcTitle": {
+    "message": "Global Privacy Control senden"
+  },
+  "options_gpcDetail": {
+    "message": "Teilt jeder Website mit, deine Daten nicht zu verkaufen oder weiterzugeben. Viele US-Bundesstaaten verpflichten Websites, das zu beachten."
+  },
+  "options_webrtcTitle": {
+    "message": "WebRTC-IP-Lecks verhindern"
+  },
+  "options_webrtcDetail": {
+    "message": "Verhindert, dass Websites über WebRTC deine lokale IP-Adresse erfahren, oder deine echte hinter einem VPN. Videoanrufe funktionieren weiter."
+  },
+  "options_cookiesTitle": {
+    "message": "Drittanbieter-Cookies blockieren"
+  },
+  "options_cookiesDetail": {
+    "message": "Cookies anderer Unternehmen, die in eine Seite eingebettet sind. Manche Anmeldungen und eingebettete Videos funktionieren dann evtl. nicht mehr."
+  },
+  "options_linkAuditingTitle": {
+    "message": "Pings bei Linkklicks abschalten"
+  },
+  "options_linkAuditingDetail": {
+    "message": "Verhindert, dass Links der Website melden, welchen Link du angeklickt hast (Hyperlink-Auditing)."
+  },
+  "options_predictionTitle": {
+    "message": "Vorabladen von Seiten abschalten"
+  },
+  "options_predictionDetail": {
+    "message": "Verhindert, dass Chrome Seiten lädt, die du noch nicht geöffnet hast. Das verrät diesen Websites, dass du sie besuchen könntest."
+  },
+  "options_controlledElsewhere": {
+    "message": "Eine andere Erweiterung oder dein Administrator steuert: $1. Der Schalter von Tracewall hat dort keine Wirkung."
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "Die Einstellung konnte nicht gespeichert werden. Versuch es noch einmal."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome hat die Änderung nicht erlaubt, die Einstellung bleibt also, wie sie war."
+  },
+  "options_privacyPermissionNote": {
+    "message": "Die letzten vier ändern Chrome-Einstellungen. Chrome bittet dich daher einmal, Tracewall zu erlauben, „deine Datenschutzeinstellungen zu ändern“."
+  },
+  "options_exemptHeading": {
+    "message": "Ausgenommene Websites und Seiten"
+  },
+  "options_exemptIntro": {
+    "message": "Auf diesen Websites und Seiten tut Tracewall nichts: kein Blockieren, kein Ausblenden, und Tracking-Parameter bleiben, wie sie sind. Nutze das für Websites, die mit einem Blocker nicht laden, oder für Websites, die du unterstützen möchtest."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com oder example.com/seite"
+  },
+  "options_siteLabel": {
+    "message": "Auszunehmende Website oder Seite"
+  },
+  "options_add": {
+    "message": "Hinzufügen"
+  },
+  "options_invalidEntry": {
+    "message": "Gib eine Website wie example.com oder eine Seite wie example.com/article ein."
+  },
+  "options_alreadyExempt": {
+    "message": "$1 ist bereits ausgenommen."
+  },
+  "options_saveFailed": {
+    "message": "Der Eintrag konnte nicht gespeichert werden. Versuch es noch einmal."
+  },
+  "options_wholeSite": {
+    "message": "Ganze Website"
+  },
+  "options_pageOnly": {
+    "message": "Nur diese Seite"
+  },
+  "options_remove": {
+    "message": "Entfernen"
+  },
+  "options_removeLabel": {
+    "message": "$1 entfernen"
+  },
+  "options_removeFailed": {
+    "message": "Der Eintrag konnte nicht entfernt werden. Versuch es noch einmal."
+  },
+  "options_emptyList": {
+    "message": "Noch nichts ausgenommen."
+  },
+  "options_exemptNote": {
+    "message": "Gib eine Website ein (example.com), um sie samt Subdomains auszunehmen, oder die vollständige Adresse einer Seite (example.com/article), um nur diese Seite auszunehmen. Die Liste wird in diesem Browser gespeichert und bleibt, bis du einen Eintrag entfernst."
+  }
+}

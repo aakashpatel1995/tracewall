@@ -1,0 +1,947 @@
+{
+  "extDescription": {
+    "message": "Блокирует рекламу и трекеры, показывает, кто за вами следил, и хранит историю на вашем устройстве. Бесплатно, с открытым кодом."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Включить или выключить Tracewall"
+  },
+  "popup_statusOff": {
+    "message": "Выкл."
+  },
+  "popup_statusExempt": {
+    "message": "Исключение"
+  },
+  "popup_statusProtected": {
+    "message": "Защищено"
+  },
+  "popup_notWebPage": {
+    "message": "Не веб-страница"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall выключен."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall работает только на страницах http и https."
+  },
+  "popup_siteExempt": {
+    "message": "Этот сайт в исключениях. Здесь ничего не блокируется."
+  },
+  "popup_pageExempt": {
+    "message": "Эта страница в исключениях. Здесь ничего не блокируется."
+  },
+  "popup_blockedOnPage_one": {
+    "message": "запрос заблокирован на этой странице"
+  },
+  "popup_blockedOnPage_few": {
+    "message": "запроса заблокировано на этой странице"
+  },
+  "popup_blockedOnPage_many": {
+    "message": "запросов заблокировано на этой странице"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "запроса заблокировано на этой странице"
+  },
+  "popup_bytesSaved": {
+    "message": " · сэкономлено ≈ $1"
+  },
+  "popup_bytesSavedHint": {
+    "message": "Оценка по типичным размерам файлов: заблокированные запросы не загружаются, поэтому их реальный размер неизвестен."
+  },
+  "popup_exemptSite": {
+    "message": "Исключить этот сайт"
+  },
+  "popup_unexemptSite": {
+    "message": "Снять исключение с сайта"
+  },
+  "popup_exemptPage": {
+    "message": "Исключить эту страницу"
+  },
+  "popup_unexemptPage": {
+    "message": "Снять исключение со страницы"
+  },
+  "popup_pickElement": {
+    "message": "Скрыть элемент…"
+  },
+  "popup_reloadToApply": {
+    "message": "Перезагрузить страницу"
+  },
+  "popup_restoreHidden_one": {
+    "message": "Вернуть $1 скрытый вами элемент"
+  },
+  "popup_restoreHidden_few": {
+    "message": "Вернуть $1 скрытых вами элемента"
+  },
+  "popup_restoreHidden_many": {
+    "message": "Вернуть $1 скрытых вами элементов"
+  },
+  "popup_restoreHidden_other": {
+    "message": "Вернуть $1 скрытого вами элемента"
+  },
+  "popup_recapTitle": {
+    "message": "Ваши итоги"
+  },
+  "popup_recapShare": {
+    "message": "Поделиться ›"
+  },
+  "popup_blockedHeading": {
+    "message": "Заблокировано на этой странице"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "Пока ничего не заблокировано."
+  },
+  "popup_protectionHeading": {
+    "message": "Защита"
+  },
+  "popup_blockAds": {
+    "message": "Блокировать рекламу"
+  },
+  "popup_blockTrackers": {
+    "message": "Блокировать трекеры"
+  },
+  "popup_stripParams": {
+    "message": "Удалять параметры отслеживания из URL"
+  },
+  "popup_hideCookieBanners": {
+    "message": "Скрывать баннеры о cookie"
+  },
+  "popup_rateQuestion": {
+    "message": "Нравится Tracewall?"
+  },
+  "popup_rateOpen": {
+    "message": "Оценить"
+  },
+  "popup_rateDismiss": {
+    "message": "Больше не спрашивать"
+  },
+  "popup_openHistory": {
+    "message": "Вся история"
+  },
+  "popup_openRecap": {
+    "message": "Итоги"
+  },
+  "popup_openSettings": {
+    "message": "Настройки"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "Обновить до v$1"
+  },
+  "popup_updateHint": {
+    "message": "Новая версия уже загружена. Нажмите, чтобы начать ей пользоваться."
+  },
+  "popup_pickerHint": {
+    "message": "Нажмите на элемент, чтобы скрыть его · Esc — отмена"
+  },
+  "popup_badgeOff": {
+    "message": "выкл"
+  },
+  "history_pageTitle": {
+    "message": "История Tracewall"
+  },
+  "history_heading": {
+    "message": "История $1"
+  },
+  "history_openRecap": {
+    "message": "Ваши итоги"
+  },
+  "history_keepHistory": {
+    "message": "Вести историю"
+  },
+  "history_clearHistory": {
+    "message": "Очистить историю"
+  },
+  "history_statTotal": {
+    "message": "заблокировано запросов"
+  },
+  "history_statCompanies": {
+    "message": "известных компаний за ними"
+  },
+  "history_statDomains": {
+    "message": "разных доменов"
+  },
+  "history_statSaved": {
+    "message": "сэкономлено данных (оценка)"
+  },
+  "history_savedHow": {
+    "message": "Как?"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "Заблокированные запросы не загружаются, поэтому их реальный размер неизвестен. Tracewall считает каждый по типичному размеру для его типа, с занижением: 15 KB за скрипт, 8 KB за изображение, 20 KB за рекламный фрейм, 1 KB за обращение трекера и так далее (по данным HTTP Archive Web Almanac). То, что заблокированный рекламный фрейм загрузил бы внутри себя, не учитывается, так что реальная экономия обычно больше."
+  },
+  "history_savedSince": {
+    "message": "Подсчёт ведётся с $1 — тогда появилась эта оценка."
+  },
+  "history_summary": {
+    "message": "Подсчёт с $1. Хранится только на этом устройстве."
+  },
+  "history_summaryEmpty": {
+    "message": "Пока ничего не заблокировано. Откройте несколько страниц и возвращайтесь."
+  },
+  "history_followTitle": {
+    "message": "Кто за вами следит"
+  },
+  "history_periodGroup": {
+    "message": "Период"
+  },
+  "history_period1": {
+    "message": "24 часа"
+  },
+  "history_period7": {
+    "message": "7 дней"
+  },
+  "history_period30": {
+    "message": "30 дней"
+  },
+  "history_period90": {
+    "message": "90 дней"
+  },
+  "history_share": {
+    "message": "Поделиться"
+  },
+  "history_periodPhraseDay": {
+    "message": "за последние 24 часа"
+  },
+  "history_periodPhraseWeek": {
+    "message": "на этой неделе"
+  },
+  "history_periodPhraseDays_one": {
+    "message": "за последний $1 день"
+  },
+  "history_periodPhraseDays_few": {
+    "message": "за последние $1 дня"
+  },
+  "history_periodPhraseDays_many": {
+    "message": "за последние $1 дней"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "за последние $1 дня"
+  },
+  "history_periodLabelDay": {
+    "message": "ЗА 24 ЧАСА"
+  },
+  "history_periodLabelWeek": {
+    "message": "ЭТА НЕДЕЛЯ"
+  },
+  "history_periodLabelDays_one": {
+    "message": "ЗА $1 ДЕНЬ"
+  },
+  "history_periodLabelDays_few": {
+    "message": "ЗА $1 ДНЯ"
+  },
+  "history_periodLabelDays_many": {
+    "message": "ЗА $1 ДНЕЙ"
+  },
+  "history_periodLabelDays_other": {
+    "message": "ЗА $1 ДНЯ"
+  },
+  "history_followNoneKnown": {
+    "message": "Ни одна известная компания не следила за вами $1."
+  },
+  "history_followNothing": {
+    "message": "Пока ничего не заблокировано $1. Откройте несколько сайтов и возвращайтесь."
+  },
+  "history_followHeadline": {
+    "message": "Вас пытались отследить $2 $3: $1."
+  },
+  "history_companyCount_one": {
+    "message": "$1 компания"
+  },
+  "history_companyCount_few": {
+    "message": "$1 компании"
+  },
+  "history_companyCount_many": {
+    "message": "$1 компаний"
+  },
+  "history_companyCount_other": {
+    "message": "$1 компании"
+  },
+  "history_siteCount_one": {
+    "message": "на $1 сайте"
+  },
+  "history_siteCount_few": {
+    "message": "на $1 сайтах"
+  },
+  "history_siteCount_many": {
+    "message": "на $1 сайтах"
+  },
+  "history_siteCount_other": {
+    "message": "на $1 сайта"
+  },
+  "history_followTop_one": {
+    "message": "$2 — на $1 из них."
+  },
+  "history_followTop_few": {
+    "message": "$2 — на $1 из них."
+  },
+  "history_followTop_many": {
+    "message": "$2 — на $1 из них."
+  },
+  "history_followTop_other": {
+    "message": "$2 — на $1 из них."
+  },
+  "history_followReach_one": {
+    "message": "$2 из $1 сайта · $3"
+  },
+  "history_followReach_few": {
+    "message": "$2 из $1 сайтов · $3"
+  },
+  "history_followReach_many": {
+    "message": "$2 из $1 сайтов · $3"
+  },
+  "history_followReach_other": {
+    "message": "$2 из $1 сайта · $3"
+  },
+  "history_followBlocks_one": {
+    "message": "$1 запрос заблокирован"
+  },
+  "history_followBlocks_few": {
+    "message": "$1 запроса заблокировано"
+  },
+  "history_followBlocks_many": {
+    "message": "$1 запросов заблокировано"
+  },
+  "history_followBlocks_other": {
+    "message": "$1 запроса заблокировано"
+  },
+  "history_followShowAll_one": {
+    "message": "Показать все компании ($1)"
+  },
+  "history_followShowAll_few": {
+    "message": "Показать все компании ($1)"
+  },
+  "history_followShowAll_many": {
+    "message": "Показать все компании ($1)"
+  },
+  "history_followShowAll_other": {
+    "message": "Показать все компании ($1)"
+  },
+  "history_followShowTop": {
+    "message": "Показать первые $1"
+  },
+  "history_followNote": {
+    "message": "Подсчитано по сайтам, где Tracewall что-то заблокировал. Нажмите на компанию, чтобы увидеть сайты."
+  },
+  "history_category_Advertising": {
+    "message": "Реклама"
+  },
+  "history_category_Analytics": {
+    "message": "Аналитика"
+  },
+  "history_category_Social": {
+    "message": "Соцсети"
+  },
+  "history_category_SessionReplay": {
+    "message": "Запись сеансов"
+  },
+  "history_category_Marketing": {
+    "message": "Маркетинг"
+  },
+  "history_category_ConsentManagement": {
+    "message": "Управление согласием"
+  },
+  "history_category_AntiAdblock": {
+    "message": "Антиблокировщик"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "Мониторинг ошибок"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "Компании, заблокированные чаще всего"
+  },
+  "history_colCompany": {
+    "message": "Компания"
+  },
+  "history_colTimes": {
+    "message": "Раз"
+  },
+  "history_noCompanies": {
+    "message": "Пока нет известных компаний."
+  },
+  "history_topDomainsTitle": {
+    "message": "Домены, заблокированные чаще всего"
+  },
+  "history_colBlockedDomain": {
+    "message": "Заблокированный домен"
+  },
+  "history_colOwner": {
+    "message": "Владелец"
+  },
+  "history_nothingBlocked": {
+    "message": "Пока ничего не заблокировано."
+  },
+  "history_recentTitle": {
+    "message": "Недавние события"
+  },
+  "history_filterPlaceholder": {
+    "message": "Фильтр по сайту, заблокированному домену или владельцу"
+  },
+  "history_colWhen": {
+    "message": "Когда"
+  },
+  "history_colSite": {
+    "message": "На сайте"
+  },
+  "history_unknownSite": {
+    "message": "(неизвестно)"
+  },
+  "history_noMatches": {
+    "message": "Совпадений нет."
+  },
+  "history_showMore_one": {
+    "message": "Показать ещё (осталось $1)"
+  },
+  "history_showMore_few": {
+    "message": "Показать ещё (осталось $1)"
+  },
+  "history_showMore_many": {
+    "message": "Показать ещё (осталось $1)"
+  },
+  "history_showMore_other": {
+    "message": "Показать ещё (осталось $1)"
+  },
+  "history_shareTitle": {
+    "message": "Поделитесь отчётом"
+  },
+  "history_shareImageAlt": {
+    "message": "Ваш отчёт «Кто за вами следит» в виде изображения"
+  },
+  "history_sharePrivacy": {
+    "message": "На изображении только числа и названия компаний, без сайтов, которые вы посещали. Оно создано на этом устройстве."
+  },
+  "history_shareTextLabel": {
+    "message": "Текст публикации к изображению"
+  },
+  "history_shareHeadline": {
+    "message": "Меня пытались отследить $2 $3: $1."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall заблокировал их и показал мне, кто они. Бесплатно, с открытым кодом, и ничего не покидает моё устройство:"
+  },
+  "history_shareCardFooter": {
+    "message": "Заблокировано на моём устройстве: Tracewall, свободный блокировщик трекеров для Chrome"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "Браузер заблокировал окно $1."
+  },
+  "history_shareNetworkCopied": {
+    "message": "Изображение скопировано: вставьте его в публикацию в $1."
+  },
+  "history_shareNetworkDownload": {
+    "message": "Скачайте изображение и прикрепите его к публикации в $1."
+  },
+  "history_shareMore": {
+    "message": "Ещё…"
+  },
+  "history_shareCopyImage": {
+    "message": "Копировать изображение"
+  },
+  "history_shareDownload": {
+    "message": "Скачать изображение"
+  },
+  "history_shareCopyText": {
+    "message": "Копировать текст"
+  },
+  "history_shareClose": {
+    "message": "Закрыть"
+  },
+  "history_shareImageCopied": {
+    "message": "Изображение скопировано. Вставьте его в публикацию."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "Здесь не удалось скопировать изображение. Скачайте его."
+  },
+  "history_shareImageSaved": {
+    "message": "Изображение сохранено в загрузки."
+  },
+  "history_shareTextCopied": {
+    "message": "Текст скопирован."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "Выделите текст и скопируйте его."
+  },
+  "history_privacyNote": {
+    "message": "Tracewall записывает время, сайт, на котором вы были, и заблокированный домен, чтобы показать вам эту страницу. Данные хранятся только на этом устройстве 90 дней и никуда не отправляются. Вкладки в режиме инкогнито не записываются. Чтобы остановить запись, выключите «Вести историю». Для годовых итогов каждый завершённый месяц также сохраняется в виде короткой сводки из чисел и названий компаний, без сайтов. «Очистить историю» удаляет и их."
+  },
+  "recap_bannerYearReady": {
+    "message": "Итоги $1 года готовы"
+  },
+  "recap_bannerYearSub_one": {
+    "message": "Заблокировано за прошлый год: $1"
+  },
+  "recap_bannerYearSub_few": {
+    "message": "Заблокировано за прошлый год: $1"
+  },
+  "recap_bannerYearSub_many": {
+    "message": "Заблокировано за прошлый год: $1"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "Заблокировано за прошлый год: $1"
+  },
+  "recap_bannerMonthReady": {
+    "message": "Итоги за $1 готовы"
+  },
+  "recap_bannerMonthSub_one": {
+    "message": "Заблокировано за $2: $1"
+  },
+  "recap_bannerMonthSub_few": {
+    "message": "Заблокировано за $2: $1"
+  },
+  "recap_bannerMonthSub_many": {
+    "message": "Заблокировано за $2: $1"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "Заблокировано за $2: $1"
+  },
+  "recap_bannerCurrent": {
+    "message": "Ваши итоги за $1"
+  },
+  "recap_bannerCurrentSub_one": {
+    "message": "Заблокировано в этом месяце: $1"
+  },
+  "recap_bannerCurrentSub_few": {
+    "message": "Заблокировано в этом месяце: $1"
+  },
+  "recap_bannerCurrentSub_many": {
+    "message": "Заблокировано в этом месяце: $1"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "Заблокировано в этом месяце: $1"
+  },
+  "recap_pageTitle": {
+    "message": "Итоги Tracewall"
+  },
+  "recap_heading": {
+    "message": "итоги"
+  },
+  "recap_periodLabel": {
+    "message": "Период"
+  },
+  "recap_periodSoFar": {
+    "message": "$1 (на сегодня)"
+  },
+  "recap_empty": {
+    "message": "Итогов пока нет. Побудьте в интернете с включённым Tracewall и возвращайтесь."
+  },
+  "recap_previousSlide": {
+    "message": "Предыдущий слайд"
+  },
+  "recap_nextSlide": {
+    "message": "Следующий слайд"
+  },
+  "recap_pause": {
+    "message": "Пауза"
+  },
+  "recap_play": {
+    "message": "Пуск"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "Сохранить"
+  },
+  "recap_downloadSlide": {
+    "message": "Скачать этот слайд"
+  },
+  "recap_downloadAll": {
+    "message": "Скачать все"
+  },
+  "recap_saveHint": {
+    "message": "Слайды размером 1080 × 1920 — это формат историй Instagram и TikTok. У этих приложений нет ссылки для публикации из браузера: скачайте слайд и опубликуйте его с телефона."
+  },
+  "recap_savedAll_one": {
+    "message": "$1 слайд сохранён в загрузки."
+  },
+  "recap_savedAll_few": {
+    "message": "$1 слайда сохранено в загрузки."
+  },
+  "recap_savedAll_many": {
+    "message": "$1 слайдов сохранено в загрузки."
+  },
+  "recap_savedAll_other": {
+    "message": "$1 слайда сохранено в загрузки."
+  },
+  "recap_shareHeading": {
+    "message": "Поделиться"
+  },
+  "recap_postText": {
+    "message": "Текст публикации"
+  },
+  "recap_shareHint": {
+    "message": "Каждая кнопка копирует изображение этого слайда и открывает сайт с уже вставленным текстом: вставьте изображение в публикацию. В итогах только числа и названия компаний, без сайтов, которые вы посещали, и созданы они на этом устройстве."
+  },
+  "recap_introKicker": {
+    "message": "ИТОГИ TRACEWALL"
+  },
+  "recap_introTitle": {
+    "message": "Ваши трекеры:\n$1"
+  },
+  "recap_introCaption": {
+    "message": "Нажмите, чтобы узнать, кто пытался за вами следить."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "Нажмите, чтобы узнать, кто уже пытался за вами следить."
+  },
+  "recap_monthKicker": {
+    "message": "ЗА МЕСЯЦ"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 НА СЕГОДНЯ"
+  },
+  "recap_totalCaption_one": {
+    "message": "раз трекеры пытались\nследить за вами — и были заблокированы."
+  },
+  "recap_totalCaption_few": {
+    "message": "раза трекеры пытались\nследить за вами — и были заблокированы."
+  },
+  "recap_totalCaption_many": {
+    "message": "раз трекеры пытались\nследить за вами — и были заблокированы."
+  },
+  "recap_totalCaption_other": {
+    "message": "раза трекеры пытались\nследить за вами — и были заблокированы."
+  },
+  "recap_crowdKicker": {
+    "message": "ТОЛПА"
+  },
+  "recap_crowdMonthCaption_one": {
+    "message": "компания следила за вами\n$2."
+  },
+  "recap_crowdMonthCaption_few": {
+    "message": "компании следили за вами\n$2."
+  },
+  "recap_crowdMonthCaption_many": {
+    "message": "компаний следили за вами\n$2."
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "компании следили за вами\n$2."
+  },
+  "recap_crowdYearCaption_one": {
+    "message": "компания пыталась следить\nза вами $2."
+  },
+  "recap_crowdYearCaption_few": {
+    "message": "компании пытались следить\nза вами $2."
+  },
+  "recap_crowdYearCaption_many": {
+    "message": "компаний пытались следить\nза вами $2."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "компании пытались следить\nза вами $2."
+  },
+  "recap_siteCount_one": {
+    "message": "на $1 сайте"
+  },
+  "recap_siteCount_few": {
+    "message": "на $1 сайтах"
+  },
+  "recap_siteCount_many": {
+    "message": "на $1 сайтах"
+  },
+  "recap_siteCount_other": {
+    "message": "на $1 сайта"
+  },
+  "recap_monthCount_one": {
+    "message": "за $1 месяц"
+  },
+  "recap_monthCount_few": {
+    "message": "за $1 месяца"
+  },
+  "recap_monthCount_many": {
+    "message": "за $1 месяцев"
+  },
+  "recap_monthCount_other": {
+    "message": "за $1 месяца"
+  },
+  "recap_topKicker": {
+    "message": "ВАШ ПРЕСЛЕДОВАТЕЛЬ №1"
+  },
+  "recap_topMonthCaption_one": {
+    "message": "— на $2 из ваших\n$1 сайта."
+  },
+  "recap_topMonthCaption_few": {
+    "message": "— на $2 из ваших\n$1 сайтов."
+  },
+  "recap_topMonthCaption_many": {
+    "message": "— на $2 из ваших\n$1 сайтов."
+  },
+  "recap_topMonthCaption_other": {
+    "message": "— на $2 из ваших\n$1 сайта."
+  },
+  "recap_topYearCaption_one": {
+    "message": "— следит за вами:\n$2 из $1 месяца."
+  },
+  "recap_topYearCaption_few": {
+    "message": "— следит за вами:\n$2 из $1 месяцев."
+  },
+  "recap_topYearCaption_many": {
+    "message": "— следит за вами:\n$2 из $1 месяцев."
+  },
+  "recap_topYearCaption_other": {
+    "message": "— следит за вами:\n$2 из $1 месяца."
+  },
+  "recap_topQuip": {
+    "message": "Видимо, очень хотелось познакомиться."
+  },
+  "recap_leaderboardKicker": {
+    "message": "ТАБЛИЦА ЛИДЕРОВ"
+  },
+  "recap_leaderboardTitle": {
+    "message": "Кто следил\nбольше всех"
+  },
+  "recap_blockCount_one": {
+    "message": "$1 блокировка"
+  },
+  "recap_blockCount_few": {
+    "message": "$1 блокировки"
+  },
+  "recap_blockCount_many": {
+    "message": "$1 блокировок"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 блокировки"
+  },
+  "recap_categoriesKicker": {
+    "message": "ЧЕГО ОНИ ХОТЕЛИ"
+  },
+  "recap_categoriesTitle": {
+    "message": "Зачем они\nтам были"
+  },
+  "recap_peakKicker": {
+    "message": "ПИК СЛЕЖКИ"
+  },
+  "recap_peakDay0": {
+    "message": "По воскресеньям\nв $1:00"
+  },
+  "recap_peakDay1": {
+    "message": "По понедельникам\nв $1:00"
+  },
+  "recap_peakDay2": {
+    "message": "По вторникам\nв $1:00"
+  },
+  "recap_peakDay3": {
+    "message": "По средам\nв $1:00"
+  },
+  "recap_peakDay4": {
+    "message": "По четвергам\nв $1:00"
+  },
+  "recap_peakDay5": {
+    "message": "По пятницам\nв $1:00"
+  },
+  "recap_peakDay6": {
+    "message": "По субботам\nв $1:00"
+  },
+  "recap_hourMidnight": {
+    "message": "0"
+  },
+  "recap_hourNoon": {
+    "message": "12"
+  },
+  "recap_peakCaption": {
+    "message": "— время, когда трекеры старались больше всего."
+  },
+  "recap_savedKicker": {
+    "message": "СЭКОНОМЛЕНО ДАННЫХ"
+  },
+  "recap_savedCaption": {
+    "message": "кода слежки и рекламы,\nкоторые не пришлось загружать."
+  },
+  "recap_savedNote": {
+    "message": "Оценка по типичным размерам файлов."
+  },
+  "recap_personaKicker": {
+    "message": "ВАШ ТИП ПРИВАТНОСТИ"
+  },
+  "recap_personaAdDodger": {
+    "message": "Невидимка для рекламы"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "Рекламодатели гонялись за вами больше всех — и всё мимо."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "Маркетологи гонялись за вами больше всех — и всё мимо."
+  },
+  "recap_personaUnmeasured": {
+    "message": "Вне статистики"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "Аналитики пытались посчитать каждый ваш клик. И сбились со счёта."
+  },
+  "recap_personaOffGrid": {
+    "message": "Вне радаров"
+  },
+  "recap_personaOffGridLine": {
+    "message": "Соцсети пытались ходить за вами по всему интернету. Вы не оставили следа."
+  },
+  "recap_personaUnrecorded": {
+    "message": "Без записи"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "Некоторые сайты пытались записать ваш экран. Плёнка оказалась пустой."
+  },
+  "recap_personaGhost": {
+    "message": "Призрак"
+  },
+  "recap_personaGhostLine": {
+    "message": "Вас искали повсюду. А вас там никогда не было."
+  },
+  "recap_outroKicker": {
+    "message": "ЭТО БЫЛИ ВАШИ ИТОГИ"
+  },
+  "recap_outroTitle": {
+    "message": "Всё это осталось\nна моём устройстве."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall — бесплатный блокировщик\nтрекеров для Chrome с открытым кодом."
+  },
+  "recap_footer": {
+    "message": "Итоги · $1"
+  },
+  "recap_attemptCount_one": {
+    "message": "$1 попытку слежки"
+  },
+  "recap_attemptCount_few": {
+    "message": "$1 попытки слежки"
+  },
+  "recap_attemptCount_many": {
+    "message": "$1 попыток слежки"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 попытки слежки"
+  },
+  "recap_companyCount_one": {
+    "message": "$1 компании"
+  },
+  "recap_companyCount_few": {
+    "message": "$1 компаний"
+  },
+  "recap_companyCount_many": {
+    "message": "$1 компаний"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 компании"
+  },
+  "recap_postMonth": {
+    "message": "Мои итоги за $1: Tracewall заблокировал $2 со стороны $3 $4. $5 — на $6 из них. Всё посчитано на моём устройстве."
+  },
+  "recap_postTop": {
+    "message": "Мои итоги за $1: Tracewall заблокировал $2. Главный преследователь — $3. Всё посчитано на моём устройстве."
+  },
+  "recap_postPlain": {
+    "message": "Мои итоги за $1: Tracewall заблокировал $2. Всё посчитано на моём устройстве."
+  },
+  "options_pageTitle": {
+    "message": "Настройки Tracewall"
+  },
+  "options_heading": {
+    "message": "Настройки $1"
+  },
+  "options_privacyHeading": {
+    "message": "Конфиденциальность"
+  },
+  "options_privacyIntro": {
+    "message": "Дополнительная защита помимо блокировки. Она действует на всех сайтах, пока Tracewall включён, а когда вы выключаете Tracewall, управление возвращается к Chrome."
+  },
+  "options_gpcTitle": {
+    "message": "Отправлять Global Privacy Control"
+  },
+  "options_gpcDetail": {
+    "message": "Просит каждый сайт не продавать и не передавать ваши данные. Во многих штатах США сайты обязаны соблюдать этот сигнал."
+  },
+  "options_webrtcTitle": {
+    "message": "Предотвращать утечку IP через WebRTC"
+  },
+  "options_webrtcDetail": {
+    "message": "Не даёт сайтам узнать через WebRTC ваш локальный IP-адрес или настоящий адрес за VPN. Видеозвонки продолжают работать."
+  },
+  "options_cookiesTitle": {
+    "message": "Блокировать сторонние файлы cookie"
+  },
+  "options_cookiesDetail": {
+    "message": "Cookie других компаний, встроенных в страницу. Некоторые формы входа и встроенные видео могут перестать работать."
+  },
+  "options_linkAuditingTitle": {
+    "message": "Отключить пинги при переходе по ссылкам"
+  },
+  "options_linkAuditingDetail": {
+    "message": "Ссылки не будут сообщать сайту, по какой из них вы нажали (аудит гиперссылок)."
+  },
+  "options_predictionTitle": {
+    "message": "Отключить предзагрузку страниц"
+  },
+  "options_predictionDetail": {
+    "message": "Chrome перестанет заранее загружать страницы, которые вы ещё не открыли: такая загрузка сообщает этим сайтам, что вы можете их посетить."
+  },
+  "options_controlledElsewhere": {
+    "message": "Этими настройками управляет другое расширение или ваш администратор: $1. Переключатель Tracewall на них не влияет."
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "Не удалось сохранить настройку. Попробуйте ещё раз."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome не разрешил изменение, поэтому настройка осталась прежней."
+  },
+  "options_privacyPermissionNote": {
+    "message": "Последние четыре переключателя меняют настройки Chrome, поэтому Chrome один раз попросит вас разрешить Tracewall «изменять настройки конфиденциальности»."
+  },
+  "options_exemptHeading": {
+    "message": "Сайты и страницы-исключения"
+  },
+  "options_exemptIntro": {
+    "message": "На этих сайтах и страницах Tracewall ничего не делает: не блокирует, не скрывает и не трогает параметры отслеживания. Используйте это для сайтов, которые не загружаются с блокировщиком, или для сайтов, которые вы хотите поддержать."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com или example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "Сайт или страница для исключения"
+  },
+  "options_add": {
+    "message": "Добавить"
+  },
+  "options_invalidEntry": {
+    "message": "Введите сайт, например example.com, или страницу, например example.com/article."
+  },
+  "options_alreadyExempt": {
+    "message": "$1 уже в исключениях."
+  },
+  "options_saveFailed": {
+    "message": "Не удалось сохранить запись. Попробуйте ещё раз."
+  },
+  "options_wholeSite": {
+    "message": "Весь сайт"
+  },
+  "options_pageOnly": {
+    "message": "Только эта страница"
+  },
+  "options_remove": {
+    "message": "Удалить"
+  },
+  "options_removeLabel": {
+    "message": "Удалить $1"
+  },
+  "options_removeFailed": {
+    "message": "Не удалось удалить запись. Попробуйте ещё раз."
+  },
+  "options_emptyList": {
+    "message": "Исключений пока нет."
+  },
+  "options_exemptNote": {
+    "message": "Введите сайт (example.com), чтобы исключить его целиком вместе с поддоменами, или полный адрес страницы (example.com/article), чтобы исключить только её. Список хранится в этом браузере, пока вы не удалите запись."
+  }
+}

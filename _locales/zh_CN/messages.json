@@ -1,0 +1,722 @@
+{
+  "extDescription": {
+    "message": "拦截广告和追踪器，告诉你谁在追踪你，浏览记录只保存在你的设备上。免费且开源。"
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "开启或关闭 Tracewall"
+  },
+  "popup_statusOff": {
+    "message": "已关闭"
+  },
+  "popup_statusExempt": {
+    "message": "已豁免"
+  },
+  "popup_statusProtected": {
+    "message": "已保护"
+  },
+  "popup_notWebPage": {
+    "message": "不是网页"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall 已关闭。"
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall 仅在 http 和 https 网页上运行。"
+  },
+  "popup_siteExempt": {
+    "message": "此网站已豁免，这里不会拦截任何内容。"
+  },
+  "popup_pageExempt": {
+    "message": "此页面已豁免，这里不会拦截任何内容。"
+  },
+  "popup_blockedOnPage_other": {
+    "message": "个请求已在此页面被拦截"
+  },
+  "popup_bytesSaved": {
+    "message": " · 节省约 $1"
+  },
+  "popup_bytesSavedHint": {
+    "message": "根据常见文件大小估算：被拦截的请求从未下载，因此其实际大小未知。"
+  },
+  "popup_exemptSite": {
+    "message": "豁免此网站"
+  },
+  "popup_unexemptSite": {
+    "message": "取消豁免网站"
+  },
+  "popup_exemptPage": {
+    "message": "豁免此页面"
+  },
+  "popup_unexemptPage": {
+    "message": "取消豁免页面"
+  },
+  "popup_pickElement": {
+    "message": "隐藏元素…"
+  },
+  "popup_reloadToApply": {
+    "message": "重新加载页面以应用"
+  },
+  "popup_restoreHidden_other": {
+    "message": "恢复你在此隐藏的 $1 个元素"
+  },
+  "popup_recapTitle": {
+    "message": "你的回顾"
+  },
+  "popup_recapShare": {
+    "message": "分享 ›"
+  },
+  "popup_blockedHeading": {
+    "message": "此页面已拦截"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "尚未拦截任何内容。"
+  },
+  "popup_protectionHeading": {
+    "message": "防护"
+  },
+  "popup_blockAds": {
+    "message": "拦截广告"
+  },
+  "popup_blockTrackers": {
+    "message": "拦截追踪器"
+  },
+  "popup_stripParams": {
+    "message": "移除网址中的追踪参数"
+  },
+  "popup_hideCookieBanners": {
+    "message": "隐藏 Cookie 横幅"
+  },
+  "popup_rateQuestion": {
+    "message": "喜欢 Tracewall 吗？"
+  },
+  "popup_rateOpen": {
+    "message": "去评分"
+  },
+  "popup_rateDismiss": {
+    "message": "不再询问"
+  },
+  "popup_openHistory": {
+    "message": "查看完整记录"
+  },
+  "popup_openRecap": {
+    "message": "回顾"
+  },
+  "popup_openSettings": {
+    "message": "设置"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "更新到 v$1"
+  },
+  "popup_updateHint": {
+    "message": "新版本已下载，点击即可开始使用。"
+  },
+  "popup_pickerHint": {
+    "message": "点击元素即可隐藏 · 按 Esc 取消"
+  },
+  "popup_badgeOff": {
+    "message": "关"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall 记录"
+  },
+  "history_heading": {
+    "message": "$1 记录"
+  },
+  "history_openRecap": {
+    "message": "你的回顾"
+  },
+  "history_keepHistory": {
+    "message": "保留记录"
+  },
+  "history_clearHistory": {
+    "message": "清除记录"
+  },
+  "history_statTotal": {
+    "message": "个请求被拦截"
+  },
+  "history_statCompanies": {
+    "message": "家背后的已知公司"
+  },
+  "history_statDomains": {
+    "message": "个不同的域名"
+  },
+  "history_statSaved": {
+    "message": "节省的流量（估算）"
+  },
+  "history_savedHow": {
+    "message": "怎么算的？"
+  },
+  "history_savedValue": {
+    "message": "≈ $1"
+  },
+  "history_savedExplain": {
+    "message": "被拦截的请求从未下载，因此其实际大小未知。Tracewall 按每种类型的常见大小来计算每个请求，并且取偏低的值：脚本 15 KB、图片 8 KB、广告框架 20 KB、追踪调用 1 KB，依此类推（依据 HTTP Archive 的 Web Almanac）。被拦截的广告框架原本会在其中加载的内容不计算在内，因此实际节省的通常更多。"
+  },
+  "history_savedSince": {
+    "message": "从 $1（加入此估算功能时）开始计算。"
+  },
+  "history_summary": {
+    "message": "自 $1 起统计。仅保存在此设备上。"
+  },
+  "history_summaryEmpty": {
+    "message": "尚未拦截任何请求。浏览几个网页后再回来看看。"
+  },
+  "history_followTitle": {
+    "message": "谁在跟踪你"
+  },
+  "history_periodGroup": {
+    "message": "时间段"
+  },
+  "history_period1": {
+    "message": "24 小时"
+  },
+  "history_period7": {
+    "message": "7 天"
+  },
+  "history_period30": {
+    "message": "30 天"
+  },
+  "history_period90": {
+    "message": "90 天"
+  },
+  "history_share": {
+    "message": "分享"
+  },
+  "history_periodPhraseDay": {
+    "message": "过去 24 小时内"
+  },
+  "history_periodPhraseWeek": {
+    "message": "本周"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "过去 $1 天内"
+  },
+  "history_periodLabelDay": {
+    "message": "过去 24 小时"
+  },
+  "history_periodLabelWeek": {
+    "message": "本周"
+  },
+  "history_periodLabelDays_other": {
+    "message": "过去 $1 天"
+  },
+  "history_followNoneKnown": {
+    "message": "$1没有已知的追踪公司跟踪你。"
+  },
+  "history_followNothing": {
+    "message": "$1尚未拦截任何内容。浏览几个网站后再回来看看。"
+  },
+  "history_followHeadline": {
+    "message": "$3，$1试图在 $2上跟踪你。"
+  },
+  "history_companyCount_other": {
+    "message": "$1 家公司"
+  },
+  "history_siteCount_other": {
+    "message": "$1 个网站"
+  },
+  "history_followTop_other": {
+    "message": "其中 $1 个网站上有 $2。"
+  },
+  "history_followReach_other": {
+    "message": "$1 个网站中的 $2 个 · $3"
+  },
+  "history_followBlocks_other": {
+    "message": "已拦截 $1 个请求"
+  },
+  "history_followShowAll_other": {
+    "message": "显示全部 $1 家公司"
+  },
+  "history_followShowTop": {
+    "message": "显示前 $1 家"
+  },
+  "history_followNote": {
+    "message": "统计来自 Tracewall 拦截过内容的网站。点击公司即可查看相关网站。"
+  },
+  "history_category_Advertising": {
+    "message": "广告"
+  },
+  "history_category_Analytics": {
+    "message": "分析"
+  },
+  "history_category_Social": {
+    "message": "社交"
+  },
+  "history_category_SessionReplay": {
+    "message": "会话回放"
+  },
+  "history_category_Marketing": {
+    "message": "营销"
+  },
+  "history_category_ConsentManagement": {
+    "message": "同意管理"
+  },
+  "history_category_AntiAdblock": {
+    "message": "反广告拦截"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "错误监控"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "被拦截最多的公司"
+  },
+  "history_colCompany": {
+    "message": "公司"
+  },
+  "history_colTimes": {
+    "message": "次数"
+  },
+  "history_noCompanies": {
+    "message": "还没有已知的公司。"
+  },
+  "history_topDomainsTitle": {
+    "message": "被拦截最多的域名"
+  },
+  "history_colBlockedDomain": {
+    "message": "被拦截的域名"
+  },
+  "history_colOwner": {
+    "message": "所属公司"
+  },
+  "history_nothingBlocked": {
+    "message": "尚未拦截任何内容。"
+  },
+  "history_recentTitle": {
+    "message": "最近活动"
+  },
+  "history_filterPlaceholder": {
+    "message": "按网站、被拦截的域名或所属公司筛选"
+  },
+  "history_colWhen": {
+    "message": "时间"
+  },
+  "history_colSite": {
+    "message": "所在网站"
+  },
+  "history_unknownSite": {
+    "message": "（未知）"
+  },
+  "history_noMatches": {
+    "message": "没有匹配项。"
+  },
+  "history_showMore_other": {
+    "message": "显示更多（还剩 $1 条）"
+  },
+  "history_shareTitle": {
+    "message": "分享你的报告"
+  },
+  "history_shareImageAlt": {
+    "message": "以图片形式呈现的“谁在跟踪你”报告"
+  },
+  "history_sharePrivacy": {
+    "message": "图片只显示数量和公司名称，绝不包含你访问过的网站。图片是在此设备上生成的。"
+  },
+  "history_shareTextLabel": {
+    "message": "随图片发布的文字"
+  },
+  "history_shareHeadline": {
+    "message": "$3，$1试图在 $2上跟踪我。"
+  },
+  "history_sharePitch": {
+    "message": "Tracewall 拦截了它们，还让我看清了它们是谁。免费、开源，数据不会离开我的设备："
+  },
+  "history_shareCardFooter": {
+    "message": "由 Tracewall 在我的设备上拦截——免费开源的 Chrome 追踪器拦截工具"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "你的浏览器拦截了 $1 窗口。"
+  },
+  "history_shareNetworkCopied": {
+    "message": "图片已复制：请粘贴到你的 $1 帖子中。"
+  },
+  "history_shareNetworkDownload": {
+    "message": "请下载图片，并添加到你的 $1 帖子中。"
+  },
+  "history_shareMore": {
+    "message": "更多…"
+  },
+  "history_shareCopyImage": {
+    "message": "复制图片"
+  },
+  "history_shareDownload": {
+    "message": "下载图片"
+  },
+  "history_shareCopyText": {
+    "message": "复制文字"
+  },
+  "history_shareClose": {
+    "message": "关闭"
+  },
+  "history_shareImageCopied": {
+    "message": "图片已复制，请粘贴到你的帖子中。"
+  },
+  "history_shareImageCopyFailed": {
+    "message": "无法在此复制图片，请改用下载。"
+  },
+  "history_shareImageSaved": {
+    "message": "图片已保存到下载文件夹。"
+  },
+  "history_shareTextCopied": {
+    "message": "文字已复制。"
+  },
+  "history_shareTextCopyFailed": {
+    "message": "请选中文字后复制。"
+  },
+  "history_privacyNote": {
+    "message": "为了向你显示此页面，Tracewall 会记录时间、你所在的网站和被拦截的域名。记录仅保存在此设备上，保留 90 天，绝不会发送到任何地方。无痕标签页不会被记录。关闭“保留记录”即可停止记录。为了生成年度回顾，每个已结束的月份还会保存为一份只含数量和公司名称的简短摘要，不包含任何网站。“清除记录”也会删除这些摘要。"
+  },
+  "recap_bannerYearReady": {
+    "message": "你的 $1 年度回顾已就绪"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "去年拦截了 $1 次"
+  },
+  "recap_bannerMonthReady": {
+    "message": "你的$1回顾已就绪"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$2拦截了 $1 次"
+  },
+  "recap_bannerCurrent": {
+    "message": "你的$1回顾"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "本月拦截了 $1 次"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall 回顾"
+  },
+  "recap_heading": {
+    "message": "回顾"
+  },
+  "recap_periodLabel": {
+    "message": "时间段"
+  },
+  "recap_periodSoFar": {
+    "message": "$1（截至目前）"
+  },
+  "recap_empty": {
+    "message": "还没有可回顾的内容。开启 Tracewall 浏览一段时间后再回来。"
+  },
+  "recap_previousSlide": {
+    "message": "上一张"
+  },
+  "recap_nextSlide": {
+    "message": "下一张"
+  },
+  "recap_pause": {
+    "message": "暂停"
+  },
+  "recap_play": {
+    "message": "播放"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "保存"
+  },
+  "recap_downloadSlide": {
+    "message": "下载这张"
+  },
+  "recap_downloadAll": {
+    "message": "全部下载"
+  },
+  "recap_saveHint": {
+    "message": "每张图为 1080 × 1920，正是 Instagram 和 TikTok 快拍的尺寸。这些应用没有网页分享链接：请下载图片，然后在手机上发布。"
+  },
+  "recap_savedAll_other": {
+    "message": "$1 张图片已保存到下载文件夹。"
+  },
+  "recap_shareHeading": {
+    "message": "分享"
+  },
+  "recap_postText": {
+    "message": "要发布的文字"
+  },
+  "recap_shareHint": {
+    "message": "每个按钮都会先复制这张图片，再打开对应网站并填好你的文字：把图片粘贴到帖子里即可。回顾只显示数量和公司名称，绝不包含你访问过的网站，并且是在此设备上生成的。"
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL 回顾"
+  },
+  "recap_introTitle": {
+    "message": "你的$1\n追踪器回顾"
+  },
+  "recap_introCaption": {
+    "message": "点一下，看看谁曾试图监视你。"
+  },
+  "recap_introCaptionSoFar": {
+    "message": "点一下，看看到目前为止谁曾试图监视你。"
+  },
+  "recap_monthKicker": {
+    "message": "本月"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1 年至今"
+  },
+  "recap_totalCaption_other": {
+    "message": "次，追踪器试图监视你，\n但都被拦截了。"
+  },
+  "recap_crowdKicker": {
+    "message": "跟踪者们"
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "家公司在 $2上\n跟踪了你。"
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "家公司在 $2 里\n试图跟踪你。"
+  },
+  "recap_siteCount_other": {
+    "message": "$1 个网站"
+  },
+  "recap_monthCount_other": {
+    "message": "$1 个月"
+  },
+  "recap_topKicker": {
+    "message": "头号跟踪者"
+  },
+  "recap_topMonthCaption_other": {
+    "message": "出现在你访问的 $1 个网站中的\n$2 个上。"
+  },
+  "recap_topYearCaption_other": {
+    "message": "在 $1 个月中有 $2 个月\n都在跟踪你。"
+  },
+  "recap_topQuip": {
+    "message": "它真的很想了解你。"
+  },
+  "recap_leaderboardKicker": {
+    "message": "排行榜"
+  },
+  "recap_leaderboardTitle": {
+    "message": "跟踪你\n最多的是谁"
+  },
+  "recap_blockCount_other": {
+    "message": "$1 次"
+  },
+  "recap_categoriesKicker": {
+    "message": "它们想要什么"
+  },
+  "recap_categoriesTitle": {
+    "message": "它们为何\n出现在那里"
+  },
+  "recap_peakKicker": {
+    "message": "追踪高峰"
+  },
+  "recap_peakDay0": {
+    "message": "每周日\n$1"
+  },
+  "recap_peakDay1": {
+    "message": "每周一\n$1"
+  },
+  "recap_peakDay2": {
+    "message": "每周二\n$1"
+  },
+  "recap_peakDay3": {
+    "message": "每周三\n$1"
+  },
+  "recap_peakDay4": {
+    "message": "每周四\n$1"
+  },
+  "recap_peakDay5": {
+    "message": "每周五\n$1"
+  },
+  "recap_peakDay6": {
+    "message": "每周六\n$1"
+  },
+  "recap_hourMidnight": {
+    "message": "午夜"
+  },
+  "recap_hourNoon": {
+    "message": "中午"
+  },
+  "recap_peakCaption": {
+    "message": "是追踪器最卖力的时候。"
+  },
+  "recap_savedKicker": {
+    "message": "节省的流量"
+  },
+  "recap_savedCaption": {
+    "message": "的追踪代码和广告，\n你都不必下载。"
+  },
+  "recap_savedNote": {
+    "message": "根据常见文件大小估算。"
+  },
+  "recap_personaKicker": {
+    "message": "你的隐私类型"
+  },
+  "recap_personaAdDodger": {
+    "message": "广告闪避者"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "广告商追你追得最紧，却一次次扑空。"
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "营销商追你追得最紧，却一次次扑空。"
+  },
+  "recap_personaUnmeasured": {
+    "message": "无法测量者"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "分析公司想数清你的每一次点击，结果数不过来了。"
+  },
+  "recap_personaOffGrid": {
+    "message": "隐身离线者"
+  },
+  "recap_personaOffGridLine": {
+    "message": "社交网络想在网上一路跟着你，你却没留下任何痕迹。"
+  },
+  "recap_personaUnrecorded": {
+    "message": "无法录制者"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "有些网站想录下你的屏幕，录到的却是一片空白。"
+  },
+  "recap_personaGhost": {
+    "message": "幽灵"
+  },
+  "recap_personaGhostLine": {
+    "message": "它们到处寻找，你却从未出现。"
+  },
+  "recap_outroKicker": {
+    "message": "回顾到此结束"
+  },
+  "recap_outroTitle": {
+    "message": "这一切都只留在\n我的设备上。"
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall：免费开源的\nChrome 追踪器拦截工具。"
+  },
+  "recap_footer": {
+    "message": "回顾 · $1"
+  },
+  "recap_attemptCount_other": {
+    "message": "$1 次追踪尝试"
+  },
+  "recap_companyCount_other": {
+    "message": "$1 家公司"
+  },
+  "recap_postMonth": {
+    "message": "我的$1追踪器回顾：拦截了 $2，$3在 $4上跟踪我。其中 $6 个网站上有 $5。用 Tracewall 在我的设备上生成。"
+  },
+  "recap_postTop": {
+    "message": "我的$1追踪器回顾：拦截了 $2。跟踪我最多的是 $3。用 Tracewall 在我的设备上生成。"
+  },
+  "recap_postPlain": {
+    "message": "我的$1追踪器回顾：拦截了 $2。用 Tracewall 在我的设备上生成。"
+  },
+  "options_pageTitle": {
+    "message": "Tracewall 设置"
+  },
+  "options_heading": {
+    "message": "$1 设置"
+  },
+  "options_privacyHeading": {
+    "message": "隐私"
+  },
+  "options_privacyIntro": {
+    "message": "拦截之外的额外防护。Tracewall 开启时，它们对所有网站生效；关闭 Tracewall 后，控制权会交还给 Chrome。"
+  },
+  "options_gpcTitle": {
+    "message": "发送 Global Privacy Control（全球隐私控制）信号"
+  },
+  "options_gpcDetail": {
+    "message": "告诉每个网站不要出售或共享你的数据。美国许多州要求网站遵守这一信号。"
+  },
+  "options_webrtcTitle": {
+    "message": "防止 WebRTC 泄露 IP"
+  },
+  "options_webrtcDetail": {
+    "message": "阻止网站通过 WebRTC 获取你的本地 IP 地址，或你在 VPN 背后的真实 IP 地址。视频通话不受影响。"
+  },
+  "options_cookiesTitle": {
+    "message": "阻止第三方 Cookie"
+  },
+  "options_cookiesDetail": {
+    "message": "即网页中嵌入的其他公司的 Cookie。部分登录和嵌入视频可能无法正常使用。"
+  },
+  "options_linkAuditingTitle": {
+    "message": "关闭链接点击通知"
+  },
+  "options_linkAuditingDetail": {
+    "message": "阻止链接向网站报告你点击了哪个链接（超链接审核）。"
+  },
+  "options_predictionTitle": {
+    "message": "关闭网页预加载"
+  },
+  "options_predictionDetail": {
+    "message": "阻止 Chrome 加载你还没打开的网页，否则那些网站会得知你可能会访问。"
+  },
+  "options_controlledElsewhere": {
+    "message": "以下设置由其他扩展程序或你的管理员控制：$1。Tracewall 的开关对其无效。"
+  },
+  "options_listSeparator": {
+    "message": "、"
+  },
+  "options_privacySaveFailed": {
+    "message": "无法保存该设置，请重试。"
+  },
+  "options_permissionDenied": {
+    "message": "Chrome 未允许此更改，因此该设置保持不变。"
+  },
+  "options_privacyPermissionNote": {
+    "message": "最后四项会更改 Chrome 设置，因此 Chrome 会询问你一次，是否允许 Tracewall“更改您的隐私相关设置”。"
+  },
+  "options_exemptHeading": {
+    "message": "豁免的网站和页面"
+  },
+  "options_exemptIntro": {
+    "message": "Tracewall 在这些网站和页面上不做任何事：不拦截、不隐藏，也不处理追踪参数。适用于装了拦截工具就无法加载的网站，或你想支持的网站。"
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com 或 example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "要豁免的网站或页面"
+  },
+  "options_add": {
+    "message": "添加"
+  },
+  "options_invalidEntry": {
+    "message": "请输入网站（如 example.com）或页面（如 example.com/article）。"
+  },
+  "options_alreadyExempt": {
+    "message": "$1 已被豁免。"
+  },
+  "options_saveFailed": {
+    "message": "无法保存该条目，请重试。"
+  },
+  "options_wholeSite": {
+    "message": "整个网站"
+  },
+  "options_pageOnly": {
+    "message": "仅此页面"
+  },
+  "options_remove": {
+    "message": "移除"
+  },
+  "options_removeLabel": {
+    "message": "移除 $1"
+  },
+  "options_removeFailed": {
+    "message": "无法移除该条目，请重试。"
+  },
+  "options_emptyList": {
+    "message": "还没有豁免任何内容。"
+  },
+  "options_exemptNote": {
+    "message": "输入网站（example.com）可豁免整个网站及其子域名，输入完整页面地址（example.com/article）则只豁免该页面。列表保存在此浏览器中，直到你移除条目为止。"
+  }
+}

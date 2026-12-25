@@ -6,6 +6,18 @@
 // (rows from src/blocklog.js: { t, site, host, n }) and data/trackers.json.
 
 import { lookupTracker } from '../trackers.js';
+import { t } from '../i18n.js';
+
+/**
+ * The display name of a tracker category from data/trackers.json, e.g.
+ * "Session replay" -> the history_category_SessionReplay message. The raw
+ * category stays the data key; unknown categories show as they are.
+ */
+export function categoryLabel(category) {
+  const key = `history_category_${String(category).replace(/[^A-Za-z]/g, '')}`;
+  const label = t(key);
+  return label === key ? category : label;
+}
 
 const siteName = (host) => host.replace(/^www\./, '');
 // The registrable part of a hostname, roughly: the last two labels, or three
