@@ -358,8 +358,11 @@ document.getElementById('rate-dismiss').addEventListener('click', closeRatePromp
     document.getElementById('badge-text').textContent =
       fresh.length === 1 ? t('popup_newBadge', badgeName(first.id), num(first.level)) : tp('popup_newBadges', fresh.length);
     button.hidden = false;
+    // One new level: straight to its share card. Several: to the list, where each has Share.
+    if (fresh.length === 1) document.querySelector('#badge-banner .badge-go').textContent = t('popup_recapShare');
+    const hash = fresh.length === 1 ? `#share-badge=${first.id}` : '#achievements';
     button.addEventListener('click', () => {
-      chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html#achievements') });
+      chrome.tabs.create({ url: chrome.runtime.getURL(`src/history/history.html${hash}`) });
       window.close();
     });
   }
