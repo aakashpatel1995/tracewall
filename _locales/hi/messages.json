@@ -96,7 +96,10 @@
     "message": "URL से ट्रैकिंग पैरामीटर हटाएँ"
   },
   "popup_hideCookieBanners": {
-    "message": "कुकी बैनर छिपाएँ"
+    "message": "कुकी बैनर अस्वीकार करें"
+  },
+  "popup_consentRejected": {
+    "message": "आपकी ओर से कुकी बैनर अस्वीकार किया गया"
   },
   "popup_rateQuestion": {
     "message": "Tracewall पसंद आ रहा है?"

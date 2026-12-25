@@ -19,6 +19,7 @@
 import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
+import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const COOKIE_SCRIPT_ID = 'tracewall-cookies';
@@ -130,7 +131,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, GPC_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -151,6 +152,9 @@ async function applyStateNow() {
     ];
     const rulesets = await chrome.declarativeNetRequest.getEnabledRulesets();
     if (rulesets.includes(COOKIE_RULESET_ID)) {
+      // Click "Reject all" where Autoconsent knows the banner (src/consent.js),
+      // and hide the rest with the EasyList Cookie List.
+      scripts.push({ ...common, id: CONSENT_SCRIPT_ID, js: ['src/vendor/autoconsent/content.js'] });
       scripts.push({ ...common, id: COOKIE_SCRIPT_ID, css: ['rules/cookies.css'] });
     }
     if (rulesets.includes(GPC_RULESET_ID)) {
@@ -267,6 +271,7 @@ chrome.runtime.onStartup.addListener(() => applyState());
 chrome.permissions.onAdded.addListener(() => applyState());
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
     return;

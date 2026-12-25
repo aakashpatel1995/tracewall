@@ -90,7 +90,10 @@
     "message": "URL からトラッキング用パラメータを削除"
   },
   "popup_hideCookieBanners": {
-    "message": "Cookie バナーを非表示"
+    "message": "Cookie バナーを拒否"
+  },
+  "popup_consentRejected": {
+    "message": "Cookie バナーを代わりに拒否しました"
   },
   "popup_rateQuestion": {
     "message": "Tracewall を気に入っていただけましたか？"

@@ -102,7 +102,10 @@
     "message": "Retirer les paramètres de pistage des URL"
   },
   "popup_hideCookieBanners": {
-    "message": "Masquer les bandeaux cookies"
+    "message": "Refuser les bannières de cookies"
+  },
+  "popup_consentRejected": {
+    "message": "Bannière de cookies refusée pour vous"
   },
   "popup_rateQuestion": {
     "message": "Tracewall vous plaît ?"

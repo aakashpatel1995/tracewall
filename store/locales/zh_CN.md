@@ -8,7 +8,7 @@ Tracewall 在你和那些在网上追踪你的公司之间筑起一道墙。它�
 
 功能
 • 使用社区维护的 EasyList 和 EasyPrivacy 过滤列表拦截广告和追踪器请求
-• 隐藏 Cookie 同意横幅，也可以用开关关闭此功能
+• 在 Cookie 同意横幅上替你点击“全部拒绝”（支持 2,000 多个网站和同意工具），其余的则隐藏，也可以用开关关闭此功能
 • 隐藏广告留下的空白框
 • 从网页地址中移除 utm_source、fbclid 等追踪参数
 • 一键隐藏网页上的任意元素
@@ -33,6 +33,7 @@ Tracewall 在你和那些在网上追踪你的公司之间筑起一道墙。它�
 Tracewall 是基于 GPL-3.0 许可证的自由软件。代码精简且有文档说明，你可以清楚地看到它做了什么，也可以参与贡献。
 
 过滤规则源自 EasyList、EasyPrivacy 和 EasyList Cookie List，© The EasyList authors，采用 GPL-3.0 / CC BY-SA 3.0 许可。
+Cookie 横幅的拒绝由 DuckDuckGo 的 Autoconsent 完成，© DuckDuckGo, Inc.，采用 MPL-2.0 许可。
 
 关于权限警告
 安装 Tracewall 时，Chrome 会警告它可以“读取和更改您在所有网站上的所有数据”。任何此类扩展程序都需要这项权限，才能在你访问的网页上过滤请求并隐藏广告容器。Tracewall 只将它用于此目的，并且只在你的设备上使用。

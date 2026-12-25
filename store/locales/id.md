@@ -8,7 +8,7 @@ Tracewall memasang tembok antara Anda dan perusahaan yang melacak Anda di seluru
 
 FUNGSINYA
 • Memblokir permintaan iklan dan pelacak menggunakan daftar filter EasyList dan EasyPrivacy yang dikelola komunitas
-• Menyembunyikan banner persetujuan cookie, dengan tombol untuk mematikannya
+• Mengeklik "Tolak semua" pada banner persetujuan cookie untuk Anda (2.000+ situs dan alat persetujuan), dan menyembunyikan sisanya, dengan tombol untuk mematikannya
 • Menyembunyikan kotak kosong yang ditinggalkan iklan
 • Menghapus parameter pelacakan seperti utm_source dan fbclid dari URL halaman
 • Memungkinkan Anda menyembunyikan elemen apa pun di halaman dengan satu klik
@@ -33,6 +33,7 @@ OPEN SOURCE
 Tracewall adalah perangkat lunak bebas dengan lisensi GPL-3.0. Kodenya kecil dan terdokumentasi, sehingga Anda bisa membaca dengan tepat apa yang dilakukannya atau ikut berkontribusi.
 
 Aturan filter berasal dari EasyList, EasyPrivacy, dan EasyList Cookie List, © The EasyList authors, dilisensikan di bawah GPL-3.0 / CC BY-SA 3.0.
+Banner cookie ditolak dengan Autoconsent dari DuckDuckGo, © DuckDuckGo, Inc., dilisensikan di bawah MPL-2.0.
 
 TENTANG PERINGATAN IZIN
 Saat Anda memasang Tracewall, Chrome memperingatkan bahwa ekstensi ini dapat "membaca dan mengubah semua data Anda di semua situs". Ekstensi apa pun yang sejenis memerlukan akses ini untuk memfilter permintaan dan menyembunyikan wadah iklan di halaman yang Anda kunjungi. Tracewall hanya menggunakannya untuk itu, di perangkat Anda.

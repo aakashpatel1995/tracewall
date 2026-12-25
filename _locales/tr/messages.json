@@ -96,7 +96,10 @@
     "message": "URL'lerden takip parametrelerini kaldır"
   },
   "popup_hideCookieBanners": {
-    "message": "Çerez bildirimlerini gizle"
+    "message": "Çerez bildirimlerini reddet"
+  },
+  "popup_consentRejected": {
+    "message": "Çerez bildirimi sizin yerinize reddedildi"
   },
   "popup_rateQuestion": {
     "message": "Tracewall'u beğendiniz mi?"

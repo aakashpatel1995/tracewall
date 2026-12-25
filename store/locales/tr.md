@@ -8,7 +8,7 @@ Tracewall, sizinle web'de izinizi süren şirketler arasına bir duvar örer. Re
 
 NE YAPAR
 • Topluluk tarafından sürdürülen EasyList ve EasyPrivacy filtre listeleriyle reklam ve takip isteklerini engeller
-• Çerez onay bildirimlerini gizler; bunu kapatmak için bir düğmesi de vardır
+• Çerez onay bildirimlerinde sizin yerinize "Tümünü reddet"e tıklar (2.000'den fazla site ve onay aracı), kalanları gizler; bunu kapatmak için bir düğmesi de vardır
 • Reklamların geride bıraktığı boş kutuları gizler
 • Sayfa adreslerinden utm_source ve fbclid gibi takip parametrelerini kaldırır
 • Bir sayfadaki herhangi bir öğeyi tek tıkla gizlemenizi sağlar
@@ -33,6 +33,7 @@ AÇIK KAYNAK
 Tracewall, GPL-3.0 lisanslı özgür bir yazılımdır. Kodu küçük ve belgelenmiştir; böylece tam olarak ne yaptığını okuyabilir ya da katkıda bulunabilirsiniz.
 
 Filtre kuralları EasyList, EasyPrivacy ve EasyList Cookie List'ten türetilmiştir, © EasyList yazarları, GPL-3.0 / CC BY-SA 3.0 lisanslıdır.
+Çerez bildirimleri DuckDuckGo'nun Autoconsent'i ile reddedilir, © DuckDuckGo, Inc., MPL-2.0 lisanslıdır.
 
 İZİN UYARISI HAKKINDA
 Tracewall'u yüklediğinizde Chrome, uzantının "tüm web sitelerindeki tüm verilerinizi okuyup değiştirebileceği" uyarısını gösterir. Bu türden her uzantının, ziyaret ettiğiniz sayfalarda istekleri filtrelemek ve reklam alanlarını gizlemek için bu erişime ihtiyacı vardır. Tracewall bunu yalnızca bu amaçla, cihazınızda kullanır.

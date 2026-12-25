@@ -90,7 +90,10 @@
     "message": "URL에서 추적 매개변수 제거"
   },
   "popup_hideCookieBanners": {
-    "message": "쿠키 배너 숨기기"
+    "message": "쿠키 배너 거부"
+  },
+  "popup_consentRejected": {
+    "message": "쿠키 배너를 대신 거부했어요"
   },
   "popup_rateQuestion": {
     "message": "Tracewall이 마음에 드세요?"

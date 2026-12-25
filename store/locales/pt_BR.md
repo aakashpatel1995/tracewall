@@ -8,7 +8,7 @@ O Tracewall ergue um muro entre você e as empresas que seguem seus passos pela 
 
 O QUE ELE FAZ
 • Bloqueia solicitações de anúncios e rastreadores usando as listas de filtros EasyList e EasyPrivacy, mantidas pela comunidade
-• Oculta avisos de consentimento de cookies, com uma chave para desativar isso
+• Clica em "Recusar tudo" nos avisos de cookies por você (mais de 2.000 sites e ferramentas de consentimento) e oculta o resto, com uma chave para desativar isso
 • Oculta os espaços vazios que os anúncios deixam para trás
 • Remove dos URLs das páginas parâmetros de rastreamento como utm_source e fbclid
 • Permite ocultar qualquer elemento de uma página com um clique
@@ -33,6 +33,7 @@ CÓDIGO ABERTO
 O Tracewall é software livre sob a licença GPL-3.0. O código é pequeno e documentado, então você pode ler exatamente o que ele faz ou contribuir.
 
 As regras de filtragem são derivadas da EasyList, da EasyPrivacy e da EasyList Cookie List, © The EasyList authors, sob as licenças GPL-3.0 / CC BY-SA 3.0.
+Os avisos de cookies são recusados com o Autoconsent do DuckDuckGo, © DuckDuckGo, Inc., sob a licença MPL-2.0.
 
 SOBRE O AVISO DE PERMISSÃO
 Quando você instala o Tracewall, o Chrome avisa que ele pode "ler e alterar todos os seus dados em todos os sites". Qualquer extensão desse tipo precisa desse acesso para filtrar solicitações e ocultar os espaços de anúncios nas páginas que você visita. O Tracewall usa esse acesso só para isso, no seu dispositivo.

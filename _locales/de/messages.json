@@ -96,7 +96,10 @@
     "message": "Tracking-Parameter aus URLs entfernen"
   },
   "popup_hideCookieBanners": {
-    "message": "Cookie-Banner ausblenden"
+    "message": "Cookie-Banner ablehnen"
+  },
+  "popup_consentRejected": {
+    "message": "Cookie-Banner für dich abgelehnt"
   },
   "popup_rateQuestion": {
     "message": "Gefällt dir Tracewall?"

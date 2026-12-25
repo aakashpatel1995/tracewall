@@ -267,3 +267,14 @@ footer {
     animation: none;
   }
 }
+
+/* "Cookie banner rejected for you" under the site name */
+#consent {
+  margin: 6px 0 0;
+  color: var(--brand);
+  font-size: 12px;
+}
+
+#consent::before {
+  content: "✓ ";
+}

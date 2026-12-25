@@ -90,7 +90,10 @@
     "message": "移除网址中的追踪参数"
   },
   "popup_hideCookieBanners": {
-    "message": "隐藏 Cookie 横幅"
+    "message": "拒绝 Cookie 横幅"
+  },
+  "popup_consentRejected": {
+    "message": "已替你拒绝 Cookie 横幅"
   },
   "popup_rateQuestion": {
     "message": "喜欢 Tracewall 吗？"

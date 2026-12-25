@@ -102,7 +102,10 @@
     "message": "Remover parâmetros de rastreamento dos URLs"
   },
   "popup_hideCookieBanners": {
-    "message": "Ocultar avisos de cookies"
+    "message": "Recusar avisos de cookies"
+  },
+  "popup_consentRejected": {
+    "message": "Aviso de cookies recusado por você"
   },
   "popup_rateQuestion": {
     "message": "Gostando do Tracewall?"

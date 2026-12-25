@@ -128,8 +128,12 @@
     "description": "Popup switch label: remove tracking parameters such as utm_source from links."
   },
   "popup_hideCookieBanners": {
-    "message": "Hide cookie banners",
-    "description": "Popup switch label: hide cookie consent banners."
+    "message": "Reject cookie banners",
+    "description": "Popup switch label: click \"Reject all\" on cookie consent banners, and hide the ones that cannot be rejected."
+  },
+  "popup_consentRejected": {
+    "message": "Cookie banner rejected for you",
+    "description": "Popup line under the site name when Tracewall clicked \"Reject all\" on this page's cookie banner. Keep it short."
   },
   "popup_rateQuestion": {
     "message": "Enjoying Tracewall?",

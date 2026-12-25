@@ -102,7 +102,10 @@
     "message": "Rimuovi i parametri di tracciamento dagli URL"
   },
   "popup_hideCookieBanners": {
-    "message": "Nascondi i banner dei cookie"
+    "message": "Rifiuta i banner dei cookie"
+  },
+  "popup_consentRejected": {
+    "message": "Banner dei cookie rifiutato per te"
   },
   "popup_rateQuestion": {
     "message": "Ti piace Tracewall?"
