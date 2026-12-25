@@ -24,3 +24,11 @@ test('manifest.json, package.json and CHANGELOG.md agree on the version', () => 
   // The newest entry in the changelog is the current version: run "npm run release" to bump.
   assert.equal(read('CHANGELOG.md').match(/^## (\S+)/m)?.[1], version);
 });
+
+test('every ruleset in manifest.json has its rules file, and cookie CSS is built', () => {
+  const { rule_resources } = JSON.parse(read('manifest.json')).declarative_net_request;
+  for (const { path } of rule_resources) assert.ok(Array.isArray(JSON.parse(read(path))), path);
+  assert.ok(rule_resources.some((r) => r.id === 'cookies'));
+  assert.ok(read('rules/cookies.css').length > 0);
+  assert.equal(typeof JSON.parse(read('rules/cookies-specific.json')), 'object');
+});

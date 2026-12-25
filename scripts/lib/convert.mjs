@@ -185,17 +185,74 @@ export function parseCosmetic(line) {
   if (!m) return null;
   const [, domainPart, separator, selector] = m;
   if (separator !== '##' && separator !== '#@#') return null;
-  if (UNSUPPORTED_SELECTOR_RE.test(selector)) return null;
+  if (!isPlainSelector(selector)) return null;
 
+  const domains = parseCosmeticDomains(domainPart);
+  if (!domains) return null;
+  return { domains, selector, exception: separator === '#@#' };
+}
+
+// "^" starts a uBlock Origin HTML filter, which is not CSS.
+function isPlainSelector(selector) {
+  return !UNSUPPORTED_SELECTOR_RE.test(selector) && !selector.startsWith('^');
+}
+
+function parseCosmeticDomains(domainPart) {
   const domains = [];
-  if (domainPart) {
-    for (const d of domainPart.split(',')) {
-      const domain = d.trim().toLowerCase();
-      if (!DOMAIN_RE.test(domain)) return null; // "~negated" and "site.*" entries
-      domains.push(domain);
+  if (!domainPart) return domains;
+  for (const d of domainPart.split(',')) {
+    const domain = d.trim().toLowerCase();
+    if (!DOMAIN_RE.test(domain)) return null; // "~negated" and "site.*" entries
+    domains.push(domain);
+  }
+  return domains;
+}
+
+/**
+ * Parse a uBlock Origin style filter such as
+ * "example.com##body:style(overflow: auto !important)". Cookie lists use these
+ * to undo the scroll lock a consent banner puts on the page. Returns null for
+ * anything else, or when the declarations could escape the CSS rule.
+ */
+export function parseStyleRule(line) {
+  const m = line.trim().match(/^(.*?)##(.+?):style\((.+)\)$/);
+  if (!m) return null;
+  const [, domainPart, selector, style] = m;
+  if (!isPlainSelector(selector)) return null;
+  if (/[{}]|url\(|\\|@import|expression\(/i.test(style)) return null;
+
+  const domains = parseCosmeticDomains(domainPart);
+  if (!domains) return null;
+  return { domains, selector, style: style.trim() };
+}
+
+/**
+ * Build the CSS for a list that ships as its own switchable bundle: hiding
+ * rules from `cosmetics` (exceptions applied as in buildCosmetics) plus the
+ * `styleRules` from parseStyleRule. Returns
+ *   css      - generic rules applied on every site
+ *   specific - { "example.com": ["sel{...}", ...] }, already rendered
+ */
+export function buildCssBundle(cosmetics, styleRules = []) {
+  const { generic, specific } = buildCosmetics(cosmetics);
+  const hide = (selector) => `${selector}{display:none!important}`;
+  const css = generic.map(hide);
+  const table = new Map(Object.entries(specific).map(([domain, sels]) => [domain, new Set(sels.map(hide))]));
+
+  for (const { domains, selector, style } of styleRules) {
+    const rule = `${selector}{${style}}`;
+    if (!domains.length) css.push(rule);
+    for (const domain of domains) {
+      if (!table.has(domain)) table.set(domain, new Set());
+      table.get(domain).add(rule);
     }
   }
-  return { domains, selector, exception: separator === '#@#' };
+
+  const specificObject = {};
+  for (const [domain, rules] of [...table].sort(([a], [b]) => a.localeCompare(b))) {
+    specificObject[domain] = [...rules];
+  }
+  return { css: [...new Set(css)].join('\n') + '\n', specific: specificObject };
 }
 
 /**

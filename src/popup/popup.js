@@ -211,8 +211,31 @@ for (const checkbox of document.querySelectorAll('input[data-ruleset]')) {
       await chrome.declarativeNetRequest.updateEnabledRulesets(
         checkbox.checked ? { enableRulesetIds: [id] } : { disableRulesetIds: [id] },
       );
+      // The service worker re-registers the cookie-banner CSS to match.
+      chrome.runtime.sendMessage({ type: 'rulesetsChanged' }).catch(() => {});
     } catch {
       checkbox.checked = !checkbox.checked; // e.g. Chrome's rule quota is exhausted
     }
   });
 }
+
+// --- Rating request ----------------------------------------------------------
+//
+// Shown once a few days after install, until the user clicks either button.
+// Nothing is sent anywhere: "Rate it" only opens the store page in a new tab.
+
+const RATE_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
+const REVIEWS_URL = 'https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo/reviews';
+const rate = document.getElementById('rate');
+const { installedAt, ratePrompt } = await chrome.storage.local.get(['installedAt', 'ratePrompt']);
+rate.hidden = Boolean(ratePrompt) || !installedAt || Date.now() - installedAt < RATE_AFTER_MS;
+
+async function closeRatePrompt() {
+  rate.hidden = true;
+  await chrome.storage.local.set({ ratePrompt: 'done' });
+}
+document.getElementById('rate-open').addEventListener('click', async () => {
+  await closeRatePrompt();
+  chrome.tabs.create({ url: REVIEWS_URL });
+});
+document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);

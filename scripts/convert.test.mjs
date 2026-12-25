@@ -9,6 +9,8 @@ import {
   parseCosmetic,
   mergeHostRules,
   buildCosmetics,
+  buildCssBundle,
+  parseStyleRule,
   compile,
 } from './lib/convert.mjs';
 
@@ -119,4 +121,37 @@ test('$csp with $domain matches the document URL, and exceptions allow', () => {
 test('rules that already have requestDomains are not merged', () => {
   const rules = ['||a.com^$csp=x,domain=b.com', '||c.com^$csp=x,domain=b.com'].map(toDnrRule);
   assert.equal(mergeHostRules(rules).length, 2);
+});
+
+test('uBlock Origin HTML filters are not treated as CSS', () => {
+  assert.equal(parseCosmetic('a.com##^script:has-text(ad)'), null);
+  assert.equal(parseCosmetic('a.com##^.banner'), null);
+});
+
+test(':style() rules are parsed for scroll-lock fixes', () => {
+  assert.deepEqual(parseStyleRule('a.com,b.com##body,html:style(overflow: auto !important)'), {
+    domains: ['a.com', 'b.com'],
+    selector: 'body,html',
+    style: 'overflow: auto !important',
+  });
+  assert.equal(parseStyleRule('a.com##.x'), null); // a plain hiding rule
+  assert.equal(parseStyleRule('a.com#@#body:style(overflow:auto)'), null);
+  assert.equal(parseStyleRule('~a.com##body:style(overflow:auto)'), null);
+});
+
+test(':style() rules that could escape the CSS rule are rejected', () => {
+  assert.equal(parseStyleRule('a.com##body:style(color:red} * {display:none)'), null);
+  assert.equal(parseStyleRule('a.com##body:style(background:url(https://x.com/t.gif))'), null);
+  assert.equal(parseStyleRule('a.com##body:style(color:\\7d)'), null);
+  assert.equal(parseStyleRule('a.com##^body:style(overflow:auto)'), null);
+  assert.equal(parseStyleRule('a.com##div:has-text(x):style(overflow:auto)'), null);
+});
+
+test('a separate CSS bundle renders hiding and style rules, with exceptions', () => {
+  const { cosmetics } = compile(['##.cookie-bar', '##.gdpr', 'x.com#@#.gdpr', 'y.com##.consent'].join('\n'));
+  const styles = [parseStyleRule('y.com##body:style(overflow: auto !important)')];
+  assert.deepEqual(buildCssBundle(cosmetics, styles), {
+    css: '.cookie-bar{display:none!important}\n',
+    specific: { 'y.com': ['.consent{display:none!important}', 'body{overflow: auto !important}'] },
+  });
 });

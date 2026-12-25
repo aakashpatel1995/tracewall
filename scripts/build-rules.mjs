@@ -10,28 +10,58 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { compile, buildCosmetics, selectorsToCss } from './lib/convert.mjs';
+import { compile, buildCosmetics, buildCssBundle, parseStyleRule, selectorsToCss } from './lib/convert.mjs';
 import { TRACKING_PARAMS } from './lib/tracking-params.mjs';
 
+// A list with `separateCss` keeps its cosmetic rules out of generic.css and
+// specific.json, in rules/<id>.css and rules/<id>-specific.json, so its switch
+// in the popup turns the hiding off too (see applyStateNow in background.js).
 const LISTS = [
   { id: 'ads', url: 'https://easylist.to/easylist/easylist.txt' },
   { id: 'privacy', url: 'https://easylist.to/easylist/easyprivacy.txt' },
+  {
+    // EasyList Cookie List. The uBlock Origin build of the same list adds
+    // ":style()" rules that undo the scroll lock consent banners leave behind;
+    // only those lines are taken from it.
+    id: 'cookies',
+    url: 'https://secure.fanboy.co.nz/fanboy-cookiemonster.txt',
+    styleUrl: 'https://secure.fanboy.co.nz/fanboy-cookiemonster_ubo.txt',
+    separateCss: true,
+  },
 ];
 
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'rules');
 await mkdir(outDir, { recursive: true });
 
+async function download(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response.text();
+}
+
 const allCosmetics = [];
 let totalRules = 0;
 
 for (const list of LISTS) {
-  const response = await fetch(list.url);
-  if (!response.ok) throw new Error(`${list.url}: HTTP ${response.status}`);
-  const { rules, cosmetics, stats } = compile(await response.text());
+  const { rules, cosmetics, stats } = compile(await download(list.url));
 
   await writeFile(path.join(outDir, `${list.id}.json`), JSON.stringify(rules));
-  allCosmetics.push(...cosmetics);
   totalRules += rules.length;
+
+  if (list.separateCss) {
+    const styleRules = list.styleUrl
+      ? (await download(list.styleUrl)).split('\n').map(parseStyleRule).filter(Boolean)
+      : [];
+    const { css, specific } = buildCssBundle(cosmetics, styleRules);
+    await writeFile(path.join(outDir, `${list.id}.css`), css);
+    await writeFile(path.join(outDir, `${list.id}-specific.json`), JSON.stringify(specific));
+    console.log(
+      `${list.id}: ${css.split('\n').length - 1} generic CSS rules, ` +
+        `${Object.keys(specific).length} sites with specific rules, ${styleRules.length} style fixes`,
+    );
+  } else {
+    allCosmetics.push(...cosmetics);
+  }
 
   console.log(
     `${list.id}: ${stats.network} network filters -> ${rules.length} DNR rules ` +
