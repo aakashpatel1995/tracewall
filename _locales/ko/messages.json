@@ -383,6 +383,12 @@
   "recap_bannerYearSub_other": {
     "message": "작년에 $1건 차단"
   },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Tracewall과 함께한 첫 $1주"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "시작한 뒤로 $1건 차단"
+  },
   "recap_bannerMonthReady": {
     "message": "$1 결산이 준비됐어요"
   },

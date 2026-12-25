@@ -419,6 +419,12 @@
   "recap_bannerYearSub_other": {
     "message": "Geçen yıl $1 takipçi engellendi"
   },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Tracewall ile ilk $1 haftanız"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "Başladığınızdan beri $1 engelleme"
+  },
   "recap_bannerMonthReady": {
     "message": "$1 özetiniz hazır"
   },

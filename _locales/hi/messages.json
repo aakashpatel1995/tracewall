@@ -419,6 +419,18 @@
   "recap_bannerYearSub_other": {
     "message": "पिछले साल $1 ब्लॉक हुए"
   },
+  "recap_bannerFirstWeeks_one": {
+    "message": "Tracewall के साथ आपका पहला हफ़्ता"
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Tracewall के साथ आपके पहले $1 हफ़्ते"
+  },
+  "recap_bannerSinceStartSub_one": {
+    "message": "शुरुआत से अब तक $1 ब्लॉक"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "शुरुआत से अब तक $1 ब्लॉक"
+  },
   "recap_bannerMonthReady": {
     "message": "आपका $1 सारांश तैयार है"
   },

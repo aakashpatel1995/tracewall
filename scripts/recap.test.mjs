@@ -114,7 +114,12 @@ test('blocksIn adds history and summaries, without counting a month twice', () =
 
 test('in January the year recap is ready, until it is opened', () => {
   const jan5 = new Date(2027, 0, 5);
-  assert.deepEqual(recapBanner(jan5, store), { period: '2026', title: 'Your 2026 recap is ready', sub: '15,273 blocked last year', ready: true });
+  // Data from November on: about 9 weeks, so the banner says so
+  assert.deepEqual(recapBanner(jan5, store), { period: '2026', title: 'Your first 9 weeks with Tracewall', sub: '15,273 blocked since you started', ready: true });
+  // A full year of data: the year recap
+  assert.equal(recapBanner(jan5, { ...store, 'summary:2026-02': { total: 5 } }).title, 'Your 2026 recap is ready');
+  // Started on 20 December: 2 weeks
+  assert.equal(recapBanner(jan5, { 'history:2026-12-20': [{ n: 9 }] }).title, 'Your first 2 weeks with Tracewall');
   // Opened: the finished December is next, during the first week
   assert.equal(recapBanner(jan5, store, ['2026']).title, 'Your December recap is ready');
   // Both opened: back to this month

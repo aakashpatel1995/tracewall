@@ -383,6 +383,12 @@
   "recap_bannerYearSub_other": {
     "message": "去年拦截了 $1 次"
   },
+  "recap_bannerFirstWeeks_other": {
+    "message": "使用 Tracewall 的前 $1 周"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "开始使用以来已拦截 $1 次"
+  },
   "recap_bannerMonthReady": {
     "message": "你的$1回顾已就绪"
   },

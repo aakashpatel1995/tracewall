@@ -383,6 +383,12 @@
   "recap_bannerYearSub_other": {
     "message": "昨年は $1 件をブロック"
   },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Tracewall と過ごした最初の $1 週間"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "使い始めてから $1 件をブロック"
+  },
   "recap_bannerMonthReady": {
     "message": "$1のまとめができました"
   },

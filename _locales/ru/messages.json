@@ -491,6 +491,30 @@
   "recap_bannerYearSub_other": {
     "message": "Заблокировано за прошлый год: $1"
   },
+  "recap_bannerFirstWeeks_one": {
+    "message": "Ваша первая неделя с Tracewall"
+  },
+  "recap_bannerFirstWeeks_few": {
+    "message": "Ваши первые $1 недели с Tracewall"
+  },
+  "recap_bannerFirstWeeks_many": {
+    "message": "Ваши первые $1 недель с Tracewall"
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Ваши первые $1 недели с Tracewall"
+  },
+  "recap_bannerSinceStartSub_one": {
+    "message": "Заблокировано с начала: $1"
+  },
+  "recap_bannerSinceStartSub_few": {
+    "message": "Заблокировано с начала: $1"
+  },
+  "recap_bannerSinceStartSub_many": {
+    "message": "Заблокировано с начала: $1"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "Заблокировано с начала: $1"
+  },
   "recap_bannerMonthReady": {
     "message": "Итоги за $1 готовы"
   },

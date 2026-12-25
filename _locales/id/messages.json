@@ -383,6 +383,12 @@
   "recap_bannerYearSub_other": {
     "message": "$1 diblokir tahun lalu"
   },
+  "recap_bannerFirstWeeks_other": {
+    "message": "$1 minggu pertama Anda dengan Tracewall"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "$1 diblokir sejak Anda mulai"
+  },
   "recap_bannerMonthReady": {
     "message": "Rekap $1 Anda sudah siap"
   },

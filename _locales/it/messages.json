@@ -455,6 +455,18 @@
   "recap_bannerYearSub_other": {
     "message": "$1 blocchi l'anno scorso"
   },
+  "recap_bannerFirstWeeks_one": {
+    "message": "La tua prima settimana con Tracewall"
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Le tue prime $1 settimane con Tracewall"
+  },
+  "recap_bannerSinceStartSub_one": {
+    "message": "$1 bloccato da quando hai iniziato"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "$1 bloccati da quando hai iniziato"
+  },
   "recap_bannerMonthReady": {
     "message": "Il tuo riepilogo di $1 è pronto"
   },

@@ -419,6 +419,18 @@
   "recap_bannerYearSub_other": {
     "message": "Letztes Jahr $1 Tracker blockiert"
   },
+  "recap_bannerFirstWeeks_one": {
+    "message": "Deine erste Woche mit Tracewall"
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Deine ersten $1 Wochen mit Tracewall"
+  },
+  "recap_bannerSinceStartSub_one": {
+    "message": "$1 blockiert, seit du angefangen hast"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "$1 blockiert, seit du angefangen hast"
+  },
   "recap_bannerMonthReady": {
     "message": "Dein $1-Rückblick ist fertig"
   },

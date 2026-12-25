@@ -559,6 +559,22 @@
     "message": "$1 blocked last year",
     "description": "Popup banner line under the title. $1 is the number of blocked tracking attempts (formatted)."
   },
+  "recap_bannerFirstWeeks_one": {
+    "message": "Your first week with Tracewall",
+    "description": "Popup banner title in January when last year's data covers under 13 weeks. $1 = number of weeks."
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Your first $1 weeks with Tracewall",
+    "description": "Popup banner title in January when last year's data covers under 13 weeks. $1 = number of weeks."
+  },
+  "recap_bannerSinceStartSub_one": {
+    "message": "$1 blocked since you started",
+    "description": "Popup banner subtitle under the first-weeks title. $1 = number of blocked requests."
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "$1 blocked since you started",
+    "description": "Popup banner subtitle under the first-weeks title. $1 = number of blocked requests."
+  },
   "recap_bannerMonthReady": {
     "message": "Your $1 recap is ready",
     "description": "Popup banner title in the first week of a month, when last month's recap can be opened. $1 is the month name, e.g. November."
