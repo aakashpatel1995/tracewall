@@ -108,7 +108,10 @@
     "message": "Удалять параметры отслеживания из URL"
   },
   "popup_hideCookieBanners": {
-    "message": "Скрывать баннеры о cookie"
+    "message": "Отклонять баннеры cookie"
+  },
+  "popup_consentRejected": {
+    "message": "Баннер cookie отклонён за вас"
   },
   "popup_rateQuestion": {
     "message": "Нравится Tracewall?"

@@ -90,7 +90,10 @@
     "message": "Hapus parameter pelacakan dari URL"
   },
   "popup_hideCookieBanners": {
-    "message": "Sembunyikan banner cookie"
+    "message": "Tolak banner cookie"
+  },
+  "popup_consentRejected": {
+    "message": "Banner cookie ditolak untuk Anda"
   },
   "popup_rateQuestion": {
     "message": "Suka Tracewall?"

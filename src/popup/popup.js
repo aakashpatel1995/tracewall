@@ -171,6 +171,11 @@ reloadButton.addEventListener('click', async () => {
 
 render();
 
+// Cookie banner: Tracewall clicked "Reject all" on this page (src/consent.js).
+const consentKey = `consent:${tab?.id}`;
+const consent = (await chrome.storage.session.get(consentKey))[consentKey];
+document.getElementById('consent').hidden = !(consent?.outcome === 'rejected' && isWebPage && state.enabled);
+
 // --- Blocked on this page --------------------------------------------------
 
 const blockedList = document.getElementById('blocked-list');
@@ -273,3 +278,6 @@ document.getElementById('rate-open').addEventListener('click', async () => {
   chrome.tabs.create({ url: REVIEWS_URL });
 });
 document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
+
+// Everything is drawn: from now on, switches slide when clicked.
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('preload')));

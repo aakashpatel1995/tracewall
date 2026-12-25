@@ -10,8 +10,19 @@ header {
   margin-bottom: 12px;
 }
 
+/* The wordmark takes the free space, so the power switch always sits at the
+   right edge, whether or not the status pill is shown. */
+.wordmark {
+  margin-right: auto;
+}
+
+/* Until the saved state is shown, switches jump to it instead of sliding. */
+body.preload .switch,
+body.preload .switch::before {
+  transition: none;
+}
+
 .pill {
-  margin-left: auto;
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--ok-soft);
@@ -266,4 +277,15 @@ footer {
   .recap-banner.ready {
     animation: none;
   }
+}
+
+/* "Cookie banner rejected for you" under the site name */
+#consent {
+  margin: 6px 0 0;
+  color: var(--brand);
+  font-size: 12px;
+}
+
+#consent::before {
+  content: "✓ ";
 }

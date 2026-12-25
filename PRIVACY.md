@@ -19,6 +19,8 @@ Nothing. Tracewall makes no network requests of its own. The filter rules and th
 
 With **Global Privacy Control** switched on (the default), Chrome adds the signal `Sec-GPC: 1` to the requests it already makes, which asks each site not to sell or share your data. The signal is the same for everyone and carries no information about you. You can switch it off on the settings page.
 
+With **Reject cookie banners** switched on (the default), Tracewall clicks "Reject all" on a site's cookie consent banner for you. That is the same answer you could give by hand: the site stores your refusal the way it normally would. Tracewall keeps only a note, for as long as the tab is open, that a banner was rejected on that page, and a running count of rejected banners on your device. Neither leaves your device.
+
 ## Permissions
 
 The optional **privacy** permission is requested only if you switch on one of the Chrome privacy settings on the settings page (WebRTC IP leaks, third-party cookies, link-click pings, page preloading). Tracewall uses it only to change those settings, and gives control back to Chrome when you switch them off or turn Tracewall off.
