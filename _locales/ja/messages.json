@@ -997,5 +997,83 @@
   },
   "history_summaryPeriodNone": {
     "message": "この期間にブロックされたものはありません。"
+  },
+  "ach_company_name": {
+    "message": "$1 ブロッカー"
+  },
+  "ach_company_goal_other": {
+    "message": "$2 へのリクエストを $1 件ブロック"
+  },
+  "ach_days_name": {
+    "message": "古い友人"
+  },
+  "ach_days_goal_other": {
+    "message": "Tracewall を $1 日使う"
+  },
+  "ach_domains_name": {
+    "message": "ドメインコレクター"
+  },
+  "ach_domains_goal_other": {
+    "message": "異なるトラッカードメインを $1 件ブロック"
+  },
+  "ach_sites_name": {
+    "message": "サイト巡り"
+  },
+  "ach_sites_goal_other": {
+    "message": "$1 サイトで保護される"
+  },
+  "ach_dayRecord_name": {
+    "message": "大忙しの日"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "1 日で $1 件ブロック"
+  },
+  "ach_ads_name": {
+    "message": "広告ストッパー"
+  },
+  "ach_ads_goal_other": {
+    "message": "広告リクエストを $1 件ブロック"
+  },
+  "ach_analytics_name": {
+    "message": "統計にならない"
+  },
+  "ach_analytics_goal_other": {
+    "message": "分析リクエストを $1 件ブロック"
+  },
+  "ach_social_name": {
+    "message": "フォロー解除"
+  },
+  "ach_social_goal_other": {
+    "message": "SNS のトラッカーを $1 件ブロック"
+  },
+  "ach_replay_name": {
+    "message": "録画お断り"
+  },
+  "ach_replay_goal_other": {
+    "message": "セッション記録を $1 件ブロック"
+  },
+  "ach_marketing_name": {
+    "message": "配信停止"
+  },
+  "ach_marketing_goal_other": {
+    "message": "マーケティングトラッカーを $1 件ブロック"
+  },
+  "ach_fpSites_name": {
+    "message": "指紋ハンター"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "$1 サイトでフィンガープリントを検出"
+  },
+  "ach_fpBlocked_name": {
+    "message": "指紋ストッパー"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "フィンガープリントスクリプトを $1 件ブロック"
+  },
+  "ach_picked_name": {
+    "message": "お片づけ"
+  },
+  "ach_picked_goal_other": {
+    "message": "「要素を非表示」で $1 個の要素を隠す"
   }
 }

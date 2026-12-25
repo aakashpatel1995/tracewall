@@ -997,5 +997,83 @@
   },
   "history_summaryPeriodNone": {
     "message": "此期间没有拦截任何内容。"
+  },
+  "ach_company_name": {
+    "message": "$1 拦截者"
+  },
+  "ach_company_goal_other": {
+    "message": "拦截 $1 个发往 $2 的请求"
+  },
+  "ach_days_name": {
+    "message": "老朋友"
+  },
+  "ach_days_goal_other": {
+    "message": "使用 Tracewall $1 天"
+  },
+  "ach_domains_name": {
+    "message": "域名收藏家"
+  },
+  "ach_domains_goal_other": {
+    "message": "拦截 $1 个不同的跟踪域名"
+  },
+  "ach_sites_name": {
+    "message": "网站漫游者"
+  },
+  "ach_sites_goal_other": {
+    "message": "在 $1 个网站上受到保护"
+  },
+  "ach_dayRecord_name": {
+    "message": "忙碌的一天"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "一天内拦截 $1 个请求"
+  },
+  "ach_ads_name": {
+    "message": "广告终结者"
+  },
+  "ach_ads_goal_other": {
+    "message": "拦截 $1 个广告请求"
+  },
+  "ach_analytics_name": {
+    "message": "拒绝被统计"
+  },
+  "ach_analytics_goal_other": {
+    "message": "拦截 $1 个分析请求"
+  },
+  "ach_social_name": {
+    "message": "取消关注"
+  },
+  "ach_social_goal_other": {
+    "message": "拦截 $1 个社交网络跟踪器"
+  },
+  "ach_replay_name": {
+    "message": "拒绝回放"
+  },
+  "ach_replay_goal_other": {
+    "message": "拦截 $1 次会话录制"
+  },
+  "ach_marketing_name": {
+    "message": "已退订"
+  },
+  "ach_marketing_goal_other": {
+    "message": "拦截 $1 个营销跟踪器"
+  },
+  "ach_fpSites_name": {
+    "message": "指纹猎人"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "在 $1 个网站上发现指纹识别"
+  },
+  "ach_fpBlocked_name": {
+    "message": "指纹拦截者"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "拦截 $1 个指纹识别脚本"
+  },
+  "ach_picked_name": {
+    "message": "整理达人"
+  },
+  "ach_picked_goal_other": {
+    "message": "用“隐藏元素”隐藏 $1 个元素"
   }
 }

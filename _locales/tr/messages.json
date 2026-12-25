@@ -1126,5 +1126,122 @@
   },
   "history_summaryPeriodNone": {
     "message": "Bu dönemde hiçbir şey engellenmedi."
+  },
+  "ach_company_name": {
+    "message": "$1 engelleyici"
+  },
+  "ach_company_goal_one": {
+    "message": "$2 için $1 isteği engelle"
+  },
+  "ach_company_goal_other": {
+    "message": "$2 için $1 isteği engelle"
+  },
+  "ach_days_name": {
+    "message": "Eski dost"
+  },
+  "ach_days_goal_one": {
+    "message": "Tracewall'ı $1 gün kullan"
+  },
+  "ach_days_goal_other": {
+    "message": "Tracewall'ı $1 gün kullan"
+  },
+  "ach_domains_name": {
+    "message": "Alan adı koleksiyoncusu"
+  },
+  "ach_domains_goal_one": {
+    "message": "$1 farklı izleyici alan adını engelle"
+  },
+  "ach_domains_goal_other": {
+    "message": "$1 farklı izleyici alan adını engelle"
+  },
+  "ach_sites_name": {
+    "message": "Site gezgini"
+  },
+  "ach_sites_goal_one": {
+    "message": "$1 sitede korun"
+  },
+  "ach_sites_goal_other": {
+    "message": "$1 sitede korun"
+  },
+  "ach_dayRecord_name": {
+    "message": "Yoğun gün"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Bir günde $1 isteği engelle"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Bir günde $1 isteği engelle"
+  },
+  "ach_ads_name": {
+    "message": "Reklam durdurucu"
+  },
+  "ach_ads_goal_one": {
+    "message": "$1 reklam isteğini engelle"
+  },
+  "ach_ads_goal_other": {
+    "message": "$1 reklam isteğini engelle"
+  },
+  "ach_analytics_name": {
+    "message": "İstatistik değilim"
+  },
+  "ach_analytics_goal_one": {
+    "message": "$1 analiz isteğini engelle"
+  },
+  "ach_analytics_goal_other": {
+    "message": "$1 analiz isteğini engelle"
+  },
+  "ach_social_name": {
+    "message": "Takipten çıkıldı"
+  },
+  "ach_social_goal_one": {
+    "message": "$1 sosyal ağ izleyicisini engelle"
+  },
+  "ach_social_goal_other": {
+    "message": "$1 sosyal ağ izleyicisini engelle"
+  },
+  "ach_replay_name": {
+    "message": "Tekrar yok"
+  },
+  "ach_replay_goal_one": {
+    "message": "$1 oturum kaydını engelle"
+  },
+  "ach_replay_goal_other": {
+    "message": "$1 oturum kaydını engelle"
+  },
+  "ach_marketing_name": {
+    "message": "Abonelikten çıkıldı"
+  },
+  "ach_marketing_goal_one": {
+    "message": "$1 pazarlama izleyicisini engelle"
+  },
+  "ach_marketing_goal_other": {
+    "message": "$1 pazarlama izleyicisini engelle"
+  },
+  "ach_fpSites_name": {
+    "message": "İz avcısı"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "$1 sitede parmak izi girişimini fark et"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "$1 sitede parmak izi girişimini fark et"
+  },
+  "ach_fpBlocked_name": {
+    "message": "İz silici"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "$1 parmak izi komut dosyasını engelle"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "$1 parmak izi komut dosyasını engelle"
+  },
+  "ach_picked_name": {
+    "message": "Derli toplu"
+  },
+  "ach_picked_goal_one": {
+    "message": "\"Bir öğeyi gizle\" ile $1 öğe gizle"
+  },
+  "ach_picked_goal_other": {
+    "message": "\"Bir öğeyi gizle\" ile $1 öğe gizle"
   }
 }

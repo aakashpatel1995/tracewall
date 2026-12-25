@@ -1510,5 +1510,161 @@
   "history_summaryPeriodNone": {
     "message": "Nothing was blocked in this period.",
     "description": "Added after the line above when the period has no blocks."
+  },
+  "ach_company_name": {
+    "message": "$1 blocker",
+    "description": "Badge name for blocking one company's trackers. $1 is the company, e.g. \"Google blocker\"."
+  },
+  "ach_company_goal_one": {
+    "message": "Block $1 request to $2",
+    "description": "Badge goal. $1 is a number, $2 the company."
+  },
+  "ach_company_goal_other": {
+    "message": "Block $1 requests to $2",
+    "description": "Badge goal. $1 is a number, $2 the company."
+  },
+  "ach_days_name": {
+    "message": "Old friend",
+    "description": "Badge name: days since Tracewall was installed."
+  },
+  "ach_days_goal_one": {
+    "message": "Use Tracewall for $1 day",
+    "description": "Badge goal. $1 is a number of days."
+  },
+  "ach_days_goal_other": {
+    "message": "Use Tracewall for $1 days",
+    "description": "Badge goal. $1 is a number of days."
+  },
+  "ach_domains_name": {
+    "message": "Domain collector",
+    "description": "Badge name: different tracker domains blocked."
+  },
+  "ach_domains_goal_one": {
+    "message": "Block $1 different tracker domain",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_domains_goal_other": {
+    "message": "Block $1 different tracker domains",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_sites_name": {
+    "message": "Site hopper",
+    "description": "Badge name: different sites protected."
+  },
+  "ach_sites_goal_one": {
+    "message": "Be protected on $1 site",
+    "description": "Badge goal. $1 is a number of sites."
+  },
+  "ach_sites_goal_other": {
+    "message": "Be protected on $1 sites",
+    "description": "Badge goal. $1 is a number of sites."
+  },
+  "ach_dayRecord_name": {
+    "message": "Busy day",
+    "description": "Badge name: most blocks in one day."
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Block $1 request in one day",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Block $1 requests in one day",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_ads_name": {
+    "message": "Ad stopper",
+    "description": "Badge name: advertising requests blocked."
+  },
+  "ach_ads_goal_one": {
+    "message": "Block $1 ad request",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_ads_goal_other": {
+    "message": "Block $1 ad requests",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_analytics_name": {
+    "message": "Not a statistic",
+    "description": "Badge name: analytics requests blocked."
+  },
+  "ach_analytics_goal_one": {
+    "message": "Block $1 analytics request",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_analytics_goal_other": {
+    "message": "Block $1 analytics requests",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_social_name": {
+    "message": "Unfollowed",
+    "description": "Badge name: social network trackers blocked."
+  },
+  "ach_social_goal_one": {
+    "message": "Block $1 social network tracker",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_social_goal_other": {
+    "message": "Block $1 social network trackers",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_replay_name": {
+    "message": "No replays",
+    "description": "Badge name: session replay scripts blocked (they record your clicks and scrolling)."
+  },
+  "ach_replay_goal_one": {
+    "message": "Block $1 session recording",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_replay_goal_other": {
+    "message": "Block $1 session recordings",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_marketing_name": {
+    "message": "Unsubscribed",
+    "description": "Badge name: marketing trackers blocked."
+  },
+  "ach_marketing_goal_one": {
+    "message": "Block $1 marketing tracker",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_marketing_goal_other": {
+    "message": "Block $1 marketing trackers",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_fpSites_name": {
+    "message": "Fingerprint finder",
+    "description": "Badge name: sites where fingerprinting was spotted."
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Spot fingerprinting on $1 site",
+    "description": "Badge goal. $1 is a number of sites."
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Spot fingerprinting on $1 sites",
+    "description": "Badge goal. $1 is a number of sites."
+  },
+  "ach_fpBlocked_name": {
+    "message": "Print stopper",
+    "description": "Badge name: fingerprinting scripts the user blocked."
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "Block $1 fingerprinting script",
+    "description": "Badge goal. $1 is a number of scripts."
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Block $1 fingerprinting scripts",
+    "description": "Badge goal. $1 is a number of scripts."
+  },
+  "ach_picked_name": {
+    "message": "Tidy-up",
+    "description": "Badge name: page elements hidden with \"Hide an element\"."
+  },
+  "ach_picked_goal_one": {
+    "message": "Hide $1 element with \"Hide an element\"",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_picked_goal_other": {
+    "message": "Hide $1 elements with \"Hide an element\"",
+    "description": "Badge goal. $1 is a number."
   }
 }

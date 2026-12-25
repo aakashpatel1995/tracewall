@@ -1402,5 +1402,200 @@
   },
   "history_summaryPeriodNone": {
     "message": "За этот период ничего не заблокировано."
+  },
+  "ach_company_name": {
+    "message": "Блокировщик $1"
+  },
+  "ach_company_goal_one": {
+    "message": "Заблокировать $1 запрос к $2"
+  },
+  "ach_company_goal_few": {
+    "message": "Заблокировать $1 запроса к $2"
+  },
+  "ach_company_goal_many": {
+    "message": "Заблокировать $1 запросов к $2"
+  },
+  "ach_company_goal_other": {
+    "message": "Заблокировать $1 запроса к $2"
+  },
+  "ach_days_name": {
+    "message": "Старый друг"
+  },
+  "ach_days_goal_one": {
+    "message": "Пользоваться Tracewall $1 день"
+  },
+  "ach_days_goal_few": {
+    "message": "Пользоваться Tracewall $1 дня"
+  },
+  "ach_days_goal_many": {
+    "message": "Пользоваться Tracewall $1 дней"
+  },
+  "ach_days_goal_other": {
+    "message": "Пользоваться Tracewall $1 дня"
+  },
+  "ach_domains_name": {
+    "message": "Коллекционер доменов"
+  },
+  "ach_domains_goal_one": {
+    "message": "Заблокировать $1 домен трекеров"
+  },
+  "ach_domains_goal_few": {
+    "message": "Заблокировать $1 разных домена трекеров"
+  },
+  "ach_domains_goal_many": {
+    "message": "Заблокировать $1 разных доменов трекеров"
+  },
+  "ach_domains_goal_other": {
+    "message": "Заблокировать $1 разных домена трекеров"
+  },
+  "ach_sites_name": {
+    "message": "Покоритель сайтов"
+  },
+  "ach_sites_goal_one": {
+    "message": "Быть под защитой на $1 сайте"
+  },
+  "ach_sites_goal_few": {
+    "message": "Быть под защитой на $1 сайтах"
+  },
+  "ach_sites_goal_many": {
+    "message": "Быть под защитой на $1 сайтах"
+  },
+  "ach_sites_goal_other": {
+    "message": "Быть под защитой на $1 сайта"
+  },
+  "ach_dayRecord_name": {
+    "message": "Жаркий денёк"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Заблокировать $1 запрос за день"
+  },
+  "ach_dayRecord_goal_few": {
+    "message": "Заблокировать $1 запроса за день"
+  },
+  "ach_dayRecord_goal_many": {
+    "message": "Заблокировать $1 запросов за день"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Заблокировать $1 запроса за день"
+  },
+  "ach_ads_name": {
+    "message": "Стоп-реклама"
+  },
+  "ach_ads_goal_one": {
+    "message": "Заблокировать $1 рекламный запрос"
+  },
+  "ach_ads_goal_few": {
+    "message": "Заблокировать $1 рекламных запроса"
+  },
+  "ach_ads_goal_many": {
+    "message": "Заблокировать $1 рекламных запросов"
+  },
+  "ach_ads_goal_other": {
+    "message": "Заблокировать $1 рекламного запроса"
+  },
+  "ach_analytics_name": {
+    "message": "Не статистика"
+  },
+  "ach_analytics_goal_one": {
+    "message": "Заблокировать $1 запрос аналитики"
+  },
+  "ach_analytics_goal_few": {
+    "message": "Заблокировать $1 запроса аналитики"
+  },
+  "ach_analytics_goal_many": {
+    "message": "Заблокировать $1 запросов аналитики"
+  },
+  "ach_analytics_goal_other": {
+    "message": "Заблокировать $1 запроса аналитики"
+  },
+  "ach_social_name": {
+    "message": "Отписка"
+  },
+  "ach_social_goal_one": {
+    "message": "Заблокировать $1 трекер соцсетей"
+  },
+  "ach_social_goal_few": {
+    "message": "Заблокировать $1 трекера соцсетей"
+  },
+  "ach_social_goal_many": {
+    "message": "Заблокировать $1 трекеров соцсетей"
+  },
+  "ach_social_goal_other": {
+    "message": "Заблокировать $1 трекера соцсетей"
+  },
+  "ach_replay_name": {
+    "message": "Без записи"
+  },
+  "ach_replay_goal_one": {
+    "message": "Заблокировать $1 запись сеанса"
+  },
+  "ach_replay_goal_few": {
+    "message": "Заблокировать $1 записи сеанса"
+  },
+  "ach_replay_goal_many": {
+    "message": "Заблокировать $1 записей сеанса"
+  },
+  "ach_replay_goal_other": {
+    "message": "Заблокировать $1 записи сеанса"
+  },
+  "ach_marketing_name": {
+    "message": "Отписан от рассылки"
+  },
+  "ach_marketing_goal_one": {
+    "message": "Заблокировать $1 маркетинговый трекер"
+  },
+  "ach_marketing_goal_few": {
+    "message": "Заблокировать $1 маркетинговых трекера"
+  },
+  "ach_marketing_goal_many": {
+    "message": "Заблокировать $1 маркетинговых трекеров"
+  },
+  "ach_marketing_goal_other": {
+    "message": "Заблокировать $1 маркетингового трекера"
+  },
+  "ach_fpSites_name": {
+    "message": "Искатель отпечатков"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Заметить снятие отпечатка на $1 сайте"
+  },
+  "ach_fpSites_goal_few": {
+    "message": "Заметить снятие отпечатка на $1 сайтах"
+  },
+  "ach_fpSites_goal_many": {
+    "message": "Заметить снятие отпечатка на $1 сайтах"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Заметить снятие отпечатка на $1 сайта"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Без отпечатков"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "Заблокировать $1 скрипт отпечатков"
+  },
+  "ach_fpBlocked_goal_few": {
+    "message": "Заблокировать $1 скрипта отпечатков"
+  },
+  "ach_fpBlocked_goal_many": {
+    "message": "Заблокировать $1 скриптов отпечатков"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Заблокировать $1 скрипта отпечатков"
+  },
+  "ach_picked_name": {
+    "message": "Наводим порядок"
+  },
+  "ach_picked_goal_one": {
+    "message": "Скрыть $1 элемент через «Скрыть элемент»"
+  },
+  "ach_picked_goal_few": {
+    "message": "Скрыть $1 элемента через «Скрыть элемент»"
+  },
+  "ach_picked_goal_many": {
+    "message": "Скрыть $1 элементов через «Скрыть элемент»"
+  },
+  "ach_picked_goal_other": {
+    "message": "Скрыть $1 элемента через «Скрыть элемент»"
   }
 }

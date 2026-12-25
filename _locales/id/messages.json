@@ -997,5 +997,83 @@
   },
   "history_summaryPeriodNone": {
     "message": "Tidak ada yang diblokir dalam periode ini."
+  },
+  "ach_company_name": {
+    "message": "Pemblokir $1"
+  },
+  "ach_company_goal_other": {
+    "message": "Blokir $1 permintaan ke $2"
+  },
+  "ach_days_name": {
+    "message": "Teman lama"
+  },
+  "ach_days_goal_other": {
+    "message": "Gunakan Tracewall selama $1 hari"
+  },
+  "ach_domains_name": {
+    "message": "Kolektor domain"
+  },
+  "ach_domains_goal_other": {
+    "message": "Blokir $1 domain pelacak berbeda"
+  },
+  "ach_sites_name": {
+    "message": "Penjelajah situs"
+  },
+  "ach_sites_goal_other": {
+    "message": "Terlindungi di $1 situs"
+  },
+  "ach_dayRecord_name": {
+    "message": "Hari sibuk"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Blokir $1 permintaan dalam sehari"
+  },
+  "ach_ads_name": {
+    "message": "Penghenti iklan"
+  },
+  "ach_ads_goal_other": {
+    "message": "Blokir $1 permintaan iklan"
+  },
+  "ach_analytics_name": {
+    "message": "Bukan statistik"
+  },
+  "ach_analytics_goal_other": {
+    "message": "Blokir $1 permintaan analitik"
+  },
+  "ach_social_name": {
+    "message": "Berhenti diikuti"
+  },
+  "ach_social_goal_other": {
+    "message": "Blokir $1 pelacak media sosial"
+  },
+  "ach_replay_name": {
+    "message": "Tanpa rekaman"
+  },
+  "ach_replay_goal_other": {
+    "message": "Blokir $1 rekaman sesi"
+  },
+  "ach_marketing_name": {
+    "message": "Berhenti berlangganan"
+  },
+  "ach_marketing_goal_other": {
+    "message": "Blokir $1 pelacak pemasaran"
+  },
+  "ach_fpSites_name": {
+    "message": "Pemburu sidik jari"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Temukan sidik jari di $1 situs"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Penghapus jejak"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Blokir $1 skrip sidik jari"
+  },
+  "ach_picked_name": {
+    "message": "Rapi-rapi"
+  },
+  "ach_picked_goal_other": {
+    "message": "Sembunyikan $1 elemen dengan \"Sembunyikan elemen\""
   }
 }

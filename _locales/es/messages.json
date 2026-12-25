@@ -1261,5 +1261,161 @@
   },
   "history_summaryPeriodNone": {
     "message": "No se bloqueó nada en este periodo."
+  },
+  "ach_company_name": {
+    "message": "Bloqueador de $1"
+  },
+  "ach_company_goal_one": {
+    "message": "Bloquear $1 solicitud a $2"
+  },
+  "ach_company_goal_other": {
+    "message": "Bloquear $1 solicitudes a $2"
+  },
+  "ach_company_goal_many": {
+    "message": "Bloquear $1 solicitudes a $2"
+  },
+  "ach_days_name": {
+    "message": "Viejo amigo"
+  },
+  "ach_days_goal_one": {
+    "message": "Usar Tracewall $1 día"
+  },
+  "ach_days_goal_other": {
+    "message": "Usar Tracewall $1 días"
+  },
+  "ach_days_goal_many": {
+    "message": "Usar Tracewall $1 días"
+  },
+  "ach_domains_name": {
+    "message": "Coleccionista de dominios"
+  },
+  "ach_domains_goal_one": {
+    "message": "Bloquear $1 dominio de rastreo"
+  },
+  "ach_domains_goal_other": {
+    "message": "Bloquear $1 dominios de rastreo distintos"
+  },
+  "ach_domains_goal_many": {
+    "message": "Bloquear $1 dominios de rastreo distintos"
+  },
+  "ach_sites_name": {
+    "message": "Saltasitios"
+  },
+  "ach_sites_goal_one": {
+    "message": "Estar protegido en $1 sitio"
+  },
+  "ach_sites_goal_other": {
+    "message": "Estar protegido en $1 sitios"
+  },
+  "ach_sites_goal_many": {
+    "message": "Estar protegido en $1 sitios"
+  },
+  "ach_dayRecord_name": {
+    "message": "Día ajetreado"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Bloquear $1 solicitud en un día"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Bloquear $1 solicitudes en un día"
+  },
+  "ach_dayRecord_goal_many": {
+    "message": "Bloquear $1 solicitudes en un día"
+  },
+  "ach_ads_name": {
+    "message": "Frenaanuncios"
+  },
+  "ach_ads_goal_one": {
+    "message": "Bloquear $1 solicitud de anuncios"
+  },
+  "ach_ads_goal_other": {
+    "message": "Bloquear $1 solicitudes de anuncios"
+  },
+  "ach_ads_goal_many": {
+    "message": "Bloquear $1 solicitudes de anuncios"
+  },
+  "ach_analytics_name": {
+    "message": "No soy una estadística"
+  },
+  "ach_analytics_goal_one": {
+    "message": "Bloquear $1 solicitud de analítica"
+  },
+  "ach_analytics_goal_other": {
+    "message": "Bloquear $1 solicitudes de analítica"
+  },
+  "ach_analytics_goal_many": {
+    "message": "Bloquear $1 solicitudes de analítica"
+  },
+  "ach_social_name": {
+    "message": "Dejado de seguir"
+  },
+  "ach_social_goal_one": {
+    "message": "Bloquear $1 rastreador de redes sociales"
+  },
+  "ach_social_goal_other": {
+    "message": "Bloquear $1 rastreadores de redes sociales"
+  },
+  "ach_social_goal_many": {
+    "message": "Bloquear $1 rastreadores de redes sociales"
+  },
+  "ach_replay_name": {
+    "message": "Sin repeticiones"
+  },
+  "ach_replay_goal_one": {
+    "message": "Bloquear $1 grabación de sesión"
+  },
+  "ach_replay_goal_other": {
+    "message": "Bloquear $1 grabaciones de sesión"
+  },
+  "ach_replay_goal_many": {
+    "message": "Bloquear $1 grabaciones de sesión"
+  },
+  "ach_marketing_name": {
+    "message": "Dado de baja"
+  },
+  "ach_marketing_goal_one": {
+    "message": "Bloquear $1 rastreador de marketing"
+  },
+  "ach_marketing_goal_other": {
+    "message": "Bloquear $1 rastreadores de marketing"
+  },
+  "ach_marketing_goal_many": {
+    "message": "Bloquear $1 rastreadores de marketing"
+  },
+  "ach_fpSites_name": {
+    "message": "Cazahuellas"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Detectar huellas digitales en $1 sitio"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Detectar huellas digitales en $1 sitios"
+  },
+  "ach_fpSites_goal_many": {
+    "message": "Detectar huellas digitales en $1 sitios"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Borrahuellas"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "Bloquear $1 script de huella digital"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Bloquear $1 scripts de huella digital"
+  },
+  "ach_fpBlocked_goal_many": {
+    "message": "Bloquear $1 scripts de huella digital"
+  },
+  "ach_picked_name": {
+    "message": "Ordenado"
+  },
+  "ach_picked_goal_one": {
+    "message": "Ocultar $1 elemento con «Ocultar un elemento»"
+  },
+  "ach_picked_goal_other": {
+    "message": "Ocultar $1 elementos con «Ocultar un elemento»"
+  },
+  "ach_picked_goal_many": {
+    "message": "Ocultar $1 elementos con «Ocultar un elemento»"
   }
 }

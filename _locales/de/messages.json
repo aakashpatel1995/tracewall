@@ -1132,5 +1132,122 @@
   },
   "history_summaryPeriodNone": {
     "message": "In diesem Zeitraum wurde nichts blockiert."
+  },
+  "ach_company_name": {
+    "message": "$1-Blocker"
+  },
+  "ach_company_goal_one": {
+    "message": "$1 Anfrage an $2 blockieren"
+  },
+  "ach_company_goal_other": {
+    "message": "$1 Anfragen an $2 blockieren"
+  },
+  "ach_days_name": {
+    "message": "Alter Freund"
+  },
+  "ach_days_goal_one": {
+    "message": "Tracewall $1 Tag nutzen"
+  },
+  "ach_days_goal_other": {
+    "message": "Tracewall $1 Tage nutzen"
+  },
+  "ach_domains_name": {
+    "message": "Domain-Sammler"
+  },
+  "ach_domains_goal_one": {
+    "message": "$1 Tracker-Domain blockieren"
+  },
+  "ach_domains_goal_other": {
+    "message": "$1 verschiedene Tracker-Domains blockieren"
+  },
+  "ach_sites_name": {
+    "message": "Website-Hopper"
+  },
+  "ach_sites_goal_one": {
+    "message": "Auf $1 Website geschützt sein"
+  },
+  "ach_sites_goal_other": {
+    "message": "Auf $1 Websites geschützt sein"
+  },
+  "ach_dayRecord_name": {
+    "message": "Großkampftag"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "$1 Anfrage an einem Tag blockieren"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "$1 Anfragen an einem Tag blockieren"
+  },
+  "ach_ads_name": {
+    "message": "Werbestopper"
+  },
+  "ach_ads_goal_one": {
+    "message": "$1 Werbeanfrage blockieren"
+  },
+  "ach_ads_goal_other": {
+    "message": "$1 Werbeanfragen blockieren"
+  },
+  "ach_analytics_name": {
+    "message": "Keine Statistik"
+  },
+  "ach_analytics_goal_one": {
+    "message": "$1 Analyse-Anfrage blockieren"
+  },
+  "ach_analytics_goal_other": {
+    "message": "$1 Analyse-Anfragen blockieren"
+  },
+  "ach_social_name": {
+    "message": "Entfolgt"
+  },
+  "ach_social_goal_one": {
+    "message": "$1 Social-Media-Tracker blockieren"
+  },
+  "ach_social_goal_other": {
+    "message": "$1 Social-Media-Tracker blockieren"
+  },
+  "ach_replay_name": {
+    "message": "Keine Aufzeichnung"
+  },
+  "ach_replay_goal_one": {
+    "message": "$1 Sitzungsaufzeichnung blockieren"
+  },
+  "ach_replay_goal_other": {
+    "message": "$1 Sitzungsaufzeichnungen blockieren"
+  },
+  "ach_marketing_name": {
+    "message": "Abgemeldet"
+  },
+  "ach_marketing_goal_one": {
+    "message": "$1 Marketing-Tracker blockieren"
+  },
+  "ach_marketing_goal_other": {
+    "message": "$1 Marketing-Tracker blockieren"
+  },
+  "ach_fpSites_name": {
+    "message": "Fingerabdruck-Finder"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Fingerprinting auf $1 Website entdecken"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Fingerprinting auf $1 Websites entdecken"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Abdruck-Stopper"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "$1 Fingerprinting-Skript blockieren"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "$1 Fingerprinting-Skripte blockieren"
+  },
+  "ach_picked_name": {
+    "message": "Aufräumer"
+  },
+  "ach_picked_goal_one": {
+    "message": "$1 Element mit „Element ausblenden“ verstecken"
+  },
+  "ach_picked_goal_other": {
+    "message": "$1 Elemente mit „Element ausblenden“ verstecken"
   }
 }
