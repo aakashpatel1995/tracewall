@@ -2,10 +2,6 @@
 
 What changed in each version. Newest first.
 
-## Unreleased
-
-- Skip sponsors in YouTube videos: jumps over paid sponsor messages, self-promotion and subscribe reminders marked by the SponsorBlock community, with Undo. Off by default, because it is the one feature that goes online; only a 5-character hash prefix of the video ID is sent.
-
 ## 1.2.0 (2026-12-25)
 
 - Sends Global Privacy Control, asking every site not to sell or share your data. On by default; switch it off on the settings page.
