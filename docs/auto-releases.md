@@ -18,6 +18,9 @@ EasyPrivacy and EasyList Cookie List and, when they changed:
 
 You can also start it from **Actions → Filter list release → Run workflow**.
 
+GitHub holds the tests on pull requests the robot opens. On each one, click **Approve
+workflows to run**, wait for the green check, then merge.
+
 Google reviews every upload. List-only updates are usually approved within a day.
 
 ## One-time setup (about 20 minutes)
