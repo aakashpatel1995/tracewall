@@ -201,6 +201,10 @@ document.getElementById('open-exempt').addEventListener('click', () => chrome.ru
 
 showVersion(document.getElementById('version'), document.getElementById('update'));
 
+document.getElementById('open-recap').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('src/recap/recap.html') });
+});
+
 document.getElementById('open-history').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html') });
 });

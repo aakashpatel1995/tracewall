@@ -1,0 +1,84 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { summarize, combineMonths } from '../src/recap/summary.js';
+import { buildSlides, recapText, monthName } from '../src/recap/slides.js';
+
+const trackers = new Map([
+  ['doubleclick.net', { company: 'Google', category: 'Advertising' }],
+  ['google-analytics.com', { company: 'Google', category: 'Analytics' }],
+  ['facebook.net', { company: 'Meta', category: 'Social' }],
+  ['criteo.com', { company: 'Criteo', category: 'Advertising' }],
+]);
+
+// Wednesday 16 December 2026, 21:05 local time
+const wed9pm = new Date(2026, 11, 16, 21, 5).getTime();
+const rows = [
+  { t: wed9pm, site: 'secret-clinic.example', host: 'doubleclick.net', n: 30, b: 30 * 15360 },
+  { t: wed9pm, site: 'news.example', host: 'doubleclick.net', n: 10, b: 10 * 15360 },
+  { t: wed9pm, site: 'news.example', host: 'connect.facebook.net', n: 5, b: 5 * 8192 },
+  { t: wed9pm - 86_400_000, site: 'shop.example', host: 'criteo.com', n: 2 },
+  { t: wed9pm, site: 'blog.example', host: 'unknown.io', n: 3 },
+];
+
+test('summarize counts blocks, sites, categories and peak times', () => {
+  const s = summarize(rows, trackers);
+  assert.equal(s.total, 50);
+  assert.equal(s.bytes, 40 * 15360 + 5 * 8192);
+  assert.equal(s.siteCount, 4);
+  assert.deepEqual(s.companies.map((c) => [c.company, c.sites, c.blocks]), [
+    ['Google', 2, 40],
+    ['Criteo', 1, 2],
+    ['Meta', 1, 5],
+  ].sort((a, b) => b[1] - a[1] || b[2] - a[2]));
+  assert.deepEqual(s.categories, { Advertising: 42, Social: 5 });
+  assert.equal(s.weekday.indexOf(Math.max(...s.weekday)), 3); // Wednesday
+  assert.equal(s.hours.indexOf(Math.max(...s.hours)), 21);
+  assert.deepEqual(s.busiestDay, { date: '2026-12-16', blocks: 48 });
+});
+
+test('a stored summary contains no sites', () => {
+  const json = JSON.stringify(summarize(rows, trackers));
+  for (const { site } of rows) assert.ok(!json.includes(site), site);
+});
+
+test('combineMonths adds months and counts months per company', () => {
+  const nov = summarize([{ t: new Date(2026, 10, 3).getTime(), site: 'a.example', host: 'facebook.net', n: 7 }], trackers);
+  const dec = summarize(rows, trackers);
+  const year = combineMonths([
+    { month: '2026-11', summary: nov },
+    { month: '2026-12', summary: dec },
+  ]);
+  assert.equal(year.total, 57);
+  assert.equal(year.months, 2);
+  assert.deepEqual(year.companies[0], { company: 'Meta', blocks: 12, months: 2, categories: ['Social'] });
+  assert.deepEqual(year.busiestMonth, { month: '2026-12', blocks: 50 });
+});
+
+test('month slides tell the story, without any visited site', () => {
+  const s = summarize(rows, trackers);
+  const slides = buildSlides('month', s, 'December 2026', true);
+  const types = slides.map((x) => x.type);
+  assert.deepEqual(types, ['intro', 'number', 'number', 'top', 'list', 'list', 'peak', 'saved', 'persona', 'outro']);
+  assert.match(slides[0].title, /Your December 2026\nin trackers/);
+  assert.equal(slides[3].title, 'Google');
+  assert.equal(slides.find((x) => x.type === 'persona').title, 'The Ad Dodger');
+  const everything = JSON.stringify(slides) + recapText('month', s, 'December 2026');
+  for (const { site } of rows) assert.ok(!everything.includes(site), site);
+});
+
+test('quiet periods skip the slides they have no data for', () => {
+  const s = summarize([{ t: wed9pm, site: 'a.example', host: 'unknown.io', n: 3 }], trackers);
+  const types = buildSlides('month', s, 'December 2026').map((x) => x.type);
+  assert.deepEqual(types, ['intro', 'number', 'persona', 'outro']);
+});
+
+test('year slides and post text', () => {
+  const year = combineMonths([{ month: '2026-12', summary: summarize(rows, trackers) }]);
+  const slides = buildSlides('year', year, '2026', true);
+  assert.match(slides.find((x) => x.type === 'top').caption, /followed you in 1\nof 1 month/);
+  assert.equal(recapText('year', year, '2026'), 'My 2026 in trackers: 50 tracking attempts blocked. Google followed me the most. Made on my device with Tracewall. #TracewallRecap');
+  assert.equal(monthName('2026-12'), 'December 2026');
+});

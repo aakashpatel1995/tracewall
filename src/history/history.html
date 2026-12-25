@@ -10,6 +10,7 @@
     <header>
       <img src="../../icons/icon48.png" alt="" width="32" height="32" />
       <h1><span class="wordmark">Trace<b>wall</b></span> history</h1>
+      <a id="open-recap" class="btn primary" href="../recap/recap.html">Your recap</a>
       <label id="keep-label"><span>Keep history</span><input id="keep" type="checkbox" class="switch" /></label>
       <button id="clear" type="button" class="btn">Clear history</button>
     </header>
@@ -82,6 +83,7 @@
       <img id="share-image" alt="Your Who follows you report as an image" width="600" height="315" />
       <p class="share-privacy">The image shows only counts and company names, never the sites you visited. It was made on this device.</p>
       <textarea id="share-text" rows="5" aria-label="Text to post with the image"></textarea>
+      <div id="share-networks" class="share-actions"></div>
       <div class="share-actions">
         <button id="share-copy-image" type="button" class="btn primary">Copy image</button>
         <button id="share-download" type="button" class="btn">Download image</button>
@@ -91,7 +93,7 @@
       </div>
     </dialog>
 
-    <p class="note">Tracewall records the time, the site you were on and the blocked domain, so it can show you this page. It is stored only on this device, kept for 90 days, and never sent anywhere. Incognito tabs are not recorded. Switch off “Keep history” to stop recording.</p>
+    <p class="note">Tracewall records the time, the site you were on and the blocked domain, so it can show you this page. It is stored only on this device, kept for 90 days, and never sent anywhere. Incognito tabs are not recorded. Switch off “Keep history” to stop recording. For the yearly recap, each finished month is also kept as a short summary of counts and company names, without any sites. “Clear history” deletes those too.</p>
     <script src="history.js" type="module"></script>
   </body>
 </html>

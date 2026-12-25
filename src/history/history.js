@@ -4,7 +4,8 @@
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { whoFollows } from './follow.js';
 import { formatBytes } from '../savings.js';
-import { CARD_HEIGHT, CARD_WIDTH, drawShareCard, shareText } from './share.js';
+import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
+import { renderShareButtons } from '../share-links.js';
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
@@ -281,6 +282,14 @@ document.getElementById('share-copy-text').addEventListener('click', async () =>
 
 document.getElementById('share-close').addEventListener('click', () => shareDialog.close());
 
+renderShareButtons(document.getElementById('share-networks'), {
+  getImage: async () => shareBlob,
+  // The networks get the text without the link; renderShareButtons adds it.
+  getText: () => shareTextArea.value.replace(STORE_URL, '').trim(),
+  link: STORE_URL,
+  say,
+});
+
 followAll.addEventListener('click', () => {
   followExpanded = !followExpanded;
   renderFollow();
@@ -303,7 +312,9 @@ moreButton.addEventListener('click', () => {
 
 document.getElementById('clear').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));
-  await chrome.storage.local.remove(keys.filter((k) => k === 'stats' || k.startsWith(HISTORY_PREFIX)));
+  await chrome.storage.local.remove(
+    keys.filter((k) => k === 'stats' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:')),
+  );
 });
 
 // "Keep history" switch. When off, src/blocklog.js stops writing history and totals.
