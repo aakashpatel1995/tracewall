@@ -5,11 +5,14 @@
 // this device (daily history and the month summaries kept by src/blocklog.js).
 // Slides can be downloaded or shared; see src/recap/slides.js for what they say.
 
+import { t, tp, num, localize } from '../i18n.js';
 import { loadTrackers } from '../trackers.js';
 import { STORE_URL } from '../history/share.js';
 import { renderShareButtons } from '../share-links.js';
 import { SUMMARY_PREFIX, averageBlockBytes, combineMonths, monthOf, summarize } from './summary.js';
 import { SLIDE_HEIGHT, SLIDE_WIDTH, buildSlides, drawSlide, monthName, recapText } from './slides.js';
+
+localize(document);
 
 const HISTORY_PREFIX = 'history:';
 const SLIDE_MS = 5000; // time on each slide while playing
@@ -97,7 +100,7 @@ function go(index) {
   current = Math.max(0, Math.min(index, slides.length - 1));
   shownAt = performance.now();
   freezeAt = INTRO_MS; // a slide opened while paused still finishes its animation
-  counter.textContent = `${current + 1} / ${slides.length}`;
+  counter.textContent = t('recap_counter', num(current + 1), num(slides.length));
 }
 
 function frame(now) {
@@ -117,7 +120,7 @@ function frame(now) {
 function setPlaying(value) {
   if (!value) freezeAt = Math.max(performance.now() - shownAt, INTRO_MS);
   playing = value;
-  playButton.textContent = playing ? 'Pause' : 'Play';
+  playButton.textContent = t(playing ? 'recap_pause' : 'recap_play');
 }
 
 // --- Export and share --------------------------------------------------------------
@@ -150,7 +153,7 @@ if (!periods.length) {
     ...periods.map((p) => {
       const option = document.createElement('option');
       option.value = p.id;
-      option.textContent = `${p.name}${p.partial ? ' (so far)' : ''}`;
+      option.textContent = p.partial ? t('recap_periodSoFar', p.name) : p.name;
       return option;
     }),
   );
@@ -177,7 +180,7 @@ if (!periods.length) {
       await download(i);
       await new Promise((r) => setTimeout(r, 250)); // Chrome drops downloads started together
     }
-    status.textContent = `${slides.length} slides saved to your downloads.`;
+    status.textContent = tp('recap_savedAll', slides.length);
   });
 
   renderShareButtons(document.getElementById('networks'), {

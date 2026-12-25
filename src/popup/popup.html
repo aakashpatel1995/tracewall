@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Tracewall</title>
+    <title data-i18n="popup_pageTitle">Tracewall</title>
     <link rel="stylesheet" href="../theme.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
@@ -11,7 +11,7 @@
       <img src="../../icons/icon48.png" alt="" width="26" height="26" />
       <span class="wordmark">Trace<b>wall</b></span>
       <span id="status" class="pill" hidden></span>
-      <input id="power" type="checkbox" class="switch" title="Turn Tracewall on or off" aria-label="Turn Tracewall on or off" />
+      <input id="power" type="checkbox" class="switch" title="Turn Tracewall on or off" aria-label="Turn Tracewall on or off" data-i18n-title="popup_powerSwitch" data-i18n-aria-label="popup_powerSwitch" />
     </header>
 
     <section id="site" class="card">
@@ -23,42 +23,42 @@
     <div id="actions" hidden>
       <button id="toggle-site" type="button" class="btn"></button>
       <button id="toggle-page" type="button" class="btn"></button>
-      <button id="pick" type="button" class="btn">Hide an element…</button>
+      <button id="pick" type="button" class="btn" data-i18n="popup_pickElement">Hide an element…</button>
     </div>
-    <button id="reload" type="button" class="btn primary" hidden>Reload page to apply</button>
+    <button id="reload" type="button" class="btn primary" hidden data-i18n="popup_reloadToApply">Reload page to apply</button>
     <button id="reset-custom" type="button" class="link" hidden></button>
 
     <button id="recap-banner" type="button" class="recap-banner" hidden>
       <span class="recap-text">
-        <b id="recap-title">Your recap</b>
+        <b id="recap-title" data-i18n="popup_recapTitle">Your recap</b>
         <span id="recap-sub"></span>
       </span>
-      <span class="recap-go">Share ›</span>
+      <span class="recap-go" data-i18n="popup_recapShare">Share ›</span>
     </button>
 
     <section id="blocked">
-      <h2>Blocked on this page</h2>
+      <h2 data-i18n="popup_blockedHeading">Blocked on this page</h2>
       <ul id="blocked-list"></ul>
     </section>
 
     <section id="lists">
-      <h2>Protection</h2>
-      <label><span>Block ads</span><input type="checkbox" class="switch" data-ruleset="ads" /></label>
-      <label><span>Block trackers</span><input type="checkbox" class="switch" data-ruleset="privacy" /></label>
-      <label><span>Strip tracking parameters from URLs</span><input type="checkbox" class="switch" data-ruleset="params" /></label>
-      <label><span>Hide cookie banners</span><input type="checkbox" class="switch" data-ruleset="cookies" /></label>
+      <h2 data-i18n="popup_protectionHeading">Protection</h2>
+      <label><span data-i18n="popup_blockAds">Block ads</span><input type="checkbox" class="switch" data-ruleset="ads" /></label>
+      <label><span data-i18n="popup_blockTrackers">Block trackers</span><input type="checkbox" class="switch" data-ruleset="privacy" /></label>
+      <label><span data-i18n="popup_stripParams">Strip tracking parameters from URLs</span><input type="checkbox" class="switch" data-ruleset="params" /></label>
+      <label><span data-i18n="popup_hideCookieBanners">Hide cookie banners</span><input type="checkbox" class="switch" data-ruleset="cookies" /></label>
     </section>
 
     <p id="rate" class="rate" hidden>
-      Enjoying Tracewall?
-      <button id="rate-open" type="button" class="link">Rate it</button>
-      <button id="rate-dismiss" type="button" class="link" title="Don't ask again" aria-label="Don't ask again">✕</button>
+      <span data-i18n="popup_rateQuestion">Enjoying Tracewall?</span>
+      <button id="rate-open" type="button" class="link" data-i18n="popup_rateOpen">Rate it</button>
+      <button id="rate-dismiss" type="button" class="link" title="Don't ask again" aria-label="Don't ask again" data-i18n-title="popup_rateDismiss" data-i18n-aria-label="popup_rateDismiss">✕</button>
     </p>
 
     <footer>
-      <button id="open-history" type="button" class="link">View full history</button>
-      <button id="open-recap" type="button" class="link">Recap</button>
-      <button id="open-exempt" type="button" class="link">Settings</button>
+      <button id="open-history" type="button" class="link" data-i18n="popup_openHistory">View full history</button>
+      <button id="open-recap" type="button" class="link" data-i18n="popup_openRecap">Recap</button>
+      <button id="open-exempt" type="button" class="link" data-i18n="popup_openSettings">Settings</button>
     </footer>
     <p class="version"><span id="version"></span> <button id="update" type="button" class="link" hidden></button></p>
 

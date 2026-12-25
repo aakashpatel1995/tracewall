@@ -8,6 +8,18 @@
 // The service worker turns them into rules (see applyState in src/background.js).
 
 import { pageKey } from '../exempt.js';
+import { t, localize } from '../i18n.js';
+
+localize(document);
+
+// The heading keeps the Trace<b>wall</b> wordmark; the words around it come from the message.
+{
+  const heading = document.getElementById('heading');
+  const wordmark = heading.querySelector('.wordmark');
+  const marker = '\u0001';
+  const [before = '', after = ''] = t('options_heading', marker).split(marker);
+  heading.replaceChildren(before, wordmark, after);
+}
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('site');
@@ -68,18 +80,18 @@ async function render() {
       name.className = 'name';
       name.textContent = value;
       const label = document.createElement('small');
-      label.textContent = kind === 'site' ? 'Whole site' : 'This page only';
+      label.textContent = kind === 'site' ? t('options_wholeSite') : t('options_pageOnly');
       name.append(label);
 
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'btn';
-      remove.textContent = 'Remove';
-      remove.setAttribute('aria-label', `Remove ${value}`);
+      remove.textContent = t('options_remove');
+      remove.setAttribute('aria-label', t('options_removeLabel', value));
       remove.addEventListener('click', async () => {
         remove.disabled = true;
         const current = (await getLists())[kind];
-        if (!(await save(kind, current.filter((v) => v !== value)))) showError('Could not remove that entry. Try again.');
+        if (!(await save(kind, current.filter((v) => v !== value)))) showError(t('options_removeFailed'));
       });
 
       li.append(name, remove);
@@ -89,7 +101,7 @@ async function render() {
   if (!entries.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Nothing is exempt yet.';
+    li.textContent = t('options_emptyList');
     listEl.append(li);
   }
 }
@@ -98,19 +110,19 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const entry = parseEntry(input.value);
   if (!entry) {
-    showError('Enter a site such as example.com, or a page such as example.com/article.');
+    showError(t('options_invalidEntry'));
     return;
   }
   const current = (await getLists())[entry.kind];
   if (current.includes(entry.value)) {
-    showError(`${entry.value} is already exempt.`);
+    showError(t('options_alreadyExempt', entry.value));
     return;
   }
   if (await save(entry.kind, [...current, entry.value])) {
     input.value = '';
     showError('');
   } else {
-    showError('Could not save that entry. Try again.');
+    showError(t('options_saveFailed'));
   }
 });
 

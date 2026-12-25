@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Tracewall",
   "version": "1.2.0",
-  "description": "Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "minimum_chrome_version": "121",
   "icons": {
     "16": "icons/icon16.png",

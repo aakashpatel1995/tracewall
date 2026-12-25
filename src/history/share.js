@@ -5,28 +5,32 @@
 // canvas on this device, plus a ready-to-post text. It shows only counts and
 // company names, never the sites the user visited.
 
+import { t, tp } from '../i18n.js';
+
 export const STORE_URL = 'https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo';
 export const CARD_WIDTH = 1200; // 1200 x 630 is the preview size X, LinkedIn and others use
 export const CARD_HEIGHT = 630;
 const TOP_COMPANIES = 5;
-
-const plural = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`;
-const companiesText = (n) => (n === 1 ? '1 company' : `${n.toLocaleString('en-US')} companies`);
 
 /**
  * The headline both the image and the post use, e.g.
  * "39 companies tried to follow me across 134 sites this week."
  */
 export function shareHeadline({ siteCount, companies }, period) {
-  return `${companiesText(companies.length)} tried to follow me across ${plural(siteCount, 'site')} ${period}.`;
+  return t(
+    'history_shareHeadline',
+    tp('history_companyCount', companies.length),
+    tp('history_siteCount', siteCount),
+    period,
+  );
 }
 
 /** Text to paste with the image. */
 export function shareText(report, period) {
   const [top] = report.companies;
   const lines = [shareHeadline(report, period)];
-  if (top) lines.push(`${top.company} was on ${top.sites.length.toLocaleString('en-US')} of them.`);
-  lines.push('', 'Tracewall blocked them and showed me who they were. Free, open source, and nothing leaves my device:', STORE_URL);
+  if (top) lines.push(tp('history_followTop', top.sites.length, top.company));
+  lines.push('', t('history_sharePitch'), STORE_URL);
   return lines.join('\n');
 }
 
@@ -104,15 +108,29 @@ export function drawShareCard(ctx, report, { label, period, icon }) {
   ctx.fillStyle = COLORS.muted;
   ctx.fillText(label, W - pad - labelWidth + 18, 75);
 
-  // Headline
+  // Headline, at most two lines. Longer translations get a smaller font;
+  // if even the smallest needs more, the second line ends in "…".
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `700 50px ${FONT}`;
   ctx.fillStyle = COLORS.text;
-  const headline = wrap(ctx, shareHeadline(report, period), W - pad * 2);
+  const headlineText = shareHeadline(report, period);
+  const maxWidth = W - pad * 2;
+  let size = 50;
+  let headline;
+  for (; size >= 36; size -= 4) {
+    ctx.font = `700 ${size}px ${FONT}`;
+    headline = wrap(ctx, headlineText, maxWidth);
+    if (headline.length <= 2) break;
+  }
+  size = Math.max(size, 36);
+  if (headline.length > 2) {
+    let last = headline.slice(1).join(' ');
+    while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 1) last = last.slice(0, -1);
+    headline = [headline[0], `${last.trimEnd()}…`];
+  }
   let y = 178;
-  for (const line of headline.slice(0, 2)) {
+  for (const line of headline) {
     ctx.fillText(line, pad, y);
-    y += 60;
+    y += size + 10;
   }
 
   // Top companies
@@ -139,14 +157,20 @@ export function drawShareCard(ctx, report, { label, period, icon }) {
 
     ctx.font = `400 24px ${FONT}`;
     ctx.fillStyle = COLORS.muted;
-    const count = plural(sites.length, 'site');
+    const count = tp('history_siteCount', sites.length);
     ctx.fillText(count, W - pad - ctx.measureText(count).width, y);
     y += 52;
   }
 
-  // Footer
-  ctx.font = `400 22px ${FONT}`;
+  // Footer, shrunk to fit one line if a translation is longer
+  const footer = t('history_shareCardFooter');
+  let footerSize = 22;
+  ctx.font = `400 ${footerSize}px ${FONT}`;
+  while (ctx.measureText(footer).width > W - pad * 2 && footerSize > 14) {
+    footerSize -= 1;
+    ctx.font = `400 ${footerSize}px ${FONT}`;
+  }
   ctx.fillStyle = COLORS.muted;
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText('Blocked on my device by Tracewall, the free and open-source tracker blocker for Chrome', pad, H - 44);
+  ctx.fillText(footer, pad, H - 44);
 }

@@ -1,0 +1,728 @@
+{
+  "extDescription": {
+    "message": "광고와 트래커를 차단하고, 누가 나를 추적했는지 보여 주며, 기록은 내 기기에만 보관해요. 무료 오픈소스예요."
+  },
+  "popup_pageTitle": {
+    "message": "Tracewall"
+  },
+  "popup_powerSwitch": {
+    "message": "Tracewall 켜기 또는 끄기"
+  },
+  "popup_statusOff": {
+    "message": "꺼짐"
+  },
+  "popup_statusExempt": {
+    "message": "예외"
+  },
+  "popup_statusProtected": {
+    "message": "보호 중"
+  },
+  "popup_notWebPage": {
+    "message": "웹페이지가 아님"
+  },
+  "popup_turnedOff": {
+    "message": "Tracewall이 꺼져 있어요."
+  },
+  "popup_onlyWebPages": {
+    "message": "Tracewall은 http와 https 페이지에서만 작동해요."
+  },
+  "popup_siteExempt": {
+    "message": "이 사이트는 예외로 설정되어 있어요. 여기서는 아무것도 차단하지 않아요."
+  },
+  "popup_pageExempt": {
+    "message": "이 페이지는 예외로 설정되어 있어요. 여기서는 아무것도 차단하지 않아요."
+  },
+  "popup_blockedOnPage_other": {
+    "message": "개의 요청을 이 페이지에서 차단했어요"
+  },
+  "popup_bytesSaved": {
+    "message": " · 약 $1 절약"
+  },
+  "popup_bytesSavedHint": {
+    "message": "일반적인 파일 크기로 추정한 값이에요. 차단된 요청은 다운로드되지 않으므로 실제 크기는 알 수 없어요."
+  },
+  "popup_exemptSite": {
+    "message": "이 사이트 예외 설정"
+  },
+  "popup_unexemptSite": {
+    "message": "사이트 예외 해제"
+  },
+  "popup_exemptPage": {
+    "message": "이 페이지 예외 설정"
+  },
+  "popup_unexemptPage": {
+    "message": "페이지 예외 해제"
+  },
+  "popup_pickElement": {
+    "message": "요소 숨기기…"
+  },
+  "popup_reloadToApply": {
+    "message": "새로고침해서 적용"
+  },
+  "popup_restoreHidden_other": {
+    "message": "여기서 숨긴 요소 $1개 복원"
+  },
+  "popup_recapTitle": {
+    "message": "나의 결산"
+  },
+  "popup_recapShare": {
+    "message": "공유 ›"
+  },
+  "popup_blockedHeading": {
+    "message": "이 페이지에서 차단됨"
+  },
+  "popup_trackerOwner": {
+    "message": "$1 · $2"
+  },
+  "popup_nothingBlocked": {
+    "message": "아직 차단된 항목이 없어요."
+  },
+  "popup_protectionHeading": {
+    "message": "보호"
+  },
+  "popup_blockAds": {
+    "message": "광고 차단"
+  },
+  "popup_blockTrackers": {
+    "message": "트래커 차단"
+  },
+  "popup_stripParams": {
+    "message": "URL에서 추적 매개변수 제거"
+  },
+  "popup_hideCookieBanners": {
+    "message": "쿠키 배너 숨기기"
+  },
+  "popup_rateQuestion": {
+    "message": "Tracewall이 마음에 드세요?"
+  },
+  "popup_rateOpen": {
+    "message": "평가하기"
+  },
+  "popup_rateDismiss": {
+    "message": "다시 묻지 않기"
+  },
+  "popup_openHistory": {
+    "message": "전체 기록 보기"
+  },
+  "popup_openRecap": {
+    "message": "결산"
+  },
+  "popup_openSettings": {
+    "message": "설정"
+  },
+  "popup_version": {
+    "message": "v$1"
+  },
+  "popup_updateTo": {
+    "message": "v$1로 업데이트"
+  },
+  "popup_updateHint": {
+    "message": "새 버전이 다운로드되었어요. 클릭하면 바로 사용할 수 있어요."
+  },
+  "popup_pickerHint": {
+    "message": "숨길 요소를 클릭하세요 · 취소하려면 Esc"
+  },
+  "popup_badgeOff": {
+    "message": "끔"
+  },
+  "history_pageTitle": {
+    "message": "Tracewall 기록"
+  },
+  "history_heading": {
+    "message": "$1 기록"
+  },
+  "history_openRecap": {
+    "message": "나의 결산"
+  },
+  "history_keepHistory": {
+    "message": "기록 보관"
+  },
+  "history_clearHistory": {
+    "message": "기록 삭제"
+  },
+  "history_statTotal": {
+    "message": "개의 요청 차단"
+  },
+  "history_statCompanies": {
+    "message": "곳의 알려진 배후 기업"
+  },
+  "history_statDomains": {
+    "message": "개의 서로 다른 도메인"
+  },
+  "history_statSaved": {
+    "message": "절약한 데이터(추정)"
+  },
+  "history_savedHow": {
+    "message": "어떻게?"
+  },
+  "history_savedValue": {
+    "message": "약 $1"
+  },
+  "history_savedExplain": {
+    "message": "차단된 요청은 다운로드되지 않으므로 실제 크기는 알 수 없어요. Tracewall은 각 요청을 종류별 일반적인 크기로, 적게 잡아서 계산해요. 스크립트는 15 KB, 이미지는 8 KB, 광고 프레임은 20 KB, 추적 호출은 1 KB 등이에요(HTTP Archive Web Almanac 기준). 차단된 광고 프레임이 안에서 불러왔을 콘텐츠는 계산하지 않으므로, 실제로 절약한 양은 보통 더 많아요."
+  },
+  "history_savedSince": {
+    "message": "이 추정 기능이 추가된 $1부터 계산하고 있어요."
+  },
+  "history_summary": {
+    "message": "$1부터 집계. 이 기기에만 저장돼요."
+  },
+  "history_summaryEmpty": {
+    "message": "아직 차단된 요청이 없어요. 몇 페이지 둘러본 뒤 다시 와 보세요."
+  },
+  "history_followTitle": {
+    "message": "나를 따라다니는 기업"
+  },
+  "history_periodGroup": {
+    "message": "기간"
+  },
+  "history_period1": {
+    "message": "24시간"
+  },
+  "history_period7": {
+    "message": "7일"
+  },
+  "history_period30": {
+    "message": "30일"
+  },
+  "history_period90": {
+    "message": "90일"
+  },
+  "history_share": {
+    "message": "공유"
+  },
+  "history_periodPhraseDay": {
+    "message": "지난 24시간 동안"
+  },
+  "history_periodPhraseWeek": {
+    "message": "이번 주에"
+  },
+  "history_periodPhraseDays_other": {
+    "message": "지난 $1일 동안"
+  },
+  "history_periodLabelDay": {
+    "message": "지난 24시간"
+  },
+  "history_periodLabelWeek": {
+    "message": "이번 주"
+  },
+  "history_periodLabelDays_other": {
+    "message": "지난 $1일"
+  },
+  "history_followNoneKnown": {
+    "message": "$1 나를 추적한 알려진 추적 기업이 없어요."
+  },
+  "history_followNothing": {
+    "message": "$1 아직 차단된 항목이 없어요. 사이트 몇 곳을 둘러본 뒤 다시 와 보세요."
+  },
+  "history_followHeadline": {
+    "message": "$3 $1이 $2에서 나를 따라다니려 했어요."
+  },
+  "history_companyCount_other": {
+    "message": "$1개 기업"
+  },
+  "history_siteCount_other": {
+    "message": "$1개 사이트"
+  },
+  "history_followTop_other": {
+    "message": "가장 많이 나타난 곳: $2 (그중 $1개 사이트)"
+  },
+  "history_followReach_other": {
+    "message": "$1개 사이트 중 $2개 · $3"
+  },
+  "history_followBlocks_other": {
+    "message": "요청 $1개 차단됨"
+  },
+  "history_followShowAll_other": {
+    "message": "기업 $1곳 모두 보기"
+  },
+  "history_followShowTop": {
+    "message": "상위 $1곳 보기"
+  },
+  "history_followNote": {
+    "message": "Tracewall이 무언가를 차단한 사이트를 기준으로 집계했어요. 기업을 클릭하면 사이트 목록이 보여요."
+  },
+  "history_category_Advertising": {
+    "message": "광고"
+  },
+  "history_category_Analytics": {
+    "message": "분석"
+  },
+  "history_category_Social": {
+    "message": "소셜"
+  },
+  "history_category_SessionReplay": {
+    "message": "세션 리플레이"
+  },
+  "history_category_Marketing": {
+    "message": "마케팅"
+  },
+  "history_category_ConsentManagement": {
+    "message": "동의 관리"
+  },
+  "history_category_AntiAdblock": {
+    "message": "광고 차단 방지"
+  },
+  "history_category_ErrorMonitoring": {
+    "message": "오류 모니터링"
+  },
+  "history_owner": {
+    "message": "$1 · $2"
+  },
+  "history_topCompaniesTitle": {
+    "message": "가장 많이 차단된 기업"
+  },
+  "history_colCompany": {
+    "message": "기업"
+  },
+  "history_colTimes": {
+    "message": "횟수"
+  },
+  "history_noCompanies": {
+    "message": "아직 알려진 기업이 없어요."
+  },
+  "history_topDomainsTitle": {
+    "message": "가장 많이 차단된 도메인"
+  },
+  "history_colBlockedDomain": {
+    "message": "차단된 도메인"
+  },
+  "history_colOwner": {
+    "message": "소유 기업"
+  },
+  "history_nothingBlocked": {
+    "message": "아직 차단된 항목이 없어요."
+  },
+  "history_recentTitle": {
+    "message": "최근 활동"
+  },
+  "history_filterPlaceholder": {
+    "message": "사이트, 차단된 도메인, 소유 기업으로 필터"
+  },
+  "history_colWhen": {
+    "message": "일시"
+  },
+  "history_colSite": {
+    "message": "방문한 사이트"
+  },
+  "history_unknownSite": {
+    "message": "(알 수 없음)"
+  },
+  "history_noMatches": {
+    "message": "일치하는 항목이 없어요."
+  },
+  "history_showMore_other": {
+    "message": "더 보기($1개 남음)"
+  },
+  "history_shareTitle": {
+    "message": "리포트 공유"
+  },
+  "history_shareImageAlt": {
+    "message": "'나를 따라다니는 기업' 리포트 이미지"
+  },
+  "history_sharePrivacy": {
+    "message": "이미지에는 숫자와 기업 이름만 담기고, 방문한 사이트는 절대 담기지 않아요. 이미지는 이 기기에서 만들어졌어요."
+  },
+  "history_shareTextLabel": {
+    "message": "이미지와 함께 올릴 글"
+  },
+  "history_shareHeadline": {
+    "message": "$3 $1이 $2에서 나를 따라다니려 했어요."
+  },
+  "history_sharePitch": {
+    "message": "Tracewall이 이들을 차단하고 정체를 보여 줬어요. 무료 오픈소스이고, 내 기기 밖으로 나가는 데이터는 없어요:"
+  },
+  "history_shareCardFooter": {
+    "message": "Chrome용 무료 오픈소스 트래커 차단기 Tracewall이 내 기기에서 차단했어요"
+  },
+  "history_shareNetworkBlocked": {
+    "message": "브라우저가 $1 창을 차단했어요."
+  },
+  "history_shareNetworkCopied": {
+    "message": "이미지를 복사했어요. $1 게시물에 붙여 넣으세요."
+  },
+  "history_shareNetworkDownload": {
+    "message": "이미지를 다운로드해서 $1 게시물에 첨부하세요."
+  },
+  "history_shareMore": {
+    "message": "더 보기…"
+  },
+  "history_shareCopyImage": {
+    "message": "이미지 복사"
+  },
+  "history_shareDownload": {
+    "message": "이미지 다운로드"
+  },
+  "history_shareCopyText": {
+    "message": "텍스트 복사"
+  },
+  "history_shareClose": {
+    "message": "닫기"
+  },
+  "history_shareImageCopied": {
+    "message": "이미지를 복사했어요. 게시물에 붙여 넣으세요."
+  },
+  "history_shareImageCopyFailed": {
+    "message": "여기서는 이미지를 복사할 수 없어요. 다운로드를 이용하세요."
+  },
+  "history_shareImageSaved": {
+    "message": "이미지를 다운로드 폴더에 저장했어요."
+  },
+  "history_shareTextCopied": {
+    "message": "텍스트를 복사했어요."
+  },
+  "history_shareTextCopyFailed": {
+    "message": "텍스트를 선택해서 복사하세요."
+  },
+  "history_privacyNote": {
+    "message": "이 페이지를 보여 드리기 위해 Tracewall은 시간, 방문한 사이트, 차단된 도메인을 기록해요. 기록은 이 기기에만 저장되고 90일 동안 보관되며 어디로도 전송되지 않아요. 시크릿 탭은 기록되지 않아요. 기록을 멈추려면 '기록 보관'을 끄세요. 연간 결산을 위해 지난 각 달은 숫자와 기업 이름만 담은 짧은 요약으로도 보관되며, 사이트는 포함되지 않아요. '기록 삭제'를 누르면 이것도 함께 삭제돼요."
+  },
+  "recap_bannerYearReady": {
+    "message": "$1년 결산이 준비됐어요"
+  },
+  "recap_bannerYearSub_other": {
+    "message": "작년에 $1건 차단"
+  },
+  "recap_bannerFirstWeeks_other": {
+    "message": "Tracewall과 함께한 첫 $1주"
+  },
+  "recap_bannerSinceStartSub_other": {
+    "message": "시작한 뒤로 $1건 차단"
+  },
+  "recap_bannerMonthReady": {
+    "message": "$1 결산이 준비됐어요"
+  },
+  "recap_bannerMonthSub_other": {
+    "message": "$2에 $1건 차단"
+  },
+  "recap_bannerCurrent": {
+    "message": "나의 $1 결산"
+  },
+  "recap_bannerCurrentSub_other": {
+    "message": "이번 달 $1건 차단"
+  },
+  "recap_pageTitle": {
+    "message": "Tracewall 결산"
+  },
+  "recap_heading": {
+    "message": "결산"
+  },
+  "recap_periodLabel": {
+    "message": "기간"
+  },
+  "recap_periodSoFar": {
+    "message": "$1(진행 중)"
+  },
+  "recap_empty": {
+    "message": "아직 결산할 내용이 없어요. Tracewall을 켜고 잠시 웹을 둘러본 뒤 다시 와 보세요."
+  },
+  "recap_previousSlide": {
+    "message": "이전 슬라이드"
+  },
+  "recap_nextSlide": {
+    "message": "다음 슬라이드"
+  },
+  "recap_pause": {
+    "message": "일시정지"
+  },
+  "recap_play": {
+    "message": "재생"
+  },
+  "recap_counter": {
+    "message": "$1 / $2"
+  },
+  "recap_saveHeading": {
+    "message": "저장"
+  },
+  "recap_downloadSlide": {
+    "message": "이 슬라이드 다운로드"
+  },
+  "recap_downloadAll": {
+    "message": "모두 다운로드"
+  },
+  "recap_saveHint": {
+    "message": "슬라이드는 Instagram과 TikTok 스토리 크기인 1080 × 1920이에요. 이 앱들은 웹 공유 링크가 없으니, 슬라이드를 다운로드해서 휴대폰으로 올리세요."
+  },
+  "recap_savedAll_other": {
+    "message": "슬라이드 $1장을 다운로드 폴더에 저장했어요."
+  },
+  "recap_shareHeading": {
+    "message": "공유"
+  },
+  "recap_postText": {
+    "message": "게시할 글"
+  },
+  "recap_shareHint": {
+    "message": "각 버튼을 누르면 이 슬라이드 이미지가 복사되고, 글이 채워진 상태로 사이트가 열려요. 이미지를 게시물에 붙여 넣으세요. 결산에는 숫자와 기업 이름만 담기고 방문한 사이트는 절대 담기지 않으며, 이 기기에서 만들어졌어요."
+  },
+  "recap_introKicker": {
+    "message": "TRACEWALL 결산"
+  },
+  "recap_introTitle": {
+    "message": "나의 $1\n트래커 결산"
+  },
+  "recap_introCaption": {
+    "message": "탭해서 누가 나를 지켜보려 했는지 확인하세요."
+  },
+  "recap_introCaptionSoFar": {
+    "message": "탭해서 지금까지 누가 나를 지켜보려 했는지 확인하세요."
+  },
+  "recap_monthKicker": {
+    "message": "이번 달"
+  },
+  "recap_yearKickerSoFar": {
+    "message": "$1년 지금까지"
+  },
+  "recap_totalCaption_other": {
+    "message": "번, 트래커가 나를 지켜보려다\n차단당했어요."
+  },
+  "recap_crowdKicker": {
+    "message": "추적한 기업들"
+  },
+  "recap_crowdMonthCaption_other": {
+    "message": "곳의 기업이 $2에서\n나를 따라다녔어요."
+  },
+  "recap_crowdYearCaption_other": {
+    "message": "곳의 기업이 $2 동안\n나를 따라다니려 했어요."
+  },
+  "recap_siteCount_other": {
+    "message": "$1개 사이트"
+  },
+  "recap_monthCount_other": {
+    "message": "$1개월"
+  },
+  "recap_topKicker": {
+    "message": "나의 1등 추적자"
+  },
+  "recap_topMonthCaption_other": {
+    "message": "내가 방문한 사이트 $1개 중\n$2개에 있었어요."
+  },
+  "recap_topYearCaption_other": {
+    "message": "$1개월 중 $2개월 동안\n나를 따라다녔어요."
+  },
+  "recap_topQuip": {
+    "message": "정말 나를 알고 싶었나 봐요."
+  },
+  "recap_leaderboardKicker": {
+    "message": "순위"
+  },
+  "recap_leaderboardTitle": {
+    "message": "나를 가장 많이\n따라다닌 곳"
+  },
+  "recap_blockCount_other": {
+    "message": "$1건"
+  },
+  "recap_categoriesKicker": {
+    "message": "그들이 원한 것"
+  },
+  "recap_categoriesTitle": {
+    "message": "그들이\n거기 있던 이유"
+  },
+  "recap_peakKicker": {
+    "message": "추적 피크 타임"
+  },
+  "recap_peakDay0": {
+    "message": "매주 일요일\n$1"
+  },
+  "recap_peakDay1": {
+    "message": "매주 월요일\n$1"
+  },
+  "recap_peakDay2": {
+    "message": "매주 화요일\n$1"
+  },
+  "recap_peakDay3": {
+    "message": "매주 수요일\n$1"
+  },
+  "recap_peakDay4": {
+    "message": "매주 목요일\n$1"
+  },
+  "recap_peakDay5": {
+    "message": "매주 금요일\n$1"
+  },
+  "recap_peakDay6": {
+    "message": "매주 토요일\n$1"
+  },
+  "recap_hourMidnight": {
+    "message": "자정"
+  },
+  "recap_hourNoon": {
+    "message": "정오"
+  },
+  "recap_peakCaption": {
+    "message": "트래커가 가장 열심이던 시간이에요."
+  },
+  "recap_savedKicker": {
+    "message": "절약한 데이터"
+  },
+  "recap_savedCaption": {
+    "message": "만큼의 추적 코드와 광고를\n다운로드하지 않아도 됐어요."
+  },
+  "recap_savedNote": {
+    "message": "일반적인 파일 크기로 추정했어요."
+  },
+  "recap_personaKicker": {
+    "message": "나의 프라이버시 유형"
+  },
+  "recap_personaAdDodger": {
+    "message": "광고 회피의 달인"
+  },
+  "recap_personaAdDodgerAdsLine": {
+    "message": "광고주가 가장 끈질기게 쫓아왔지만, 번번이 놓쳤어요."
+  },
+  "recap_personaAdDodgerMarketingLine": {
+    "message": "마케터가 가장 끈질기게 쫓아왔지만, 번번이 놓쳤어요."
+  },
+  "recap_personaUnmeasured": {
+    "message": "측정 불가"
+  },
+  "recap_personaUnmeasuredLine": {
+    "message": "분석 업체가 클릭 하나하나를 세려 했지만, 결국 세지 못했어요."
+  },
+  "recap_personaOffGrid": {
+    "message": "오프그리드"
+  },
+  "recap_personaOffGridLine": {
+    "message": "소셜 네트워크가 웹 곳곳에서 나를 쫓으려 했지만, 흔적 하나 남지 않았어요."
+  },
+  "recap_personaUnrecorded": {
+    "message": "녹화 불가"
+  },
+  "recap_personaUnrecordedLine": {
+    "message": "내 화면을 녹화하려던 사이트도 있었지만, 남은 건 빈 화면뿐이었어요."
+  },
+  "recap_personaGhost": {
+    "message": "유령"
+  },
+  "recap_personaGhostLine": {
+    "message": "그들은 모든 곳을 찾아봤지만, 나는 어디에도 없었어요."
+  },
+  "recap_outroKicker": {
+    "message": "나의 결산 끝"
+  },
+  "recap_outroTitle": {
+    "message": "이 모든 건\n내 기기 안에만 있어요."
+  },
+  "recap_outroCaption": {
+    "message": "Tracewall: Chrome용 무료\n오픈소스 트래커 차단기"
+  },
+  "recap_footer": {
+    "message": "결산 · $1"
+  },
+  "recap_attemptCount_other": {
+    "message": "추적 시도 $1건"
+  },
+  "recap_companyCount_other": {
+    "message": "기업 $1곳"
+  },
+  "recap_postMonth": {
+    "message": "나의 $1 트래커 결산: $2 차단, $4에서 $3 확인. 가장 많이 나타난 곳은 $5 (그중 $6개 사이트). Tracewall로 내 기기에서 만들었어요."
+  },
+  "recap_postTop": {
+    "message": "나의 $1 트래커 결산: $2 차단. 나를 가장 많이 따라다닌 곳은 $3. Tracewall로 내 기기에서 만들었어요."
+  },
+  "recap_postPlain": {
+    "message": "나의 $1 트래커 결산: $2 차단. Tracewall로 내 기기에서 만들었어요."
+  },
+  "options_pageTitle": {
+    "message": "Tracewall 설정"
+  },
+  "options_heading": {
+    "message": "$1 설정"
+  },
+  "options_privacyHeading": {
+    "message": "개인정보 보호"
+  },
+  "options_privacyIntro": {
+    "message": "차단 외의 추가 보호 기능이에요. Tracewall이 켜져 있는 동안 모든 사이트에 적용되고, Tracewall을 끄면 Chrome으로 제어권이 돌아가요."
+  },
+  "options_gpcTitle": {
+    "message": "Global Privacy Control 보내기"
+  },
+  "options_gpcDetail": {
+    "message": "모든 사이트에 내 데이터를 판매하거나 공유하지 말라고 알려요. 미국의 여러 주에서는 사이트가 이를 따르도록 의무화하고 있어요."
+  },
+  "options_webrtcTitle": {
+    "message": "WebRTC IP 유출 방지"
+  },
+  "options_webrtcDetail": {
+    "message": "사이트가 WebRTC로 내 로컬 IP 주소나 VPN 뒤의 실제 IP 주소를 알아내지 못하게 막아요. 영상 통화는 계속 작동해요."
+  },
+  "options_cookiesTitle": {
+    "message": "타사 쿠키 차단"
+  },
+  "options_cookiesDetail": {
+    "message": "페이지에 삽입된 다른 회사의 쿠키예요. 일부 로그인이나 삽입된 동영상이 작동하지 않을 수 있어요."
+  },
+  "options_linkAuditingTitle": {
+    "message": "링크 클릭 핑 끄기"
+  },
+  "options_linkAuditingDetail": {
+    "message": "링크가 내가 어떤 링크를 클릭했는지 사이트에 보고하지 못하게 막아요(하이퍼링크 감사)."
+  },
+  "options_predictionTitle": {
+    "message": "페이지 미리 로드 끄기"
+  },
+  "options_predictionDetail": {
+    "message": "아직 열지 않은 페이지를 Chrome이 미리 불러오지 않게 해요. 미리 불러오면 내가 방문할 수도 있다는 사실이 그 사이트에 알려져요."
+  },
+  "options_controlledElsewhere": {
+    "message": "다른 확장 프로그램이나 관리자가 제어 중인 항목: $1. 이 항목에는 Tracewall 스위치가 적용되지 않아요."
+  },
+  "options_listSeparator": {
+    "message": ", "
+  },
+  "options_privacySaveFailed": {
+    "message": "설정을 저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "options_permissionDenied": {
+    "message": "Chrome에서 변경을 허용하지 않아 이 설정은 그대로 유지돼요."
+  },
+  "options_privacyPermissionNote": {
+    "message": "마지막 네 가지는 Chrome 설정을 바꾸기 때문에, Chrome이 Tracewall에 '개인정보 보호 관련 설정 변경'을 허용할지 한 번 물어봐요."
+  },
+  "options_exemptHeading": {
+    "message": "예외 사이트 및 페이지"
+  },
+  "options_exemptIntro": {
+    "message": "Tracewall은 이 사이트와 페이지에서 아무것도 하지 않아요. 차단도, 숨기기도 하지 않고 추적 매개변수도 그대로 둬요. 차단기가 있으면 열리지 않는 사이트나 응원하고 싶은 사이트에 사용하세요."
+  },
+  "options_sitePlaceholder": {
+    "message": "example.com 또는 example.com/page"
+  },
+  "options_siteLabel": {
+    "message": "예외로 설정할 사이트 또는 페이지"
+  },
+  "options_add": {
+    "message": "추가"
+  },
+  "options_invalidEntry": {
+    "message": "example.com 같은 사이트나 example.com/article 같은 페이지를 입력하세요."
+  },
+  "options_alreadyExempt": {
+    "message": "$1은(는) 이미 예외로 설정되어 있어요."
+  },
+  "options_saveFailed": {
+    "message": "항목을 저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "options_wholeSite": {
+    "message": "사이트 전체"
+  },
+  "options_pageOnly": {
+    "message": "이 페이지만"
+  },
+  "options_remove": {
+    "message": "삭제"
+  },
+  "options_removeLabel": {
+    "message": "$1 삭제"
+  },
+  "options_removeFailed": {
+    "message": "항목을 삭제하지 못했어요. 다시 시도해 주세요."
+  },
+  "options_emptyList": {
+    "message": "아직 예외로 설정된 항목이 없어요."
+  },
+  "options_exemptNote": {
+    "message": "사이트(example.com)를 입력하면 하위 도메인을 포함한 사이트 전체가, 전체 페이지 주소(example.com/article)를 입력하면 그 페이지만 예외로 설정돼요. 목록은 이 브라우저에 저장되며 항목을 삭제할 때까지 유지돼요."
+  }
+}

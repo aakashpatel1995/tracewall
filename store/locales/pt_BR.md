@@ -1,0 +1,41 @@
+# Portuguese – Brazil (pt_BR)
+
+## Short description
+Bloqueia anúncios e rastreadores, mostra quem rastreava você e guarda o histórico no seu dispositivo. Grátis e de código aberto.
+
+## Detailed description
+O Tracewall ergue um muro entre você e as empresas que seguem seus passos pela web. Ele barra anúncios e rastreadores antes que carreguem e mostra exatamente o que barrou.
+
+O QUE ELE FAZ
+• Bloqueia solicitações de anúncios e rastreadores usando as listas de filtros EasyList e EasyPrivacy, mantidas pela comunidade
+• Oculta avisos de consentimento de cookies, com uma chave para desativar isso
+• Oculta os espaços vazios que os anúncios deixam para trás
+• Remove dos URLs das páginas parâmetros de rastreamento como utm_source e fbclid
+• Permite ocultar qualquer elemento de uma página com um clique
+• Permite liberar um site inteiro ou uma única página que não carrega com um bloqueador, ou que você quer apoiar, e guarda essa lista para você
+• Envia o Global Privacy Control, pedindo a cada site que não venda nem compartilhe seus dados
+• Chaves opcionais para evitar vazamentos de IP pelo WebRTC, bloquear cookies de terceiros e desativar os pings de cliques em links e o pré-carregamento de páginas
+• Uma única chave liga e desliga tudo
+
+VEJA QUEM ESTAVA RASTREANDO VOCÊ
+• O pop-up lista cada domínio barrado na página atual, com a empresa por trás dele e o que ela faz: publicidade, análise, gravação de sessão e mais
+• "Quem segue você" classifica as empresas que tentaram seguir você pelo maior número de sites hoje, nesta semana, neste mês ou em 90 dias, e lista os sites. Compartilhe como uma imagem criada no seu dispositivo, que mostra apenas números e nomes de empresas
+• Sua retrospectiva: a história do seu mês ou do seu ano em rastreadores, pronta para os stories do Instagram e do TikTok ou para compartilhar no X, Facebook, LinkedIn, Reddit, WhatsApp e mais
+• Uma estimativa dos dados economizados, em cada página e no total
+• A página de histórico mostra seus totais, as empresas e os domínios barrados com mais frequência e a atividade recente, que você pode pesquisar
+
+PRIVADO DESDE A CONCEPÇÃO
+• Nenhum dado sai do seu dispositivo. Sem servidores, sem análises, sem contas
+• Para mostrar o que foi barrado, o Tracewall guarda um histórico com a hora, o site em que você estava e o domínio envolvido. Ele fica armazenado apenas no seu navegador, é mantido por 90 dias e pode ser apagado ou desativado a qualquer momento
+• As guias anônimas nunca são registradas
+
+CÓDIGO ABERTO
+O Tracewall é software livre sob a licença GPL-3.0. O código é pequeno e documentado, então você pode ler exatamente o que ele faz ou contribuir.
+
+As regras de filtragem são derivadas da EasyList, da EasyPrivacy e da EasyList Cookie List, © The EasyList authors, sob as licenças GPL-3.0 / CC BY-SA 3.0.
+
+SOBRE O AVISO DE PERMISSÃO
+Quando você instala o Tracewall, o Chrome avisa que ele pode "ler e alterar todos os seus dados em todos os sites". Qualquer extensão desse tipo precisa desse acesso para filtrar solicitações e ocultar os espaços de anúncios nas páginas que você visita. O Tracewall usa esse acesso só para isso, no seu dispositivo.
+
+LIMITAÇÕES CONHECIDAS
+O Tracewall não remove anúncios em vídeo dentro das transmissões do YouTube ou da Twitch, e alguns sites ainda podem detectar que ele está em uso.

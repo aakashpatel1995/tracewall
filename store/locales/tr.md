@@ -1,0 +1,41 @@
+# Turkish (tr)
+
+## Short description
+Reklamları ve takipçileri engeller, sizi kimlerin takip ettiğini gösterir, geçmişinizi cihazınızda tutar. Ücretsiz ve açık kaynak.
+
+## Detailed description
+Tracewall, sizinle web'de izinizi süren şirketler arasına bir duvar örer. Reklamları ve takipçileri yüklenmeden durdurur ve neyi durdurduğunu size tam olarak gösterir.
+
+NE YAPAR
+• Topluluk tarafından sürdürülen EasyList ve EasyPrivacy filtre listeleriyle reklam ve takip isteklerini engeller
+• Çerez onay bildirimlerini gizler; bunu kapatmak için bir düğmesi de vardır
+• Reklamların geride bıraktığı boş kutuları gizler
+• Sayfa adreslerinden utm_source ve fbclid gibi takip parametrelerini kaldırır
+• Bir sayfadaki herhangi bir öğeyi tek tıkla gizlemenizi sağlar
+• Engelleyiciyle açılmayan ya da desteklemek istediğiniz bir siteyi tümüyle veya tek bir sayfayı muaf tutmanızı sağlar ve bu listeyi sizin için saklar
+• Global Privacy Control göndererek her siteden verilerinizi satmamasını veya paylaşmamasını ister
+• WebRTC IP sızıntılarını önlemek, üçüncü taraf çerezlerini engellemek, bağlantı tıklama ping'lerini ve sayfa önyüklemeyi kapatmak için isteğe bağlı düğmeler
+• Tek bir düğme her şeyi kapatıp açar
+
+SİZİ KİMLER TAKİP EDİYORDU, GÖRÜN
+• Açılır pencere, geçerli sayfada durdurulan her alan adını, arkasındaki şirketle ve ne yaptığıyla birlikte listeler: reklam, analiz, oturum kaydı ve daha fazlası
+• "Sizi kimler takip ediyor", bugün, bu hafta, bu ay veya 90 gün içinde sizi en çok sitede takip etmeye çalışan şirketleri sıralar ve siteleri listeler. Bunu, cihazınızda oluşturulan ve yalnızca sayılar ile şirket adlarını gösteren bir görsel olarak paylaşın
+• Özetiniz: ayınızın veya yılınızın takipçi hikâyesi; Instagram ve TikTok hikâyelerine hazır, ayrıca X, Facebook, LinkedIn, Reddit, WhatsApp ve daha fazlasında paylaşılabilir
+• Her sayfa için ve toplamda tasarruf edilen verinin tahmini
+• Geçmiş sayfası toplamlarınızı, en sık durdurulan şirketleri ve alan adlarını ve içinde arama yapabileceğiniz son etkinliği gösterir
+
+TASARIMDAN GİZLİ
+• Hiçbir veri cihazınızdan çıkmaz. Sunucu yok, analiz yok, hesap yok
+• Neyin durdurulduğunu size gösterebilmek için Tracewall saati, bulunduğunuz siteyi ve ilgili alan adını içeren bir geçmiş tutar. Bu geçmiş yalnızca tarayıcınızda saklanır, 90 gün tutulur ve istediğiniz zaman temizlenebilir veya kapatılabilir
+• Gizli sekmeler asla kaydedilmez
+
+AÇIK KAYNAK
+Tracewall, GPL-3.0 lisanslı özgür bir yazılımdır. Kodu küçük ve belgelenmiştir; böylece tam olarak ne yaptığını okuyabilir ya da katkıda bulunabilirsiniz.
+
+Filtre kuralları EasyList, EasyPrivacy ve EasyList Cookie List'ten türetilmiştir, © EasyList yazarları, GPL-3.0 / CC BY-SA 3.0 lisanslıdır.
+
+İZİN UYARISI HAKKINDA
+Tracewall'u yüklediğinizde Chrome, uzantının "tüm web sitelerindeki tüm verilerinizi okuyup değiştirebileceği" uyarısını gösterir. Bu türden her uzantının, ziyaret ettiğiniz sayfalarda istekleri filtrelemek ve reklam alanlarını gizlemek için bu erişime ihtiyacı vardır. Tracewall bunu yalnızca bu amaçla, cihazınızda kullanır.
+
+BİLİNEN SINIRLAR
+Tracewall, YouTube veya Twitch yayınlarının içindeki video reklamları kaldırmaz ve bazı siteler yine de kullanıldığını algılayabilir.

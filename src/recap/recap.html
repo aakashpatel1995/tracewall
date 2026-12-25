@@ -2,48 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Tracewall recap</title>
+    <title data-i18n="recap_pageTitle">Tracewall recap</title>
     <link rel="stylesheet" href="../theme.css" />
     <link rel="stylesheet" href="recap.css" />
   </head>
   <body>
     <header>
       <img src="../../icons/icon48.png" alt="" width="32" height="32" />
-      <h1><span class="wordmark">Trace<b>wall</b></span> recap</h1>
-      <label for="period" class="period-label">Period</label>
+      <h1><span class="wordmark">Trace<b>wall</b></span> <span data-i18n="recap_heading">recap</span></h1>
+      <label for="period" class="period-label" data-i18n="recap_periodLabel">Period</label>
       <select id="period"></select>
     </header>
 
-    <p id="empty" hidden>Nothing to recap yet. Browse for a while with Tracewall on, then come back.</p>
+    <p id="empty" hidden data-i18n="recap_empty">Nothing to recap yet. Browse for a while with Tracewall on, then come back.</p>
 
     <main id="main">
       <div id="stage">
         <div id="bars" aria-hidden="true"></div>
         <canvas id="slide" width="1080" height="1920" aria-live="polite"></canvas>
-        <button id="prev" type="button" class="tap" aria-label="Previous slide"></button>
-        <button id="next" type="button" class="tap" aria-label="Next slide"></button>
+        <button id="prev" type="button" class="tap" aria-label="Previous slide" data-i18n-aria-label="recap_previousSlide"></button>
+        <button id="next" type="button" class="tap" aria-label="Next slide" data-i18n-aria-label="recap_nextSlide"></button>
       </div>
 
       <aside id="panel">
         <div class="controls">
-          <button id="back" type="button" class="btn" aria-label="Previous slide">‹</button>
-          <button id="play" type="button" class="btn">Pause</button>
-          <button id="forward" type="button" class="btn" aria-label="Next slide">›</button>
+          <button id="back" type="button" class="btn" aria-label="Previous slide" data-i18n-aria-label="recap_previousSlide">‹</button>
+          <button id="play" type="button" class="btn" data-i18n="recap_pause">Pause</button>
+          <button id="forward" type="button" class="btn" aria-label="Next slide" data-i18n-aria-label="recap_nextSlide">›</button>
           <span id="counter"></span>
         </div>
 
-        <h2>Save</h2>
+        <h2 data-i18n="recap_saveHeading">Save</h2>
         <div class="row">
-          <button id="download" type="button" class="btn primary">Download this slide</button>
-          <button id="download-all" type="button" class="btn">Download all</button>
+          <button id="download" type="button" class="btn primary" data-i18n="recap_downloadSlide">Download this slide</button>
+          <button id="download-all" type="button" class="btn" data-i18n="recap_downloadAll">Download all</button>
         </div>
-        <p class="hint">Slides are 1080 × 1920, the size for Instagram and TikTok stories. Those apps have no web share link: download a slide and post it from your phone.</p>
+        <p class="hint" data-i18n="recap_saveHint">Slides are 1080 × 1920, the size for Instagram and TikTok stories. Those apps have no web share link: download a slide and post it from your phone.</p>
 
-        <h2>Share</h2>
-        <textarea id="text" rows="4" aria-label="Text to post"></textarea>
+        <h2 data-i18n="recap_shareHeading">Share</h2>
+        <textarea id="text" rows="4" aria-label="Text to post" data-i18n-aria-label="recap_postText"></textarea>
         <div id="networks" class="row"></div>
         <p id="status" role="status"></p>
-        <p class="hint">Each button copies this slide's image, then opens the site with your text filled in: paste the image into the post. The recap shows only counts and company names, never the sites you visited, and was made on this device.</p>
+        <p class="hint" data-i18n="recap_shareHint">Each button copies this slide's image, then opens the site with your text filled in: paste the image into the post. The recap shows only counts and company names, never the sites you visited, and was made on this device.</p>
       </aside>
     </main>
 

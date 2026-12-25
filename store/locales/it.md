@@ -1,0 +1,41 @@
+# Italian (it)
+
+## Short description
+Blocca pubblicità e tracker, mostra chi ti stava tracciando e conserva la cronologia sul tuo dispositivo. Gratuito e open source.
+
+## Detailed description
+Tracewall alza un muro tra te e le aziende che seguono le tue tracce sul web. Ferma la pubblicità e i tracker prima che si carichino, e ti mostra esattamente cosa ha fermato.
+
+COSA FA
+• Blocca le richieste di pubblicità e tracker con gli elenchi di filtri EasyList ed EasyPrivacy, curati dalla community
+• Nasconde i banner di consenso ai cookie, con un interruttore per disattivare questa funzione
+• Nasconde gli spazi vuoti lasciati dagli annunci
+• Rimuove dagli URL delle pagine i parametri di tracciamento come utm_source e fbclid
+• Ti permette di nascondere qualsiasi elemento di una pagina con un clic
+• Ti permette di escludere un intero sito o una singola pagina che non si carica con un blocker, o che vuoi sostenere, e conserva questo elenco per te
+• Invia Global Privacy Control, chiedendo a ogni sito di non vendere né condividere i tuoi dati
+• Interruttori facoltativi per impedire le fughe di IP tramite WebRTC, bloccare i cookie di terze parti e disattivare i ping sui clic dei link e il precaricamento delle pagine
+• Un solo interruttore spegne e riaccende tutto
+
+SCOPRI CHI TI STAVA TRACCIANDO
+• Il popup elenca ogni dominio fermato nella pagina attuale, con l'azienda che c'è dietro e cosa fa: pubblicità, analisi, registrazione delle sessioni e altro
+• "Chi ti segue" classifica le aziende che hanno provato a seguirti sul maggior numero di siti oggi, questa settimana, questo mese o negli ultimi 90 giorni, ed elenca i siti. Condividilo come immagine creata sul tuo dispositivo, che mostra solo numeri e nomi di aziende
+• Il tuo riepilogo: il racconto del tuo mese o del tuo anno in tracker, pronto per le storie di Instagram e TikTok o da condividere su X, Facebook, LinkedIn, Reddit, WhatsApp e altri
+• Una stima dei dati risparmiati, per ogni pagina e in totale
+• La pagina della cronologia mostra i tuoi totali, le aziende e i domini fermati più spesso e l'attività recente, in cui puoi cercare
+
+PRIVATO PER PROGETTAZIONE
+• Nessun dato lascia il tuo dispositivo. Niente server, niente analisi, niente account
+• Per mostrarti cosa è stato fermato, Tracewall conserva una cronologia con l'ora, il sito su cui ti trovavi e il dominio coinvolto. È salvata solo nel tuo browser, conservata per 90 giorni e puoi cancellarla o disattivarla in qualsiasi momento
+• Le schede in incognito non vengono mai registrate
+
+OPEN SOURCE
+Tracewall è software libero con licenza GPL-3.0. Il codice è piccolo e documentato, quindi puoi leggere esattamente cosa fa o contribuire.
+
+Le regole dei filtri derivano da EasyList, EasyPrivacy ed EasyList Cookie List, © The EasyList authors, con licenza GPL-3.0 / CC BY-SA 3.0.
+
+INFORMAZIONI SULL'AVVISO DI AUTORIZZAZIONE
+Quando installi Tracewall, Chrome avvisa che può "leggere e modificare tutti i tuoi dati su tutti i siti web". Qualsiasi estensione di questo tipo ha bisogno di questo accesso per filtrare le richieste e nascondere gli spazi pubblicitari nelle pagine che visiti. Tracewall lo usa solo per questo, sul tuo dispositivo.
+
+LIMITI NOTI
+Tracewall non rimuove gli annunci video all'interno degli stream di YouTube o Twitch, e alcuni siti potrebbero comunque accorgersi che è in uso.

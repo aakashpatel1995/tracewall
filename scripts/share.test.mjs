@@ -4,6 +4,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shareHeadline, shareText, STORE_URL } from '../src/history/share.js';
+import { setMessages } from '../src/i18n.js';
+import { loadEnglishMessages } from './lib/messages.mjs';
+
+setMessages(loadEnglishMessages());
 
 const report = {
   siteCount: 134,

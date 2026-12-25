@@ -14,7 +14,8 @@
     'background:rgba(84,66,224,.25);border:2px solid #5442e0;display:none';
 
   const hint = document.createElement('div');
-  hint.textContent = 'Click an element to hide it · Esc to cancel';
+  // A classic script, so it cannot import src/i18n.js: ask Chrome directly.
+  hint.textContent = chrome.i18n.getMessage('popup_pickerHint') || 'Click an element to hide it · Esc to cancel';
   hint.style.cssText =
     'position:fixed;z-index:2147483647;pointer-events:none;left:50%;bottom:16px;' +
     'transform:translateX(-50%);padding:8px 14px;border-radius:6px;background:#111;' +

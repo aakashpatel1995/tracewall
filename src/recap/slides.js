@@ -6,16 +6,18 @@
 // others use for stories. Slides show counts and company names only, never
 // the sites the user visited.
 
+import { t, tp, num, uiLocale } from '../i18n.js';
+import { categoryLabel } from '../history/follow.js';
+
 export const SLIDE_WIDTH = 1080;
 export const SLIDE_HEIGHT = 1920;
 
-const n = (value) => Math.round(value).toLocaleString('en-US');
-const plural = (count, word) => `${n(count)} ${word}${count === 1 ? '' : 's'}`;
-const companies = (count) => (count === 1 ? '1 company' : `${n(count)} companies`);
-const DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
-const hourName = (h) => (h === 0 ? 'midnight' : h === 12 ? 'noon' : h < 12 ? `${h} AM` : `${h - 12} PM`);
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const monthName = (yyyyMm) => `${MONTHS[Number(yyyyMm.slice(5, 7)) - 1]} ${yyyyMm.slice(0, 4)}`;
+const n = (value) => num(Math.round(value));
+// "9 PM" / "21 Uhr"; Chrome puts a narrow no-break space before "PM", drawn here as a plain one.
+const clock = (h) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric' }).format(new Date(2026, 0, 1, h)).replace(/\u202f/g, ' ');
+const hourName = (h) => (h === 0 ? t('recap_hourMidnight') : h === 12 ? t('recap_hourNoon') : clock(h));
+export const monthName = (yyyyMm) =>
+  new Intl.DateTimeFormat(uiLocale(), { month: 'long', year: 'numeric' }).format(new Date(Number(yyyyMm.slice(0, 4)), Number(yyyyMm.slice(5, 7)) - 1, 1));
 
 const PALETTES = [
   ['#21137a', '#7b5cff'], // violet
@@ -28,15 +30,15 @@ const PALETTES = [
   ['#14112b', '#5442e0'], // night
 ];
 
-// The privacy type, from what was blocked most.
+// The privacy type, from what was blocked most: message keys for its name and line.
 const PERSONAS = {
-  Advertising: ['The Ad Dodger', 'Advertisers chased you hardest, and kept missing.'],
-  Marketing: ['The Ad Dodger', 'Marketers chased you hardest, and kept missing.'],
-  Analytics: ['The Unmeasured', 'Analytics firms tried to count your every click. They lost count.'],
-  Social: ['The Off-Grid', 'Social networks tried to follow you around the web. You left no trail.'],
-  'Session replay': ['The Unrecorded', 'Some sites tried to record your screen. The tape came out blank.'],
+  Advertising: ['recap_personaAdDodger', 'recap_personaAdDodgerAdsLine'],
+  Marketing: ['recap_personaAdDodger', 'recap_personaAdDodgerMarketingLine'],
+  Analytics: ['recap_personaUnmeasured', 'recap_personaUnmeasuredLine'],
+  Social: ['recap_personaOffGrid', 'recap_personaOffGridLine'],
+  'Session replay': ['recap_personaUnrecorded', 'recap_personaUnrecordedLine'],
 };
-const DEFAULT_PERSONA = ['The Ghost', 'They looked everywhere. You were never there.'];
+const DEFAULT_PERSONA = ['recap_personaGhost', 'recap_personaGhostLine'];
 
 /**
  * kind     "month" (data from summarize) or "year" (data from combineMonths)
@@ -48,43 +50,47 @@ export function buildSlides(kind, data, period, partial = false) {
   const slides = [];
   const companies = data.companies ?? [];
   const top = companies[0];
-  const soFar = partial ? ' so far' : '';
 
-  slides.push({ type: 'intro', kicker: 'TRACEWALL RECAP', title: `Your ${period}\nin trackers`, caption: `Tap to see who tried to watch you${soFar}.` });
+  slides.push({
+    type: 'intro',
+    kicker: t('recap_introKicker'),
+    title: t('recap_introTitle', period),
+    caption: t(partial ? 'recap_introCaptionSoFar' : 'recap_introCaption'),
+  });
 
   slides.push({
     type: 'number',
-    kicker: kind === 'year' ? `${period.toUpperCase()}${soFar.toUpperCase()}` : 'THIS MONTH',
+    kicker: kind === 'year' ? (partial ? t('recap_yearKickerSoFar', period) : period) : t('recap_monthKicker'),
     value: data.total,
-    caption: `times a tracker tried\nto watch you, and got blocked.`,
+    caption: tp('recap_totalCaption', data.total),
   });
 
   if (kind === 'month' && companies.length) {
     slides.push({
       type: 'number',
-      kicker: 'THE CROWD',
+      kicker: t('recap_crowdKicker'),
       value: companies.length,
-      caption: `${companies.length === 1 ? 'company' : 'companies'} followed you\nacross ${plural(data.siteCount, 'site')}.`,
+      caption: tp('recap_crowdMonthCaption', companies.length, tp('recap_siteCount', data.siteCount)),
     });
   } else if (kind === 'year' && companies.length) {
     slides.push({
       type: 'number',
-      kicker: 'THE CROWD',
+      kicker: t('recap_crowdKicker'),
       value: companies.length,
-      caption: `${companies.length === 1 ? 'company' : 'companies'} tried to follow you\nin ${plural(data.months, 'month')}.`,
+      caption: tp('recap_crowdYearCaption', companies.length, tp('recap_monthCount', data.months)),
     });
   }
 
   if (top) {
     slides.push({
       type: 'top',
-      kicker: 'YOUR #1 FOLLOWER',
+      kicker: t('recap_topKicker'),
       title: top.company,
       caption:
         kind === 'month'
-          ? `was on ${n(top.sites)} of your\n${plural(data.siteCount, 'site')}.`
-          : `followed you in ${n(top.months)}\nof ${plural(data.months, 'month')}.`,
-      quip: 'It really wanted to get to know you.',
+          ? tp('recap_topMonthCaption', data.siteCount, n(top.sites))
+          : tp('recap_topYearCaption', data.months, n(top.months)),
+      quip: t('recap_topQuip'),
     });
   }
 
@@ -93,12 +99,12 @@ export function buildSlides(kind, data, period, partial = false) {
     const scale = kind === 'month' ? Math.max(data.siteCount, 1) : Math.max(five[0].blocks, 1);
     slides.push({
       type: 'list',
-      kicker: 'THE LEADERBOARD',
-      title: 'Who followed\nyou most',
+      kicker: t('recap_leaderboardKicker'),
+      title: t('recap_leaderboardTitle'),
       rows: five.map((c) =>
         kind === 'month'
-          ? { label: c.company, value: plural(c.sites, 'site'), share: c.sites / scale }
-          : { label: c.company, value: plural(c.blocks, 'block'), share: c.blocks / scale },
+          ? { label: c.company, value: tp('recap_siteCount', c.sites), share: c.sites / scale }
+          : { label: c.company, value: tp('recap_blockCount', c.blocks), share: c.blocks / scale },
       ),
     });
   }
@@ -108,9 +114,11 @@ export function buildSlides(kind, data, period, partial = false) {
   if (cats.length > 1 && catTotal) {
     slides.push({
       type: 'list',
-      kicker: 'WHAT THEY WANTED',
-      title: 'Why they\nwere there',
-      rows: cats.slice(0, 5).map(([label, v]) => ({ label, value: `${Math.round((v / catTotal) * 100)}%`, share: v / catTotal })),
+      kicker: t('recap_categoriesKicker'),
+      title: t('recap_categoriesTitle'),
+      rows: cats
+        .slice(0, 5)
+        .map(([category, v]) => ({ label: categoryLabel(category), value: num(v / catTotal, { style: 'percent' }), share: v / catTotal })),
     });
   }
 
@@ -119,9 +127,9 @@ export function buildSlides(kind, data, period, partial = false) {
     const hour = data.hours.indexOf(Math.max(...data.hours));
     slides.push({
       type: 'peak',
-      kicker: 'PEAK TRACKING',
-      title: `${DAYS[day]}\nat ${hourName(hour)}`,
-      caption: 'is when trackers tried hardest.',
+      kicker: t('recap_peakKicker'),
+      title: t(`recap_peakDay${day}`, hourName(hour)),
+      caption: t('recap_peakCaption'),
       hours: data.hours,
     });
   }
@@ -130,23 +138,23 @@ export function buildSlides(kind, data, period, partial = false) {
     const mb = data.bytes / 1024 / 1024;
     slides.push({
       type: 'saved',
-      kicker: 'DATA SAVED',
+      kicker: t('recap_savedKicker'),
       value: mb,
       unit: mb >= 1024 ? 'GB' : 'MB',
-      caption: 'of tracking code and ads\nyou never had to download.',
-      note: 'Estimated from typical file sizes.',
+      caption: t('recap_savedCaption'),
+      note: t('recap_savedNote'),
     });
   }
 
   const dominant = cats.find(([label]) => PERSONAS[label])?.[0];
   const [persona, line] = PERSONAS[dominant] ?? DEFAULT_PERSONA;
-  slides.push({ type: 'persona', kicker: 'YOUR PRIVACY TYPE', title: persona, caption: line });
+  slides.push({ type: 'persona', kicker: t('recap_personaKicker'), title: t(persona), caption: t(line) });
 
   slides.push({
     type: 'outro',
-    kicker: 'THAT WAS YOUR RECAP',
-    title: 'All of this stayed\non my device.',
-    caption: 'Tracewall: the free, open-source\ntracker blocker for Chrome.',
+    kicker: t('recap_outroKicker'),
+    title: t('recap_outroTitle'),
+    caption: t('recap_outroCaption'),
   });
 
   return slides.map((slide, i) => ({ ...slide, palette: PALETTES[i % PALETTES.length], index: i, period }));
@@ -155,26 +163,60 @@ export function buildSlides(kind, data, period, partial = false) {
 /** Post text for sharing the recap. */
 export function recapText(kind, data, period) {
   const top = data.companies?.[0];
-  const parts = [`My ${period} in trackers: ${plural(data.total, 'tracking attempt')} blocked`];
+  const attempts = tp('recap_attemptCount', data.total);
+  let text;
   if (kind === 'month' && data.companies?.length) {
-    parts[0] += `, ${companies(data.companies.length)} across ${plural(data.siteCount, 'site')}.`;
-    if (top) parts.push(`${top.company} was on ${n(top.sites)} of them.`);
+    text = t('recap_postMonth', period, attempts, tp('recap_companyCount', data.companies.length), tp('recap_siteCount', data.siteCount), top.company, n(top.sites));
+  } else if (top) {
+    text = t('recap_postTop', period, attempts, top.company);
   } else {
-    parts[0] += '.';
-    if (top) parts.push(`${top.company} followed me the most.`);
+    text = t('recap_postPlain', period, attempts);
   }
-  parts.push('Made on my device with Tracewall. #TracewallRecap');
-  return parts.join(' ');
+  return `${text} #TracewallRecap`;
 }
 
 // --- Drawing -------------------------------------------------------------------
 
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+// Captions may run a little into the right margin before they wrap.
+const WRAP_WIDTH = SLIDE_WIDTH - 96 - 48;
 const ease = (t) => 1 - (1 - Math.min(Math.max(t, 0), 1)) ** 3;
 
-function lines(ctx, text, x, y, lineHeight) {
-  text.split('\n').forEach((line, i) => ctx.fillText(line, x, y + i * lineHeight));
-  return y + text.split('\n').length * lineHeight;
+/**
+ * Split text into lines no wider than maxWidth: "\n" starts a new paragraph,
+ * words wrap at spaces, and a run too long for a line (Chinese or Japanese
+ * text has no spaces) breaks between characters.
+ */
+function wrap(ctx, text, maxWidth) {
+  const out = [];
+  const fits = (s) => ctx.measureText(s).width <= maxWidth;
+  for (const paragraph of text.split('\n')) {
+    let line = '';
+    for (const word of paragraph.split(' ')) {
+      const joined = line ? `${line} ${word}` : word;
+      if (fits(joined) || !line) line = joined;
+      else {
+        out.push(line);
+        line = word;
+      }
+      while (!fits(line) && Array.from(line).length > 1) {
+        const chars = Array.from(line);
+        let cut = chars.length - 1;
+        while (cut > 1 && !fits(chars.slice(0, cut).join(''))) cut--;
+        out.push(chars.slice(0, cut).join(''));
+        line = chars.slice(cut).join('');
+      }
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+/** Draw text a line at a time, wrapped to maxWidth; returns the y below the last line. */
+function lines(ctx, text, x, y, lineHeight, maxWidth = WRAP_WIDTH) {
+  const all = wrap(ctx, text, maxWidth);
+  all.forEach((line, i) => ctx.fillText(line, x, y + i * lineHeight));
+  return y + all.length * lineHeight;
 }
 
 /** Shrink the font until every line of text fits in maxWidth. */
@@ -225,8 +267,11 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
   ctx.globalAlpha = Math.min(1, progress * 3);
 
   // Kicker
-  ctx.font = `800 40px ${FONT}`;
   ctx.letterSpacing = '6px';
+  for (let size = 40; size >= 24; size -= 2) {
+    ctx.font = `800 ${size}px ${FONT}`;
+    if (ctx.measureText(slide.kicker).width <= W - pad * 2) break;
+  }
   ctx.fillText(slide.kicker, pad, 470);
   ctx.letterSpacing = '0px';
 
@@ -252,14 +297,14 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
     }
     case 'saved': {
       const amount = slide.unit === 'GB' ? (slide.value / 1024) * p : slide.value * p;
-      const text = `≈ ${amount >= 100 ? n(amount) : amount.toFixed(1)} ${slide.unit}`;
+      const text = `≈ ${amount >= 100 ? n(amount) : num(amount, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${slide.unit}`;
       fitFont(ctx, text, 900, 220, textWidth);
       ctx.fillText(text, pad, y + 200);
       ctx.font = `600 64px ${FONT}`;
       y = lines(ctx, slide.caption, pad, y + 340, 84);
       ctx.font = `400 40px ${FONT}`;
       ctx.globalAlpha *= 0.75;
-      ctx.fillText(slide.note, pad, y + 40);
+      lines(ctx, slide.note, pad, y + 40, 52);
       break;
     }
     case 'top': {
@@ -269,7 +314,7 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       y = lines(ctx, slide.caption, pad, y + 310, 84);
       ctx.font = `italic 500 52px ${FONT}`;
       ctx.globalAlpha *= 0.85;
-      ctx.fillText(slide.quip, pad, y + 60);
+      lines(ctx, slide.quip, pad, y + 60, 68);
       break;
     }
     case 'list': {
@@ -277,12 +322,14 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       y = lines(ctx, slide.title, pad, y + 40, 124) + 50;
       for (const [i, row] of slide.rows.entries()) {
         const rowY = y + i * 150;
+        ctx.font = `500 48px ${FONT}`;
+        const valueWidth = ctx.measureText(row.value).width;
+        ctx.fillText(row.value, W - pad - valueWidth, rowY);
         ctx.font = `700 56px ${FONT}`;
         let label = row.label;
-        while (ctx.measureText(label).width > textWidth - 300 && label.length > 4) label = `${label.slice(0, -2)}…`;
-        ctx.fillText(`${i + 1}  ${label}`, pad, rowY);
-        ctx.font = `500 48px ${FONT}`;
-        ctx.fillText(row.value, W - pad - ctx.measureText(row.value).width, rowY);
+        const room = textWidth - Math.max(300, valueWidth + 60);
+        while (ctx.measureText(label).width > room && label.length > 4) label = `${label.slice(0, -2)}…`;
+        ctx.fillText(`${num(i + 1)}  ${label}`, pad, rowY);
         ctx.globalAlpha = 0.25;
         rounded(ctx, pad, rowY + 34, textWidth, 26, 13);
         ctx.globalAlpha = 1;
@@ -295,21 +342,24 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       fitFont(ctx, slide.title, 900, 150, textWidth);
       y = lines(ctx, slide.title, pad, y + 120, 160);
       ctx.font = `600 60px ${FONT}`;
-      ctx.fillText(slide.caption, pad, y + 30);
+      // A caption wrapped onto more lines leaves less room for the bars.
+      const extra = lines(ctx, slide.caption, pad, y + 30, 76) - (y + 30 + 76);
+      const tallest = Math.max(380 - extra, 150);
       // 24 bars, one per hour
       const most = Math.max(...slide.hours, 1);
       const barW = textWidth / 24;
       const base = 1500;
       slide.hours.forEach((v, h) => {
-        const height = Math.max((v / most) * 380 * ease(progress * 1.3 - h * 0.015), 8);
+        const height = Math.max((v / most) * tallest * ease(progress * 1.3 - h * 0.015), 8);
         ctx.globalAlpha = v === most ? 1 : 0.55;
         rounded(ctx, pad + h * barW + 4, base - height, barW - 8, height, 8);
       });
       ctx.globalAlpha = 0.8;
       ctx.font = `500 34px ${FONT}`;
-      ctx.fillText('12 AM', pad, base + 56);
-      ctx.fillText('12 PM', pad + textWidth / 2 - 50, base + 56);
-      ctx.fillText('11 PM', W - pad - 100, base + 56);
+      const [first, middle, last] = [clock(0), clock(12), clock(23)];
+      ctx.fillText(first, pad, base + 56);
+      ctx.fillText(middle, pad + textWidth / 2 - Math.max(50, ctx.measureText(middle).width / 2), base + 56);
+      ctx.fillText(last, W - pad - Math.max(100, ctx.measureText(last).width), base + 56);
       break;
     }
     case 'persona': {
@@ -324,9 +374,7 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       fitFont(ctx, slide.title, 900, 140, textWidth);
       ctx.fillText(slide.title, W / 2, 1150);
       ctx.font = `500 54px ${FONT}`;
-      const words = slide.caption.split(' ');
-      const half = Math.ceil(words.length / 2);
-      lines(ctx, `${words.slice(0, half).join(' ')}\n${words.slice(half).join(' ')}`, W / 2, 1270, 72);
+      lines(ctx, slide.caption, W / 2, 1270, 72, W - pad);
       ctx.textAlign = 'left';
       break;
     }
@@ -339,6 +387,6 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
   ctx.fillText('Tracewall', pad + (icon ? 92 : 0), H - 128);
   ctx.font = `500 34px ${FONT}`;
   ctx.globalAlpha = 0.8;
-  ctx.fillText(`Recap · ${slide.period}`, pad + (icon ? 92 : 0), H - 82);
+  ctx.fillText(t('recap_footer', slide.period), pad + (icon ? 92 : 0), H - 82);
   ctx.globalAlpha = 1;
 }

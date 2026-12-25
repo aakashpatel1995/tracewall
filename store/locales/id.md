@@ -1,0 +1,41 @@
+# Indonesian (id)
+
+## Short description
+Memblokir iklan dan pelacak, menunjukkan siapa yang melacak Anda, dan menyimpan riwayat di perangkat Anda. Gratis dan open source.
+
+## Detailed description
+Tracewall memasang tembok antara Anda dan perusahaan yang melacak Anda di seluruh web. Tracewall menghentikan iklan dan pelacak sebelum dimuat, dan menunjukkan dengan tepat apa saja yang dihentikannya.
+
+FUNGSINYA
+• Memblokir permintaan iklan dan pelacak menggunakan daftar filter EasyList dan EasyPrivacy yang dikelola komunitas
+• Menyembunyikan banner persetujuan cookie, dengan tombol untuk mematikannya
+• Menyembunyikan kotak kosong yang ditinggalkan iklan
+• Menghapus parameter pelacakan seperti utm_source dan fbclid dari URL halaman
+• Memungkinkan Anda menyembunyikan elemen apa pun di halaman dengan satu klik
+• Memungkinkan Anda mengecualikan seluruh situs atau satu halaman yang tidak mau dimuat jika ada pemblokir, atau yang ingin Anda dukung, dan menyimpan daftarnya untuk Anda
+• Mengirim Global Privacy Control, yang meminta setiap situs untuk tidak menjual atau membagikan data Anda
+• Tombol opsional untuk mencegah kebocoran IP lewat WebRTC, memblokir cookie pihak ketiga, serta mematikan ping klik tautan dan pramuat halaman
+• Satu tombol untuk menyalakan dan mematikan semuanya
+
+LIHAT SIAPA YANG MELACAK ANDA
+• Popup menampilkan setiap domain yang dihentikan di halaman saat ini, beserta perusahaan di baliknya dan apa yang dilakukannya: iklan, analitik, rekaman sesi, dan lainnya
+• "Siapa yang mengikuti Anda" mengurutkan perusahaan yang mencoba mengikuti Anda di paling banyak situs hari ini, minggu ini, bulan ini, atau selama 90 hari, dan menampilkan daftar situsnya. Bagikan sebagai gambar yang dibuat di perangkat Anda, yang hanya menampilkan jumlah dan nama perusahaan
+• Rekap Anda: cerita bulan atau tahun Anda dalam pelacak, siap untuk story Instagram dan TikTok atau untuk dibagikan di X, Facebook, LinkedIn, Reddit, WhatsApp, dan lainnya
+• Perkiraan data yang dihemat, di setiap halaman dan secara total
+• Halaman riwayat menampilkan total Anda, perusahaan dan domain yang paling sering dihentikan, serta aktivitas terbaru yang bisa Anda cari
+
+PRIVAT SEJAK AWAL
+• Tidak ada data yang keluar dari perangkat Anda. Tanpa server, tanpa analitik, tanpa akun
+• Untuk menunjukkan apa yang dihentikan, Tracewall menyimpan riwayat berisi waktu, situs yang sedang Anda buka, dan domain yang terlibat. Riwayat ini hanya disimpan di browser Anda, disimpan selama 90 hari, dan bisa dihapus atau dimatikan kapan saja
+• Tab Samaran tidak pernah dicatat
+
+OPEN SOURCE
+Tracewall adalah perangkat lunak bebas dengan lisensi GPL-3.0. Kodenya kecil dan terdokumentasi, sehingga Anda bisa membaca dengan tepat apa yang dilakukannya atau ikut berkontribusi.
+
+Aturan filter berasal dari EasyList, EasyPrivacy, dan EasyList Cookie List, © The EasyList authors, dilisensikan di bawah GPL-3.0 / CC BY-SA 3.0.
+
+TENTANG PERINGATAN IZIN
+Saat Anda memasang Tracewall, Chrome memperingatkan bahwa ekstensi ini dapat "membaca dan mengubah semua data Anda di semua situs". Ekstensi apa pun yang sejenis memerlukan akses ini untuk memfilter permintaan dan menyembunyikan wadah iklan di halaman yang Anda kunjungi. Tracewall hanya menggunakannya untuk itu, di perangkat Anda.
+
+BATASAN YANG DIKETAHUI
+Tracewall tidak menghapus iklan video di dalam siaran YouTube atau Twitch, dan beberapa situs mungkin masih bisa mendeteksi bahwa Tracewall sedang digunakan.
