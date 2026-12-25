@@ -16,7 +16,7 @@
 //   - elements the user hid by hand with the picker (src/picker.js)
 //   - the log of what was blocked (src/blocklog.js)
 
-import './blocklog.js';
+import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
@@ -161,9 +161,10 @@ async function applyStateNow() {
   // Chrome privacy settings: applied while Tracewall is on, released when off.
   await applyPrivacySettings(enabled);
 
-  // 3. Toolbar badge: the per-tab blocked count when on, "off" when off.
-  await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: enabled });
+  // 3. Toolbar badge: the per-tab blocked count when on (set by src/blocklog.js), "off" when off.
+  await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: false });
   await chrome.action.setBadgeText({ text: enabled ? '' : 'off' });
+  await refreshBadges(enabled);
 }
 
 /**
