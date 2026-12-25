@@ -93,3 +93,34 @@ test('rows recorded before sizes were kept still count toward data saved', () =>
   // Nothing known: a typical size, so the slide still appears
   assert.ok(summarize(old, trackers).bytes > 0);
 });
+
+import { recapBanner, blocksIn } from '../src/recap/banner.js';
+
+const store = {
+  'summary:2026-11': { total: 9100 },
+  'history:2026-12-03': [{ n: 4000 }, { n: 173 }],
+  'history:2026-12-20': [{ n: 2000 }],
+  'history:2027-01-01': [{ n: 12 }],
+};
+
+test('blocksIn adds history and summaries, without counting a month twice', () => {
+  assert.equal(blocksIn(store, '2026'), 9100 + 6173);
+  assert.equal(blocksIn({ ...store, 'summary:2026-12': { total: 6173 } }, '2026'), 9100 + 6173);
+});
+
+test('in January the year recap is ready, until it is opened', () => {
+  const jan5 = new Date(2027, 0, 5);
+  assert.deepEqual(recapBanner(jan5, store), { period: '2026', title: 'Your 2026 recap is ready', sub: '15,273 blocked last year', ready: true });
+  // Opened: the finished December is next, during the first week
+  assert.equal(recapBanner(jan5, store, ['2026']).title, 'Your December recap is ready');
+  // Both opened: back to this month
+  assert.deepEqual(recapBanner(jan5, store, ['2026', '2026-12']), { period: '2027-01', title: 'Your January recap', sub: '12 blocked this month', ready: false });
+  // Late January: still the year until opened
+  assert.equal(recapBanner(new Date(2027, 0, 28), store).period, '2026');
+});
+
+test('in the first week of a month the last month is ready', () => {
+  assert.equal(recapBanner(new Date(2026, 11, 3), store).title, 'Your November recap is ready');
+  assert.equal(recapBanner(new Date(2026, 11, 8), store).title, 'Your December recap');
+  assert.equal(recapBanner(new Date(2026, 11, 3), {}), null);
+});

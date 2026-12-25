@@ -5,6 +5,7 @@ import { showVersion } from '../version.js';
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
+import { recapBanner } from '../recap/banner.js';
 
 const hostEl = document.getElementById('host');
 const countEl = document.getElementById('count');
@@ -201,26 +202,27 @@ document.getElementById('open-exempt').addEventListener('click', () => chrome.ru
 
 showVersion(document.getElementById('version'), document.getElementById('update'));
 
-const openRecap = () => chrome.tabs.create({ url: chrome.runtime.getURL('src/recap/recap.html') });
-document.getElementById('open-recap').addEventListener('click', openRecap);
-document.getElementById('recap-banner').addEventListener('click', openRecap);
+const openRecap = (period) =>
+  chrome.tabs.create({ url: chrome.runtime.getURL(`src/recap/recap.html${period ? `?period=${period}` : ''}`) });
+document.getElementById('open-recap').addEventListener('click', () => openRecap());
 showRecapBanner();
 
-/** "Your December recap: 6,173 blocked this month", once this month has any history. */
+/** The recap banner: a finished recap when one is ready, else this month's. See src/recap/banner.js. */
 async function showRecapBanner() {
-  const now = new Date();
-  const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const all = await chrome.storage.local.get(null);
-  let blocked = 0;
-  for (const [key, rows] of Object.entries(all)) {
-    if (key.startsWith(`history:${month}`)) for (const row of rows) blocked += row.n ?? 1;
-  }
-  if (!blocked) return; // the footer link stays as the way in
-  const name = now.toLocaleString('en-US', { month: 'long' });
-  document.getElementById('recap-title').textContent = `Your ${name} recap`;
-  document.getElementById('recap-sub').textContent = `${blocked.toLocaleString('en-US')} blocked this month`;
-  document.getElementById('recap-banner').hidden = false;
+  const banner = recapBanner(new Date(), all, all.recapSeen ?? []);
+  if (!banner) return; // the footer link stays as the way in
+  const button = document.getElementById('recap-banner');
+  document.getElementById('recap-title').textContent = banner.title;
+  document.getElementById('recap-sub').textContent = banner.sub;
+  button.classList.toggle('ready', banner.ready);
+  button.hidden = false;
   document.getElementById('open-recap').hidden = true;
+  button.addEventListener('click', async () => {
+    // A finished recap stops being announced once it has been opened.
+    if (banner.ready) await chrome.storage.local.set({ recapSeen: [...(all.recapSeen ?? []), banner.period].slice(-24) });
+    openRecap(banner.period);
+  });
 }
 
 document.getElementById('open-history').addEventListener('click', () => {
