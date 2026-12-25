@@ -92,5 +92,5 @@ test('the copied library is MPL-2.0 code, changed in one marked line', () => {
   assert.match(readFileSync('src/vendor/autoconsent/README.md', 'utf8'), /Unmodified, except one line in `content.js`/);
   const content = readFileSync('src/vendor/autoconsent/content.js', 'utf8');
   assert.equal(content.split('// Tracewall').length, 2, 'exactly one marked change');
-  assert.match(content, /chrome\.runtime\.sendMessage\(msg\)\.catch\(\(\) => \{\}\); \/\/ Tracewall/);
+  assert.match(content, /try \{ await chrome\.runtime\.sendMessage\(msg\); \} catch \{\} \/\/ Tracewall/); // also catches the synchronous throw
 });
