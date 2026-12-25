@@ -8,6 +8,7 @@ Tracewall baut eine Mauer zwischen dir und den Unternehmen, die dir durchs Web f
 
 WAS ES TUT
 • Blockiert Werbe- und Tracker-Anfragen mit den von der Community gepflegten Filterlisten EasyList und EasyPrivacy
+• Blendet gesponserte Ergebnisse in der Google-Suche aus, auch Anzeigen in der KI-Übersicht
 • Klickt bei Cookie-Bannern für dich auf „Alle ablehnen“ (über 2.000 Websites und Consent-Tools) und blendet den Rest aus, mit einem Schalter, um das abzuschalten
 • Blendet die leeren Kästen aus, die Werbung hinterlässt
 • Entfernt Tracking-Parameter wie utm_source und fbclid aus Seitenadressen
