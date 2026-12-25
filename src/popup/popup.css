@@ -196,3 +196,57 @@ footer {
 .rate .link + .link {
   margin-left: 6px;
 }
+
+/* "Your December recap" banner: the way into the shareable recap */
+.recap-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 10px 12px 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #7b5cff 0%, #e8457c 100%);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(123 92 255 / 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.recap-banner:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgb(123 92 255 / 0.45);
+}
+
+.recap-banner:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.recap-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.recap-text b {
+  font-size: 14px;
+}
+
+.recap-text span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.recap-go {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

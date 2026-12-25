@@ -201,9 +201,27 @@ document.getElementById('open-exempt').addEventListener('click', () => chrome.ru
 
 showVersion(document.getElementById('version'), document.getElementById('update'));
 
-document.getElementById('open-recap').addEventListener('click', () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL('src/recap/recap.html') });
-});
+const openRecap = () => chrome.tabs.create({ url: chrome.runtime.getURL('src/recap/recap.html') });
+document.getElementById('open-recap').addEventListener('click', openRecap);
+document.getElementById('recap-banner').addEventListener('click', openRecap);
+showRecapBanner();
+
+/** "Your December recap: 6,173 blocked this month", once this month has any history. */
+async function showRecapBanner() {
+  const now = new Date();
+  const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const all = await chrome.storage.local.get(null);
+  let blocked = 0;
+  for (const [key, rows] of Object.entries(all)) {
+    if (key.startsWith(`history:${month}`)) for (const row of rows) blocked += row.n ?? 1;
+  }
+  if (!blocked) return; // the footer link stays as the way in
+  const name = now.toLocaleString('en-US', { month: 'long' });
+  document.getElementById('recap-title').textContent = `Your ${name} recap`;
+  document.getElementById('recap-sub').textContent = `${blocked.toLocaleString('en-US')} blocked this month`;
+  document.getElementById('recap-banner').hidden = false;
+  document.getElementById('open-recap').hidden = true;
+}
 
 document.getElementById('open-history').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html') });
