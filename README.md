@@ -12,11 +12,15 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
 - "Who follows you": the history page shows which companies tried to follow you across the most sites over the last 24 hours, 7, 30 or 90 days, and on which sites. **Share** turns it into an image and a ready-to-post text, made on the device and showing only counts and company names, never the sites you visited
 - **Your recap**: a story-style recap of your month or year in trackers: the total, your top follower, the leaderboard, what they wanted, peak tracking hour, data saved and your privacy type. Download the 1080 × 1920 slides for Instagram or TikTok stories, or share to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky and Threads. Made on your device, never showing the sites you visited
+- **Achievements**: six badges with levels (requests blocked, cookie banners rejected, data saved, companies, countries, days in a row), each shareable as a square image. The popup announces a new one
+- **Where they're based**: a world map of the countries the blocked tracking companies have their head office in (`src/places.js`, land outline from Natural Earth)
+- **Time saved** on cookie banners, counted at 5 seconds a banner
+- **Weekly summary** (optional): every Monday, a notification with last week's numbers
 - Sends Global Privacy Control, asking every site not to sell or share your data
 - Optional switches on the settings page: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading
 - One switch in the popup turns everything on or off
 - Exemptions: switch Tracewall off for a whole site or for a single page from the popup, and manage the saved list on its own page
-- No dependencies, no build framework, no data collection
+- No build framework, no data collection; the only bundled library is Autoconsent
 
 ## Install
 
@@ -182,3 +186,5 @@ Tracewall is and stays free. Anyone may share or change the code under the GPL, 
 The files in `rules/` are derived from EasyList, EasyPrivacy and the EasyList Cookie List, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0, except `rules/autoconsent.json`.
 
 `src/vendor/autoconsent/` and `rules/autoconsent.json` are DuckDuckGo's [Autoconsent](https://github.com/duckduckgo/autoconsent), © DuckDuckGo, Inc., under the Mozilla Public License 2.0 (`src/vendor/autoconsent/LICENSE`), unmodified. The MPL-2.0 allows them to be combined with GPL-3.0 code.
+
+`data/world-dots.json` is made from [Natural Earth](https://www.naturalearthdata.com/) 1:110m land, which is in the public domain (`scripts/build-world-dots.mjs`).

@@ -8,6 +8,9 @@
 
 import { t, tp, num, uiLocale } from '../i18n.js';
 import { categoryLabel } from '../history/follow.js';
+import { byCountry, countryName, drawMap } from '../places.js';
+import { SECONDS_PER_BANNER } from '../achievements.js';
+import { formatDuration } from '../savings.js';
 
 export const SLIDE_WIDTH = 1080;
 export const SLIDE_HEIGHT = 1920;
@@ -44,9 +47,11 @@ const DEFAULT_PERSONA = ['recap_personaGhost', 'recap_personaGhostLine'];
  * kind     "month" (data from summarize) or "year" (data from combineMonths)
  * period   "December 2026" or "2026"
  * partial  true while the period is still running ("so far")
+ * world    data/world-dots.json, for the map slide (left out without it)
+ * data.consents is the number of cookie banners rejected in the period.
  * Returns a list of slide objects for drawSlide, skipping any without data.
  */
-export function buildSlides(kind, data, period, partial = false) {
+export function buildSlides(kind, data, period, partial = false, world = null) {
   const slides = [];
   const companies = data.companies ?? [];
   const top = companies[0];
@@ -122,6 +127,19 @@ export function buildSlides(kind, data, period, partial = false) {
     });
   }
 
+  const { countries, total: placed } = byCountry(companies);
+  if (world && countries.length && placed) {
+    const top = countries[0];
+    slides.push({
+      type: 'map',
+      kicker: t('recap_mapKicker'),
+      title: tp('recap_mapTitle', countries.length),
+      caption: t('recap_mapCaption', num(top.blocks / placed, { style: 'percent', maximumFractionDigits: 0 }), countryName(top.code)),
+      countries,
+      world,
+    });
+  }
+
   if (data.total >= 20) {
     const day = data.weekday.indexOf(Math.max(...data.weekday));
     const hour = data.hours.indexOf(Math.max(...data.hours));
@@ -143,6 +161,16 @@ export function buildSlides(kind, data, period, partial = false) {
       unit: mb >= 1024 ? 'GB' : 'MB',
       caption: t('recap_savedCaption'),
       note: t('recap_savedNote'),
+    });
+  }
+
+  if (data.consents > 0) {
+    slides.push({
+      type: 'number',
+      kicker: t('recap_bannersKicker'),
+      value: data.consents,
+      caption: tp('recap_bannersCaption', data.consents),
+      note: t('recap_bannersNote', formatDuration(data.consents * SECONDS_PER_BANNER, 'long')),
     });
   }
 
@@ -292,7 +320,33 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       fitFont(ctx, value, 900, 260, textWidth);
       ctx.fillText(value, pad, y + 220);
       ctx.font = `600 64px ${FONT}`;
-      lines(ctx, slide.caption, pad, y + 360, 84);
+      y = lines(ctx, slide.caption, pad, y + 360, 84);
+      if (slide.note) {
+        ctx.font = `400 44px ${FONT}`;
+        ctx.globalAlpha *= 0.8;
+        lines(ctx, slide.note, pad, y + 40, 58);
+      }
+      break;
+    }
+    case 'map': {
+      fitFont(ctx, slide.title, 900, 170, textWidth);
+      ctx.fillText(slide.title, pad, y + 150);
+      ctx.font = `600 60px ${FONT}`;
+      y = lines(ctx, slide.caption, pad, y + 290, 78);
+      ctx.globalAlpha = 1;
+      const mapW = W - 60;
+      const mapY = Math.max(y + 20, 980);
+      const mapH = drawMap(ctx, slide.world, slide.countries, { x: 30, y: mapY, w: mapW, progress, size: 0.055 });
+      // The top three countries under the map, above the footer
+      ctx.font = `600 42px ${FONT}`;
+      const listY = Math.min(mapY + mapH + 80, H - 200 - 2 * 58);
+      const total = slide.countries.reduce((s, c) => s + c.blocks, 0);
+      slide.countries.slice(0, 3).forEach((c, i) => {
+        const pct = num(c.blocks / total, { style: 'percent', maximumFractionDigits: 0 });
+        ctx.globalAlpha = Math.min(1, Math.max(0, progress * 2 - 0.3 - i * 0.15));
+        ctx.fillText(`${countryName(c.code)}  ${pct}`, pad, listY + i * 58);
+      });
+      ctx.globalAlpha = 1;
       break;
     }
     case 'saved': {

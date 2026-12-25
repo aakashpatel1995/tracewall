@@ -15,6 +15,8 @@
 // (rules/cookies.css) still hides it.
 
 import { evalSnippets, filterCompactRules } from './vendor/autoconsent/autoconsent.esm.js';
+import { checkAchievements, dateKey } from './achievements.js';
+import { loadTrackers } from './trackers.js';
 
 export const CONSENT_SCRIPT_ID = 'tracewall-consent';
 const CONSENT_KEY = (tabId) => `consent:${tabId}`;
@@ -60,10 +62,10 @@ export function handleConsentMessage(message, sender) {
       return true;
     }
     case 'optOutResult':
-      if (message.result) record(sender.tab.id, message.cmp, 'rejected');
+      if (message.result) record(sender.tab, message.cmp, 'rejected');
       return true;
     case 'autoconsentDone':
-      record(sender.tab.id, message.cmp, message.isCosmetic ? 'hidden' : 'rejected');
+      record(sender.tab, message.cmp, message.isCosmetic ? 'hidden' : 'rejected');
       return true;
     case 'cmpDetected':
     case 'popupFound':
@@ -78,17 +80,35 @@ export function handleConsentMessage(message, sender) {
   }
 }
 
+let counting = Promise.resolve();
+
 // What happened on each tab's page, for the popup: { cmp, outcome }.
-async function record(tabId, cmp, outcome) {
-  const key = CONSENT_KEY(tabId);
+async function record(tab, cmp, outcome) {
+  const key = CONSENT_KEY(tab.id);
   const previous = (await chrome.storage.session.get(key))[key];
   if (previous?.outcome === 'rejected' && outcome === 'hidden') return; // keep the stronger result
   await chrome.storage.session.set({ [key]: { cmp, outcome, time: Date.now() } });
-  if (outcome === 'rejected' && previous?.cmp !== cmp) {
-    // Its own key: src/blocklog.js rewrites "stats" often.
-    const { consentsRejected = 0 } = await chrome.storage.local.get('consentsRejected');
-    await chrome.storage.local.set({ consentsRejected: consentsRejected + 1 });
+  if (outcome === 'rejected' && previous?.cmp !== cmp && !tab.incognito) {
+    counting = counting.then(() => countRejection(Date.now())).catch(() => {}); // one at a time
+    await counting;
+    checkAchievements({ force: true, loadTrackers }).catch(() => {});
   }
+}
+
+// Rejected banners, for "time saved", the recap and achievements. Its own key,
+// because src/blocklog.js rewrites "stats" often:
+//   consents: { total, months: { "2026-12": n }, days: { "2026-12-24": n } (last 14 days) }
+// Not counted in incognito or with "Keep history" off; "Clear history" deletes it.
+export async function countRejection(time) {
+  const { consents = { total: 0, months: {}, days: {} }, historyEnabled = true } = await chrome.storage.local.get(['consents', 'historyEnabled']);
+  if (!historyEnabled) return;
+  const day = dateKey(time);
+  consents.total++;
+  consents.months[day.slice(0, 7)] = (consents.months[day.slice(0, 7)] ?? 0) + 1;
+  consents.days[day] = (consents.days[day] ?? 0) + 1;
+  const cutoff = dateKey(time - 14 * 86_400_000);
+  for (const d of Object.keys(consents.days)) if (d < cutoff) delete consents.days[d];
+  await chrome.storage.local.set({ consents });
 }
 
 // Forget a tab's result when it loads a new page or closes.

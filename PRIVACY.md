@@ -23,6 +23,8 @@ With **Reject cookie banners** switched on (the default), Tracewall clicks "Reje
 
 ## Permissions
 
+The optional **notifications** permission is requested only if you switch on **Weekly summary** on the settings page. Tracewall then shows one notification a week with your own numbers from the previous week, made on your device, and gives the permission back when you switch it off.
+
 The optional **privacy** permission is requested only if you switch on one of the Chrome privacy settings on the settings page (WebRTC IP leaks, third-party cookies, link-click pings, page preloading). Tracewall uses it only to change those settings, and gives control back to Chrome when you switch them off or turn Tracewall off.
 
 

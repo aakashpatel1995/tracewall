@@ -21,6 +21,7 @@ VEJA QUEM ESTAVA RASTREANDO VOCÊ
 • O pop-up lista cada domínio barrado na página atual, com a empresa por trás dele e o que ela faz: publicidade, análise, gravação de sessão e mais
 • "Quem segue você" classifica as empresas que tentaram seguir você pelo maior número de sites hoje, nesta semana, neste mês ou em 90 dias, e lista os sites. Compartilhe como uma imagem criada no seu dispositivo, que mostra apenas números e nomes de empresas
 • Sua retrospectiva: a história do seu mês ou do seu ano em rastreadores, pronta para os stories do Instagram e do TikTok ou para compartilhar no X, Facebook, LinkedIn, Reddit, WhatsApp e mais
+• Conquistas para desbloquear, um mapa-múndi de onde ficam as empresas que seguem você, o tempo economizado com avisos de cookies e, se quiser, um resumo semanal por notificação
 • Uma estimativa dos dados economizados, em cada página e no total
 • A página de histórico mostra seus totais, as empresas e os domínios barrados com mais frequência e a atividade recente, que você pode pesquisar
 

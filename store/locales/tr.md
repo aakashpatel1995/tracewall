@@ -21,6 +21,7 @@ SİZİ KİMLER TAKİP EDİYORDU, GÖRÜN
 • Açılır pencere, geçerli sayfada durdurulan her alan adını, arkasındaki şirketle ve ne yaptığıyla birlikte listeler: reklam, analiz, oturum kaydı ve daha fazlası
 • "Sizi kimler takip ediyor", bugün, bu hafta, bu ay veya 90 gün içinde sizi en çok sitede takip etmeye çalışan şirketleri sıralar ve siteleri listeler. Bunu, cihazınızda oluşturulan ve yalnızca sayılar ile şirket adlarını gösteren bir görsel olarak paylaşın
 • Özetiniz: ayınızın veya yılınızın takipçi hikâyesi; Instagram ve TikTok hikâyelerine hazır, ayrıca X, Facebook, LinkedIn, Reddit, WhatsApp ve daha fazlasında paylaşılabilir
+• Açılacak başarılar, sizi izleyen şirketlerin nerede bulunduğunu gösteren bir dünya haritası, çerez bildirimlerinde kazanılan zaman ve isteğe bağlı haftalık özet bildirimi
 • Her sayfa için ve toplamda tasarruf edilen verinin tahmini
 • Geçmiş sayfası toplamlarınızı, en sık durdurulan şirketleri ve alan adlarını ve içinde arama yapabileceğiniz son etkinliği gösterir
 

@@ -21,6 +21,7 @@ SCOPRI CHI TI STAVA TRACCIANDO
 • Il popup elenca ogni dominio fermato nella pagina attuale, con l'azienda che c'è dietro e cosa fa: pubblicità, analisi, registrazione delle sessioni e altro
 • "Chi ti segue" classifica le aziende che hanno provato a seguirti sul maggior numero di siti oggi, questa settimana, questo mese o negli ultimi 90 giorni, ed elenca i siti. Condividilo come immagine creata sul tuo dispositivo, che mostra solo numeri e nomi di aziende
 • Il tuo riepilogo: il racconto del tuo mese o del tuo anno in tracker, pronto per le storie di Instagram e TikTok o da condividere su X, Facebook, LinkedIn, Reddit, WhatsApp e altri
+• Traguardi da sbloccare, una mappa del mondo con la sede delle aziende che ti seguono, il tempo risparmiato sui banner dei cookie e, se vuoi, un riepilogo settimanale via notifica
 • Una stima dei dati risparmiati, per ogni pagina e in totale
 • La pagina della cronologia mostra i tuoi totali, le aziende e i domini fermati più spesso e l'attività recente, in cui puoi cercare
 

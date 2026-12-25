@@ -29,7 +29,8 @@
     "webNavigation"
   ],
   "optional_permissions": [
-    "privacy"
+    "privacy",
+    "notifications"
   ],
   "host_permissions": [
     "<all_urls>"

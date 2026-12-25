@@ -727,5 +727,161 @@
   },
   "options_exemptNote": {
     "message": "サイト（example.com）を入力するとサブドメインを含むサイト全体が、ページの完全なアドレス（example.com/article）を入力するとそのページだけが除外されます。リストはこのブラウザに保存され、項目を削除するまで残ります。"
+  },
+  "weekly_title": {
+    "message": "Tracewall との 1 週間"
+  },
+  "weekly_blocked_other": {
+    "message": "$2で $1 件のトラッキングをブロックしました。"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 サイト"
+  },
+  "weekly_top": {
+    "message": "そのうち $2 サイトで $1 があなたを追跡しようとしました。"
+  },
+  "weekly_banners_other": {
+    "message": "Cookie バナーを $1 件拒否しました。"
+  },
+  "weekly_open": {
+    "message": "クリックして履歴を表示"
+  },
+  "options_notificationsHeading": {
+    "message": "通知"
+  },
+  "options_weeklyTitle": {
+    "message": "週間サマリー"
+  },
+  "options_weeklyDetail": {
+    "message": "毎週月曜日に、先週の数字をこのデバイス上でまとめて通知します。初回に Chrome が通知の許可を求めます。"
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome で通知が許可されなかったため、週間サマリーはオフのままです。"
+  },
+  "history_statTimeSaved_other": {
+    "message": "の節約（Cookie バナー $1 件を代わりに拒否）"
+  },
+  "history_timeSavedHow": {
+    "message": "バナー 1 件 5 秒として控えめに計算しています。手動で拒否するには「オプションを管理」の奥のボタンを探すことがよくあります。"
+  },
+  "history_mapTitle": {
+    "message": "企業の所在地"
+  },
+  "history_mapHeadline_other": {
+    "message": "Tracewall がブロックした企業は $1 か国にあります。"
+  },
+  "history_mapTopShare": {
+    "message": "トップは$2で、ブロックしたトラッキングの $1 を占めます。"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 社"
+  },
+  "history_mapNote": {
+    "message": "各企業は本社の所在国で数えています。Tracewall が知らない企業のブロックは含みません。"
+  },
+  "history_mapEmpty": {
+    "message": "既知の企業からのブロックはまだありません。"
+  },
+  "history_mapAlt": {
+    "message": "国ごとにブロック数に応じたバブルを表示した世界地図"
+  },
+  "history_achievementsTitle": {
+    "message": "実績"
+  },
+  "history_achievementsCount": {
+    "message": "$2 レベル中 $1 レベル達成"
+  },
+  "history_achLevel": {
+    "message": "レベル $1 / $2"
+  },
+  "history_achLocked": {
+    "message": "未達成"
+  },
+  "history_achNext": {
+    "message": "次: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 / $2"
+  },
+  "history_achMax": {
+    "message": "最高レベル達成"
+  },
+  "history_achShare": {
+    "message": "共有"
+  },
+  "history_achShareTitle": {
+    "message": "バッジを共有"
+  },
+  "history_achShareText": {
+    "message": "無料の広告・トラッカーブロッカー Tracewall で「$1」バッジのレベル $2 に到達しました。🏅"
+  },
+  "history_achCardLevel": {
+    "message": "レベル $1"
+  },
+  "history_achCardNote": {
+    "message": "このデバイスで作成。Tracewall はあなたの閲覧をあなただけのものにします。"
+  },
+  "ach_blocks_name": {
+    "message": "トラッカー撃退王"
+  },
+  "ach_blocks_goal_other": {
+    "message": "トラッキングを $1 件ブロック"
+  },
+  "ach_banners_name": {
+    "message": "バナーバスター"
+  },
+  "ach_banners_goal_other": {
+    "message": "Cookie バナーを $1 件拒否"
+  },
+  "ach_saved_name": {
+    "message": "データ節約家"
+  },
+  "ach_saved_goal": {
+    "message": "$1 のデータを節約"
+  },
+  "ach_companies_name": {
+    "message": "企業ウォッチャー"
+  },
+  "ach_companies_goal_other": {
+    "message": "$1 社のトラッカーをブロック"
+  },
+  "ach_countries_name": {
+    "message": "世界旅行者"
+  },
+  "ach_countries_goal_other": {
+    "message": "$1 か国のトラッカーをブロック"
+  },
+  "ach_streak_name": {
+    "message": "常に保護中"
+  },
+  "ach_streak_goal_other": {
+    "message": "$1 日連続で保護"
+  },
+  "popup_newBadge": {
+    "message": "新しいバッジ: $1、レベル $2"
+  },
+  "popup_newBadges_other": {
+    "message": "新しいバッジ $1 個"
+  },
+  "popup_seeBadges": {
+    "message": "見る ›"
+  },
+  "recap_bannersKicker": {
+    "message": "COOKIE バナー"
+  },
+  "recap_bannersCaption_other": {
+    "message": "件の Cookie バナーを代わりに拒否しました。"
+  },
+  "recap_bannersNote": {
+    "message": "クリックの手間を約 $1 節約。"
+  },
+  "recap_mapKicker": {
+    "message": "企業の所在地"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 か国"
+  },
+  "recap_mapCaption": {
+    "message": "トップは$2で、トラッキングの $1 を占めます。"
   }
 }

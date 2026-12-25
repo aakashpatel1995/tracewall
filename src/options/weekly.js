@@ -1,0 +1,33 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// The "Weekly summary" switch (src/weekly.js shows the notification). Switching
+// it on asks Chrome for the optional "notifications" permission; switching it
+// off gives the permission back.
+
+import { weekStart } from '../weekly.js';
+import { dateKey } from '../achievements.js';
+
+const PERMISSION = { permissions: ['notifications'] };
+const box = document.getElementById('weekly');
+const note = document.getElementById('weekly-note');
+
+const { weeklySummary = false } = await chrome.storage.local.get('weeklySummary');
+box.checked = weeklySummary && (await chrome.permissions.contains(PERMISSION));
+
+box.addEventListener('change', async () => {
+  note.hidden = true;
+  if (box.checked) {
+    // Must be called straight from the click, before any other await.
+    if (!(await chrome.permissions.request(PERMISSION).catch(() => false))) {
+      box.checked = false;
+      note.hidden = false;
+      return;
+    }
+    // Count this week as done, so the first summary comes next Monday.
+    await chrome.storage.local.set({ weeklySummary: true, weeklyShown: dateKey(weekStart(Date.now())) });
+  } else {
+    await chrome.storage.local.set({ weeklySummary: false });
+    await chrome.permissions.remove(PERMISSION).catch(() => {});
+  }
+});

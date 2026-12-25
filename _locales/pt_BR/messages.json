@@ -883,5 +883,245 @@
   },
   "options_exemptNote": {
     "message": "Digite um site (example.com) para liberá-lo inteiro, incluindo os subdomínios, ou o endereço completo de uma página (example.com/article) para liberar só essa página. A lista fica salva neste navegador até você remover uma entrada."
+  },
+  "weekly_title": {
+    "message": "Sua semana com o Tracewall"
+  },
+  "weekly_blocked_one": {
+    "message": "$1 tentativa de rastreamento bloqueada em $2."
+  },
+  "weekly_blocked_other": {
+    "message": "$1 tentativas de rastreamento bloqueadas em $2."
+  },
+  "weekly_blocked_many": {
+    "message": "$1 de tentativas de rastreamento bloqueadas em $2."
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 site"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 sites"
+  },
+  "weekly_siteCount_many": {
+    "message": "$1 sites"
+  },
+  "weekly_top": {
+    "message": "$1 tentou seguir você em $2 deles."
+  },
+  "weekly_banners_one": {
+    "message": "$1 aviso de cookies recusado."
+  },
+  "weekly_banners_other": {
+    "message": "$1 avisos de cookies recusados."
+  },
+  "weekly_banners_many": {
+    "message": "$1 avisos de cookies recusados."
+  },
+  "weekly_open": {
+    "message": "Clique para ver seu histórico"
+  },
+  "options_notificationsHeading": {
+    "message": "Notificações"
+  },
+  "options_weeklyTitle": {
+    "message": "Resumo semanal"
+  },
+  "options_weeklyDetail": {
+    "message": "Toda segunda-feira, uma notificação com os números da semana passada, feita neste dispositivo. O Chrome pede uma vez para permitir notificações."
+  },
+  "options_weeklyDenied": {
+    "message": "O Chrome não permitiu notificações, então o resumo semanal continua desativado."
+  },
+  "history_statTimeSaved_one": {
+    "message": "economizados ao recusar $1 aviso de cookies por você"
+  },
+  "history_statTimeSaved_other": {
+    "message": "economizados ao recusar $1 avisos de cookies por você"
+  },
+  "history_statTimeSaved_many": {
+    "message": "economizados ao recusar $1 avisos de cookies por você"
+  },
+  "history_timeSavedHow": {
+    "message": "Contado a 5 segundos por aviso, por baixo: recusar à mão muitas vezes exige achar o botão em \"Gerenciar opções\"."
+  },
+  "history_mapTitle": {
+    "message": "Onde ficam"
+  },
+  "history_mapHeadline_one": {
+    "message": "As empresas que o Tracewall bloqueou ficam em $1 país."
+  },
+  "history_mapHeadline_other": {
+    "message": "As empresas que o Tracewall bloqueou ficam em $1 países."
+  },
+  "history_mapHeadline_many": {
+    "message": "As empresas que o Tracewall bloqueou ficam em $1 países."
+  },
+  "history_mapTopShare": {
+    "message": "$2 lidera, com $1 das tentativas de rastreamento bloqueadas."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 empresa"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 empresas"
+  },
+  "history_mapCompanies_many": {
+    "message": "$1 empresas"
+  },
+  "history_mapNote": {
+    "message": "Cada empresa conta onde fica sua sede. Bloqueios de empresas que o Tracewall não conhece ficam de fora."
+  },
+  "history_mapEmpty": {
+    "message": "Nada de uma empresa conhecida foi bloqueado ainda."
+  },
+  "history_mapAlt": {
+    "message": "Mapa-múndi com uma bolha por país, do tamanho do que foi bloqueado"
+  },
+  "history_achievementsTitle": {
+    "message": "Conquistas"
+  },
+  "history_achievementsCount": {
+    "message": "$1 de $2 níveis alcançados"
+  },
+  "history_achLevel": {
+    "message": "Nível $1 de $2"
+  },
+  "history_achLocked": {
+    "message": "Ainda não alcançado"
+  },
+  "history_achNext": {
+    "message": "Próximo: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 de $2"
+  },
+  "history_achMax": {
+    "message": "Nível máximo alcançado"
+  },
+  "history_achShare": {
+    "message": "Compartilhar"
+  },
+  "history_achShareTitle": {
+    "message": "Compartilhe seu emblema"
+  },
+  "history_achShareText": {
+    "message": "Cheguei ao nível $2 do emblema \"$1\" no Tracewall, meu bloqueador gratuito de anúncios e rastreadores. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "NÍVEL $1"
+  },
+  "history_achCardNote": {
+    "message": "Feito neste dispositivo. O Tracewall mantém sua navegação só com você."
+  },
+  "ach_blocks_name": {
+    "message": "Esmaga-rastreadores"
+  },
+  "ach_blocks_goal_one": {
+    "message": "Bloquear $1 tentativa de rastreamento"
+  },
+  "ach_blocks_goal_other": {
+    "message": "Bloquear $1 tentativas de rastreamento"
+  },
+  "ach_blocks_goal_many": {
+    "message": "Bloquear $1 de tentativas de rastreamento"
+  },
+  "ach_banners_name": {
+    "message": "Quebra-avisos"
+  },
+  "ach_banners_goal_one": {
+    "message": "Recusar $1 aviso de cookies"
+  },
+  "ach_banners_goal_other": {
+    "message": "Recusar $1 avisos de cookies"
+  },
+  "ach_banners_goal_many": {
+    "message": "Recusar $1 avisos de cookies"
+  },
+  "ach_saved_name": {
+    "message": "Economizador de dados"
+  },
+  "ach_saved_goal": {
+    "message": "Economizar $1 de dados"
+  },
+  "ach_companies_name": {
+    "message": "Caçador de empresas"
+  },
+  "ach_companies_goal_one": {
+    "message": "Bloquear rastreadores de $1 empresa"
+  },
+  "ach_companies_goal_other": {
+    "message": "Bloquear rastreadores de $1 empresas"
+  },
+  "ach_companies_goal_many": {
+    "message": "Bloquear rastreadores de $1 empresas"
+  },
+  "ach_countries_name": {
+    "message": "Viajante"
+  },
+  "ach_countries_goal_one": {
+    "message": "Bloquear rastreadores de $1 país"
+  },
+  "ach_countries_goal_other": {
+    "message": "Bloquear rastreadores de $1 países"
+  },
+  "ach_countries_goal_many": {
+    "message": "Bloquear rastreadores de $1 países"
+  },
+  "ach_streak_name": {
+    "message": "Sempre ligado"
+  },
+  "ach_streak_goal_one": {
+    "message": "Ficar protegido $1 dia seguido"
+  },
+  "ach_streak_goal_other": {
+    "message": "Ficar protegido $1 dias seguidos"
+  },
+  "ach_streak_goal_many": {
+    "message": "Ficar protegido $1 dias seguidos"
+  },
+  "popup_newBadge": {
+    "message": "Novo emblema: $1, nível $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 emblema novo"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 emblemas novos"
+  },
+  "popup_newBadges_many": {
+    "message": "$1 emblemas novos"
+  },
+  "popup_seeBadges": {
+    "message": "Ver ›"
+  },
+  "recap_bannersKicker": {
+    "message": "AVISOS DE COOKIES"
+  },
+  "recap_bannersCaption_one": {
+    "message": "aviso de cookies recusado por você."
+  },
+  "recap_bannersCaption_other": {
+    "message": "avisos de cookies recusados por você."
+  },
+  "recap_bannersCaption_many": {
+    "message": "avisos de cookies recusados por você."
+  },
+  "recap_bannersNote": {
+    "message": "Cerca de $1 de cliques economizados."
+  },
+  "recap_mapKicker": {
+    "message": "ONDE FICAM"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 país"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 países"
+  },
+  "recap_mapTitle_many": {
+    "message": "$1 países"
+  },
+  "recap_mapCaption": {
+    "message": "$2 lidera, com $1 das tentativas de rastreamento."
   }
 }

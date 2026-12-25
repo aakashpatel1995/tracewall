@@ -289,3 +289,51 @@ footer {
 #consent::before {
   content: "✓ ";
 }
+
+/* "New badge: Tracker smasher, level 2": the way to the achievements */
+.badge-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #f5c84c;
+  border-radius: 12px;
+  background: #fff8e1;
+  color: #5c4200;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.badge-banner:hover {
+  background: #ffefc2;
+}
+
+#badge-icon {
+  font-size: 20px;
+}
+
+#badge-text {
+  flex: 1;
+}
+
+.badge-go {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge-banner {
+    border-color: #8a6d1d;
+    background: #2e2611;
+    color: #ffe08a;
+  }
+
+  .badge-banner:hover {
+    background: #3a3015;
+  }
+}

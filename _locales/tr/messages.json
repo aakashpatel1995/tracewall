@@ -802,5 +802,203 @@
   },
   "options_exemptNote": {
     "message": "Bir siteyi alt alan adlarıyla birlikte tamamen muaf tutmak için site adını (example.com), yalnızca tek bir sayfayı muaf tutmak için tam sayfa adresini (example.com/article) yazın. Liste bu tarayıcıda kaydedilir ve siz bir girişi kaldırana kadar kalır."
+  },
+  "weekly_title": {
+    "message": "Tracewall ile haftanız"
+  },
+  "weekly_blocked_one": {
+    "message": "$2 üzerinde $1 izleme girişimi engellendi."
+  },
+  "weekly_blocked_other": {
+    "message": "$2 üzerinde $1 izleme girişimi engellendi."
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 site"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 site"
+  },
+  "weekly_top": {
+    "message": "$1 bunların $2 tanesinde sizi izlemeye çalıştı."
+  },
+  "weekly_banners_one": {
+    "message": "$1 çerez bildirimi reddedildi."
+  },
+  "weekly_banners_other": {
+    "message": "$1 çerez bildirimi reddedildi."
+  },
+  "weekly_open": {
+    "message": "Geçmişinizi görmek için tıklayın"
+  },
+  "options_notificationsHeading": {
+    "message": "Bildirimler"
+  },
+  "options_weeklyTitle": {
+    "message": "Haftalık özet"
+  },
+  "options_weeklyDetail": {
+    "message": "Her pazartesi, geçen haftanın rakamlarıyla bir bildirim; bu cihazda hazırlanır. Chrome bildirimlere izin vermenizi bir kez ister."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome bildirimlere izin vermedi, bu yüzden haftalık özet kapalı kalıyor."
+  },
+  "history_statTimeSaved_one": {
+    "message": "sizin yerinize $1 çerez bildirimi reddedilerek kazanıldı"
+  },
+  "history_statTimeSaved_other": {
+    "message": "sizin yerinize $1 çerez bildirimi reddedilerek kazanıldı"
+  },
+  "history_timeSavedHow": {
+    "message": "Bildirim başına 5 saniye, düşük tutularak hesaplandı: elle reddetmek çoğu zaman \"Seçenekleri yönet\" altındaki düğmeyi aramak demektir."
+  },
+  "history_mapTitle": {
+    "message": "Nerede bulunuyorlar"
+  },
+  "history_mapHeadline_one": {
+    "message": "Tracewall’un engellediği şirketler $1 ülkede bulunuyor."
+  },
+  "history_mapHeadline_other": {
+    "message": "Tracewall’un engellediği şirketler $1 ülkede bulunuyor."
+  },
+  "history_mapTopShare": {
+    "message": "Engellenen izleme girişimlerinin $1 kadarıyla $2 başta."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 şirket"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 şirket"
+  },
+  "history_mapNote": {
+    "message": "Her şirket, genel merkezinin bulunduğu yerde sayılır. Tracewall’un tanımadığı şirketlerin engellemeleri dahil değildir."
+  },
+  "history_mapEmpty": {
+    "message": "Henüz bilinen bir şirketten hiçbir şey engellenmedi."
+  },
+  "history_mapAlt": {
+    "message": "Her ülke için engellenenlere göre boyutlanan bir baloncuk içeren dünya haritası"
+  },
+  "history_achievementsTitle": {
+    "message": "Başarılar"
+  },
+  "history_achievementsCount": {
+    "message": "$2 seviyeden $1 tanesine ulaşıldı"
+  },
+  "history_achLevel": {
+    "message": "Seviye $1 / $2"
+  },
+  "history_achLocked": {
+    "message": "Henüz ulaşılmadı"
+  },
+  "history_achNext": {
+    "message": "Sıradaki: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 / $2"
+  },
+  "history_achMax": {
+    "message": "En yüksek seviyeye ulaşıldı"
+  },
+  "history_achShare": {
+    "message": "Paylaş"
+  },
+  "history_achShareTitle": {
+    "message": "Rozetinizi paylaşın"
+  },
+  "history_achShareText": {
+    "message": "Ücretsiz reklam ve izleyici engelleyicim Tracewall’da \"$1\" rozetinin $2. seviyesine ulaştım. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "SEVİYE $1"
+  },
+  "history_achCardNote": {
+    "message": "Bu cihazda hazırlandı. Tracewall gezinmenizi size saklar."
+  },
+  "ach_blocks_name": {
+    "message": "İzleyici avcısı"
+  },
+  "ach_blocks_goal_one": {
+    "message": "$1 izleme girişimini engelleyin"
+  },
+  "ach_blocks_goal_other": {
+    "message": "$1 izleme girişimini engelleyin"
+  },
+  "ach_banners_name": {
+    "message": "Bildirim kırıcı"
+  },
+  "ach_banners_goal_one": {
+    "message": "$1 çerez bildirimini reddedin"
+  },
+  "ach_banners_goal_other": {
+    "message": "$1 çerez bildirimini reddedin"
+  },
+  "ach_saved_name": {
+    "message": "Veri tasarrufçusu"
+  },
+  "ach_saved_goal": {
+    "message": "$1 veri tasarrufu yapın"
+  },
+  "ach_companies_name": {
+    "message": "Şirket dedektifi"
+  },
+  "ach_companies_goal_one": {
+    "message": "$1 şirketin izleyicilerini engelleyin"
+  },
+  "ach_companies_goal_other": {
+    "message": "$1 şirketin izleyicilerini engelleyin"
+  },
+  "ach_countries_name": {
+    "message": "Dünya gezgini"
+  },
+  "ach_countries_goal_one": {
+    "message": "$1 ülkedeki izleyicileri engelleyin"
+  },
+  "ach_countries_goal_other": {
+    "message": "$1 ülkedeki izleyicileri engelleyin"
+  },
+  "ach_streak_name": {
+    "message": "Hep açık"
+  },
+  "ach_streak_goal_one": {
+    "message": "$1 gün üst üste korunun"
+  },
+  "ach_streak_goal_other": {
+    "message": "$1 gün üst üste korunun"
+  },
+  "popup_newBadge": {
+    "message": "Yeni rozet: $1, seviye $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 yeni rozet"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 yeni rozet"
+  },
+  "popup_seeBadges": {
+    "message": "Gör ›"
+  },
+  "recap_bannersKicker": {
+    "message": "ÇEREZ BİLDİRİMLERİ"
+  },
+  "recap_bannersCaption_one": {
+    "message": "çerez bildirimi sizin yerinize reddedildi."
+  },
+  "recap_bannersCaption_other": {
+    "message": "çerez bildirimi sizin yerinize reddedildi."
+  },
+  "recap_bannersNote": {
+    "message": "Yaklaşık $1 tıklama zamanı kazanıldı."
+  },
+  "recap_mapKicker": {
+    "message": "NEREDE BULUNUYORLAR"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 ülke"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 ülke"
+  },
+  "recap_mapCaption": {
+    "message": "İzleme girişimlerinin $1 kadarıyla $2 başta."
   }
 }

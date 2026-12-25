@@ -21,6 +21,7 @@ MIRA QUIÉN TE RASTREABA
 • La ventana emergente muestra cada dominio detenido en la página actual, con la empresa que hay detrás y lo que hace: publicidad, analítica, grabación de sesiones y más
 • "Quién te sigue" clasifica las empresas que intentaron seguirte por más sitios hoy, esta semana, este mes o en 90 días, y muestra los sitios. Compártelo como una imagen creada en tu dispositivo, que solo muestra cifras y nombres de empresas
 • Tu resumen: la historia de tu mes o tu año en rastreadores, lista para las historias de Instagram y TikTok o para compartir en X, Facebook, LinkedIn, Reddit, WhatsApp y más
+• Logros que desbloquear, un mapa del mundo con la sede de las empresas que te siguen, el tiempo ahorrado en avisos de cookies y, si quieres, un resumen semanal por notificación
 • Una estimación de los datos ahorrados, en cada página y en total
 • La página de historial muestra tus totales, las empresas y dominios detenidos con más frecuencia y la actividad reciente, en la que puedes buscar
 

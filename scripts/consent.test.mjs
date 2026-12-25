@@ -12,11 +12,12 @@ const executed = [];
 const session = {};
 const local = {};
 const store = (data) => ({
-  get: async (key) => ({ [key]: data[key] }),
+  get: async (keys) => Object.fromEntries([keys].flat().map((k) => [k, data[k]])),
+  getKeys: async () => Object.keys(data),
   set: async (obj) => Object.assign(data, obj),
   remove: async (key) => delete data[key],
 });
-globalThis.fetch = async () => ({ json: async () => JSON.parse(readFileSync('rules/autoconsent.json', 'utf8')) });
+globalThis.fetch = async (path) => ({ json: async () => JSON.parse(readFileSync(path, 'utf8')) });
 globalThis.chrome = {
   runtime: { getURL: (p) => p },
   tabs: { sendMessage: async (tabId, msg, opts) => sent.push({ tabId, msg, opts }), onRemoved: { addListener() {} } },
@@ -70,10 +71,20 @@ test('records a rejection once per banner for the popup and the count', async ()
   handleConsentMessage({ type: 'autoconsentDone', cmp: 'Didomi', isCosmetic: false }, sender);
   await settle();
   assert.equal(session['consent:7'].outcome, 'rejected');
-  assert.equal(local.consentsRejected, 1);
+  assert.equal(local.consents.total, 1);
+  assert.equal(Object.values(local.consents.months)[0], 1);
+  assert.deepEqual(local.achievements.unlocked['banners:1'] > 0, true, 'first badge level');
   handleConsentMessage({ type: 'autoconsentDone', cmp: 'Didomi', isCosmetic: true }, sender);
   await settle();
   assert.equal(session['consent:7'].outcome, 'rejected', 'a hidden result does not replace a rejection');
+});
+
+test('does not count banners rejected in incognito', async () => {
+  const incognito = { tab: { id: 9, incognito: true }, frameId: 0, url: 'https://example.org/' };
+  handleConsentMessage({ type: 'optOutResult', cmp: 'Didomi', result: true }, incognito);
+  await settle();
+  assert.equal(session['consent:9'].outcome, 'rejected', 'the popup still says so');
+  assert.equal(local.consents.total, 1, 'not counted');
 });
 
 test('the copied library is unmodified MPL-2.0 code', () => {

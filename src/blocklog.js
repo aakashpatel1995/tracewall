@@ -24,6 +24,8 @@
 import { estimateBytes } from './savings.js';
 import { loadTrackers } from './trackers.js';
 import { SUMMARY_PREFIX, averageBlockBytes, monthOf, summarize } from './recap/summary.js';
+import { checkAchievements } from './achievements.js';
+import { maybeWeeklySummary } from './weekly.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -159,7 +161,10 @@ async function flush() {
   if (newDay) {
     await rollUpMonths();
     await pruneOldDays();
+    await maybeWeeklySummary(loadTrackers).catch(() => {});
   }
+  await checkAchievements({ force: newDay, loadTrackers }).catch(() => {}); // at most once a minute
+
 }
 
 /**

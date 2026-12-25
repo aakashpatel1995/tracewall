@@ -1078,5 +1078,269 @@
   "options_exemptNote": {
     "message": "Type a site (example.com) to exempt all of it, including its subdomains, or a full page address (example.com/article) to exempt only that page. The list is saved in this browser and stays until you remove an entry.",
     "description": "Help note under the exempt list. Keep the example addresses."
+  },
+  "weekly_title": {
+    "message": "Your week with Tracewall",
+    "description": "Weekly summary notification title."
+  },
+  "weekly_blocked_one": {
+    "message": "$1 tracking attempt blocked on $2.",
+    "description": "Weekly notification. $1 is the number of blocked tracking attempts last week, $2 is a site count from weekly_siteCount (e.g. \"86 sites\")."
+  },
+  "weekly_blocked_other": {
+    "message": "$1 tracking attempts blocked on $2.",
+    "description": "Weekly notification. $1 is the number of blocked tracking attempts last week, $2 is a site count from weekly_siteCount (e.g. \"86 sites\")."
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 site",
+    "description": "Number of websites, used inside weekly_blocked."
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 sites",
+    "description": "Number of websites, used inside weekly_blocked."
+  },
+  "weekly_top": {
+    "message": "$1 tried to follow you on $2 of them.",
+    "description": "Weekly notification. $1 is a company name, $2 the number of those sites it was on."
+  },
+  "weekly_banners_one": {
+    "message": "$1 cookie banner rejected.",
+    "description": "Weekly notification: cookie banners Tracewall clicked \"Reject all\" on last week. $1 is the number."
+  },
+  "weekly_banners_other": {
+    "message": "$1 cookie banners rejected.",
+    "description": "Weekly notification: cookie banners Tracewall clicked \"Reject all\" on last week. $1 is the number."
+  },
+  "weekly_open": {
+    "message": "Click to see your history",
+    "description": "Small line in the weekly notification."
+  },
+  "options_notificationsHeading": {
+    "message": "Notifications",
+    "description": "Settings page section heading."
+  },
+  "options_weeklyTitle": {
+    "message": "Weekly summary",
+    "description": "Settings switch label."
+  },
+  "options_weeklyDetail": {
+    "message": "Every Monday, a notification with last week's numbers, made on this device. Chrome asks you once to allow notifications.",
+    "description": "Settings switch explanation for the weekly summary."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome did not allow notifications, so the weekly summary stays off.",
+    "description": "Shown when the user declines the notifications permission."
+  },
+  "history_statTimeSaved_one": {
+    "message": "saved by rejecting $1 cookie banner for you",
+    "description": "History page stat card, under a duration such as \"38 min\". $1 is the number of cookie banners Tracewall rejected."
+  },
+  "history_statTimeSaved_other": {
+    "message": "saved by rejecting $1 cookie banners for you",
+    "description": "History page stat card, under a duration such as \"38 min\". $1 is the number of cookie banners Tracewall rejected."
+  },
+  "history_timeSavedHow": {
+    "message": "Counted at 5 seconds a banner, on the low side: rejecting by hand often means finding the button behind \"Manage options\".",
+    "description": "Tooltip on the time-saved stat."
+  },
+  "history_mapTitle": {
+    "message": "Where they're based",
+    "description": "History page section: a world map of the countries the blocked tracking companies are based in."
+  },
+  "history_mapHeadline_one": {
+    "message": "The companies Tracewall blocked are based in $1 country.",
+    "description": "$1 is the number of countries."
+  },
+  "history_mapHeadline_other": {
+    "message": "The companies Tracewall blocked are based in $1 countries.",
+    "description": "$1 is the number of countries."
+  },
+  "history_mapTopShare": {
+    "message": "$2 leads, with $1 of the blocked tracking attempts.",
+    "description": "After the map headline. $1 is a percentage such as \"82%\", $2 a country name (from the browser, without an article)."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 company",
+    "description": "Number of companies in a country, in the map list."
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 companies",
+    "description": "Number of companies in a country, in the map list."
+  },
+  "history_mapNote": {
+    "message": "Each company counts where its head office is. Blocks from companies Tracewall does not know are left out.",
+    "description": "Small note under the map."
+  },
+  "history_mapEmpty": {
+    "message": "Nothing from a known company has been blocked yet.",
+    "description": "Shown instead of the map when there is no data."
+  },
+  "history_mapAlt": {
+    "message": "World map with a bubble for each country, sized by how much was blocked",
+    "description": "Accessible label for the map image."
+  },
+  "history_achievementsTitle": {
+    "message": "Achievements",
+    "description": "History page section heading for badges."
+  },
+  "history_achievementsCount": {
+    "message": "$1 of $2 levels reached",
+    "description": "$1 and $2 are numbers."
+  },
+  "history_achLevel": {
+    "message": "Level $1 of $2",
+    "description": "Badge level. $1 and $2 are numbers."
+  },
+  "history_achLocked": {
+    "message": "Not reached yet",
+    "description": "Badge not earned."
+  },
+  "history_achNext": {
+    "message": "Next: $1",
+    "description": "$1 is the next goal, e.g. \"Block 10,000 tracking attempts\"."
+  },
+  "history_achProgress": {
+    "message": "$1 of $2",
+    "description": "Progress towards the next goal; $1 the current value, $2 the goal, both formatted."
+  },
+  "history_achMax": {
+    "message": "Highest level reached",
+    "description": "Badge at its top level."
+  },
+  "history_achShare": {
+    "message": "Share",
+    "description": "Button to share a badge as an image."
+  },
+  "history_achShareTitle": {
+    "message": "Share your badge",
+    "description": "Title of the share dialog for a badge."
+  },
+  "history_achShareText": {
+    "message": "I reached level $2 of the \"$1\" badge in Tracewall, my free ad and tracker blocker. 🏅",
+    "description": "Text to post with a badge image. $1 is the badge name, $2 the level number."
+  },
+  "history_achCardLevel": {
+    "message": "LEVEL $1",
+    "description": "On the badge image, above the badge name. $1 is the level number. Uppercase where the language has case."
+  },
+  "history_achCardNote": {
+    "message": "Made on this device. Tracewall keeps your browsing to yourself.",
+    "description": "Small line at the bottom of the badge image."
+  },
+  "ach_blocks_name": {
+    "message": "Tracker smasher",
+    "description": "Badge name: total tracking attempts blocked."
+  },
+  "ach_blocks_goal_one": {
+    "message": "Block $1 tracking attempt",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_blocks_goal_other": {
+    "message": "Block $1 tracking attempts",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_banners_name": {
+    "message": "Banner buster",
+    "description": "Badge name: cookie banners rejected."
+  },
+  "ach_banners_goal_one": {
+    "message": "Reject $1 cookie banner",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_banners_goal_other": {
+    "message": "Reject $1 cookie banners",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_saved_name": {
+    "message": "Data saver",
+    "description": "Badge name: data saved by blocking."
+  },
+  "ach_saved_goal": {
+    "message": "Save $1 of data",
+    "description": "Badge goal. $1 is an amount such as \"100 MB\"."
+  },
+  "ach_companies_name": {
+    "message": "Company spotter",
+    "description": "Badge name: different tracking companies blocked."
+  },
+  "ach_companies_goal_one": {
+    "message": "Block trackers from $1 company",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_companies_goal_other": {
+    "message": "Block trackers from $1 companies",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_countries_name": {
+    "message": "Globetrotter",
+    "description": "Badge name: tracking companies from different countries blocked."
+  },
+  "ach_countries_goal_one": {
+    "message": "Block trackers based in $1 country",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_countries_goal_other": {
+    "message": "Block trackers based in $1 countries",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_streak_name": {
+    "message": "Always on",
+    "description": "Badge name: days in a row protected."
+  },
+  "ach_streak_goal_one": {
+    "message": "Be protected $1 day in a row",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_streak_goal_other": {
+    "message": "Be protected $1 days in a row",
+    "description": "Badge goal. $1 is a number."
+  },
+  "popup_newBadge": {
+    "message": "New badge: $1, level $2",
+    "description": "Popup banner when one badge level was reached. $1 badge name, $2 level number."
+  },
+  "popup_newBadges_one": {
+    "message": "$1 new badge",
+    "description": "Popup banner when badge levels were reached. $1 is the number."
+  },
+  "popup_newBadges_other": {
+    "message": "$1 new badges",
+    "description": "Popup banner when badge levels were reached. $1 is the number."
+  },
+  "popup_seeBadges": {
+    "message": "See ›",
+    "description": "Button text on the new-badge banner."
+  },
+  "recap_bannersKicker": {
+    "message": "COOKIE BANNERS",
+    "description": "Recap slide kicker. Uppercase where the language has case."
+  },
+  "recap_bannersCaption_one": {
+    "message": "cookie banner rejected\nfor you.",
+    "description": "Recap slide, under the big number. \\n is a line break."
+  },
+  "recap_bannersCaption_other": {
+    "message": "cookie banners rejected\nfor you.",
+    "description": "Recap slide, under the big number. \\n is a line break."
+  },
+  "recap_bannersNote": {
+    "message": "About $1 of clicking saved.",
+    "description": "Recap slide note. $1 is a duration such as \"38 minutes\"."
+  },
+  "recap_mapKicker": {
+    "message": "WHERE THEY'RE BASED",
+    "description": "Recap slide kicker above the world map. Uppercase where the language has case."
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 country",
+    "description": "Recap map slide title. $1 is the number of countries."
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 countries",
+    "description": "Recap map slide title. $1 is the number of countries."
+  },
+  "recap_mapCaption": {
+    "message": "$2 leads, with $1 of\nthe tracking attempts.",
+    "description": "Recap map slide caption. $1 is a percentage such as \"82%\", $2 a country name (from the browser, without an article). \\n is a line break."
   }
 }

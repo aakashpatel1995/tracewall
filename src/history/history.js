@@ -3,7 +3,10 @@
 
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { categoryLabel, whoFollows } from './follow.js';
-import { formatBytes } from '../savings.js';
+import { formatBytes, formatDuration } from '../savings.js';
+import { ACHIEVEMENTS, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, goalText, measure, newlyReached, valueText } from '../achievements.js';
+import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
+import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
 import { localize, num, t, tp, uiLocale } from '../i18n.js';
@@ -147,6 +150,125 @@ async function load() {
 
   renderRecent();
   renderFollow();
+  renderTimeSaved(all.consents);
+  renderPlaces(companyBlocks(stats?.domains, trackers));
+  await renderAchievements(all);
+}
+
+// --- Time saved on cookie banners --------------------------------------------------
+
+function renderTimeSaved(consents) {
+  const banners = consents?.total ?? 0;
+  document.getElementById('stat-time').textContent = formatDuration(banners * SECONDS_PER_BANNER);
+  document.getElementById('stat-time-label').textContent = tp('history_statTimeSaved', banners);
+}
+
+// --- Where they're based -------------------------------------------------------------
+
+const world = await loadWorld();
+const mapCanvas = document.getElementById('map');
+
+function renderPlaces(companies) {
+  const { countries, total } = byCountry(companies);
+  const headline = document.getElementById('map-headline');
+  const list = document.getElementById('map-list');
+  document.querySelector('#places .places-body').hidden = !countries.length;
+  if (!countries.length) {
+    headline.textContent = t('history_mapEmpty');
+    return;
+  }
+  const top = countries[0];
+  const share = num(top.blocks / total, { style: 'percent', maximumFractionDigits: 0 });
+  headline.replaceChildren();
+  const first = tp('history_mapHeadline', countries.length);
+  const gap = /[。！？]$/.test(first) ? '' : ' '; // no space after a Chinese or Japanese full stop
+  fillRich(headline, `${first}${gap}${t('history_mapTopShare', mark(0), countryName(top.code))}`, [el('strong', '', share)]);
+
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const css = getComputedStyle(document.documentElement);
+  const brand = css.getPropertyValue('--brand').trim();
+  const ctx = mapCanvas.getContext('2d');
+  ctx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
+  drawMap(ctx, world, countries, {
+    x: 0,
+    y: 0,
+    w: mapCanvas.width,
+    land: dark ? 'rgba(255,255,255,0.22)' : 'rgba(16,24,40,0.18)',
+    bubble: brand,
+    ring: brand,
+  });
+
+  list.replaceChildren(
+    ...countries.slice(0, 8).map((c) => {
+      const li = document.createElement('li');
+      const head = el('div', 'row');
+      head.append(el('span', '', countryName(c.code)), el('span', '', num(c.blocks / total, { style: 'percent', maximumFractionDigits: 0 })));
+      li.append(head, el('small', '', `${tp('history_mapCompanies', c.companies.length)} · ${c.companies.slice(0, 4).join(', ')}${c.companies.length > 4 ? '…' : ''}`));
+      return li;
+    }),
+  );
+}
+
+// --- Achievements ------------------------------------------------------------------
+
+async function renderAchievements(all) {
+  const now = Date.now();
+  const stored = all.achievements ?? { unlocked: {}, seen: 0 };
+  const dates = Object.keys(all).filter((k) => k.startsWith(HISTORY_PREFIX)).map((k) => k.slice(HISTORY_PREFIX.length));
+  const values = measure({ stats: all.stats, consents: all.consents, trackers, dates, now });
+  // Store levels reached since the background last looked, and mark all as seen.
+  for (const key of newlyReached(values, stored.unlocked)) stored.unlocked[key] = now;
+  const lastSeen = stored.seen ?? 0;
+  stored.seen = now;
+  await chrome.storage.local.set({ achievements: stored });
+
+  const badges = evaluate(values, stored.unlocked);
+  const levels = ACHIEVEMENTS.reduce((sum, a) => sum + a.goals.length, 0);
+  document.getElementById('ach-count').textContent = t('history_achievementsCount', num(badges.reduce((s, b) => s + b.level, 0)), num(levels));
+  document.getElementById('ach-list').replaceChildren(...badges.map((b) => badgeTile(b, lastSeen)));
+}
+
+function badgeTile(b, lastSeen) {
+  const li = el('li', `badge${b.level ? '' : ' locked'}${b.unlockedAt && b.unlockedAt > lastSeen ? ' fresh' : ''}`);
+  const icon = el('span', 'badge-icon', b.icon);
+  icon.setAttribute('aria-hidden', 'true');
+  const level = el('span', 'badge-level');
+  for (let i = 0; i < b.levels; i++) level.append(el('i', i < b.level ? 'on' : ''));
+  level.append(el('span', '', b.level ? t('history_achLevel', num(b.level), num(b.levels)) : t('history_achLocked')));
+  li.append(icon, el('span', 'badge-name', badgeName(b.id)), level);
+  li.append(el('p', 'badge-detail', b.reached != null ? `✓ ${goalText(b.id, b.reached)}` : goalText(b.id, b.next)));
+  if (b.next != null) {
+    const bar = el('div', 'badge-progress');
+    const fill = el('i');
+    fill.style.width = `${b.progress * 100}%`;
+    bar.append(fill);
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuenow', String(Math.round(b.progress * 100)));
+    li.append(bar);
+  }
+  const foot = el('div', 'badge-foot');
+  foot.append(
+    el('span', '', b.next == null ? t('history_achMax') : b.reached != null
+      ? t('history_achNext', `${valueText(b.id, b.value)} / ${valueText(b.id, b.next)}`)
+      : t('history_achProgress', valueText(b.id, b.value), valueText(b.id, b.next))),
+  );
+  if (b.level) {
+    const share = el('button', 'link', t('history_achShare'));
+    share.type = 'button';
+    share.addEventListener('click', () => shareBadge(b));
+    foot.append(share);
+  }
+  li.append(foot);
+  return li;
+}
+
+async function shareBadge(b) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = BADGE_CARD_SIZE;
+  const name = badgeName(b.id);
+  drawBadgeCard(canvas.getContext('2d'), { icon: b.icon, name, level: b.level, levels: b.levels, goal: goalText(b.id, b.reached) }, await iconReady);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  openShare(blob, `${t('history_achShareText', name, num(b.level))} ${STORE_URL}`, t('history_achShareTitle'), `tracewall-badge-${b.id}-${b.level}.png`);
 }
 
 // --- Who follows you -------------------------------------------------------
@@ -270,13 +392,23 @@ const say = (text) => {
   shareStatus.textContent = text;
 };
 
-shareButton.addEventListener('click', async () => {
-  shareBlob = await makeCard();
+let shareFile = 'tracewall-who-follows-me.png';
+
+/** Show the share dialog with an image and the text to post. */
+function openShare(blob, text, title = t('history_shareTitle'), file = 'tracewall-who-follows-me.png') {
+  shareBlob = blob;
+  shareFile = file;
   if (shareImage.src) URL.revokeObjectURL(shareImage.src);
   shareImage.src = URL.createObjectURL(shareBlob);
-  shareTextArea.value = shareText(lastReport, periodPhrase(followDays));
+  shareImage.classList.toggle('square', file.startsWith('tracewall-badge'));
+  document.getElementById('share-title').textContent = title;
+  shareTextArea.value = text;
   say('');
   shareDialog.showModal();
+}
+
+shareButton.addEventListener('click', async () => {
+  openShare(await makeCard(), shareText(lastReport, periodPhrase(followDays)));
 });
 
 document.getElementById('share-copy-image').addEventListener('click', async () => {
@@ -291,7 +423,7 @@ document.getElementById('share-copy-image').addEventListener('click', async () =
 document.getElementById('share-download').addEventListener('click', () => {
   const link = document.createElement('a');
   link.href = shareImage.src;
-  link.download = 'tracewall-who-follows-me.png';
+  link.download = shareFile;
   link.click();
   say(t('history_shareImageSaved'));
 });
@@ -339,7 +471,7 @@ moreButton.addEventListener('click', () => {
 document.getElementById('clear').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));
   await chrome.storage.local.remove(
-    keys.filter((k) => k === 'stats' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:')),
+    keys.filter((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:')),
   );
 });
 
@@ -350,7 +482,7 @@ keep.addEventListener('change', () => chrome.storage.local.set({ historyEnabled:
 
 // Update live while the page is open.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k.startsWith(HISTORY_PREFIX))) load();
+  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX))) load();
 });
 
 load();
