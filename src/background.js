@@ -20,12 +20,14 @@ import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
+import { handleFingerprint } from './fingerprint.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const COOKIE_SCRIPT_ID = 'tracewall-cookies';
 const COOKIE_RULESET_ID = 'cookies';
 const GPC_SCRIPT_ID = 'tracewall-gpc';
 const GPC_RULESET_ID = 'gpc';
+const FINGERPRINT_SCRIPT_ID = 'tracewall-fingerprint';
 
 // Chrome privacy settings Tracewall can change, each behind a switch on the
 // settings page. They need the optional "privacy" permission, which the
@@ -41,6 +43,7 @@ const PRIVACY_SETTINGS = {
 };
 const ALLOWLIST_RULE_ID = 1;
 const OFF_RULE_ID = 2;
+const FINGERPRINT_RULE_ID = 3; // fingerprinting hosts the user chose to block
 const PAGE_RULE_BASE = 1000; // exempt pages use ids from here up, two per page
 const OVERRIDE_PRIORITY = 100; // above every static rule
 const ALL_RESOURCE_TYPES = [
@@ -108,6 +111,21 @@ async function applyStateNow() {
         condition: { requestDomains: hosts, resourceTypes: ['main_frame'] },
       });
     }
+    // Fingerprinters the user chose to block (popup), on every site but their
+    // own. Exempt sites and pages still let them through: their rules rank higher.
+    const { fingerprintBlocked = [] } = await chrome.storage.local.get('fingerprintBlocked');
+    if (fingerprintBlocked.length) {
+      rules.push({
+        id: FINGERPRINT_RULE_ID,
+        priority: 1,
+        action: { type: 'block' },
+        condition: {
+          requestDomains: fingerprintBlocked,
+          domainType: 'thirdParty',
+          resourceTypes: ['script', 'xmlhttprequest', 'sub_frame', 'ping', 'websocket', 'other'],
+        },
+      });
+    }
     // Exempt pages: the same, for one exact address. "|" anchors the match to
     // the start and end of the URL; the second rule allows any query string.
     pages.forEach((page, i) => {
@@ -131,7 +149,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -159,6 +177,11 @@ async function applyStateNow() {
     }
     if (rulesets.includes(GPC_RULESET_ID)) {
       scripts.push({ ...common, id: GPC_SCRIPT_ID, js: ['src/gpc.js'], world: 'MAIN' });
+    }
+    // Spot fingerprinting (src/fingerprint/detect.js), unless switched off in the settings.
+    const { fingerprintWatch = true } = await chrome.storage.local.get('fingerprintWatch');
+    if (fingerprintWatch) {
+      scripts.push({ ...common, id: FINGERPRINT_SCRIPT_ID, js: ['src/fingerprint/detect.js'], world: 'MAIN' });
     }
     await chrome.scripting.registerContentScripts(scripts);
   }
@@ -275,6 +298,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
     return;
+  }
+  if (message?.type === 'fingerprint' && sender.tab) {
+    handleFingerprint(message, sender);
+    return;
+  }
+  if (message?.type === 'setFingerprintBlocked') {
+    // Keep only well-formed hostnames; anything else would break the rule.
+    const hosts = [...new Set((message.hosts ?? []).filter((h) => typeof h === 'string' && /^[a-z0-9.-]{1,253}$/.test(h)))];
+    chrome.storage.local
+      .set({ fingerprintBlocked: hosts })
+      .then(applyState)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+  if (message?.type === 'fingerprintWatchChanged') {
+    applyState()
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
   }
   if (message?.type === 'addCustomSelector' && sender.tab) {
     addCustomSelector(message.hostname, message.selector, sender).catch(() => {});

@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Aakash Patel. Part of Tracewall.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// The "Weekly summary" switch (src/weekly.js shows the notification). Switching
+// The "Weekly summary" and "Spot fingerprinting" switches. Weekly: src/weekly.js shows the notification. Switching
 // it on asks Chrome for the optional "notifications" permission; switching it
 // off gives the permission back.
 
@@ -30,4 +30,12 @@ box.addEventListener('change', async () => {
     await chrome.storage.local.set({ weeklySummary: false });
     await chrome.permissions.remove(PERMISSION).catch(() => {});
   }
+});
+
+// "Spot fingerprinting" (src/fingerprint/detect.js): on unless switched off.
+const fpBox = document.getElementById('fp-watch');
+fpBox.checked = (await chrome.storage.local.get('fingerprintWatch')).fingerprintWatch ?? true;
+fpBox.addEventListener('change', async () => {
+  await chrome.storage.local.set({ fingerprintWatch: fpBox.checked });
+  await chrome.runtime.sendMessage({ type: 'fingerprintWatchChanged' }).catch(() => {});
 });

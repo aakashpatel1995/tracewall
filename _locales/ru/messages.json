@@ -1252,5 +1252,98 @@
   },
   "recap_mapCaption": {
     "message": "На первом месте — $2: $1 попыток слежки."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 скрипт пытался снять отпечаток этого устройства"
+  },
+  "popup_fpTitle_few": {
+    "message": "$1 скрипта пытались снять отпечаток этого устройства"
+  },
+  "popup_fpTitle_many": {
+    "message": "$1 скриптов пытались снять отпечаток этого устройства"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 скрипта пытались снять отпечаток этого устройства"
+  },
+  "popup_fpThisSite": {
+    "message": "этот сайт"
+  },
+  "popup_fpBlock": {
+    "message": "Блокировать"
+  },
+  "popup_fpUnblock": {
+    "message": "Отменить"
+  },
+  "popup_fpNote": {
+    "message": "Отпечатки используют и для защиты от мошенничества. Блокировка скрипта может сломать вход или оплату на некоторых сайтах."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Звук"
+  },
+  "fp_fonts": {
+    "message": "Шрифты"
+  },
+  "fp_webgl": {
+    "message": "Видеокарта"
+  },
+  "fp_device": {
+    "message": "Данные устройства"
+  },
+  "history_fpTitle": {
+    "message": "Цифровые отпечатки"
+  },
+  "history_fpHeadline_one": {
+    "message": "Скрипты на $1 сайте пытались снять отпечаток вашего устройства."
+  },
+  "history_fpHeadline_few": {
+    "message": "Скрипты на $1 сайтах пытались снять отпечаток вашего устройства."
+  },
+  "history_fpHeadline_many": {
+    "message": "Скрипты на $1 сайтах пытались снять отпечаток вашего устройства."
+  },
+  "history_fpHeadline_other": {
+    "message": "Скрипты на $1 сайта пытались снять отпечаток вашего устройства."
+  },
+  "history_fpEmpty": {
+    "message": "Попыток снять отпечаток пока не замечено."
+  },
+  "history_fpSites_one": {
+    "message": "на $1 сайте"
+  },
+  "history_fpSites_few": {
+    "message": "на $1 сайтах"
+  },
+  "history_fpSites_many": {
+    "message": "на $1 сайтах"
+  },
+  "history_fpSites_other": {
+    "message": "на $1 сайта"
+  },
+  "history_fpBlocked": {
+    "message": "заблокирован"
+  },
+  "history_fpNote": {
+    "message": "Tracewall следит за скриптами, которые узнают, как ваше устройство рисует, обрабатывает звук и какие у него шрифты. Он только сообщает о них, потому что отпечатки используют и против мошенничества. Заблокировать скрипт можно во всплывающем окне."
+  },
+  "options_fpTitle": {
+    "message": "Замечать цифровые отпечатки"
+  },
+  "options_fpDetail": {
+    "message": "Следит за скриптами, которые пытаются узнать ваше устройство без cookie, и показывает их во всплывающем окне и в истории. Только наблюдает; на странице ничего не меняется."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 сайт пытался снять ваш отпечаток."
+  },
+  "weekly_fingerprinted_few": {
+    "message": "$1 сайта пытались снять ваш отпечаток."
+  },
+  "weekly_fingerprinted_many": {
+    "message": "$1 сайтов пытались снять ваш отпечаток."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 сайта пытались снять ваш отпечаток."
   }
 }

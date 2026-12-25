@@ -32,7 +32,7 @@ export function lastWeekDates(time) {
 }
 
 /** What the notification says, or null when nothing was blocked. */
-export function weeklyMessage(rows, trackers, banners = 0) {
+export function weeklyMessage(rows, trackers, banners = 0, fingerprinted = 0) {
   const total = rows.reduce((sum, r) => sum + (r.n ?? 1), 0);
   if (!total) return null;
   const { siteCount, companies } = whoFollows(rows, trackers);
@@ -40,6 +40,7 @@ export function weeklyMessage(rows, trackers, banners = 0) {
   const top = companies[0];
   if (top && siteCount > 1) parts.push(t('weekly_top', top.company, num(top.sites.length)));
   if (banners) parts.push(tp('weekly_banners', banners));
+  if (fingerprinted) parts.push(tp('weekly_fingerprinted', fingerprinted));
   return { title: t('weekly_title'), message: parts.reduce((all, part) => all + (/[。！？]$/.test(all) ? '' : ' ') + part) };
 }
 
@@ -54,8 +55,10 @@ export async function maybeWeeklySummary(loadTrackers, now = Date.now()) {
   const dates = lastWeekDates(now);
   const days = await chrome.storage.local.get(dates.map((d) => HISTORY_PREFIX + d));
   const rows = Object.values(days).flat();
+  const fpDays = await chrome.storage.local.get(dates.map((d) => `fingerprints:${d}`)); // src/fingerprint.js
+  const fingerprinted = new Set(Object.values(fpDays).flat().map((r) => r.site)).size;
   const banners = dates.reduce((sum, d) => sum + (consents?.days?.[d] ?? 0), 0);
-  const text = weeklyMessage(rows, await loadTrackers(), banners);
+  const text = weeklyMessage(rows, await loadTrackers(), banners, fingerprinted);
   if (!text) return;
   chrome.notifications.create('tracewall-weekly', {
     type: 'basic',

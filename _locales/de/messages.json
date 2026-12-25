@@ -1006,5 +1006,74 @@
   },
   "recap_mapCaption": {
     "message": "An der Spitze: $2, mit $1 der Tracking-Versuche."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 Skript wollte dieses Gerät per Fingerprint erkennen"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 Skripte wollten dieses Gerät per Fingerprint erkennen"
+  },
+  "popup_fpThisSite": {
+    "message": "diese Website"
+  },
+  "popup_fpBlock": {
+    "message": "Blockieren"
+  },
+  "popup_fpUnblock": {
+    "message": "Rückgängig"
+  },
+  "popup_fpNote": {
+    "message": "Fingerprinting dient auch gegen Betrug. Ein blockiertes Skript kann auf manchen Websites Anmeldung oder Zahlung stören."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Audio"
+  },
+  "fp_fonts": {
+    "message": "Schriften"
+  },
+  "fp_webgl": {
+    "message": "Grafikkarte"
+  },
+  "fp_device": {
+    "message": "Gerätedaten"
+  },
+  "history_fpTitle": {
+    "message": "Fingerprinting"
+  },
+  "history_fpHeadline_one": {
+    "message": "Skripte auf $1 Website wollten dein Gerät per Fingerprint erkennen."
+  },
+  "history_fpHeadline_other": {
+    "message": "Skripte auf $1 Websites wollten dein Gerät per Fingerprint erkennen."
+  },
+  "history_fpEmpty": {
+    "message": "Noch kein Fingerprinting entdeckt."
+  },
+  "history_fpSites_one": {
+    "message": "auf $1 Website"
+  },
+  "history_fpSites_other": {
+    "message": "auf $1 Websites"
+  },
+  "history_fpBlocked": {
+    "message": "blockiert"
+  },
+  "history_fpNote": {
+    "message": "Tracewall achtet auf Skripte, die auslesen, wie dein Gerät zeichnet, Ton verarbeitet und welche Schriften es hat. Es meldet sie nur, denn Fingerprinting dient auch gegen Betrug. Blockieren kannst du ein Skript im Popup."
+  },
+  "options_fpTitle": {
+    "message": "Fingerprinting erkennen"
+  },
+  "options_fpDetail": {
+    "message": "Achtet auf Skripte, die dein Gerät ohne Cookies wiedererkennen wollen, und zeigt sie im Popup und im Verlauf. Es schaut nur zu; auf der Seite ändert sich nichts."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 Website wollte dich per Fingerprint erkennen."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 Websites wollten dich per Fingerprint erkennen."
   }
 }

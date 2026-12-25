@@ -26,6 +26,7 @@ WHAT IT DOES
 • Lets you hide any element on a page with one click
 • Lets you exempt a whole site or a single page that will not load with a blocker, or that you want to support, and keeps that list for you
 • Sends Global Privacy Control, asking every site not to sell or share your data
+• Spots fingerprinting: warns when a script tries to recognise your device without cookies, and lets you block it
 • Optional switches to prevent WebRTC IP leaks, block third-party cookies, and turn off link-click pings and page preloading
 • One switch turns everything off and on
 

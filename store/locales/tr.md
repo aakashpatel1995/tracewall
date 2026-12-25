@@ -14,6 +14,7 @@ NE YAPAR
 • Bir sayfadaki herhangi bir öğeyi tek tıkla gizlemenizi sağlar
 • Engelleyiciyle açılmayan ya da desteklemek istediğiniz bir siteyi tümüyle veya tek bir sayfayı muaf tutmanızı sağlar ve bu listeyi sizin için saklar
 • Global Privacy Control göndererek her siteden verilerinizi satmamasını veya paylaşmamasını ister
+• Parmak izini fark eder: bir komut dosyası cihazınızı çerez olmadan tanımaya çalıştığında uyarır ve engellemenize izin verir
 • WebRTC IP sızıntılarını önlemek, üçüncü taraf çerezlerini engellemek, bağlantı tıklama ping'lerini ve sayfa önyüklemeyi kapatmak için isteğe bağlı düğmeler
 • Tek bir düğme her şeyi kapatıp açar
 

@@ -186,3 +186,9 @@ input:focus-visible {
     transition: none;
   }
 }
+
+/* An element with the hidden attribute stays hidden, whatever display its
+   own rules give it (flex banners, grid sections). */
+[hidden] {
+  display: none !important;
+}

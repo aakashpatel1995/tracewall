@@ -1123,5 +1123,86 @@
   },
   "recap_mapCaption": {
     "message": "In testa: $2, con il $1 dei tentativi di tracciamento."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 script ha provato a riconoscere questo dispositivo tramite impronta"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 script hanno provato a riconoscere questo dispositivo tramite impronta"
+  },
+  "popup_fpTitle_many": {
+    "message": "$1 script hanno provato a riconoscere questo dispositivo tramite impronta"
+  },
+  "popup_fpThisSite": {
+    "message": "questo sito"
+  },
+  "popup_fpBlock": {
+    "message": "Blocca"
+  },
+  "popup_fpUnblock": {
+    "message": "Annulla"
+  },
+  "popup_fpNote": {
+    "message": "L’impronta digitale serve anche contro le frodi. Bloccare uno script può impedire l’accesso o il pagamento su alcuni siti."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Audio"
+  },
+  "fp_fonts": {
+    "message": "Caratteri"
+  },
+  "fp_webgl": {
+    "message": "Scheda grafica"
+  },
+  "fp_device": {
+    "message": "Dati del dispositivo"
+  },
+  "history_fpTitle": {
+    "message": "Impronta digitale del browser"
+  },
+  "history_fpHeadline_one": {
+    "message": "Alcuni script su $1 sito hanno provato a riconoscere il tuo dispositivo tramite impronta."
+  },
+  "history_fpHeadline_other": {
+    "message": "Alcuni script su $1 siti hanno provato a riconoscere il tuo dispositivo tramite impronta."
+  },
+  "history_fpHeadline_many": {
+    "message": "Alcuni script su $1 siti hanno provato a riconoscere il tuo dispositivo tramite impronta."
+  },
+  "history_fpEmpty": {
+    "message": "Nessuna impronta digitale rilevata finora."
+  },
+  "history_fpSites_one": {
+    "message": "su $1 sito"
+  },
+  "history_fpSites_other": {
+    "message": "su $1 siti"
+  },
+  "history_fpSites_many": {
+    "message": "su $1 siti"
+  },
+  "history_fpBlocked": {
+    "message": "bloccato"
+  },
+  "history_fpNote": {
+    "message": "Tracewall osserva gli script che leggono come il tuo dispositivo disegna, elabora il suono e quali caratteri ha. Si limita a segnalarli, perché l’impronta serve anche contro le frodi. Puoi bloccare uno script dal popup."
+  },
+  "options_fpTitle": {
+    "message": "Rileva le impronte digitali"
+  },
+  "options_fpDetail": {
+    "message": "Osserva gli script che cercano di riconoscere il tuo dispositivo senza cookie e li elenca nel popup e nella cronologia. Osserva soltanto; sulla pagina non cambia nulla."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 sito ha provato a riconoscerti tramite impronta."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 siti hanno provato a riconoscerti tramite impronta."
+  },
+  "weekly_fingerprinted_many": {
+    "message": "$1 siti hanno provato a riconoscerti tramite impronta."
   }
 }

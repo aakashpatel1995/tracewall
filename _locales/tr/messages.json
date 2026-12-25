@@ -1000,5 +1000,74 @@
   },
   "recap_mapCaption": {
     "message": "İzleme girişimlerinin $1 kadarıyla $2 başta."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 komut dosyası bu cihazın parmak izini almaya çalıştı"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 komut dosyası bu cihazın parmak izini almaya çalıştı"
+  },
+  "popup_fpThisSite": {
+    "message": "bu site"
+  },
+  "popup_fpBlock": {
+    "message": "Engelle"
+  },
+  "popup_fpUnblock": {
+    "message": "Geri al"
+  },
+  "popup_fpNote": {
+    "message": "Parmak izi dolandırıcılığı önlemek için de kullanılır. Bir komut dosyasını engellemek bazı sitelerde girişi veya ödemeyi bozabilir."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Ses"
+  },
+  "fp_fonts": {
+    "message": "Yazı tipleri"
+  },
+  "fp_webgl": {
+    "message": "Ekran kartı"
+  },
+  "fp_device": {
+    "message": "Cihaz bilgileri"
+  },
+  "history_fpTitle": {
+    "message": "Parmak izi"
+  },
+  "history_fpHeadline_one": {
+    "message": "$1 sitedeki komut dosyaları cihazınızın parmak izini almaya çalıştı."
+  },
+  "history_fpHeadline_other": {
+    "message": "$1 sitedeki komut dosyaları cihazınızın parmak izini almaya çalıştı."
+  },
+  "history_fpEmpty": {
+    "message": "Henüz parmak izi girişimi görülmedi."
+  },
+  "history_fpSites_one": {
+    "message": "$1 sitede"
+  },
+  "history_fpSites_other": {
+    "message": "$1 sitede"
+  },
+  "history_fpBlocked": {
+    "message": "engellendi"
+  },
+  "history_fpNote": {
+    "message": "Tracewall, cihazınızın nasıl çizim yaptığını, sesi nasıl işlediğini ve hangi yazı tiplerine sahip olduğunu okuyan komut dosyalarını izler. Parmak izi dolandırıcılığa karşı da kullanıldığı için yalnızca bildirir. Bir komut dosyasını açılır pencereden engelleyebilirsiniz."
+  },
+  "options_fpTitle": {
+    "message": "Parmak izini fark et"
+  },
+  "options_fpDetail": {
+    "message": "Cihazınızı çerez olmadan tanımaya çalışan komut dosyalarını izler ve açılır pencerede ve geçmişte listeler. Yalnızca izler; sayfada hiçbir şey değişmez."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 site parmak izinizi almaya çalıştı."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 site parmak izinizi almaya çalıştı."
   }
 }

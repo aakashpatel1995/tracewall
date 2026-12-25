@@ -337,3 +337,80 @@ footer {
     background: #3a3015;
   }
 }
+
+/* "2 scripts tried to fingerprint this device" */
+#fingerprints {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #f0b85a;
+  border-radius: 12px;
+  background: #fff7e8;
+}
+
+#fingerprints h2 {
+  margin: 0 0 6px;
+  color: #8a4b00;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#fingerprints h2::before {
+  content: "⚠️ ";
+}
+
+#fp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#fp-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+#fp-list .host {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#fp-list small {
+  display: block;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-block {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.fp-block.on {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.fp-note {
+  margin: 6px 0 0;
+  color: #8a4b00;
+  font-size: 11px;
+}
+
+@media (prefers-color-scheme: dark) {
+  #fingerprints {
+    border-color: #7a5410;
+    background: #2a2210;
+  }
+
+  #fingerprints h2,
+  .fp-note {
+    color: #ffd27a;
+  }
+}

@@ -23,7 +23,7 @@ const siteName = (host) => host.replace(/^www\./, '');
 // The registrable part of a hostname, roughly: the last two labels, or three
 // for country domains like bbc.co.uk and abc.net.au. Only used to spot a
 // site's own subdomains (stats.example.com on example.com).
-function baseDomain(host) {
+export function baseDomain(host) {
   const labels = host.split('.');
   const countrySecondLevel =
     labels.length > 2 && labels.at(-1).length === 2 && labels.at(-2).length <= 3;

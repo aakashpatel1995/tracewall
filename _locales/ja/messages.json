@@ -883,5 +883,62 @@
   },
   "recap_mapCaption": {
     "message": "トップは$2で、トラッキングの $1 を占めます。"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 個のスクリプトがこのデバイスのフィンガープリントを取得しようとしました"
+  },
+  "popup_fpThisSite": {
+    "message": "このサイト"
+  },
+  "popup_fpBlock": {
+    "message": "ブロック"
+  },
+  "popup_fpUnblock": {
+    "message": "元に戻す"
+  },
+  "popup_fpNote": {
+    "message": "フィンガープリントは不正防止にも使われます。スクリプトをブロックすると、一部のサイトでログインや支払いができなくなることがあります。"
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "オーディオ"
+  },
+  "fp_fonts": {
+    "message": "フォント"
+  },
+  "fp_webgl": {
+    "message": "グラフィックカード"
+  },
+  "fp_device": {
+    "message": "デバイス情報"
+  },
+  "history_fpTitle": {
+    "message": "フィンガープリント"
+  },
+  "history_fpHeadline_other": {
+    "message": "$1 サイトのスクリプトがデバイスのフィンガープリントを取得しようとしました。"
+  },
+  "history_fpEmpty": {
+    "message": "フィンガープリントはまだ検出されていません。"
+  },
+  "history_fpSites_other": {
+    "message": "$1 サイト"
+  },
+  "history_fpBlocked": {
+    "message": "ブロック済み"
+  },
+  "history_fpNote": {
+    "message": "Tracewall は、デバイスの描画方法、音の処理、搭載フォントを読み取るスクリプトを監視します。フィンガープリントは不正防止にも使われるため、報告だけを行います。スクリプトはポップアップからブロックできます。"
+  },
+  "options_fpTitle": {
+    "message": "フィンガープリントを検出"
+  },
+  "options_fpDetail": {
+    "message": "Cookie を使わずにデバイスを識別しようとするスクリプトを監視し、ポップアップと履歴に表示します。監視するだけで、ページは何も変わりません。"
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 サイトがフィンガープリントを取得しようとしました。"
   }
 }

@@ -526,3 +526,55 @@ td.empty {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Fingerprinting --------------------------------------------------------- */
+
+#fingerprinting {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+
+#fp-headline {
+  margin: 4px 0 8px;
+  font-size: 17px;
+}
+
+#fp-hosts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#fp-hosts li {
+  border-top: 1px solid var(--border);
+}
+
+#fp-hosts summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+
+.fp-host {
+  font-weight: 600;
+}
+
+.fp-host small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.fp-count {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.fp-sites {
+  margin: 0 2px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}

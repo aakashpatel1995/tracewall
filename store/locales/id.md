@@ -14,6 +14,7 @@ FUNGSINYA
 • Memungkinkan Anda menyembunyikan elemen apa pun di halaman dengan satu klik
 • Memungkinkan Anda mengecualikan seluruh situs atau satu halaman yang tidak mau dimuat jika ada pemblokir, atau yang ingin Anda dukung, dan menyimpan daftarnya untuk Anda
 • Mengirim Global Privacy Control, yang meminta setiap situs untuk tidak menjual atau membagikan data Anda
+• Mendeteksi sidik jari: memperingatkan saat skrip mencoba mengenali perangkat Anda tanpa cookie, dan Anda bisa memblokirnya
 • Tombol opsional untuk mencegah kebocoran IP lewat WebRTC, memblokir cookie pihak ketiga, serta mematikan ping klik tautan dan pramuat halaman
 • Satu tombol untuk menyalakan dan mematikan semuanya
 

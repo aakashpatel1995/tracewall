@@ -8,6 +8,7 @@ import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
 import { recapBanner } from '../recap/banner.js';
 import { badgeName, parseKey } from '../achievements.js';
+import { sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 
 localize(document);
@@ -208,6 +209,55 @@ if (!blockedDomains.length) {
   li.textContent = t('popup_nothingBlocked');
   blockedList.append(li);
 }
+
+// --- Fingerprinting on this page (src/fingerprint/detect.js) --------------------
+
+const fpRecord = (await chrome.storage.session.get(`fp:${tab?.id}`))[`fp:${tab?.id}`];
+const fpScripts = fpRecord && isWebPage && state.enabled ? Object.entries(fpRecord.scripts) : [];
+let { fingerprintBlocked = [] } = await chrome.storage.local.get('fingerprintBlocked');
+const techniqueLabel = (tech) => t(`fp_${tech}`);
+
+function renderFingerprints() {
+  const section = document.getElementById('fingerprints');
+  section.hidden = !fpScripts.length;
+  if (!fpScripts.length) return;
+  document.getElementById('fp-title').textContent = tp('popup_fpTitle', fpScripts.length);
+  document.getElementById('fp-list').replaceChildren(
+    ...fpScripts.map(([fpHost, techniques]) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'host';
+      name.textContent = name.title = fpHost;
+      const owner = lookupTracker(trackers, fpHost);
+      const own = sameSite(fpHost, host ?? '');
+      const label = document.createElement('small');
+      label.textContent = [own ? t('popup_fpThisSite') : owner?.company, techniques.map(techniqueLabel).join(', ')].filter(Boolean).join(' · ');
+      name.append(label);
+      li.append(name);
+      if (!own) {
+        // The site's own scripts cannot be blocked without breaking it.
+        const blocked = fingerprintBlocked.includes(fpHost);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `btn fp-block${blocked ? ' on' : ''}`;
+        button.textContent = blocked ? t('popup_fpUnblock') : t('popup_fpBlock');
+        button.addEventListener('click', async () => {
+          const next = blocked ? fingerprintBlocked.filter((h) => h !== fpHost) : [...fingerprintBlocked, fpHost];
+          const response = await chrome.runtime.sendMessage({ type: 'setFingerprintBlocked', hosts: next }).catch(() => null);
+          if (response?.ok) {
+            fingerprintBlocked = next;
+            state.needsReload = true;
+            render();
+            renderFingerprints();
+          }
+        });
+        li.append(button);
+      }
+      return li;
+    }),
+  );
+}
+renderFingerprints();
 
 document.getElementById('open-exempt').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
