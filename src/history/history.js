@@ -140,7 +140,8 @@ const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
 function renderFollow() {
   const since = Date.now() - followDays * 86_400_000;
   const { siteCount, companies } = whoFollows(rows, trackers, since);
-  const period = followDays === 7 ? 'this week' : `in the last ${followDays} days`;
+  const period =
+    followDays === 1 ? 'in the last 24 hours' : followDays === 7 ? 'this week' : `in the last ${followDays} days`;
 
   followHeadline.replaceChildren();
   if (!companies.length) {

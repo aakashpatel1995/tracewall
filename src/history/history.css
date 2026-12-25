@@ -207,7 +207,7 @@ td.empty {
 
 #follow-list summary {
   display: grid;
-  grid-template-columns: minmax(140px, 1.2fr) 3fr auto;
+  grid-template-columns: minmax(140px, 1.2fr) 3fr 14em;
   align-items: center;
   gap: 14px;
   padding: 8px 2px;
@@ -245,6 +245,7 @@ td.empty {
 }
 
 #follow-list .reach {
+  text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

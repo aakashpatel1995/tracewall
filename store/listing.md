@@ -31,7 +31,7 @@ WHAT IT DOES
 
 SEE WHO WAS TRACKING YOU
 • The popup lists every domain stopped on the current page, with the company behind it and what it does: advertising, analytics, session replay and more
-• "Who follows you" ranks the companies that tried to follow you across the most sites this week, this month or over 90 days, and lists the sites
+• "Who follows you" ranks the companies that tried to follow you across the most sites today, this week, this month or over 90 days, and lists the sites
 • The history page shows your totals, the companies and domains stopped most often, and recent activity you can search
 
 PRIVATE BY DESIGN
