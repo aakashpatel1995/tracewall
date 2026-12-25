@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tracewall",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.",
   "minimum_chrome_version": "121",
   "icons": {
@@ -27,6 +27,9 @@
     "webRequest",
     "webNavigation"
   ],
+  "optional_permissions": [
+    "privacy"
+  ],
   "host_permissions": [
     "<all_urls>"
   ],
@@ -51,6 +54,11 @@
         "id": "cookies",
         "enabled": true,
         "path": "rules/cookies.json"
+      },
+      {
+        "id": "gpc",
+        "enabled": true,
+        "path": "rules/gpc.json"
       }
     ]
   }

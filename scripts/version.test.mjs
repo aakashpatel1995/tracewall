@@ -32,3 +32,11 @@ test('every ruleset in manifest.json has its rules file, and cookie CSS is built
   assert.ok(read('rules/cookies.css').length > 0);
   assert.equal(typeof JSON.parse(read('rules/cookies-specific.json')), 'object');
 });
+
+test('Global Privacy Control rule outranks the lists\' allow rules but not exemptions', async () => {
+  const { PRIORITY } = await import('./lib/convert.mjs');
+  const [rule] = JSON.parse(read('rules/gpc.json'));
+  assert.deepEqual(rule.action.requestHeaders, [{ header: 'Sec-GPC', operation: 'set', value: '1' }]);
+  assert.ok(rule.priority > PRIORITY.allow);
+  assert.ok(rule.priority < 100); // OVERRIDE_PRIORITY in src/background.js
+});

@@ -2,16 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Tracewall exempt sites and pages</title>
+    <title>Tracewall settings</title>
     <link rel="stylesheet" href="../theme.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <header>
       <img src="../../icons/icon48.png" alt="" width="32" height="32" />
-      <h1><span class="wordmark">Trace<b>wall</b></span> exempt sites and pages</h1>
+      <h1><span class="wordmark">Trace<b>wall</b></span> settings</h1>
     </header>
 
+    <h2>Privacy</h2>
+    <p class="intro">
+      Extra protections beyond blocking. They apply to every site while Tracewall is on, and are handed back to Chrome when you
+      switch Tracewall off.
+    </p>
+    <section class="card" id="privacy">
+      <label>
+        <span>Send Global Privacy Control<small>Tells every site not to sell or share your data. Many US states require sites to honour it.</small></span>
+        <input type="checkbox" class="switch" data-ruleset="gpc" />
+      </label>
+      <label>
+        <span>Prevent WebRTC IP leaks<small>Stops sites using WebRTC to learn your local IP address, or your real one behind a VPN. Video calls keep working.</small></span>
+        <input type="checkbox" class="switch" data-privacy="webrtc" />
+      </label>
+      <label>
+        <span>Block third-party cookies<small>Cookies from other companies embedded in a page. Some sign-ins and embedded videos may stop working.</small></span>
+        <input type="checkbox" class="switch" data-privacy="thirdPartyCookies" />
+      </label>
+      <label>
+        <span>Turn off link-click pings<small>Stops links reporting to the site which link you clicked (hyperlink auditing).</small></span>
+        <input type="checkbox" class="switch" data-privacy="linkAuditing" />
+      </label>
+      <label>
+        <span>Turn off page preloading<small>Stops Chrome loading pages you have not opened yet, which tells those sites you might visit.</small></span>
+        <input type="checkbox" class="switch" data-privacy="prediction" />
+      </label>
+      <p id="privacy-note" class="note" hidden></p>
+    </section>
+    <p class="note">The last four change Chrome settings, so Chrome asks you once to allow Tracewall to "change your privacy-related settings".</p>
+
+    <h2>Exempt sites and pages</h2>
     <p class="intro">
       Tracewall does nothing on these sites and pages: no blocking, no hiding, and tracking parameters are left alone. Use this
       for sites that refuse to load with a blocker, or sites you want to support.
@@ -29,5 +60,6 @@
 
     <p class="note">Type a site (example.com) to exempt all of it, including its subdomains, or a full page address (example.com/article) to exempt only that page. The list is saved in this browser and stays until you remove an entry.</p>
     <script src="options.js" type="module"></script>
+    <script src="privacy.js" type="module"></script>
   </body>
 </html>

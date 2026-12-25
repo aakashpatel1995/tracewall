@@ -1,0 +1,96 @@
+// Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// The Privacy section of the settings page.
+//
+//   - Global Privacy Control is a ruleset (rules/gpc.json), switched like the
+//     filter lists in the popup.
+//   - The other switches change Chrome privacy settings. They need the optional
+//     "privacy" permission, requested here the first time one is turned on.
+//     The wishes are saved by the service worker ("setPrivacy"), which applies
+//     them (applyPrivacySettings in src/background.js).
+
+const note = document.getElementById('privacy-note');
+const privacyBoxes = [...document.querySelectorAll('input[data-privacy]')];
+
+function showNote(text) {
+  note.textContent = text;
+  note.hidden = !text;
+}
+
+// --- Global Privacy Control ------------------------------------------------
+
+const enabledRulesets = new Set(await chrome.declarativeNetRequest.getEnabledRulesets());
+for (const checkbox of document.querySelectorAll('#privacy input[data-ruleset]')) {
+  const id = checkbox.dataset.ruleset;
+  checkbox.checked = enabledRulesets.has(id);
+  checkbox.addEventListener('change', async () => {
+    try {
+      await chrome.declarativeNetRequest.updateEnabledRulesets(
+        checkbox.checked ? { enableRulesetIds: [id] } : { disableRulesetIds: [id] },
+      );
+      // The service worker adds or removes the page script to match.
+      await chrome.runtime.sendMessage({ type: 'rulesetsChanged' }).catch(() => {});
+    } catch {
+      checkbox.checked = !checkbox.checked;
+    }
+  });
+}
+
+// --- Chrome privacy settings -------------------------------------------------
+
+const PERMISSION = { permissions: ['privacy'] };
+
+async function render() {
+  const { privacy = {} } = await chrome.storage.local.get('privacy');
+  const granted = await chrome.permissions.contains(PERMISSION);
+  const blocked = [];
+  for (const box of privacyBoxes) {
+    const key = box.dataset.privacy;
+    box.checked = granted && Boolean(privacy[key]);
+    if (!granted || !box.checked) continue;
+    // Tell the user when another extension or a policy has the final say.
+    const setting = settingFor(key);
+    const { levelOfControl } = (await setting?.get({}).catch(() => null)) ?? {};
+    if (levelOfControl === 'controlled_by_other_extensions' || levelOfControl === 'not_controllable') {
+      blocked.push(box.closest('label').querySelector('span').firstChild.textContent.trim());
+    }
+  }
+  showNote(
+    blocked.length
+      ? `Another extension or your administrator controls: ${blocked.join(', ')}. Tracewall's switch has no effect there.`
+      : '',
+  );
+}
+
+function settingFor(key) {
+  const p = chrome.privacy;
+  if (!p) return null;
+  return {
+    webrtc: p.network.webRTCIPHandlingPolicy,
+    thirdPartyCookies: p.websites.thirdPartyCookiesAllowed,
+    linkAuditing: p.websites.hyperlinkAuditingEnabled,
+    prediction: p.network.networkPredictionEnabled,
+  }[key];
+}
+
+async function save() {
+  const privacy = Object.fromEntries(privacyBoxes.map((box) => [box.dataset.privacy, box.checked]));
+  const response = await chrome.runtime.sendMessage({ type: 'setPrivacy', privacy }).catch(() => null);
+  if (response?.ok !== true) showNote('Could not save that setting. Try again.');
+}
+
+for (const box of privacyBoxes) {
+  box.addEventListener('change', async () => {
+    // Must be called straight from the click, before any other await.
+    if (box.checked && !(await chrome.permissions.request(PERMISSION).catch(() => false))) {
+      box.checked = false;
+      showNote('Chrome did not allow the change, so this setting stays as it was.');
+      return;
+    }
+    await save();
+    await render();
+  });
+}
+
+render();

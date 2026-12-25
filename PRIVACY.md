@@ -1,6 +1,6 @@
 # Tracewall privacy policy
 
-Last updated: 18 December 2026
+Last updated: 24 December 2026
 
 Tracewall does not collect, transmit, sell or share any data. It has no servers, no analytics and no accounts. Everything it stores stays in your browser on your device.
 
@@ -16,7 +16,12 @@ Incognito tabs are never written to history. You can stop history being recorded
 
 Nothing. Tracewall makes no network requests of its own. The filter rules and the list of tracker companies are bundled with the extension and updated only through normal extension updates.
 
+With **Global Privacy Control** switched on (the default), Chrome adds the signal `Sec-GPC: 1` to the requests it already makes, which asks each site not to sell or share your data. The signal is the same for everyone and carries no information about you. You can switch it off on the settings page.
+
 ## Permissions
+
+The optional **privacy** permission is requested only if you switch on one of the Chrome privacy settings on the settings page (WebRTC IP leaks, third-party cookies, link-click pings, page preloading). Tracewall uses it only to change those settings, and gives control back to Chrome when you switch them off or turn Tracewall off.
+
 
 Tracewall needs access to the sites you visit so it can block ad and tracker requests, hide ad containers, and record what it blocked. That access is used only for those purposes, on your device.
 
