@@ -250,3 +250,20 @@ footer {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* A finished recap waiting to be shared: a gentle pulse to draw the eye */
+.recap-banner.ready {
+  animation: recap-pulse 2.4s ease-in-out 3;
+}
+
+@keyframes recap-pulse {
+  50% {
+    box-shadow: 0 4px 22px rgb(232 69 124 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recap-banner.ready {
+    animation: none;
+  }
+}
