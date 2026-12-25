@@ -338,3 +338,11 @@ td.empty {
   margin-left: 6px;
   padding: 4px 12px;
 }
+
+#open-recap {
+  text-decoration: none;
+}
+
+#share-networks .btn {
+  padding: 5px 11px;
+}

@@ -8,6 +8,7 @@ Tracewall does not collect, transmit, sell or share any data. It has no servers,
 
 - **Block history.** For each blocked request: the time, the site you were on, and the domain that was blocked. Full URLs are not stored. History is kept for 90 days and you can delete it at any time with **Clear history** on the history page.
 - **Totals.** How many times each domain has been blocked, and an estimate of the data saved.
+- **Monthly summaries.** When a month ends, a short summary of it is kept for the yearly recap: how many requests were blocked, which tracking companies and categories they belonged to, and on which weekdays and hours. It contains no sites, pages or URLs. **Clear history** deletes these too.
 - **Your settings.** Sites and pages you exempted from blocking, elements you chose to hide, and which protections are switched on.
 
 Incognito tabs are never written to history. You can stop history being recorded at any time with the **Keep history** switch on the history page. Removing the extension deletes all of this data.

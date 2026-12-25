@@ -12,6 +12,8 @@
 //   chrome.storage.local    "history:<YYYY-MM-DD>"  that day's activity, newest first
 //                           "stats"                 running totals per blocked domain, and the
 //                                                   estimated data saved (src/savings.js)
+//                           "summary:<YYYY-MM>"     a finished month in counts and company
+//                                                   names only, no sites, for the yearly recap
 //
 // History is split into one key per day so that logging a block only rewrites
 // today's rows, however much older history there is.
@@ -20,6 +22,8 @@
 // and the user can switch history off on the history page ("historyEnabled").
 
 import { estimateBytes } from './savings.js';
+import { loadTrackers } from './trackers.js';
+import { SUMMARY_PREFIX, averageBlockBytes, monthOf, summarize } from './recap/summary.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -115,9 +119,10 @@ async function flush() {
     const latest = history[0];
     if (latest && latest.site === record.site && latest.host === event.host) {
       latest.n++;
+      latest.b = (latest.b ?? 0) + bytes;
       latest.t = event.time;
     } else {
-      history.unshift({ t: event.time, site: record.site, host: event.host, n: 1 });
+      history.unshift({ t: event.time, site: record.site, host: event.host, n: 1, b: bytes });
     }
   }
 
@@ -131,7 +136,33 @@ async function flush() {
     stats.domains = Object.fromEntries(domains.sort((a, b) => b[1] - a[1]).slice(0, DOMAIN_LIMIT * 0.8));
   }
   await chrome.storage.local.set({ ...days, stats });
-  if (newDay) await pruneOldDays();
+  if (newDay) {
+    await rollUpMonths();
+    await pruneOldDays();
+  }
+}
+
+/**
+ * Keep a summary of every finished month that has history and no summary yet,
+ * before its days age out. A summary holds counts and company names only, so
+ * the yearly recap works after the 90 days of detailed history are gone.
+ */
+async function rollUpMonths() {
+  const all = await chrome.storage.local.get(null);
+  const thisMonth = monthOf(Date.now());
+  const byMonth = {};
+  for (const key of Object.keys(all)) {
+    if (!key.startsWith(HISTORY_PREFIX)) continue;
+    const month = key.slice(HISTORY_PREFIX.length, HISTORY_PREFIX.length + 7);
+    if (month < thisMonth && !all[SUMMARY_PREFIX + month]) (byMonth[month] ??= []).push(...all[key]);
+  }
+  if (!Object.keys(byMonth).length) return;
+  const trackers = await loadTrackers();
+  const allRows = Object.keys(all).filter((k) => k.startsWith(HISTORY_PREFIX)).flatMap((k) => all[k]);
+  const blockBytes = averageBlockBytes(allRows, all.stats);
+  const summaries = {};
+  for (const [month, rows] of Object.entries(byMonth)) summaries[SUMMARY_PREFIX + month] = summarize(rows, trackers, blockBytes);
+  await chrome.storage.local.set(summaries);
 }
 
 // A new page loaded in a tab: reset that tab's list.

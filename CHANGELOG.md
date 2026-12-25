@@ -10,6 +10,8 @@ What changed in each version. Newest first.
 - "Who follows you" on the history page: the companies that tried to follow you across the most sites in the last 24 hours, 7, 30 or 90 days, and the sites they were on.
 - An estimate of the data saved by blocking, in the popup for the current page and on the history page in total. It counts each blocked request at a typical, deliberately low size for its type.
 - A Share button on "Who follows you": an image of the report and a ready-to-post text, made on this device. It shows only counts and company names, never the sites you visited.
+- Your recap: story slides of your month or year in trackers, from the history page and the popup. Download them for stories or share to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky and Threads. Each finished month is kept as a short summary of counts and company names, without sites, so the yearly recap works after the 90 days of history.
+- Share buttons for those networks in the "Who follows you" Share dialog too.
 
 ## 1.1.0 (2026-12-25)
 
