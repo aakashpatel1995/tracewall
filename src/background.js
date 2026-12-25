@@ -20,9 +20,12 @@ import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
+import { GOOGLE_SEARCH_MATCHES } from './search-ads/domains.js';
 import { handleFingerprint } from './fingerprint.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
+const SEARCH_ADS_SCRIPT_ID = 'tracewall-search-ads';
+const ADS_RULESET_ID = 'ads';
 const COOKIE_SCRIPT_ID = 'tracewall-cookies';
 const COOKIE_RULESET_ID = 'cookies';
 const GPC_SCRIPT_ID = 'tracewall-gpc';
@@ -149,7 +152,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -169,6 +172,10 @@ async function applyStateNow() {
       { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js'] },
     ];
     const rulesets = await chrome.declarativeNetRequest.getEnabledRulesets();
+    if (rulesets.includes(ADS_RULESET_ID)) {
+      // Sponsored results on Google search, which EasyList leaves alone (src/search-ads/).
+      scripts.push({ ...common, id: SEARCH_ADS_SCRIPT_ID, matches: GOOGLE_SEARCH_MATCHES, allFrames: false, css: ['src/search-ads/google.css'], js: ['src/search-ads/google.js'] });
+    }
     if (rulesets.includes(COOKIE_RULESET_ID)) {
       // Click "Reject all" where Autoconsent knows the banner (src/consent.js),
       // and hide the rest with the EasyList Cookie List.

@@ -8,6 +8,7 @@ Tracewall dresse un mur entre vous et les entreprises qui suivent votre trace su
 
 CE QU'IL FAIT
 • Bloque les requêtes publicitaires et de pistage grâce aux listes de filtres EasyList et EasyPrivacy, maintenues par la communauté
+• Masque les résultats sponsorisés dans la recherche Google, y compris les annonces de l’aperçu IA
 • Clique pour vous sur « Tout refuser » dans les bandeaux de cookies (plus de 2 000 sites et outils de consentement) et masque les autres, avec un bouton pour désactiver cette fonction
 • Masque les cases vides laissées par les publicités
 • Retire des URL des pages les paramètres de pistage comme utm_source et fbclid

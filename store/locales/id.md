@@ -8,6 +8,7 @@ Tracewall memasang tembok antara Anda dan perusahaan yang melacak Anda di seluru
 
 FUNGSINYA
 • Memblokir permintaan iklan dan pelacak menggunakan daftar filter EasyList dan EasyPrivacy yang dikelola komunitas
+• Menyembunyikan hasil bersponsor di penelusuran Google, termasuk iklan di Ringkasan AI
 • Mengeklik "Tolak semua" pada banner persetujuan cookie untuk Anda (2.000+ situs dan alat persetujuan), dan menyembunyikan sisanya, dengan tombol untuk mematikannya
 • Menyembunyikan kotak kosong yang ditinggalkan iklan
 • Menghapus parameter pelacakan seperti utm_source dan fbclid dari URL halaman

@@ -8,6 +8,7 @@ Tracewall alza un muro tra te e le aziende che seguono le tue tracce sul web. Fe
 
 COSA FA
 • Blocca le richieste di pubblicità e tracker con gli elenchi di filtri EasyList ed EasyPrivacy, curati dalla community
+• Nasconde i risultati sponsorizzati nella ricerca Google, anche gli annunci nella Panoramica IA
 • Fa clic per te su «Rifiuta tutto» nei banner dei cookie (oltre 2.000 siti e strumenti di consenso) e nasconde gli altri, con un interruttore per disattivare questa funzione
 • Nasconde gli spazi vuoti lasciati dagli annunci
 • Rimuove dagli URL delle pagine i parametri di tracciamento come utm_source e fbclid

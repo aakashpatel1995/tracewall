@@ -8,6 +8,7 @@ Tracewall, sizinle web'de izinizi süren şirketler arasına bir duvar örer. Re
 
 NE YAPAR
 • Topluluk tarafından sürdürülen EasyList ve EasyPrivacy filtre listeleriyle reklam ve takip isteklerini engeller
+• Google aramasındaki sponsorlu sonuçları gizler, Yapay Zeka Genel Bakışı'ndaki reklamlar dahil
 • Çerez onay bildirimlerinde sizin yerinize "Tümünü reddet"e tıklar (2.000'den fazla site ve onay aracı), kalanları gizler; bunu kapatmak için bir düğmesi de vardır
 • Reklamların geride bıraktığı boş kutuları gizler
 • Sayfa adreslerinden utm_source ve fbclid gibi takip parametrelerini kaldırır

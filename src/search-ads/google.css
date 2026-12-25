@@ -1,0 +1,16 @@
+/* Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Sponsored results on Google search: the ad blocks above and below the
+   results, text ads, and sponsored products. Google marks these with ids and
+   data attributes that do not depend on the page's language.
+   Ads inside the AI Overview are found by google.js. */
+#tads,
+#tadsb,
+#bottomads,
+div[data-text-ad],
+div[data-dsktp-pla-or-su],
+.commercial-unit-desktop-top,
+.commercial-unit-desktop-rhs {
+  display: none !important;
+}

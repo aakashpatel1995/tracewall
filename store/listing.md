@@ -20,6 +20,7 @@ Tracewall puts a wall between you and the companies tracing you around the web. 
 
 WHAT IT DOES
 • Blocks ad and tracker requests using the community-maintained EasyList and EasyPrivacy filter lists
+• Hides sponsored results on Google search, including ads in the AI Overview
 • Clicks "Reject all" on cookie consent banners for you (2,000+ sites and consent tools), and hides the rest, with a switch to turn that off
 • Hides the empty boxes that adverts leave behind
 • Strips tracking parameters such as utm_source and fbclid from page URLs

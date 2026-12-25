@@ -8,6 +8,7 @@ O Tracewall ergue um muro entre você e as empresas que seguem seus passos pela 
 
 O QUE ELE FAZ
 • Bloqueia solicitações de anúncios e rastreadores usando as listas de filtros EasyList e EasyPrivacy, mantidas pela comunidade
+• Oculta resultados patrocinados na pesquisa Google, incluindo anúncios na Visão geral criada por IA
 • Clica em "Recusar tudo" nos avisos de cookies por você (mais de 2.000 sites e ferramentas de consentimento) e oculta o resto, com uma chave para desativar isso
 • Oculta os espaços vazios que os anúncios deixam para trás
 • Remove dos URLs das páginas parâmetros de rastreamento como utm_source e fbclid
