@@ -532,6 +532,11 @@ td.empty {
   font-size: 12px;
 }
 
+.badge-foot .btn.share {
+  padding: 3px 12px;
+  font-size: 12px;
+}
+
 /* --- Where they're based --------------------------------------------------- */
 
 #map-headline {

@@ -364,6 +364,15 @@ async function renderAchievements(all) {
   const badges = evaluate(values, stored.unlocked);
   document.getElementById('ach-count').textContent = t('history_achievementsCount', num(badges.reduce((s, b) => s + b.level, 0)), num(LEVEL_COUNT));
   document.getElementById('ach-list').replaceChildren(...badges.map((b) => badgeTile(b, lastSeen)));
+
+  // Opened from the popup's "New badge … Share ›": show that badge's share card.
+  const wanted = /^#share-badge=([a-zA-Z]+)$/.exec(location.hash)?.[1];
+  if (wanted) {
+    history.replaceState(null, '', '#achievements');
+    const badge = badges.find((b) => b.id === wanted && b.level);
+    document.getElementById('achievements').scrollIntoView();
+    if (badge) shareBadge(badge);
+  }
 }
 
 function badgeTile(b, lastSeen) {
@@ -391,7 +400,8 @@ function badgeTile(b, lastSeen) {
       : t('history_achProgress', valueText(b.id, b.value), valueText(b.id, b.next))),
   );
   if (b.level) {
-    const share = el('button', 'link', t('history_achShare'));
+    // A real button, filled in on levels reached since the last visit.
+    const share = el('button', `btn small share${li.classList.contains('fresh') ? ' primary' : ''}`, t('history_achShare'));
     share.type = 'button';
     share.addEventListener('click', () => shareBadge(b));
     foot.append(share);
