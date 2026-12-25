@@ -22,6 +22,30 @@ const dateOf = (time) => {
   return `${monthOf(time)}-${pad(d.getDate())}`;
 };
 
+const DEFAULT_BLOCK_BYTES = 5 * 1024; // when nothing better is known
+
+/**
+ * Estimated bytes per block, for history rows recorded before rows carried
+ * their own estimate ("b"). Uses the rows that do have one, else the running
+ * total in "stats" (counted since stats.bytesSince), else a typical size.
+ */
+export function averageBlockBytes(rows, stats) {
+  let bytes = 0;
+  let blocks = 0;
+  for (const { n = 1, b } of rows) {
+    if (b != null) {
+      bytes += b;
+      blocks += n;
+    }
+  }
+  if (blocks) return bytes / blocks;
+  if (stats?.bytes && stats.bytesSince) {
+    const since = rows.filter((r) => r.t >= stats.bytesSince).reduce((sum, r) => sum + (r.n ?? 1), 0);
+    if (since) return stats.bytes / since;
+  }
+  return DEFAULT_BLOCK_BYTES;
+}
+
 /**
  * Summarise history rows ({ t, site, host, n, b? } from src/blocklog.js).
  * Returns {
@@ -33,7 +57,7 @@ const dateOf = (time) => {
  *   from, to   (first and last time seen)
  * }
  */
-export function summarize(rows, trackers) {
+export function summarize(rows, trackers, fallbackBytes = DEFAULT_BLOCK_BYTES) {
   const report = whoFollows(rows, trackers);
   const categories = {};
   const weekday = Array(7).fill(0);
@@ -44,9 +68,9 @@ export function summarize(rows, trackers) {
   let from = Infinity;
   let to = 0;
 
-  for (const { t, host, n = 1, b = 0 } of rows) {
+  for (const { t, host, n = 1, b } of rows) {
     total += n;
-    bytes += b;
+    bytes += b ?? n * fallbackBytes;
     from = Math.min(from, t);
     to = Math.max(to, t);
     const d = new Date(t);

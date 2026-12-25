@@ -8,7 +8,7 @@
 import { loadTrackers } from '../trackers.js';
 import { STORE_URL } from '../history/share.js';
 import { renderShareButtons } from '../share-links.js';
-import { SUMMARY_PREFIX, combineMonths, monthOf, summarize } from './summary.js';
+import { SUMMARY_PREFIX, averageBlockBytes, combineMonths, monthOf, summarize } from './summary.js';
 import { SLIDE_HEIGHT, SLIDE_WIDTH, buildSlides, drawSlide, monthName, recapText } from './slides.js';
 
 const HISTORY_PREFIX = 'history:';
@@ -41,12 +41,14 @@ for (const key of Object.keys(all)) {
     (rowsByMonth[key.slice(HISTORY_PREFIX.length, HISTORY_PREFIX.length + 7)] ??= []).push(...all[key]);
   }
 }
+const allRows = Object.values(rowsByMonth).flat();
+const blockBytes = averageBlockBytes(allRows, all.stats);
 const summaries = {};
 for (const key of Object.keys(all)) if (key.startsWith(SUMMARY_PREFIX)) summaries[key.slice(SUMMARY_PREFIX.length)] = all[key];
 
 /** A month's summary: from its daily rows while they exist, else the stored one. */
 function monthSummary(month) {
-  if (rowsByMonth[month]?.length) return summarize(rowsByMonth[month], trackers);
+  if (rowsByMonth[month]?.length) return summarize(rowsByMonth[month], trackers, blockBytes);
   return summaries[month] ?? null;
 }
 

@@ -23,7 +23,7 @@
 
 import { estimateBytes } from './savings.js';
 import { loadTrackers } from './trackers.js';
-import { SUMMARY_PREFIX, monthOf, summarize } from './recap/summary.js';
+import { SUMMARY_PREFIX, averageBlockBytes, monthOf, summarize } from './recap/summary.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -158,8 +158,10 @@ async function rollUpMonths() {
   }
   if (!Object.keys(byMonth).length) return;
   const trackers = await loadTrackers();
+  const allRows = Object.keys(all).filter((k) => k.startsWith(HISTORY_PREFIX)).flatMap((k) => all[k]);
+  const blockBytes = averageBlockBytes(allRows, all.stats);
   const summaries = {};
-  for (const [month, rows] of Object.entries(byMonth)) summaries[SUMMARY_PREFIX + month] = summarize(rows, trackers);
+  for (const [month, rows] of Object.entries(byMonth)) summaries[SUMMARY_PREFIX + month] = summarize(rows, trackers, blockBytes);
   await chrome.storage.local.set(summaries);
 }
 

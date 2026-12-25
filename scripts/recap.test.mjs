@@ -3,7 +3,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, combineMonths } from '../src/recap/summary.js';
+import { summarize, combineMonths, averageBlockBytes } from '../src/recap/summary.js';
 import { buildSlides, recapText, monthName } from '../src/recap/slides.js';
 
 const trackers = new Map([
@@ -26,7 +26,7 @@ const rows = [
 test('summarize counts blocks, sites, categories and peak times', () => {
   const s = summarize(rows, trackers);
   assert.equal(s.total, 50);
-  assert.equal(s.bytes, 40 * 15360 + 5 * 8192);
+  assert.equal(s.bytes, 40 * 15360 + 5 * 8192 + 5 * 5120); // 5 blocks without a size at the typical 5 KB
   assert.equal(s.siteCount, 4);
   assert.deepEqual(s.companies.map((c) => [c.company, c.sites, c.blocks]), [
     ['Google', 2, 40],
@@ -72,7 +72,7 @@ test('month slides tell the story, without any visited site', () => {
 test('quiet periods skip the slides they have no data for', () => {
   const s = summarize([{ t: wed9pm, site: 'a.example', host: 'unknown.io', n: 3 }], trackers);
   const types = buildSlides('month', s, 'December 2026').map((x) => x.type);
-  assert.deepEqual(types, ['intro', 'number', 'persona', 'outro']);
+  assert.deepEqual(types, ['intro', 'number', 'saved', 'persona', 'outro']);
 });
 
 test('year slides and post text', () => {
@@ -81,4 +81,15 @@ test('year slides and post text', () => {
   assert.match(slides.find((x) => x.type === 'top').caption, /followed you in 1\nof 1 month/);
   assert.equal(recapText('year', year, '2026'), 'My 2026 in trackers: 50 tracking attempts blocked. Google followed me the most. Made on my device with Tracewall. #TracewallRecap');
   assert.equal(monthName('2026-12'), 'December 2026');
+});
+
+test('rows recorded before sizes were kept still count toward data saved', () => {
+  const old = [{ t: 1000, site: 'a.example', host: 'doubleclick.net', n: 10 }];
+  // From the running total: 100 KB over the 10 blocks since counting began
+  assert.equal(averageBlockBytes(old, { bytes: 102400, bytesSince: 500 }), 10240);
+  assert.equal(summarize(old, trackers, 10240).bytes, 102400);
+  // From rows that do carry a size
+  assert.equal(averageBlockBytes([...old, { t: 2000, site: 'b.example', host: 'x.io', n: 4, b: 8000 }], null), 2000);
+  // Nothing known: a typical size, so the slide still appears
+  assert.ok(summarize(old, trackers).bytes > 0);
 });
