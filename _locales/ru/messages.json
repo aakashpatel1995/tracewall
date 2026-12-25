@@ -1660,5 +1660,23 @@
   },
   "options_reportButton": {
     "message": "Сообщить о проблеме"
+  },
+  "history_backupTitle": {
+    "message": "Резервная копия"
+  },
+  "history_backupDetail": {
+    "message": "Сохраните историю, итоги и награды в файл, чтобы перенести их на другой компьютер или сберечь. Файл остаётся у вас; в нём есть сайты из вашей истории, поэтому храните его в секрете."
+  },
+  "history_backupSave": {
+    "message": "Сохранить копию"
+  },
+  "history_backupRestore": {
+    "message": "Восстановить из копии"
+  },
+  "history_backupRestored": {
+    "message": "Копия восстановлена."
+  },
+  "history_backupInvalid": {
+    "message": "Этот файл — не резервная копия Tracewall."
   }
 }

@@ -1306,5 +1306,23 @@
   },
   "options_reportButton": {
     "message": "Problem melden"
+  },
+  "history_backupTitle": {
+    "message": "Sicherung"
+  },
+  "history_backupDetail": {
+    "message": "Speichere deinen Verlauf, deine Rückblicke und Abzeichen in einer Datei, um sie auf einen anderen Computer mitzunehmen oder sicher aufzubewahren. Die Datei bleibt bei dir; sie enthält die Websites aus deinem Verlauf, also halte sie privat."
+  },
+  "history_backupSave": {
+    "message": "Sicherung speichern"
+  },
+  "history_backupRestore": {
+    "message": "Sicherung wiederherstellen"
+  },
+  "history_backupRestored": {
+    "message": "Sicherung wiederhergestellt."
+  },
+  "history_backupInvalid": {
+    "message": "Diese Datei ist keine Tracewall-Sicherung."
   }
 }

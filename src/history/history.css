@@ -659,3 +659,24 @@ td.empty {
   background: var(--brand);
   color: #fff;
 }
+
+/* Backup: save to a file and restore from one (src/history/backup.js). */
+.backup {
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.backup p {
+  margin: 0 0 8px;
+}
+
+.backup b {
+  color: var(--text);
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

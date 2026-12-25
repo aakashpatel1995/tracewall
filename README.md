@@ -19,6 +19,7 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - **Where they're based**: a world map of the countries the blocked tracking companies have their head office in (`src/places.js`, land outline from Natural Earth)
 - **Time saved** on cookie banners, counted at 5 seconds a banner
 - **Weekly summary** (optional): every Monday, a notification with last week's numbers
+- **Backup**: save the history, recaps and badges to a file and restore it on another computer, all without a server
 - Sends Global Privacy Control, asking every site not to sell or share your data
 - Optional switches on the settings page: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading
 - One switch in the popup turns everything on or off
@@ -81,7 +82,7 @@ Where it can, Tracewall rejects the banner instead of only hiding it, so the sit
 
 **4. Element picker.** `src/picker.js` is injected when you click **Hide an element** in the popup. It builds a CSS selector for the element you click, and the service worker stores it per site and hides it on every visit.
 
-**5. Block log.** DNR does not report the URLs it blocks, but a blocked request fails with `ERR_BLOCKED_BY_CLIENT`, which the read-only `webRequest` API can observe. `src/blocklog.js` records those per tab and in a local history, stored one key per day and kept for 90 days. The history never leaves the device, and incognito tabs are not recorded.
+**5. Block log.** DNR does not report the URLs it blocks, but a blocked request fails with `ERR_BLOCKED_BY_CLIENT`, which the read-only `webRequest` API can observe. `src/blocklog.js` records those per tab and in a local history, stored one key per day and kept for 90 days. A day is capped at 5,000 rows; on a busier day the older rows are combined per site, domain and hour (`src/compact.js`) rather than dropped, so totals and month summaries stay complete. The history never leaves the device, and incognito tabs are not recorded.
 
 **7. Privacy settings.** Global Privacy Control is a static ruleset, `rules/gpc.json`, with one rule that adds `Sec-GPC: 1` to every request, plus `src/gpc.js`, which runs in the page's own JavaScript world and sets `navigator.globalPrivacyControl`. The other switches on the settings page use Chrome's `chrome.privacy` API. That needs the `privacy` permission, which is optional: the settings page asks for it the first time one of those switches is turned on, so installing or updating Tracewall never shows a new warning. The service worker applies the switches while Tracewall is on and clears them, handing control back to Chrome, when it is off.
 

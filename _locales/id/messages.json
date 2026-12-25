@@ -1129,5 +1129,23 @@
   },
   "options_reportButton": {
     "message": "Laporkan masalah"
+  },
+  "history_backupTitle": {
+    "message": "Cadangan"
+  },
+  "history_backupDetail": {
+    "message": "Simpan riwayat, rekap, dan lencana Anda ke sebuah file, untuk dipindahkan ke komputer lain atau disimpan dengan aman. File tetap bersama Anda; isinya mencantumkan situs dari riwayat Anda, jadi jaga kerahasiaannya."
+  },
+  "history_backupSave": {
+    "message": "Simpan cadangan"
+  },
+  "history_backupRestore": {
+    "message": "Pulihkan cadangan"
+  },
+  "history_backupRestored": {
+    "message": "Cadangan dipulihkan."
+  },
+  "history_backupInvalid": {
+    "message": "File ini bukan cadangan Tracewall."
   }
 }

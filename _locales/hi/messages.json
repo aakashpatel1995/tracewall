@@ -1306,5 +1306,23 @@
   },
   "options_reportButton": {
     "message": "समस्या बताएँ"
+  },
+  "history_backupTitle": {
+    "message": "बैकअप"
+  },
+  "history_backupDetail": {
+    "message": "अपनी हिस्ट्री, रीकैप और बैज एक फ़ाइल में सेव करें, ताकि उन्हें दूसरे कंप्यूटर पर ले जा सकें या सुरक्षित रख सकें। फ़ाइल आपके पास ही रहती है; इसमें आपकी हिस्ट्री की साइटें होती हैं, इसलिए इसे निजी रखें।"
+  },
+  "history_backupSave": {
+    "message": "बैकअप सेव करें"
+  },
+  "history_backupRestore": {
+    "message": "बैकअप वापस लाएँ"
+  },
+  "history_backupRestored": {
+    "message": "बैकअप वापस आ गया।"
+  },
+  "history_backupInvalid": {
+    "message": "यह फ़ाइल Tracewall बैकअप नहीं है।"
   }
 }

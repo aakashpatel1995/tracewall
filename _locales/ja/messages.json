@@ -1129,5 +1129,23 @@
   },
   "options_reportButton": {
     "message": "問題を報告"
+  },
+  "history_backupTitle": {
+    "message": "バックアップ"
+  },
+  "history_backupDetail": {
+    "message": "履歴・まとめ・バッジをファイルに保存して、別のパソコンに移したり安全に保管したりできます。ファイルは手元に残り、履歴のサイトが含まれるので、他人に渡さないでください。"
+  },
+  "history_backupSave": {
+    "message": "バックアップを保存"
+  },
+  "history_backupRestore": {
+    "message": "バックアップから復元"
+  },
+  "history_backupRestored": {
+    "message": "バックアップを復元しました。"
+  },
+  "history_backupInvalid": {
+    "message": "このファイルは Tracewall のバックアップではありません。"
   }
 }

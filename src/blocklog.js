@@ -26,6 +26,7 @@ import { loadTrackers } from './trackers.js';
 import { SUMMARY_PREFIX, averageBlockBytes, monthOf, summarize } from './recap/summary.js';
 import { checkAchievements } from './achievements.js';
 import { maybeWeeklySummary } from './weekly.js';
+import { compactDay } from './compact.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -154,7 +155,7 @@ async function flush() {
   for (const [key, record] of Object.entries(tabs)) setTabBadge(Number(key.slice(4)), record.total);
   if (!Object.keys(days).length) return;
 
-  for (const history of Object.values(days)) history.length = Math.min(history.length, DAY_ROW_LIMIT);
+  for (const [day, history] of Object.entries(days)) days[day] = compactDay(history, DAY_ROW_LIMIT); // combines, never drops counts
   const domains = Object.entries(stats.domains);
   if (domains.length > DOMAIN_LIMIT) {
     // Keep the most-blocked domains so the table cannot grow without bound.
