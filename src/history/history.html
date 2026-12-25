@@ -21,6 +21,21 @@
     </div>
     <p id="summary"></p>
 
+    <section id="follow" class="card">
+      <div class="follow-head">
+        <h2>Who follows you</h2>
+        <div class="period" role="group" aria-label="Period">
+          <button type="button" class="btn" data-days="7" aria-pressed="true">7 days</button>
+          <button type="button" class="btn" data-days="30" aria-pressed="false">30 days</button>
+          <button type="button" class="btn" data-days="90" aria-pressed="false">90 days</button>
+        </div>
+      </div>
+      <p id="follow-headline"></p>
+      <ol id="follow-list"></ol>
+      <button id="follow-all" type="button" class="link" hidden></button>
+      <p class="follow-note">Counted from the sites where Tracewall blocked something. Click a company to see the sites.</p>
+    </section>
+
     <main>
       <section class="card">
         <h2>Most blocked companies</h2>

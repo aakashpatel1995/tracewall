@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { loadTrackers, lookupTracker } from '../trackers.js';
+import { whoFollows } from './follow.js';
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
@@ -114,7 +115,91 @@ async function load() {
   );
 
   renderRecent();
+  renderFollow();
 }
+
+// --- Who follows you -------------------------------------------------------
+
+const FOLLOW_SHOWN = 10;
+const followHeadline = document.getElementById('follow-headline');
+const followList = document.getElementById('follow-list');
+const followAll = document.getElementById('follow-all');
+const periodButtons = [...document.querySelectorAll('#follow .period button')];
+let followDays = 7;
+let followExpanded = false;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text; // never innerHTML: hosts come from web pages
+  return node;
+}
+
+const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+
+function renderFollow() {
+  const since = Date.now() - followDays * 86_400_000;
+  const { siteCount, companies } = whoFollows(rows, trackers, since);
+  const period = followDays === 7 ? 'this week' : `in the last ${followDays} days`;
+
+  followHeadline.replaceChildren();
+  if (!companies.length) {
+    followHeadline.textContent = siteCount
+      ? `No known tracking company followed you ${period}.`
+      : `Nothing blocked ${period} yet. Browse a few sites and come back.`;
+  } else {
+    const [top] = companies;
+    followHeadline.append(
+      el('strong', '', companies.length === 1 ? '1 company' : `${companies.length.toLocaleString()} companies`),
+      ` tried to follow you across ${plural(siteCount, 'site')} ${period}. `,
+      el('strong', '', top.company),
+      ` was on ${top.sites.length.toLocaleString()} of them.`,
+    );
+  }
+
+  const visible = followExpanded ? companies : companies.slice(0, FOLLOW_SHOWN);
+  followList.replaceChildren(
+    ...visible.map(({ company, categories, sites, blocks }) => {
+      const share = siteCount ? sites.length / siteCount : 0;
+      const who = el('span', 'who', company);
+      who.append(el('small', '', categories.join(', ')));
+      const meter = el('span', 'meter');
+      const fill = el('span');
+      fill.style.width = `${Math.max(share * 100, 2)}%`;
+      meter.append(fill);
+      const reach = el(
+        'span',
+        'reach',
+        `${sites.length.toLocaleString()} of ${plural(siteCount, 'site')} · ${Math.round(share * 100)}%`,
+      );
+      reach.title = `${plural(blocks, 'request')} blocked`;
+
+      const summaryEl = el('summary');
+      summaryEl.append(who, meter, reach);
+      const details = el('details');
+      details.append(summaryEl, el('p', 'sites', sites.join(', ')));
+      const li = el('li');
+      li.append(details);
+      return li;
+    }),
+  );
+
+  followAll.hidden = companies.length <= FOLLOW_SHOWN;
+  followAll.textContent = followExpanded ? 'Show top 10' : `Show all ${companies.length.toLocaleString()} companies`;
+}
+
+for (const button of periodButtons) {
+  button.addEventListener('click', () => {
+    followDays = Number(button.dataset.days);
+    for (const b of periodButtons) b.setAttribute('aria-pressed', String(b === button));
+    renderFollow();
+  });
+}
+
+followAll.addEventListener('click', () => {
+  followExpanded = !followExpanded;
+  renderFollow();
+});
 
 filterInput.addEventListener('input', () => {
   shown = PAGE_SIZE;
