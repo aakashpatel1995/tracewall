@@ -12,6 +12,7 @@ What changed in each version. Newest first.
 - A Share button on "Who follows you": an image of the report and a ready-to-post text, made on this device. It shows only counts and company names, never the sites you visited.
 - Your recap: story slides of your month or year in trackers, from the history page and a "Your December recap" banner in the popup. In January the banner says "Your 2026 recap is ready", and in the first week of a month it offers the month just finished, until opened. Download them for stories or share to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky and Threads. Each finished month is kept as a short summary of counts and company names, without sites, so the yearly recap works after the 90 days of history.
 - Share buttons for those networks in the "Who follows you" Share dialog too.
+- Available in 13 languages: English, Spanish, Portuguese (Brazil), French, German, Italian, Turkish, Russian, Hindi, Indonesian, Japanese, Korean and Chinese (Simplified). Chrome picks the language from your browser settings.
 
 ## 1.1.0 (2026-12-25)
 
