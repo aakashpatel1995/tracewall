@@ -1462,5 +1462,17 @@
   },
   "sponsor_undo": {
     "message": "Annuler"
+  },
+  "options_helpHeading": {
+    "message": "Aide"
+  },
+  "options_reportTitle": {
+    "message": "Quelque chose ne marche pas ?"
+  },
+  "options_reportDetail": {
+    "message": "Ouvre un nouveau ticket sur GitHub avec vos versions de Tracewall et de Chrome déjà remplies. Vous voyez tout avant l'envoi, et rien n'est envoyé si vous ne le soumettez pas vous-même."
+  },
+  "options_reportButton": {
+    "message": "Signaler un problème"
   }
 }

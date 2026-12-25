@@ -1462,5 +1462,17 @@
   },
   "sponsor_undo": {
     "message": "Desfazer"
+  },
+  "options_helpHeading": {
+    "message": "Ajuda"
+  },
+  "options_reportTitle": {
+    "message": "Algo não está funcionando?"
+  },
+  "options_reportDetail": {
+    "message": "Abre um novo relato no GitHub com as versões do Tracewall e do Chrome já preenchidas. Você vê tudo antes de enviar, e nada é enviado a menos que você mesmo envie."
+  },
+  "options_reportButton": {
+    "message": "Relatar um problema"
   }
 }

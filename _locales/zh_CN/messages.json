@@ -1114,5 +1114,17 @@
   },
   "sponsor_undo": {
     "message": "撤销"
+  },
+  "options_helpHeading": {
+    "message": "帮助"
+  },
+  "options_reportTitle": {
+    "message": "遇到问题？"
+  },
+  "options_reportDetail": {
+    "message": "在 GitHub 上新建一个问题，并预先填好你的 Tracewall 和 Chrome 版本。发送前你能看到全部内容，除非你自己提交，否则不会发送任何东西。"
+  },
+  "options_reportButton": {
+    "message": "报告问题"
   }
 }

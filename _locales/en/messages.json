@@ -1722,5 +1722,21 @@
   "sponsor_undo": {
     "message": "Undo",
     "description": "Button next to the skip message: go back and watch the skipped part."
+  },
+  "options_helpHeading": {
+    "message": "Help",
+    "description": "Settings page heading for the help section."
+  },
+  "options_reportTitle": {
+    "message": "Something not working?",
+    "description": "Title of the row that leads to reporting a problem."
+  },
+  "options_reportDetail": {
+    "message": "Opens a new issue on GitHub with your Tracewall and Chrome versions filled in. You see it all before sending, and nothing is sent unless you submit it yourself.",
+    "description": "Explains the Report a problem button. Keep GitHub, Tracewall and Chrome untranslated."
+  },
+  "options_reportButton": {
+    "message": "Report a problem",
+    "description": "Button that opens a prefilled issue on GitHub."
   }
 }

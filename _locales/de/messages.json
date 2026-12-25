@@ -1291,5 +1291,17 @@
   },
   "sponsor_undo": {
     "message": "Rückgängig"
+  },
+  "options_helpHeading": {
+    "message": "Hilfe"
+  },
+  "options_reportTitle": {
+    "message": "Funktioniert etwas nicht?"
+  },
+  "options_reportDetail": {
+    "message": "Öffnet ein neues Issue auf GitHub, in dem deine Tracewall- und Chrome-Version schon eingetragen sind. Du siehst alles vor dem Senden, und nichts wird gesendet, solange du es nicht selbst abschickst."
+  },
+  "options_reportButton": {
+    "message": "Problem melden"
   }
 }

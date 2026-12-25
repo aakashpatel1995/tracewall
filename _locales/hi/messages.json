@@ -1291,5 +1291,17 @@
   },
   "sponsor_undo": {
     "message": "पूर्ववत करें"
+  },
+  "options_helpHeading": {
+    "message": "मदद"
+  },
+  "options_reportTitle": {
+    "message": "कुछ काम नहीं कर रहा?"
+  },
+  "options_reportDetail": {
+    "message": "GitHub पर एक नया issue खोलता है, जिसमें आपके Tracewall और Chrome के वर्शन पहले से भरे होते हैं। भेजने से पहले आप सब कुछ देखते हैं, और जब तक आप खुद सबमिट न करें, कुछ नहीं भेजा जाता।"
+  },
+  "options_reportButton": {
+    "message": "समस्या बताएँ"
   }
 }
