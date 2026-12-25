@@ -151,3 +151,122 @@ td.empty {
   color: var(--muted);
   cursor: pointer;
 }
+
+/* Who follows you */
+#follow {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+
+.follow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.follow-head h2 {
+  margin: 0;
+}
+
+.period {
+  display: flex;
+  gap: 6px;
+}
+
+.period .btn {
+  padding: 4px 10px;
+  font-weight: 400;
+}
+
+.period .btn[aria-pressed='true'] {
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+#follow-headline {
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+#follow-headline strong {
+  color: var(--brand);
+}
+
+#follow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#follow-list li {
+  border-top: 1px solid var(--border);
+}
+
+#follow-list summary {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.2fr) 3fr 14em;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 2px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#follow-list summary::-webkit-details-marker {
+  display: none;
+}
+
+#follow-list .who {
+  font-weight: 500;
+}
+
+#follow-list .who small {
+  font-weight: 400;
+
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#follow-list .meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--brand-soft);
+  overflow: hidden;
+}
+
+#follow-list .meter span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+#follow-list .reach {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#follow-list .sites {
+  margin: 0 2px 10px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#follow-list .empty {
+  padding: 8px 2px;
+  color: var(--muted);
+}
+
+.follow-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#follow-all {
+  margin-top: 8px;
+}

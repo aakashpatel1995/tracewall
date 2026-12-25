@@ -7,6 +7,7 @@ What changed in each version. Newest first.
 - Sends Global Privacy Control, asking every site not to sell or share your data. On by default; switch it off on the settings page.
 - New settings page switches: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading. Chrome asks for the privacy permission only when one is turned on.
 - The popup's "Exempt list" link is now "Settings".
+- "Who follows you" on the history page: the companies that tried to follow you across the most sites in the last 24 hours, 7, 30 or 90 days, and the sites they were on.
 
 ## 1.1.0 (2026-12-25)
 
