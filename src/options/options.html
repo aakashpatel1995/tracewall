@@ -23,6 +23,14 @@
         <input type="checkbox" class="switch" data-ruleset="gpc" />
       </label>
       <label>
+        <span><span data-i18n="options_fpTitle">Spot fingerprinting</span><small data-i18n="options_fpDetail">Watches for scripts that try to recognise your device without cookies, and lists them in the popup and the history. It only watches; nothing on the page changes.</small></span>
+        <input id="fp-watch" type="checkbox" class="switch" />
+      </label>
+      <div id="fp-blocked" hidden>
+        <p class="fp-blocked-title" data-i18n="options_fpBlockedTitle">Fingerprinting scripts you blocked</p>
+        <ul id="fp-blocked-list"></ul>
+      </div>
+      <label>
         <span><span data-i18n="options_webrtcTitle">Prevent WebRTC IP leaks</span><small data-i18n="options_webrtcDetail">Stops sites using WebRTC to learn your local IP address, or your real one behind a VPN. Video calls keep working.</small></span>
         <input type="checkbox" class="switch" data-privacy="webrtc" />
       </label>

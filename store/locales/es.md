@@ -14,6 +14,7 @@ QUÉ HACE
 • Te permite ocultar cualquier elemento de una página con un clic
 • Te permite excluir un sitio entero o una sola página que no carga con un bloqueador, o que quieres apoyar, y guarda esa lista por ti
 • Envía Global Privacy Control, que pide a cada sitio que no venda ni comparta tus datos
+• Detecta la huella digital: avisa cuando un script intenta reconocer tu dispositivo sin cookies y te deja bloquearlo
 • Interruptores opcionales para evitar filtraciones de IP por WebRTC, bloquear cookies de terceros y desactivar los pings al hacer clic en enlaces y la precarga de páginas
 • Un solo interruptor lo apaga y lo enciende todo
 

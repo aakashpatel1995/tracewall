@@ -883,5 +883,68 @@
   },
   "recap_mapCaption": {
     "message": "$2 memimpin, dengan $1 dari upaya pelacakan."
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 skrip mencoba mengambil sidik jari perangkat ini"
+  },
+  "popup_fpThisSite": {
+    "message": "situs ini"
+  },
+  "popup_fpBlock": {
+    "message": "Blokir"
+  },
+  "popup_fpUnblock": {
+    "message": "Urungkan"
+  },
+  "popup_fpNote": {
+    "message": "Sidik jari juga dipakai untuk mencegah penipuan. Memblokir skrip bisa merusak login atau pembayaran di beberapa situs."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Audio"
+  },
+  "fp_fonts": {
+    "message": "Font"
+  },
+  "fp_webgl": {
+    "message": "Kartu grafis"
+  },
+  "fp_device": {
+    "message": "Detail perangkat"
+  },
+  "history_fpTitle": {
+    "message": "Sidik jari perangkat"
+  },
+  "history_fpHeadline_other": {
+    "message": "Skrip di $1 situs mencoba mengambil sidik jari perangkat Anda."
+  },
+  "history_fpEmpty": {
+    "message": "Belum ada sidik jari yang terdeteksi."
+  },
+  "history_fpSites_other": {
+    "message": "di $1 situs"
+  },
+  "history_fpBlocked": {
+    "message": "diblokir"
+  },
+  "history_fpNote": {
+    "message": "Tracewall mengawasi skrip yang membaca cara perangkat Anda menggambar, memproses suara, dan font apa yang dimilikinya. Tracewall hanya melaporkannya, karena sidik jari juga dipakai melawan penipuan. Anda bisa memblokir skrip dari popup."
+  },
+  "options_fpTitle": {
+    "message": "Deteksi sidik jari"
+  },
+  "options_fpDetail": {
+    "message": "Mengawasi skrip yang mencoba mengenali perangkat Anda tanpa cookie, lalu menampilkannya di popup dan riwayat. Hanya mengawasi; tidak ada yang berubah di halaman."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 situs mencoba mengambil sidik jari Anda."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Skrip sidik jari yang Anda blokir"
+  },
+  "options_fpUnblock": {
+    "message": "Buka blokir"
   }
 }

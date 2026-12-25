@@ -1123,5 +1123,92 @@
   },
   "recap_mapCaption": {
     "message": "$2 lidera, com $1 das tentativas de rastreamento."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 script tentou identificar este dispositivo por impressão digital"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 scripts tentaram identificar este dispositivo por impressão digital"
+  },
+  "popup_fpTitle_many": {
+    "message": "$1 scripts tentaram identificar este dispositivo por impressão digital"
+  },
+  "popup_fpThisSite": {
+    "message": "este site"
+  },
+  "popup_fpBlock": {
+    "message": "Bloquear"
+  },
+  "popup_fpUnblock": {
+    "message": "Desfazer"
+  },
+  "popup_fpNote": {
+    "message": "A impressão digital também é usada contra fraudes. Bloquear um script pode quebrar o login ou o pagamento em alguns sites."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Áudio"
+  },
+  "fp_fonts": {
+    "message": "Fontes"
+  },
+  "fp_webgl": {
+    "message": "Placa de vídeo"
+  },
+  "fp_device": {
+    "message": "Dados do dispositivo"
+  },
+  "history_fpTitle": {
+    "message": "Impressão digital do navegador"
+  },
+  "history_fpHeadline_one": {
+    "message": "Scripts em $1 site tentaram identificar seu dispositivo por impressão digital."
+  },
+  "history_fpHeadline_other": {
+    "message": "Scripts em $1 sites tentaram identificar seu dispositivo por impressão digital."
+  },
+  "history_fpHeadline_many": {
+    "message": "Scripts em $1 sites tentaram identificar seu dispositivo por impressão digital."
+  },
+  "history_fpEmpty": {
+    "message": "Nenhuma impressão digital detectada ainda."
+  },
+  "history_fpSites_one": {
+    "message": "em $1 site"
+  },
+  "history_fpSites_other": {
+    "message": "em $1 sites"
+  },
+  "history_fpSites_many": {
+    "message": "em $1 sites"
+  },
+  "history_fpBlocked": {
+    "message": "bloqueado"
+  },
+  "history_fpNote": {
+    "message": "O Tracewall observa scripts que leem como seu dispositivo desenha, processa som e quais fontes ele tem. Ele só os mostra, porque a impressão digital também é usada contra fraudes. Você pode bloquear um script pelo pop-up."
+  },
+  "options_fpTitle": {
+    "message": "Detectar impressão digital"
+  },
+  "options_fpDetail": {
+    "message": "Observa scripts que tentam reconhecer seu dispositivo sem cookies e os lista no pop-up e no histórico. Só observa; nada muda na página."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 site tentou identificar você por impressão digital."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 sites tentaram identificar você por impressão digital."
+  },
+  "weekly_fingerprinted_many": {
+    "message": "$1 sites tentaram identificar você por impressão digital."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts de impressão digital que você bloqueou"
+  },
+  "options_fpUnblock": {
+    "message": "Desbloquear"
   }
 }

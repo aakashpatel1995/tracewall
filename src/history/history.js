@@ -7,6 +7,7 @@ import { formatBytes, formatDuration } from '../savings.js';
 import { ACHIEVEMENTS, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, goalText, measure, newlyReached, valueText } from '../achievements.js';
 import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
 import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
+import { FP_PREFIX, fingerprintReport } from '../fingerprint.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
 import { localize, num, t, tp, uiLocale } from '../i18n.js';
@@ -151,8 +152,31 @@ async function load() {
   renderRecent();
   renderFollow();
   renderTimeSaved(all.consents);
+  renderFingerprinting(Object.keys(all).filter((k) => k.startsWith(FP_PREFIX)).flatMap((k) => all[k]), all.fingerprintBlocked ?? []);
   renderPlaces(companyBlocks(stats?.domains, trackers));
   await renderAchievements(all);
+}
+
+// --- Fingerprinting ------------------------------------------------------------------
+
+function renderFingerprinting(rows, blocked) {
+  const { siteCount, hosts } = fingerprintReport(rows);
+  document.getElementById('fp-headline').textContent = siteCount ? tp('history_fpHeadline', siteCount) : t('history_fpEmpty');
+  document.getElementById('fp-hosts').replaceChildren(
+    ...hosts.slice(0, 20).map((h) => {
+      const li = document.createElement('li');
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      const owner = lookupTracker(trackers, h.host)?.company;
+      const name = el('span', 'fp-host', h.host);
+      const meta = el('small', '', [owner, h.tech.map((x) => t(`fp_${x}`)).join(', '), blocked.includes(h.host) ? t('history_fpBlocked') : null].filter(Boolean).join(' · '));
+      name.append(meta);
+      summary.append(name, el('span', 'fp-count', tp('history_fpSites', h.sites.length)));
+      details.append(summary, el('p', 'fp-sites', h.sites.join(', ')));
+      li.append(details);
+      return li;
+    }),
+  );
 }
 
 // --- Time saved on cookie banners --------------------------------------------------
@@ -471,7 +495,7 @@ moreButton.addEventListener('click', () => {
 document.getElementById('clear').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));
   await chrome.storage.local.remove(
-    keys.filter((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:')),
+    keys.filter((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:') || k.startsWith('fingerprints:')),
   );
 });
 
@@ -482,7 +506,7 @@ keep.addEventListener('change', () => chrome.storage.local.set({ historyEnabled:
 
 // Update live while the page is open.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX))) load();
+  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith(FP_PREFIX))) load();
 });
 
 load();

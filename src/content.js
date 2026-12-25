@@ -7,3 +7,14 @@
 if (location.hostname) {
   chrome.runtime.sendMessage({ type: 'cosmetic', hostname: location.hostname }).catch(() => {});
 }
+
+// Fingerprinting spotted by src/fingerprint/detect.js (in the page's world):
+// pass it on to the background, which checks it (src/fingerprint.js).
+document.addEventListener('tracewall:fp', (event) => {
+  try {
+    const { host, techniques } = JSON.parse(event.detail);
+    chrome.runtime.sendMessage({ type: 'fingerprint', host, techniques }).catch(() => {});
+  } catch {
+    // not ours, or not well formed
+  }
+});

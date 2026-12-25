@@ -14,6 +14,7 @@ COSA FA
 • Ti permette di nascondere qualsiasi elemento di una pagina con un clic
 • Ti permette di escludere un intero sito o una singola pagina che non si carica con un blocker, o che vuoi sostenere, e conserva questo elenco per te
 • Invia Global Privacy Control, chiedendo a ogni sito di non vendere né condividere i tuoi dati
+• Rileva l'impronta digitale: ti avvisa quando uno script cerca di riconoscere il tuo dispositivo senza cookie e ti permette di bloccarlo
 • Interruttori facoltativi per impedire le fughe di IP tramite WebRTC, bloccare i cookie di terze parti e disattivare i ping sui clic dei link e il precaricamento delle pagine
 • Un solo interruttore spegne e riaccende tutto
 

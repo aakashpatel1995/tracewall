@@ -14,6 +14,7 @@ WAS ES TUT
 • Lässt dich jedes Element einer Seite mit einem Klick ausblenden
 • Lässt dich eine ganze Website oder eine einzelne Seite ausnehmen, die mit einem Blocker nicht lädt oder die du unterstützen möchtest, und merkt sich diese Liste für dich
 • Sendet Global Privacy Control und bittet so jede Website, deine Daten nicht zu verkaufen oder weiterzugeben
+• Erkennt Fingerprinting: warnt, wenn ein Skript dein Gerät ohne Cookies wiedererkennen will, und lässt dich es blockieren
 • Optionale Schalter, um WebRTC-IP-Lecks zu verhindern, Drittanbieter-Cookies zu blockieren und Pings bei Linkklicks sowie das Vorabladen von Seiten abzuschalten
 • Ein Schalter schaltet alles aus und ein
 

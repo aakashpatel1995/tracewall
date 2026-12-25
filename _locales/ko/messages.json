@@ -883,5 +883,68 @@
   },
   "recap_mapCaption": {
     "message": "1위는 $2로, 추적 시도의 $1을 차지해요."
+  },
+  "popup_fpTitle_other": {
+    "message": "스크립트 $1개가 이 기기의 핑거프린트를 수집하려 했어요"
+  },
+  "popup_fpThisSite": {
+    "message": "이 사이트"
+  },
+  "popup_fpBlock": {
+    "message": "차단"
+  },
+  "popup_fpUnblock": {
+    "message": "취소"
+  },
+  "popup_fpNote": {
+    "message": "핑거프린팅은 사기 방지에도 쓰여요. 스크립트를 차단하면 일부 사이트에서 로그인이나 결제가 안 될 수 있어요."
+  },
+  "fp_canvas": {
+    "message": "캔버스"
+  },
+  "fp_audio": {
+    "message": "오디오"
+  },
+  "fp_fonts": {
+    "message": "글꼴"
+  },
+  "fp_webgl": {
+    "message": "그래픽 카드"
+  },
+  "fp_device": {
+    "message": "기기 정보"
+  },
+  "history_fpTitle": {
+    "message": "핑거프린팅"
+  },
+  "history_fpHeadline_other": {
+    "message": "사이트 $1곳의 스크립트가 내 기기의 핑거프린트를 수집하려 했어요."
+  },
+  "history_fpEmpty": {
+    "message": "아직 발견된 핑거프린팅이 없어요."
+  },
+  "history_fpSites_other": {
+    "message": "사이트 $1곳"
+  },
+  "history_fpBlocked": {
+    "message": "차단됨"
+  },
+  "history_fpNote": {
+    "message": "Tracewall은 기기가 그림을 그리는 방식, 소리를 처리하는 방식, 설치된 글꼴을 읽는 스크립트를 지켜봐요. 핑거프린팅은 사기 방지에도 쓰이므로 알려 주기만 해요. 팝업에서 스크립트를 차단할 수 있어요."
+  },
+  "options_fpTitle": {
+    "message": "핑거프린팅 감지"
+  },
+  "options_fpDetail": {
+    "message": "쿠키 없이 기기를 알아보려는 스크립트를 지켜보고 팝업과 기록에 보여 줘요. 지켜보기만 하고 페이지는 바뀌지 않아요."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "사이트 $1곳이 핑거프린트를 수집하려 했어요."
+  },
+  "options_fpBlockedTitle": {
+    "message": "차단한 핑거프린팅 스크립트"
+  },
+  "options_fpUnblock": {
+    "message": "차단 해제"
   }
 }

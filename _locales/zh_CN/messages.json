@@ -883,5 +883,68 @@
   },
   "recap_mapCaption": {
     "message": "$2居首，占跟踪的 $1。"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 个脚本试图获取此设备的指纹"
+  },
+  "popup_fpThisSite": {
+    "message": "本网站"
+  },
+  "popup_fpBlock": {
+    "message": "拦截"
+  },
+  "popup_fpUnblock": {
+    "message": "撤销"
+  },
+  "popup_fpNote": {
+    "message": "指纹识别也用于防范欺诈。拦截脚本可能导致某些网站无法登录或付款。"
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "音频"
+  },
+  "fp_fonts": {
+    "message": "字体"
+  },
+  "fp_webgl": {
+    "message": "显卡"
+  },
+  "fp_device": {
+    "message": "设备信息"
+  },
+  "history_fpTitle": {
+    "message": "指纹识别"
+  },
+  "history_fpHeadline_other": {
+    "message": "$1 个网站上的脚本试图获取你设备的指纹。"
+  },
+  "history_fpEmpty": {
+    "message": "尚未发现指纹识别。"
+  },
+  "history_fpSites_other": {
+    "message": "在 $1 个网站上"
+  },
+  "history_fpBlocked": {
+    "message": "已拦截"
+  },
+  "history_fpNote": {
+    "message": "Tracewall 会留意读取设备绘图方式、声音处理方式和已安装字体的脚本。由于指纹识别也用于防范欺诈，它只做报告。你可以在弹出窗口中拦截脚本。"
+  },
+  "options_fpTitle": {
+    "message": "发现指纹识别"
+  },
+  "options_fpDetail": {
+    "message": "留意试图在不使用 Cookie 的情况下识别你设备的脚本，并在弹出窗口和历史记录中列出。它只做观察，页面不会有任何改变。"
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 个网站试图获取你的指纹。"
+  },
+  "options_fpBlockedTitle": {
+    "message": "你拦截的指纹识别脚本"
+  },
+  "options_fpUnblock": {
+    "message": "取消拦截"
   }
 }

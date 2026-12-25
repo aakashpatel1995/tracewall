@@ -44,7 +44,10 @@ function dayKey(time) {
 async function pruneOldDays() {
   const cutoff = dayKey(Date.now() - RETENTION_DAYS * 86_400_000);
   const keys = Object.keys(await chrome.storage.local.get(null));
-  const expired = keys.filter((k) => k === 'history' || (k.startsWith(HISTORY_PREFIX) && k < cutoff));
+  const fpCutoff = `fingerprints:${cutoff.slice(HISTORY_PREFIX.length)}`; // see src/fingerprint.js
+  const expired = keys.filter(
+    (k) => k === 'history' || (k.startsWith(HISTORY_PREFIX) && k < cutoff) || (k.startsWith('fingerprints:') && k < fpCutoff),
+  );
   if (expired.length) await chrome.storage.local.remove(expired);
 }
 

@@ -1123,5 +1123,92 @@
   },
   "recap_mapCaption": {
     "message": "En tête : $2, avec $1 des tentatives de pistage."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 script a tenté de reconnaître cet appareil par empreinte"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 scripts ont tenté de reconnaître cet appareil par empreinte"
+  },
+  "popup_fpTitle_many": {
+    "message": "$1 scripts ont tenté de reconnaître cet appareil par empreinte"
+  },
+  "popup_fpThisSite": {
+    "message": "ce site"
+  },
+  "popup_fpBlock": {
+    "message": "Bloquer"
+  },
+  "popup_fpUnblock": {
+    "message": "Annuler"
+  },
+  "popup_fpNote": {
+    "message": "L’empreinte sert aussi à lutter contre la fraude. Bloquer un script peut empêcher la connexion ou le paiement sur certains sites."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Audio"
+  },
+  "fp_fonts": {
+    "message": "Polices"
+  },
+  "fp_webgl": {
+    "message": "Carte graphique"
+  },
+  "fp_device": {
+    "message": "Infos de l’appareil"
+  },
+  "history_fpTitle": {
+    "message": "Empreinte numérique"
+  },
+  "history_fpHeadline_one": {
+    "message": "Des scripts sur $1 site ont tenté de reconnaître votre appareil par empreinte."
+  },
+  "history_fpHeadline_other": {
+    "message": "Des scripts sur $1 sites ont tenté de reconnaître votre appareil par empreinte."
+  },
+  "history_fpHeadline_many": {
+    "message": "Des scripts sur $1 sites ont tenté de reconnaître votre appareil par empreinte."
+  },
+  "history_fpEmpty": {
+    "message": "Aucune prise d’empreinte repérée pour l’instant."
+  },
+  "history_fpSites_one": {
+    "message": "sur $1 site"
+  },
+  "history_fpSites_other": {
+    "message": "sur $1 sites"
+  },
+  "history_fpSites_many": {
+    "message": "sur $1 sites"
+  },
+  "history_fpBlocked": {
+    "message": "bloqué"
+  },
+  "history_fpNote": {
+    "message": "Tracewall surveille les scripts qui lisent comment votre appareil dessine, traite le son et quelles polices il possède. Il se contente de les signaler, car l’empreinte sert aussi contre la fraude. Vous pouvez bloquer un script depuis la fenêtre de l’extension."
+  },
+  "options_fpTitle": {
+    "message": "Repérer les empreintes"
+  },
+  "options_fpDetail": {
+    "message": "Surveille les scripts qui tentent de reconnaître votre appareil sans cookies, et les liste dans la fenêtre de l’extension et l’historique. Il ne fait qu’observer ; rien ne change sur la page."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 site a tenté de vous reconnaître par empreinte."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 sites ont tenté de vous reconnaître par empreinte."
+  },
+  "weekly_fingerprinted_many": {
+    "message": "$1 de sites ont tenté de vous reconnaître par empreinte."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts d’empreinte que vous avez bloqués"
+  },
+  "options_fpUnblock": {
+    "message": "Débloquer"
   }
 }

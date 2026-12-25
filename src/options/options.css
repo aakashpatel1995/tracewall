@@ -137,3 +137,33 @@ h2 + .intro {
   margin: 8px 0 0;
   color: var(--warn);
 }
+
+/* Fingerprinting scripts the user blocked, each with Unblock. */
+#fp-blocked {
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--border);
+}
+
+.fp-blocked-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+#fp-blocked-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#fp-blocked-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+#fp-blocked-list .btn {
+  padding: 3px 10px;
+  font-size: 13px;
+}

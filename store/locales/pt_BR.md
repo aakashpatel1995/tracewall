@@ -14,6 +14,7 @@ O QUE ELE FAZ
 • Permite ocultar qualquer elemento de uma página com um clique
 • Permite liberar um site inteiro ou uma única página que não carrega com um bloqueador, ou que você quer apoiar, e guarda essa lista para você
 • Envia o Global Privacy Control, pedindo a cada site que não venda nem compartilhe seus dados
+• Detecta impressão digital: avisa quando um script tenta reconhecer seu dispositivo sem cookies e permite bloqueá-lo
 • Chaves opcionais para evitar vazamentos de IP pelo WebRTC, bloquear cookies de terceiros e desativar os pings de cliques em links e o pré-carregamento de páginas
 • Uma única chave liga e desliga tudo
 

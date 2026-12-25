@@ -1123,5 +1123,92 @@
   },
   "recap_mapCaption": {
     "message": "$2 va en cabeza, con el $1 de los intentos de rastreo."
+  },
+  "popup_fpTitle_one": {
+    "message": "$1 script intentó identificar este dispositivo por huella digital"
+  },
+  "popup_fpTitle_other": {
+    "message": "$1 scripts intentaron identificar este dispositivo por huella digital"
+  },
+  "popup_fpTitle_many": {
+    "message": "$1 scripts intentaron identificar este dispositivo por huella digital"
+  },
+  "popup_fpThisSite": {
+    "message": "este sitio"
+  },
+  "popup_fpBlock": {
+    "message": "Bloquear"
+  },
+  "popup_fpUnblock": {
+    "message": "Deshacer"
+  },
+  "popup_fpNote": {
+    "message": "La huella digital también se usa contra el fraude. Bloquear un script puede romper el inicio de sesión o el pago en algunos sitios."
+  },
+  "fp_canvas": {
+    "message": "Canvas"
+  },
+  "fp_audio": {
+    "message": "Audio"
+  },
+  "fp_fonts": {
+    "message": "Fuentes"
+  },
+  "fp_webgl": {
+    "message": "Tarjeta gráfica"
+  },
+  "fp_device": {
+    "message": "Datos del dispositivo"
+  },
+  "history_fpTitle": {
+    "message": "Huella digital del navegador"
+  },
+  "history_fpHeadline_one": {
+    "message": "Scripts en $1 sitio intentaron identificar tu dispositivo por huella digital."
+  },
+  "history_fpHeadline_other": {
+    "message": "Scripts en $1 sitios intentaron identificar tu dispositivo por huella digital."
+  },
+  "history_fpHeadline_many": {
+    "message": "Scripts en $1 sitios intentaron identificar tu dispositivo por huella digital."
+  },
+  "history_fpEmpty": {
+    "message": "Aún no se ha detectado ninguna huella digital."
+  },
+  "history_fpSites_one": {
+    "message": "en $1 sitio"
+  },
+  "history_fpSites_other": {
+    "message": "en $1 sitios"
+  },
+  "history_fpSites_many": {
+    "message": "en $1 sitios"
+  },
+  "history_fpBlocked": {
+    "message": "bloqueado"
+  },
+  "history_fpNote": {
+    "message": "Tracewall vigila los scripts que leen cómo dibuja tu dispositivo, cómo procesa el sonido y qué fuentes tiene. Solo los muestra, porque la huella digital también se usa contra el fraude. Puedes bloquear un script desde la ventana emergente."
+  },
+  "options_fpTitle": {
+    "message": "Detectar huellas digitales"
+  },
+  "options_fpDetail": {
+    "message": "Vigila los scripts que intentan reconocer tu dispositivo sin cookies y los muestra en la ventana emergente y el historial. Solo observa; nada cambia en la página."
+  },
+  "weekly_fingerprinted_one": {
+    "message": "$1 sitio intentó identificarte por huella digital."
+  },
+  "weekly_fingerprinted_other": {
+    "message": "$1 sitios intentaron identificarte por huella digital."
+  },
+  "weekly_fingerprinted_many": {
+    "message": "$1 sitios intentaron identificarte por huella digital."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts de huella digital que bloqueaste"
+  },
+  "options_fpUnblock": {
+    "message": "Desbloquear"
   }
 }
