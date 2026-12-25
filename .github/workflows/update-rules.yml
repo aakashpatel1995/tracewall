@@ -1,4 +1,4 @@
-# Once a week, rebuilds rules/ from the latest EasyList and EasyPrivacy and
+# Once a week, rebuilds rules/ from the latest EasyList, EasyPrivacy and EasyList Cookie List and
 # opens a pull request with the result. Nothing is merged automatically.
 name: Update filter rules
 
@@ -38,4 +38,4 @@ jobs:
           git push origin "$branch"
           gh pr create \
             --title "Update filter rules ($(date -u +%Y-%m-%d))" \
-            --body "Automated weekly rebuild of \`rules/\` from the latest EasyList and EasyPrivacy. The unit tests passed in the workflow run that opened this pull request. GitHub holds the Tests check on bot pull requests until the maintainer clicks **Approve workflows to run** below; it must pass before merging. To ship it: merge, raise \`version\` in \`manifest.json\`, run \`npm run package\`, and upload the zip to the Chrome Web Store."
+            --body "Automated weekly rebuild of \`rules/\` from the latest EasyList, EasyPrivacy and EasyList Cookie List. The unit tests passed in the workflow run that opened this pull request. GitHub holds the Tests check on bot pull requests until the maintainer clicks **Approve workflows to run** below; it must pass before merging. To ship it: merge, raise \`version\` in \`manifest.json\`, run \`npm run package\`, and upload the zip to the Chrome Web Store."

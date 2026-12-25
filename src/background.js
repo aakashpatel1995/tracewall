@@ -8,7 +8,8 @@
 //   - the main on/off switch
 //   - the exempt lists: whole sites ("allowlist") and single pages ("exemptPages"),
 //     edited from the popup and src/options/
-//   - cosmetic filtering (hiding leftover ad containers)
+//   - cosmetic filtering (hiding leftover ad containers, and cookie banners
+//     while the "cookies" ruleset is switched on)
 //   - elements the user hid by hand with the picker (src/picker.js)
 //   - the log of what was blocked (src/blocklog.js)
 
@@ -16,6 +17,8 @@ import './blocklog.js';
 import { pageKey } from './exempt.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
+const COOKIE_SCRIPT_ID = 'tracewall-cookies';
+const COOKIE_RULESET_ID = 'cookies';
 const ALLOWLIST_RULE_ID = 1;
 const OFF_RULE_ID = 2;
 const PAGE_RULE_BASE = 1000; // exempt pages use ids from here up, two per page
@@ -42,6 +45,12 @@ async function getExemptPages() {
 async function isEnabled() {
   const { enabled = true } = await chrome.storage.local.get('enabled');
   return enabled;
+}
+
+/** Whether the "Hide cookie banners" switch (the "cookies" ruleset) is on. */
+async function isCookieHidingOn() {
+  const rulesets = await chrome.declarativeNetRequest.getEnabledRulesets();
+  return rulesets.includes(COOKIE_RULESET_ID);
 }
 
 // Changes are applied one at a time. Flipping a switch quickly would otherwise
@@ -98,15 +107,16 @@ async function applyStateNow() {
     addRules: rules,
   });
 
-  // 2. Cosmetic: re-register the content script so it skips exempt sites, or
-  //    leave it unregistered while switched off.
-  await chrome.scripting.unregisterContentScripts({ ids: [COSMETIC_SCRIPT_ID] }).catch(() => {});
+  // 2. Cosmetic: re-register the content scripts so they skip exempt sites, or
+  //    leave them unregistered while switched off. Cookie-banner CSS has its
+  //    own script so the "Hide cookie banners" switch can remove it.
+  // One id per call: unregistering several fails as a whole if any is missing.
+  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID]) {
+    await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
+  }
   if (enabled) {
-    const script = {
-      id: COSMETIC_SCRIPT_ID,
+    const common = {
       matches: ['http://*/*', 'https://*/*'],
-      css: ['rules/generic.css'],
-      js: ['src/content.js'],
       runAt: 'document_start',
       allFrames: true,
       persistAcrossSessions: true,
@@ -115,8 +125,15 @@ async function applyStateNow() {
       ...hosts.flatMap((host) => [`*://${host}/*`, `*://*.${host}/*`]),
       ...pages.flatMap((page) => [page, `${page}?*`]),
     ];
-    if (exclude.length) script.excludeMatches = exclude;
-    await chrome.scripting.registerContentScripts([script]);
+    if (exclude.length) common.excludeMatches = exclude;
+
+    const scripts = [
+      { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js'] },
+    ];
+    if (await isCookieHidingOn()) {
+      scripts.push({ ...common, id: COOKIE_SCRIPT_ID, css: ['rules/cookies.css'] });
+    }
+    await chrome.scripting.registerContentScripts(scripts);
   }
 
   // 3. Toolbar badge: the per-tab blocked count when on, "off" when off.
@@ -141,22 +158,39 @@ async function injectSpecificCss(hostname, sender) {
   if ((await getExemptPages()).includes(pageKey(tabUrl))) return;
 
   const table = await loadSpecificSelectors();
+  const cookieTable = (await isCookieHidingOn()) ? await loadCookieRules() : {};
   const { customSelectors = {} } = await chrome.storage.local.get('customSelectors');
   const selectors = [];
+  const cookieRules = [];
   // news.example.com -> look up news.example.com, then example.com
   const labels = hostname.split('.');
   for (let i = 0; i < labels.length - 1; i++) {
     const domain = labels.slice(i).join('.');
     selectors.push(...(table[domain] ?? []), ...(customSelectors[domain] ?? []));
+    cookieRules.push(...(cookieTable[domain] ?? []));
   }
-  await hideSelectors(selectors, sender);
+  await injectCss([...selectors.map(hideRule), ...cookieRules].join('\n'), sender);
 }
 
+// Cookie-banner rules for single sites, { "example.com": ["sel{...}", ...] },
+// already rendered as CSS rules: some undo a scroll lock instead of hiding.
+let cookieRules;
+function loadCookieRules() {
+  cookieRules ??= fetch(chrome.runtime.getURL('rules/cookies-specific.json')).then((r) => r.json());
+  return cookieRules;
+}
+
+const hideRule = (selector) => `${selector}{display:none!important}`;
+
 function hideSelectors(selectors, sender) {
-  if (!selectors.length) return;
+  return injectCss(selectors.map(hideRule).join('\n'), sender);
+}
+
+function injectCss(css, sender) {
+  if (!css) return;
   return chrome.scripting.insertCSS({
     target: { tabId: sender.tab.id, frameIds: [sender.frameId] },
-    css: selectors.map((s) => `${s}{display:none!important}`).join('\n'),
+    css,
     origin: 'USER',
   });
 }
@@ -171,6 +205,9 @@ async function addCustomSelector(hostname, selector, sender) {
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
+  // Used only by the popup, to wait a few days before asking for a rating.
+  const { installedAt } = await chrome.storage.local.get('installedAt');
+  if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
   await chrome.action.setBadgeBackgroundColor({ color: '#1f2937' });
   await applyState();
 });
@@ -192,6 +229,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     chrome.storage.local
       .set({ enabled: Boolean(message.enabled) })
       .then(applyState)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+  if (message?.type === 'rulesetsChanged') {
+    // A Protection switch changed in the popup: the cookie-banner CSS follows
+    // the "cookies" ruleset.
+    applyState()
       .then(() => sendResponse({ ok: true }))
       .catch((error) => sendResponse({ ok: false, error: String(error) }));
     return true;

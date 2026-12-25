@@ -3,6 +3,7 @@
 An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
 
 - Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy
+- Hides cookie consent banners using the EasyList Cookie List, with its own switch in the popup
 - Hides leftover ad containers on the page
 - Strips tracking parameters such as `utm_source` and `fbclid` from page URLs
 - Element picker: click anything on a page to hide it for good
@@ -59,6 +60,8 @@ example.com##.sponsored   hide only on example.com
 ```
 
 Generic selectors are compiled to `rules/generic.css` and injected into every page. Site-specific ones go into `rules/specific.json`; the content script tells the service worker which site it is on, and the worker injects only the matching selectors.
+
+Cookie banners come from the EasyList Cookie List and are kept apart, in `rules/cookies.json`, `rules/cookies.css` and `rules/cookies-specific.json`, so the **Hide cookie banners** switch turns off both the blocking and the hiding. Hiding a banner can leave the page unable to scroll, so the build also takes the `:style()` rules from the list's uBlock Origin edition, which restore scrolling on the sites that need it.
 
 **3. Tracking parameters.** Links often carry click identifiers (`?fbclid=...`). One DNR redirect rule in `rules/params.json` removes the parameters listed in `scripts/lib/tracking-params.mjs` from page navigations.
 
@@ -122,7 +125,7 @@ To label more trackers, add the domain under its company and category in `data/t
 
 When you teach the converter a new filter option, add a test for it in `scripts/convert.test.mjs`. To check which rule matches a URL, load the extension unpacked and call `chrome.declarativeNetRequest.testMatchOutcome({ url, type, initiator })` from the service worker console.
 
-Other ideas: a custom-rules editor, more filter lists (cookie banners, regional lists), and a Firefox build.
+Other ideas: a custom-rules editor, more filter lists (regional lists), and a Firefox build.
 
 ## Publishing
 
@@ -153,4 +156,4 @@ GPL-3.0-or-later. See `LICENSE`.
 
 Tracewall is and stays free. Anyone may share or change the code under the GPL, and every changed version must stay free and open too. The name "Tracewall" and its logo are not part of that licence: see [TRADEMARKS.md](TRADEMARKS.md).
 
-The files in `rules/` are derived from EasyList and EasyPrivacy, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0.
+The files in `rules/` are derived from EasyList, EasyPrivacy and the EasyList Cookie List, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0.
