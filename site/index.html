@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracewall: free, open-source ad and tracker blocker for Chrome</title>
+<meta name="description" content="Tracewall blocks ads and trackers, rejects cookie banners and spots fingerprinting, then shows which companies followed you across the web. Free, open source, nothing leaves your device.">
+<meta property="og:title" content="Tracewall: see who was tracing you">
+<meta property="og:description" content="Free, open-source ad and tracker blocker for Chrome that shows which companies follow you. Nothing leaves your device.">
+<meta property="og:image" content="img/1-popup.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon128.png">
+<style>
+:root{--brand:#5b3ee6;--ink:#14121f;--muted:#5e5a73;--line:#e7e5f0;--soft:#f4f2fd;font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;line-height:1.5}a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;gap:10px;align-items:center;font-size:20px;text-decoration:none;color:var(--ink)}.brand img{width:32px}.brand b{color:var(--brand)}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--brand)}
+.hero{padding:56px 0 40px;text-align:center;background:radial-gradient(900px 400px at 50% 0%,#ebe6ff,transparent)}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 auto;max-width:820px}.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{font-size:20px;color:var(--muted);max-width:640px;margin:20px auto 28px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--muted);font-size:15px}.facts b{color:var(--ink)}
+section{padding:56px 0;border-top:1px solid var(--line)}h2{font-size:32px;letter-spacing:-.02em;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:720px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.features div{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.features h3{margin:0 0 6px;font-size:17px}.features p{margin:0;color:var(--muted);font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.shots figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stats div{padding:18px;border-radius:14px;background:var(--soft)}.stats b{display:block;font-size:28px;color:var(--brand)}.stats span{color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tools input,.tools select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-width:260px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}thead th{background:var(--soft);position:sticky;top:0}
+tbody tr:last-child>*{border-bottom:0}.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--soft);font-size:12px;margin:1px 0}
+.domains code{display:inline-block;font-size:12px;background:#f6f6f9;padding:1px 6px;border-radius:6px;margin:1px 0}
+.compare .us{background:#f1edff}.note{color:var(--muted);font-size:14px}.sources{margin-top:12px;font-size:13px;color:var(--muted)}.sources li{margin:4px 0;word-break:break-word}
+#tracker-count{color:var(--muted);font-size:14px;margin:0 0 10px}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){nav{display:none}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="#"><img src="img/icon128.png" alt=""><span>Trace<b>wall</b></span></a>
+<nav><a href="#features">Features</a><a href="#trackers">Tracker directory</a><a href="#compare">Compare</a><a href="https://github.com/aakashpatel1995/tracewall">GitHub</a></nav></header>
+</div>
+<div class="hero"><div class="wrap">
+<h1>Block ads. See who was <em>tracing</em> you.</h1>
+<p>A free, open-source ad and tracker blocker for Chrome that shows which companies followed you across the web, and keeps all of it on your device.</p>
+<a class="btn" href="https://chromewebstore.google.com/detail/tracewall/hlplclffpgjedclekknpmnidcabjiejo?utm_source=site">Add to Chrome, it's free</a><a class="btn ghost" href="https://github.com/aakashpatel1995/tracewall">View the code</a>
+<div class="facts"><span><b>No</b> account</span><span><b>No</b> analytics</span><span><b>No</b> servers</span><span><b>GPL-3.0</b> open source</span><span><b>13</b> languages</span></div>
+</div></div>
+
+<div class="wrap">
+<section id="features"><h2>What it does</h2><p class="lead">Everything runs in your browser. Tracewall has no servers, so there is nothing to send your browsing to.</p>
+<div class="features">
+<div><h3>Blocks ads and trackers</h3><p>14,977 network rules from EasyList, EasyPrivacy and the EasyList Cookie List, plus 16,487 rules that hide leftover ad boxes.</p></div>
+<div><h3>Who follows you</h3><p>The companies that followed you across the most sites, the sites they were on, and a map of where they're based.</p></div>
+<div><h3>Rejects cookie banners</h3><p>Clicks "Reject all" for you where it knows the banner, and hides the rest.</p></div>
+<div><h3>Spots fingerprinting</h3><p>Warns when a script tries to recognise your device without cookies, and blocks known trackers automatically.</p></div>
+<div><h3>Hides sponsored Google results</h3><p>The ads mixed into Google search, including sponsored products.</p></div>
+<div><h3>Recaps and badges</h3><p>Monthly and yearly story slides, and 22 badges with 165 levels, each shareable as an image.</p></div>
+</div></section>
+
+<section id="screens"><h2>Screens</h2><p class="lead">Screens 2, 3, 4 and 6 use sample browsing history.</p>
+<div class="shots"><figure><img src="img/1-popup.png" alt="The popup: what was blocked on this page, and who tried to fingerprint you" loading="lazy" width="1280" height="800"><figcaption>The popup: what was blocked on this page, and who tried to fingerprint you</figcaption></figure><figure><img src="img/2-follow.png" alt="Who follows you: the companies that followed you across the most sites" loading="lazy" width="1280" height="800"><figcaption>Who follows you: the companies that followed you across the most sites</figcaption></figure><figure><img src="img/3-map.png" alt="Where the companies that tried to track you are based" loading="lazy" width="1280" height="800"><figcaption>Where the companies that tried to track you are based</figcaption></figure><figure><img src="img/4-recap.png" alt="Monthly and yearly recap slides you can share" loading="lazy" width="1280" height="800"><figcaption>Monthly and yearly recap slides you can share</figcaption></figure><figure><img src="img/5-fingerprint.png" alt="A warning when a script tries to fingerprint your device" loading="lazy" width="1280" height="800"><figcaption>A warning when a script tries to fingerprint your device</figcaption></figure><figure><img src="img/6-achievements.png" alt="Achievements: 22 badges with 165 levels" loading="lazy" width="1280" height="800"><figcaption>Achievements: 22 badges with 165 levels</figcaption></figure></div></section>
+
+<section id="numbers"><h2>In numbers</h2>
+<div class="stats">
+<div><b>14,977</b><span>network blocking rules</span></div>
+<div><b>96</b><span>tracker companies named</span></div>
+<div><b>196</b><span>of their domains recognised</span></div>
+<div><b>17</b><span>countries they're based in</span></div>
+<div><b id="gh-stars">–</b><span>GitHub stars</span></div>
+<div><b id="gh-downloads">–</b><span>downloads from GitHub</span></div>
+</div>
+<p class="note">Version 1.2.0. GitHub numbers are loaded live from GitHub's public API by your browser; nothing else on this page loads from another site.</p></section>
+
+<section id="trackers"><h2>Tracker directory</h2>
+<p class="lead">The companies Tracewall recognises by name when it blocks them, with their domains and the country of their head office. Tracewall blocks many more domains through its filter lists; these are the ones it can put a company name on.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search a company or domain, e.g. adnxs.com" aria-label="Search trackers">
+<select id="cat" aria-label="Category"><option value="">All categories</option><option>Advertising</option><option>Analytics</option><option>Anti-adblock</option><option>Consent management</option><option>Error monitoring</option><option>Marketing</option><option>Session replay</option><option>Social</option></select></div>
+<p id="tracker-count">96 companies</p>
+<div class="scroll"><table id="tracker-table"><thead><tr><th>Company</th><th>What for</th><th>Domains</th><th>Based in</th></tr></thead><tbody>
+<tr data-search="google doubleclick.net googlesyndication.com googleadservices.com googletagservices.com 2mdn.net admob.com adservice.google.com imasdk.googleapis.com google-analytics.com googletagmanager.com analytics.google.com app-measurement.com crashlytics.com fundingchoicesmessages.google.com advertising analytics consent management united states" data-cat="Advertising|Analytics|Consent management">
+        <th scope="row">Google</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Analytics</span> <span class="tag">Consent management</span></td>
+        <td class="domains"><code>doubleclick.net</code> <code>googlesyndication.com</code> <code>googleadservices.com</code> <code>googletagservices.com</code> <code>2mdn.net</code> <code>admob.com</code> <code>adservice.google.com</code> <code>imasdk.googleapis.com</code> <code>google-analytics.com</code> <code>googletagmanager.com</code> <code>analytics.google.com</code> <code>app-measurement.com</code> <code>crashlytics.com</code> <code>fundingchoicesmessages.google.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="adobe omtrdc.net 2o7.net adobedtm.com adobedc.net demdex.net everesttech.net marketo.net marketo.com mktoresp.com analytics advertising marketing united states" data-cat="Analytics|Advertising|Marketing">
+        <th scope="row">Adobe</th>
+        <td><span class="tag">Analytics</span> <span class="tag">Advertising</span> <span class="tag">Marketing</span></td>
+        <td class="domains"><code>omtrdc.net</code> <code>2o7.net</code> <code>adobedtm.com</code> <code>adobedc.net</code> <code>demdex.net</code> <code>everesttech.net</code> <code>marketo.net</code> <code>marketo.com</code> <code>mktoresp.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="hubspot hubspot.com hs-analytics.net hs-scripts.com hs-banner.com hsadspixel.net usemessages.com marketing united states" data-cat="Marketing">
+        <th scope="row">HubSpot</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>hubspot.com</code> <code>hs-analytics.net</code> <code>hs-scripts.com</code> <code>hs-banner.com</code> <code>hsadspixel.net</code> <code>usemessages.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="oracle bluekai.com bkrtx.com moatads.com addthis.com eloqua.com en25.com advertising marketing united states" data-cat="Advertising|Marketing">
+        <th scope="row">Oracle</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Marketing</span></td>
+        <td class="domains"><code>bluekai.com</code> <code>bkrtx.com</code> <code>moatads.com</code> <code>addthis.com</code> <code>eloqua.com</code> <code>en25.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="cj (publicis) anrdoezrs.net dpbolvw.net jdoqocy.com tkqlhce.com emjcd.com advertising united states" data-cat="Advertising">
+        <th scope="row">CJ (Publicis)</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>anrdoezrs.net</code> <code>dpbolvw.net</code> <code>jdoqocy.com</code> <code>tkqlhce.com</code> <code>emjcd.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="meta facebook.net facebook.com fbcdn.net instagram.com atdmt.com social advertising united states" data-cat="Social|Advertising">
+        <th scope="row">Meta</th>
+        <td><span class="tag">Social</span> <span class="tag">Advertising</span></td>
+        <td class="domains"><code>facebook.net</code> <code>facebook.com</code> <code>fbcdn.net</code> <code>instagram.com</code> <code>atdmt.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="microsoft bat.bing.com adnxs.com adnxs-simple.com clarity.ms advertising session replay united states" data-cat="Advertising|Session replay">
+        <th scope="row">Microsoft</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Session replay</span></td>
+        <td class="domains"><code>bat.bing.com</code> <code>adnxs.com</code> <code>adnxs-simple.com</code> <code>clarity.ms</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="salesforce pardot.com krxd.net exacttarget.com evergage.com marketing united states" data-cat="Marketing">
+        <th scope="row">Salesforce</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>pardot.com</code> <code>krxd.net</code> <code>exacttarget.com</code> <code>evergage.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="x (twitter) ads-twitter.com analytics.twitter.com platform.twitter.com syndication.twitter.com advertising social united states" data-cat="Advertising|Social">
+        <th scope="row">X (Twitter)</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Social</span></td>
+        <td class="domains"><code>ads-twitter.com</code> <code>analytics.twitter.com</code> <code>platform.twitter.com</code> <code>syndication.twitter.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="linkedin (microsoft) ads.linkedin.com px.ads.linkedin.com snap.licdn.com advertising united states" data-cat="Advertising">
+        <th scope="row">LinkedIn (Microsoft)</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>ads.linkedin.com</code> <code>px.ads.linkedin.com</code> <code>snap.licdn.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="logrocket logrocket.com logrocket.io lr-ingest.io session replay united states" data-cat="Session replay">
+        <th scope="row">LogRocket</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>logrocket.com</code> <code>logrocket.io</code> <code>lr-ingest.io</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="magnite rubiconproject.com spotxchange.com spotx.tv advertising united states" data-cat="Advertising">
+        <th scope="row">Magnite</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>rubiconproject.com</code> <code>spotxchange.com</code> <code>spotx.tv</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="mailchimp (intuit) list-manage.com chimpstatic.com mailchimp.com marketing united states" data-cat="Marketing">
+        <th scope="row">Mailchimp (Intuit)</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>list-manage.com</code> <code>chimpstatic.com</code> <code>mailchimp.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="onetrust onetrust.com cookielaw.org cookiepro.com consent management united states" data-cat="Consent management">
+        <th scope="row">OneTrust</th>
+        <td><span class="tag">Consent management</span></td>
+        <td class="domains"><code>onetrust.com</code> <code>cookielaw.org</code> <code>cookiepro.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="quantcast quantserve.com quantcount.com quantcast.com advertising consent management united states" data-cat="Advertising|Consent management">
+        <th scope="row">Quantcast</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Consent management</span></td>
+        <td class="domains"><code>quantserve.com</code> <code>quantcount.com</code> <code>quantcast.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="reddit redditstatic.com alb.reddit.com pixel-config.reddit.com advertising united states" data-cat="Advertising">
+        <th scope="row">Reddit</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>redditstatic.com</code> <code>alb.reddit.com</code> <code>pixel-config.reddit.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="sovrn lijit.com sovrn.com viglink.com advertising united states" data-cat="Advertising">
+        <th scope="row">Sovrn</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>lijit.com</code> <code>sovrn.com</code> <code>viglink.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="yahoo ads.yahoo.com advertising.com analytics.yahoo.com advertising analytics united states" data-cat="Advertising|Analytics">
+        <th scope="row">Yahoo</th>
+        <td><span class="tag">Advertising</span> <span class="tag">Analytics</span></td>
+        <td class="domains"><code>ads.yahoo.com</code> <code>advertising.com</code> <code>analytics.yahoo.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="yandex mc.yandex.ru mc.yandex.com an.yandex.ru analytics advertising russia" data-cat="Analytics|Advertising">
+        <th scope="row">Yandex</th>
+        <td><span class="tag">Analytics</span> <span class="tag">Advertising</span></td>
+        <td class="domains"><code>mc.yandex.ru</code> <code>mc.yandex.com</code> <code>an.yandex.ru</code></td>
+        <td>🇷🇺 Russia</td>
+      </tr>
+<tr data-search="amazon amazon-adsystem.com assoc-amazon.com advertising united states" data-cat="Advertising">
+        <th scope="row">Amazon</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>amazon-adsystem.com</code> <code>assoc-amazon.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="applovin applovin.com applvn.com advertising united states" data-cat="Advertising">
+        <th scope="row">AppLovin</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>applovin.com</code> <code>applvn.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="awin awin1.com dwin1.com advertising germany" data-cat="Advertising">
+        <th scope="row">Awin</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>awin1.com</code> <code>dwin1.com</code></td>
+        <td>🇩🇪 Germany</td>
+      </tr>
+<tr data-search="baidu hm.baidu.com pos.baidu.com analytics advertising china" data-cat="Analytics|Advertising">
+        <th scope="row">Baidu</th>
+        <td><span class="tag">Analytics</span> <span class="tag">Advertising</span></td>
+        <td class="domains"><code>hm.baidu.com</code> <code>pos.baidu.com</code></td>
+        <td>🇨🇳 China</td>
+      </tr>
+<tr data-search="branch branch.io app.link analytics united states" data-cat="Analytics">
+        <th scope="row">Branch</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>branch.io</code> <code>app.link</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="braze braze.com appboy.com marketing united states" data-cat="Marketing">
+        <th scope="row">Braze</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>braze.com</code> <code>appboy.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="chartbeat chartbeat.com chartbeat.net analytics united states" data-cat="Analytics">
+        <th scope="row">Chartbeat</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>chartbeat.com</code> <code>chartbeat.net</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="comscore scorecardresearch.com comscore.com analytics united states" data-cat="Analytics">
+        <th scope="row">Comscore</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>scorecardresearch.com</code> <code>comscore.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="criteo criteo.com criteo.net advertising france" data-cat="Advertising">
+        <th scope="row">Criteo</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>criteo.com</code> <code>criteo.net</code></td>
+        <td>🇫🇷 France</td>
+      </tr>
+<tr data-search="disqus disqus.com disquscdn.com social united states" data-cat="Social">
+        <th scope="row">Disqus</th>
+        <td><span class="tag">Social</span></td>
+        <td class="domains"><code>disqus.com</code> <code>disquscdn.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="ezoic ezoic.net ezojs.com advertising united states" data-cat="Advertising">
+        <th scope="row">Ezoic</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>ezoic.net</code> <code>ezojs.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="heap heapanalytics.com heap.io analytics united states" data-cat="Analytics">
+        <th scope="row">Heap</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>heapanalytics.com</code> <code>heap.io</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="hotjar hotjar.com hotjar.io session replay malta" data-cat="Session replay">
+        <th scope="row">Hotjar</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>hotjar.com</code> <code>hotjar.io</code></td>
+        <td>🇲🇹 Malta</td>
+      </tr>
+<tr data-search="index exchange casalemedia.com indexww.com advertising canada" data-cat="Advertising">
+        <th scope="row">Index Exchange</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>casalemedia.com</code> <code>indexww.com</code></td>
+        <td>🇨🇦 Canada</td>
+      </tr>
+<tr data-search="liveintent liadm.com liveintent.com advertising united states" data-cat="Advertising">
+        <th scope="row">LiveIntent</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>liadm.com</code> <code>liveintent.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="liveramp rlcdn.com pippio.com advertising united states" data-cat="Advertising">
+        <th scope="row">LiveRamp</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>rlcdn.com</code> <code>pippio.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="mixpanel mixpanel.com mxpnl.com analytics united states" data-cat="Analytics">
+        <th scope="row">Mixpanel</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>mixpanel.com</code> <code>mxpnl.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="new relic nr-data.net newrelic.com analytics united states" data-cat="Analytics">
+        <th scope="row">New Relic</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>nr-data.net</code> <code>newrelic.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="nielsen imrworldwide.com exelator.com analytics united states" data-cat="Analytics">
+        <th scope="row">Nielsen</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>imrworldwide.com</code> <code>exelator.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="outbrain outbrain.com zemanta.com advertising united states" data-cat="Advertising">
+        <th scope="row">Outbrain</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>outbrain.com</code> <code>zemanta.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="parse.ly parsely.com parse.ly analytics united states" data-cat="Analytics">
+        <th scope="row">Parse.ly</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>parsely.com</code> <code>parse.ly</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="pinterest ct.pinterest.com s.pinimg.com advertising united states" data-cat="Advertising">
+        <th scope="row">Pinterest</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>ct.pinterest.com</code> <code>s.pinimg.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="segment (twilio) segment.com segment.io analytics united states" data-cat="Analytics">
+        <th scope="row">Segment (Twilio)</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>segment.com</code> <code>segment.io</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="snap sc-static.net tr.snapchat.com advertising united states" data-cat="Advertising">
+        <th scope="row">Snap</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>sc-static.net</code> <code>tr.snapchat.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="sourcepoint sourcepoint.com privacy-mgmt.com consent management united states" data-cat="Consent management">
+        <th scope="row">Sourcepoint</th>
+        <td><span class="tag">Consent management</span></td>
+        <td class="domains"><code>sourcepoint.com</code> <code>privacy-mgmt.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="taboola taboola.com skimresources.com advertising united states" data-cat="Advertising">
+        <th scope="row">Taboola</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>taboola.com</code> <code>skimresources.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="tiktok (bytedance) analytics.tiktok.com tiktok.com advertising china" data-cat="Advertising">
+        <th scope="row">TikTok (ByteDance)</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>analytics.tiktok.com</code> <code>tiktok.com</code></td>
+        <td>🇨🇳 China</td>
+      </tr>
+<tr data-search="triplelift 3lift.com triplelift.com advertising united states" data-cat="Advertising">
+        <th scope="row">TripleLift</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>3lift.com</code> <code>triplelift.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="trustarc trustarc.com truste.com consent management united states" data-cat="Consent management">
+        <th scope="row">TrustArc</th>
+        <td><span class="tag">Consent management</span></td>
+        <td class="domains"><code>trustarc.com</code> <code>truste.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="unity unityads.unity3d.com supersonicads.com advertising united states" data-cat="Advertising">
+        <th scope="row">Unity</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>unityads.unity3d.com</code> <code>supersonicads.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="usercentrics (cookiebot) cookiebot.com usercentrics.eu consent management germany" data-cat="Consent management">
+        <th scope="row">Usercentrics (Cookiebot)</th>
+        <td><span class="tag">Consent management</span></td>
+        <td class="domains"><code>cookiebot.com</code> <code>usercentrics.eu</code></td>
+        <td>🇩🇪 Germany</td>
+      </tr>
+<tr data-search="vwo (wingify) visualwebsiteoptimizer.com vwo.com analytics india" data-cat="Analytics">
+        <th scope="row">VWO (Wingify)</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>visualwebsiteoptimizer.com</code> <code>vwo.com</code></td>
+        <td>🇮🇳 India</td>
+      </tr>
+<tr data-search="33across 33across.com advertising united states" data-cat="Advertising">
+        <th scope="row">33Across</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>33across.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="activecampaign trackcmp.net marketing united states" data-cat="Marketing">
+        <th scope="row">ActiveCampaign</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>trackcmp.net</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="addtoany addtoany.com social united states" data-cat="Social">
+        <th scope="row">AddToAny</th>
+        <td><span class="tag">Social</span></td>
+        <td class="domains"><code>addtoany.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="adform adform.net advertising denmark" data-cat="Advertising">
+        <th scope="row">Adform</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>adform.net</code></td>
+        <td>🇩🇰 Denmark</td>
+      </tr>
+<tr data-search="adjust adjust.com analytics germany" data-cat="Analytics">
+        <th scope="row">Adjust</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>adjust.com</code></td>
+        <td>🇩🇪 Germany</td>
+      </tr>
+<tr data-search="admiral getadmiral.com anti-adblock united states" data-cat="Anti-adblock">
+        <th scope="row">Admiral</th>
+        <td><span class="tag">Anti-adblock</span></td>
+        <td class="domains"><code>getadmiral.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="amplitude amplitude.com analytics united states" data-cat="Analytics">
+        <th scope="row">Amplitude</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>amplitude.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="appsflyer appsflyer.com analytics united states" data-cat="Analytics">
+        <th scope="row">AppsFlyer</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>appsflyer.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="bidswitch bidswitch.net advertising united kingdom" data-cat="Advertising">
+        <th scope="row">BidSwitch</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>bidswitch.net</code></td>
+        <td>🇬🇧 United Kingdom</td>
+      </tr>
+<tr data-search="blockthrough btloader.com anti-adblock canada" data-cat="Anti-adblock">
+        <th scope="row">Blockthrough</th>
+        <td><span class="tag">Anti-adblock</span></td>
+        <td class="domains"><code>btloader.com</code></td>
+        <td>🇨🇦 Canada</td>
+      </tr>
+<tr data-search="cloudflare cloudflareinsights.com analytics united states" data-cat="Analytics">
+        <th scope="row">Cloudflare</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>cloudflareinsights.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="contentsquare contentsquare.net session replay france" data-cat="Session replay">
+        <th scope="row">Contentsquare</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>contentsquare.net</code></td>
+        <td>🇫🇷 France</td>
+      </tr>
+<tr data-search="crazy egg crazyegg.com session replay united states" data-cat="Session replay">
+        <th scope="row">Crazy Egg</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>crazyegg.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="didomi didomi.io consent management france" data-cat="Consent management">
+        <th scope="row">Didomi</th>
+        <td><span class="tag">Consent management</span></td>
+        <td class="domains"><code>didomi.io</code></td>
+        <td>🇫🇷 France</td>
+      </tr>
+<tr data-search="doubleverify doubleverify.com advertising united states" data-cat="Advertising">
+        <th scope="row">DoubleVerify</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>doubleverify.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="equativ (smart adserver) smartadserver.com advertising france" data-cat="Advertising">
+        <th scope="row">Equativ (Smart AdServer)</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>smartadserver.com</code></td>
+        <td>🇫🇷 France</td>
+      </tr>
+<tr data-search="fullstory fullstory.com session replay united states" data-cat="Session replay">
+        <th scope="row">FullStory</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>fullstory.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="gumgum gumgum.com advertising united states" data-cat="Advertising">
+        <th scope="row">GumGum</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>gumgum.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="id5 id5-sync.com advertising united kingdom" data-cat="Advertising">
+        <th scope="row">ID5</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>id5-sync.com</code></td>
+        <td>🇬🇧 United Kingdom</td>
+      </tr>
+<tr data-search="improve digital 360yield.com advertising netherlands" data-cat="Advertising">
+        <th scope="row">Improve Digital</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>360yield.com</code></td>
+        <td>🇳🇱 Netherlands</td>
+      </tr>
+<tr data-search="inmobi inmobi.com advertising india" data-cat="Advertising">
+        <th scope="row">InMobi</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>inmobi.com</code></td>
+        <td>🇮🇳 India</td>
+      </tr>
+<tr data-search="inspectlet inspectlet.com session replay united states" data-cat="Session replay">
+        <th scope="row">Inspectlet</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>inspectlet.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="integral ad science adsafeprotected.com advertising united states" data-cat="Advertising">
+        <th scope="row">Integral Ad Science</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>adsafeprotected.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="klaviyo klaviyo.com marketing united states" data-cat="Marketing">
+        <th scope="row">Klaviyo</th>
+        <td><span class="tag">Marketing</span></td>
+        <td class="domains"><code>klaviyo.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="lotame crwdcntrl.net advertising united states" data-cat="Advertising">
+        <th scope="row">Lotame</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>crwdcntrl.net</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="lucky orange luckyorange.com session replay united states" data-cat="Session replay">
+        <th scope="row">Lucky Orange</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>luckyorange.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="matomo matomo.cloud analytics new zealand" data-cat="Analytics">
+        <th scope="row">Matomo</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>matomo.cloud</code></td>
+        <td>🇳🇿 New Zealand</td>
+      </tr>
+<tr data-search="media.net media.net advertising united arab emirates" data-cat="Advertising">
+        <th scope="row">Media.net</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>media.net</code></td>
+        <td>🇦🇪 United Arab Emirates</td>
+      </tr>
+<tr data-search="mediamath mathtag.com advertising united states" data-cat="Advertising">
+        <th scope="row">MediaMath</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>mathtag.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="mediavine mediavine.com advertising united states" data-cat="Advertising">
+        <th scope="row">Mediavine</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>mediavine.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="mouseflow mouseflow.com session replay denmark" data-cat="Session replay">
+        <th scope="row">Mouseflow</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>mouseflow.com</code></td>
+        <td>🇩🇰 Denmark</td>
+      </tr>
+<tr data-search="openx openx.net advertising united states" data-cat="Advertising">
+        <th scope="row">OpenX</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>openx.net</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="optimizely optimizely.com analytics united states" data-cat="Analytics">
+        <th scope="row">Optimizely</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>optimizely.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="plausible plausible.io analytics estonia" data-cat="Analytics">
+        <th scope="row">Plausible</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>plausible.io</code></td>
+        <td>🇪🇪 Estonia</td>
+      </tr>
+<tr data-search="pubmatic pubmatic.com advertising united states" data-cat="Advertising">
+        <th scope="row">PubMatic</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>pubmatic.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="rakuten linksynergy.com advertising japan" data-cat="Advertising">
+        <th scope="row">Rakuten</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>linksynergy.com</code></td>
+        <td>🇯🇵 Japan</td>
+      </tr>
+<tr data-search="raptive (adthrive) adthrive.com advertising united states" data-cat="Advertising">
+        <th scope="row">Raptive (AdThrive)</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>adthrive.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="sentry sentry.io error monitoring united states" data-cat="Error monitoring">
+        <th scope="row">Sentry</th>
+        <td><span class="tag">Error monitoring</span></td>
+        <td class="domains"><code>sentry.io</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="sharethis sharethis.com social united states" data-cat="Social">
+        <th scope="row">ShareThis</th>
+        <td><span class="tag">Social</span></td>
+        <td class="domains"><code>sharethis.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="sharethrough sharethrough.com advertising united states" data-cat="Advertising">
+        <th scope="row">Sharethrough</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>sharethrough.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="smartlook smartlook.com session replay czechia" data-cat="Session replay">
+        <th scope="row">Smartlook</th>
+        <td><span class="tag">Session replay</span></td>
+        <td class="domains"><code>smartlook.com</code></td>
+        <td>🇨🇿 Czechia</td>
+      </tr>
+<tr data-search="statcounter statcounter.com analytics ireland" data-cat="Analytics">
+        <th scope="row">StatCounter</th>
+        <td><span class="tag">Analytics</span></td>
+        <td class="domains"><code>statcounter.com</code></td>
+        <td>🇮🇪 Ireland</td>
+      </tr>
+<tr data-search="teads teads.tv advertising united states" data-cat="Advertising">
+        <th scope="row">Teads</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>teads.tv</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="the trade desk adsrvr.org advertising united states" data-cat="Advertising">
+        <th scope="row">The Trade Desk</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>adsrvr.org</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+<tr data-search="yieldmo yieldmo.com advertising united states" data-cat="Advertising">
+        <th scope="row">Yieldmo</th>
+        <td><span class="tag">Advertising</span></td>
+        <td class="domains"><code>yieldmo.com</code></td>
+        <td>🇺🇸 United States</td>
+      </tr>
+</tbody></table></div></section>
+
+<section id="compare"><h2>How Tracewall compares</h2>
+
+    <p class="note">What each ad blocker says about your data, <strong>in its own privacy policy</strong>. Every answer links to the page it comes from, so you can check it yourself.</p>
+<p class="note"><em>Checked on 25 December 2026. Policies change; if you spot something out of date or wrong, <a href="https://github.com/aakashpatel1995/tracewall/issues" rel="noopener">open an issue</a> and we will fix it.</em></p>
+<p class="note">&quot;Not stated&quot; means we did not find an answer in that company&#39;s published pages; it does not mean yes or no.</p>
+    <div class="scroll"><table class="compare">
+      <thead><tr><th></th><th class="us">Tracewall</th><th>uBlock Origin Lite</th><th>Ghostery</th><th>AdBlock</th><th>Adblock Plus</th><th>Stands</th></tr></thead>
+      <tbody><tr><th scope="row"><strong>Collects the websites you visit</strong></th><td class="us">No <sup><a href="#src-1">[1]</a></sup></td><td>No <sup><a href="#src-2">[2]</a></sup></td><td>In part: a partial checksum of URLs for phishing checks, and tracking reports for WhoTracks.Me <sup><a href="#src-4">[4]</a></sup></td><td>Not among the data its extension collects <sup><a href="#src-6">[6]</a></sup></td><td>Only in issue reports you choose to send <sup><a href="#src-8">[8]</a></sup></td><td>Yes: websites visited, search result pages and clickstream <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Gives browsing data to third parties for their own use</strong></th><td class="us">No <sup><a href="#src-1">[1]</a></sup></td><td>Not stated; store listing: not sold <sup><a href="#src-3">[3]</a></sup></td><td>No personal data shared, per policy <sup><a href="#src-4">[4]</a></sup></td><td>Shares anonymized, aggregated information; never sells personal information <sup><a href="#src-6">[6]</a></sup></td><td>Never sells personal information <sup><a href="#src-8">[8]</a></sup></td><td>Yes, for example for market analytics; personal data filtered out first, per policy <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Sends usage statistics automatically</strong></th><td class="us">No <sup><a href="#src-1">[1]</a></sup></td><td>No <sup><a href="#src-2">[2]</a></sup></td><td>Yes, a basic daily report; more only if you opt in <sup><a href="#src-4">[4]</a></sup></td><td>Yes, anonymous usage information <sup><a href="#src-6">[6]</a></sup></td><td>Update checks and list downloads <sup><a href="#src-8">[8]</a></sup></td><td>Log files, including ads shown and counts blocked <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Shows some ads by default</strong></th><td class="us">No</td><td>Not stated <sup><a href="#src-2">[2]</a></sup></td><td>Not stated <sup><a href="#src-4">[4]</a></sup></td><td>Yes, &quot;Acceptable Ads&quot;; can be switched off <sup><a href="#src-7">[7]</a></sup></td><td>Yes, &quot;Acceptable Ads&quot;; large companies pay a fee to be listed; can be switched off <sup><a href="#src-9">[9]</a></sup></td><td>Not stated <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Account needed</strong></th><td class="us">No</td><td>Not stated</td><td>Not stated</td><td>Not for the extension <sup><a href="#src-6">[6]</a></sup></td><td>Not for the extension <sup><a href="#src-8">[8]</a></sup></td><td>Not stated <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Source code public</strong></th><td class="us">Yes, GPL-3.0 <sup><a href="#src-12">[12]</a></sup></td><td>Yes, GPL-3.0 <sup><a href="#src-3">[3]</a></sup></td><td>Yes, GPL-3.0 <sup><a href="#src-5">[5]</a></sup></td><td>Yes, GPL-3.0 <sup><a href="#src-6">[6]</a></sup></td><td>Yes <sup><a href="#src-9">[9]</a></sup></td><td>Not stated <sup><a href="#src-10">[10]</a></sup></td></tr>
+<tr><th scope="row"><strong>Price</strong></th><td class="us">Free</td><td>Free; accepts no donations <sup><a href="#src-2">[2]</a></sup></td><td>Free; donations accepted <sup><a href="#src-4">[4]</a></sup></td><td>Free; Premium and VPN paid <sup><a href="#src-6">[6]</a></sup></td><td>Free; Premium paid <sup><a href="#src-9">[9]</a></sup></td><td>Free <sup><a href="#src-11">[11]</a></sup></td></tr></tbody>
+    </table></div>
+    <details class="sources"><summary>Sources</summary><ol><li id="src-1">Tracewall privacy policy: <a href="https://github.com/aakashpatel1995/tracewall/blob/main/PRIVACY.md" rel="noopener">https://github.com/aakashpatel1995/tracewall/blob/main/PRIVACY.md</a></li><li id="src-2">uBlock Origin Lite privacy policy (edited 22 June 2026): <a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Privacy-policy" rel="noopener">https://github.com/uBlockOrigin/uBOL-home/wiki/Privacy-policy</a></li><li id="src-3">uBlock Origin Lite repository and Chrome Web Store listing: <a href="https://github.com/uBlockOrigin/uBOL-home" rel="noopener">https://github.com/uBlockOrigin/uBOL-home</a> ·</li><li id="src-4">Ghostery privacy policy, sections B.II, C.I, C.III, C.IV: <a href="https://www.ghostery.com/privacy-policy" rel="noopener">https://www.ghostery.com/privacy-policy</a></li><li id="src-5">Ghostery extension repository: <a href="https://github.com/ghostery/ghostery-extension" rel="noopener">https://github.com/ghostery/ghostery-extension</a></li><li id="src-6">AdBlock privacy policy (updated 26 March 2026): <a href="https://getadblock.com/en/privacy/" rel="noopener">https://getadblock.com/en/privacy/</a></li><li id="src-7">AdBlock homepage, Acceptable Ads: <a href="https://getadblock.com/" rel="noopener">https://getadblock.com/</a></li><li id="src-8">Adblock Plus privacy policy (updated 12 December 2025): <a href="https://adblockplus.org/en/privacy" rel="noopener">https://adblockplus.org/en/privacy</a></li><li id="src-9">Adblock Plus, Acceptable Ads: <a href="https://adblockplus.org/en/acceptable-ads" rel="noopener">https://adblockplus.org/en/acceptable-ads</a></li><li id="src-10">Stands privacy policy, sections 1 and 9: <a href="https://www.standsapp.org/privacy-policy/" rel="noopener">https://www.standsapp.org/privacy-policy/</a></li><li id="src-11">Stands homepage: <a href="https://www.standsapp.org/" rel="noopener">https://www.standsapp.org/</a></li><li id="src-12">Tracewall source code: <a href="https://github.com/aakashpatel1995/tracewall" rel="noopener">https://github.com/aakashpatel1995/tracewall</a></li></ol></details>
+</section>
+</div>
+
+<footer><div class="wrap">
+<p><a href="https://chromewebstore.google.com/detail/tracewall/hlplclffpgjedclekknpmnidcabjiejo?utm_source=site">Chrome Web Store</a> · <a href="https://github.com/aakashpatel1995/tracewall">Source code</a> · <a href="https://github.com/aakashpatel1995/tracewall/blob/main/PRIVACY.md">Privacy policy</a> · <a href="https://github.com/aakashpatel1995/tracewall/issues">Report a problem</a></p>
+<p>Tracewall is free software under the GPL-3.0. Filter lists by the EasyList authors. Product and company names belong to their owners and are used only to identify them. This page uses no cookies and no analytics.</p>
+</div></footer>
+
+<script>
+// Search and filter the tracker directory.
+const q = document.getElementById('q'), cat = document.getElementById('cat'), count = document.getElementById('tracker-count');
+const trs = [...document.querySelectorAll('#tracker-table tbody tr')];
+function filter() {
+  const text = q.value.trim().toLowerCase(), c = cat.value;
+  let shown = 0;
+  for (const tr of trs) {
+    const ok = (!text || tr.dataset.search.includes(text)) && (!c || tr.dataset.cat.split('|').includes(c));
+    tr.hidden = !ok; if (ok) shown++;
+  }
+  count.textContent = shown === trs.length ? trs.length + ' companies' : shown + ' of ' + trs.length + ' companies';
+}
+q.addEventListener('input', filter); cat.addEventListener('change', filter);
+// Live GitHub numbers (public API, no key). Leaves the dashes if GitHub is unreachable.
+fetch('https://api.github.com/repos/aakashpatel1995/tracewall', { referrerPolicy: 'no-referrer' }).then((r) => r.json()).then((d) => {
+  if (typeof d.stargazers_count === 'number') document.getElementById('gh-stars').textContent = d.stargazers_count.toLocaleString();
+}).catch(() => {});
+fetch('https://api.github.com/repos/aakashpatel1995/tracewall/releases?per_page=100', { referrerPolicy: 'no-referrer' }).then((r) => r.json()).then((list) => {
+  if (!Array.isArray(list)) return;
+  const n = list.flatMap((r) => r.assets ?? []).reduce((s, a) => s + (a.download_count ?? 0), 0);
+  document.getElementById('gh-downloads').textContent = n.toLocaleString();
+}).catch(() => {});
+</script>
+</body>
+</html>
