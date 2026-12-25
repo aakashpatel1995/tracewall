@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Tracewall：广告和跟踪器拦截器"
+  },
   "extDescription": {
     "message": "拦截广告和追踪器，告诉你谁在追踪你，浏览记录只保存在你的设备上。免费且开源。"
   },

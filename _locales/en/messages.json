@@ -1,4 +1,8 @@
 {
+  "extName": {
+    "message": "Tracewall: Ad Blocker & Tracker Blocker",
+    "description": "Extension name in the Chrome Web Store, chrome://extensions and search. At most 75 characters. Keep the brand Tracewall first and untranslated, then what it is."
+  },
   "extDescription": {
     "message": "Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.",
     "description": "Extension description shown in the Chrome Web Store and on chrome://extensions. At most 132 characters. Do not translate the brand name Tracewall."

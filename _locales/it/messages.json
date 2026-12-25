@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Tracewall: blocca pubblicità e tracker"
+  },
   "extDescription": {
     "message": "Blocca pubblicità e tracker, mostra chi ti stava tracciando e conserva la cronologia sul tuo dispositivo. Gratuito e open source."
   },

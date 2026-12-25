@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Tracewall: 광고 및 추적기 차단"
+  },
   "extDescription": {
     "message": "광고와 트래커를 차단하고, 누가 나를 추적했는지 보여 주며, 기록은 내 기기에만 보관해요. 무료 오픈소스예요."
   },
