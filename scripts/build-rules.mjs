@@ -92,6 +92,32 @@ await writeFile(
 );
 console.log(`params: ${TRACKING_PARAMS.length} tracking parameters stripped from page URLs`);
 
+// Global Privacy Control: one rule that adds "Sec-GPC: 1" to every request,
+// asking sites not to sell or share the user's data. Priority 3 sits above
+// the lists' own allow rules (priority 2), which would otherwise switch the
+// header off for the requests they match; the exempt-site rules (priority
+// 100) still win, so exempt sites are left alone.
+await writeFile(
+  path.join(outDir, 'gpc.json'),
+  JSON.stringify([
+    {
+      id: 1,
+      priority: 3,
+      action: {
+        type: 'modifyHeaders',
+        requestHeaders: [{ header: 'Sec-GPC', operation: 'set', value: '1' }],
+      },
+      condition: {
+        resourceTypes: [
+          'main_frame', 'sub_frame', 'stylesheet', 'script', 'image', 'font', 'object',
+          'xmlhttprequest', 'ping', 'csp_report', 'media', 'websocket', 'other',
+        ],
+      },
+    },
+  ]),
+);
+console.log('gpc: Sec-GPC header added to every request');
+
 console.log(
   `cosmetic: ${generic.length} generic selectors, ${Object.keys(specific).length} sites with specific selectors`,
 );

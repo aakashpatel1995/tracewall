@@ -9,6 +9,8 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - Element picker: click anything on a page to hide it for good
 - Shows a per-tab blocked count on the toolbar icon
 - Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
+- Sends Global Privacy Control, asking every site not to sell or share your data
+- Optional switches on the settings page: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading
 - One switch in the popup turns everything on or off
 - Exemptions: switch Tracewall off for a whole site or for a single page from the popup, and manage the saved list on its own page
 - No dependencies, no build framework, no data collection
@@ -69,6 +71,8 @@ Cookie banners come from the EasyList Cookie List and are kept apart, in `rules/
 
 **5. Block log.** DNR does not report the URLs it blocks, but a blocked request fails with `ERR_BLOCKED_BY_CLIENT`, which the read-only `webRequest` API can observe. `src/blocklog.js` records those per tab and in a local history, stored one key per day and kept for 90 days. The history never leaves the device, and incognito tabs are not recorded.
 
+**7. Privacy settings.** Global Privacy Control is a static ruleset, `rules/gpc.json`, with one rule that adds `Sec-GPC: 1` to every request, plus `src/gpc.js`, which runs in the page's own JavaScript world and sets `navigator.globalPrivacyControl`. The other switches on the settings page use Chrome's `chrome.privacy` API. That needs the `privacy` permission, which is optional: the settings page asks for it the first time one of those switches is turned on, so installing or updating Tracewall never shows a new warning. The service worker applies the switches while Tracewall is on and clears them, handing control back to Chrome, when it is off.
+
 **6. Tracker owners.** `data/trackers.json` maps well-known tracker domains to the company behind them and a category (advertising, analytics, session replay and so on). The popup and history page use it to label what was blocked. The lookup is offline; nothing is sent anywhere. The list is hand-maintained and covers the most common trackers, so unknown domains show no owner.
 
 ## Project layout
@@ -82,7 +86,8 @@ src/trackers.js            looks a domain up in that file
 src/blocklog.js            records blocked requests per tab and in history
 src/picker.js              element picker
 src/history/               history page
-src/options/               exempt sites and pages
+src/options/               settings page: privacy switches, exempt sites and pages
+src/gpc.js                 sets navigator.globalPrivacyControl in pages
 src/exempt.js              page-address helper shared by popup, options and worker
 src/popup/                 toolbar popup
 scripts/lib/convert.mjs    filter syntax -> DNR rules and CSS

@@ -2,6 +2,12 @@
 
 What changed in each version. Newest first.
 
+## 1.2.0 (2026-12-25)
+
+- Sends Global Privacy Control, asking every site not to sell or share your data. On by default; switch it off on the settings page.
+- New settings page switches: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading. Chrome asks for the privacy permission only when one is turned on.
+- The popup's "Exempt list" link is now "Settings".
+
 ## 1.1.0 (2026-12-25)
 
 - Hides cookie consent banners using the EasyList Cookie List, with a "Hide cookie banners" switch in the popup. Pages that a banner left unable to scroll are fixed where the list knows how.

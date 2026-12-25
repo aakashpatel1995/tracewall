@@ -25,6 +25,8 @@ WHAT IT DOES
 • Strips tracking parameters such as utm_source and fbclid from page URLs
 • Lets you hide any element on a page with one click
 • Lets you exempt a whole site or a single page that will not load with a blocker, or that you want to support, and keeps that list for you
+• Sends Global Privacy Control, asking every site not to sell or share your data
+• Optional switches to prevent WebRTC IP leaks, block third-party cookies, and turn off link-click pings and page preloading
 • One switch turns everything off and on
 
 SEE WHO WAS TRACKING YOU
@@ -49,17 +51,18 @@ Tracewall does not remove video adverts inside YouTube or Twitch streams, and so
 
 ## Single purpose
 
-Tracewall blocks advertisements, trackers and cookie consent banners on web pages and shows the user what was blocked.
+Tracewall protects the user's privacy while browsing: it blocks advertisements, trackers and cookie consent banners, sends Global Privacy Control, and shows the user what was blocked.
 
 ## Permission justifications
 
-- **declarativeNetRequest**: applies the bundled filter rules that block ad and tracker requests and strip tracking parameters from URLs.
+- **declarativeNetRequest**: applies the bundled filter rules that block ad and tracker requests and strip tracking parameters from URLs, and adds the Global Privacy Control header (Sec-GPC: 1) to requests.
 - **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the exemptions must work on every site the user visits.
 - **scripting**: injects the CSS that hides ad containers, and the element picker when the user clicks "Hide an element".
 - **storage**: saves the user's settings (exempt sites and pages, hidden elements) and the local block history.
 - **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
 - **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
 - **webNavigation**: detects when a tab loads a new page, so the per-page blocked list resets.
+- **privacy** (optional, requested only when the user turns on a switch on the settings page): changes the Chrome privacy settings the user chose, namely WebRTC IP handling, third-party cookies, hyperlink auditing and network prediction. Control is handed back to Chrome when the switch or the extension is turned off.
 
 ## Remote code
 

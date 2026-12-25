@@ -10,6 +10,9 @@
 //     edited from the popup and src/options/
 //   - cosmetic filtering (hiding leftover ad containers, and cookie banners
 //     while the "cookies" ruleset is switched on)
+//   - Global Privacy Control (rules/gpc.json plus src/gpc.js in the page)
+//   - Chrome privacy settings switched on from the settings page (WebRTC,
+//     third-party cookies, link pings, preloading)
 //   - elements the user hid by hand with the picker (src/picker.js)
 //   - the log of what was blocked (src/blocklog.js)
 
@@ -19,6 +22,21 @@ import { pageKey } from './exempt.js';
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const COOKIE_SCRIPT_ID = 'tracewall-cookies';
 const COOKIE_RULESET_ID = 'cookies';
+const GPC_SCRIPT_ID = 'tracewall-gpc';
+const GPC_RULESET_ID = 'gpc';
+
+// Chrome privacy settings Tracewall can change, each behind a switch on the
+// settings page. They need the optional "privacy" permission, which the
+// settings page requests when the first one is switched on. Stored wishes live
+// in chrome.storage.local "privacy": { webrtc: true, ... }.
+const PRIVACY_SETTINGS = {
+  // Only the public IP of the default route is offered to WebRTC: local
+  // addresses stay hidden, and behind a VPN the VPN's address is used.
+  webrtc: { get: () => chrome.privacy.network.webRTCIPHandlingPolicy, value: 'default_public_interface_only' },
+  thirdPartyCookies: { get: () => chrome.privacy.websites.thirdPartyCookiesAllowed, value: false },
+  linkAuditing: { get: () => chrome.privacy.websites.hyperlinkAuditingEnabled, value: false },
+  prediction: { get: () => chrome.privacy.network.networkPredictionEnabled, value: false },
+};
 const ALLOWLIST_RULE_ID = 1;
 const OFF_RULE_ID = 2;
 const PAGE_RULE_BASE = 1000; // exempt pages use ids from here up, two per page
@@ -111,7 +129,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, COOKIE_SCRIPT_ID, GPC_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -130,15 +148,42 @@ async function applyStateNow() {
     const scripts = [
       { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js'] },
     ];
-    if (await isCookieHidingOn()) {
+    const rulesets = await chrome.declarativeNetRequest.getEnabledRulesets();
+    if (rulesets.includes(COOKIE_RULESET_ID)) {
       scripts.push({ ...common, id: COOKIE_SCRIPT_ID, css: ['rules/cookies.css'] });
+    }
+    if (rulesets.includes(GPC_RULESET_ID)) {
+      scripts.push({ ...common, id: GPC_SCRIPT_ID, js: ['src/gpc.js'], world: 'MAIN' });
     }
     await chrome.scripting.registerContentScripts(scripts);
   }
 
+  // Chrome privacy settings: applied while Tracewall is on, released when off.
+  await applyPrivacySettings(enabled);
+
   // 3. Toolbar badge: the per-tab blocked count when on, "off" when off.
   await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: enabled });
   await chrome.action.setBadgeText({ text: enabled ? '' : 'off' });
+}
+
+/**
+ * Set each Chrome privacy setting the user switched on, and hand back
+ * (clear) the rest, so Chrome's own setting applies again. Does nothing
+ * until the user has granted the optional "privacy" permission.
+ */
+async function applyPrivacySettings(enabled) {
+  if (!(await chrome.permissions.contains({ permissions: ['privacy'] }))) return;
+  const { privacy = {} } = await chrome.storage.local.get('privacy');
+  for (const [key, { get, value }] of Object.entries(PRIVACY_SETTINGS)) {
+    try {
+      const setting = get();
+      if (!setting) continue; // not in this version of Chrome
+      if (enabled && privacy[key]) await setting.set({ value });
+      else await setting.clear({});
+    } catch {
+      // Another extension or a policy controls this setting: leave it.
+    }
+  }
 }
 
 // Site-specific selectors, { "example.com": [".ad", ...] }. Loaded on demand
@@ -216,6 +261,9 @@ chrome.runtime.onInstalled.addListener(async () => {
 // from the saved settings.
 chrome.runtime.onStartup.addListener(() => applyState());
 
+// The "privacy" permission was just granted: apply the switches waiting for it.
+chrome.permissions.onAdded.addListener(() => applyState());
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
@@ -228,6 +276,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'setEnabled') {
     chrome.storage.local
       .set({ enabled: Boolean(message.enabled) })
+      .then(applyState)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+  if (message?.type === 'setPrivacy') {
+    const privacy = {};
+    for (const key of Object.keys(PRIVACY_SETTINGS)) privacy[key] = Boolean(message.privacy?.[key]);
+    chrome.storage.local
+      .set({ privacy })
       .then(applyState)
       .then(() => sendResponse({ ok: true }))
       .catch((error) => sendResponse({ ok: false, error: String(error) }));
