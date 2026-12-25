@@ -24,6 +24,23 @@ export function blocksIn(all, period) {
 // A month's summary repeats its history while that history is still kept.
 const hasHistory = (all, month) => Object.keys(all).some((k) => k.startsWith(`history:${month}`));
 
+// When the data starts so late in the year that "Your 2026 recap" would
+// overpromise, say how long it covers instead.
+const SHORT_YEAR_WEEKS = 13;
+const WEEK_MS = 7 * 86_400_000;
+
+/** The first day with any data in a year, from history day keys and summary month keys. */
+function firstDayIn(all, year) {
+  let first = null;
+  for (const key of Object.keys(all)) {
+    const m = key.match(/^(?:history|summary):(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+    if (!m || m[1] !== year) continue;
+    const day = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3] ?? 1));
+    if (!first || day < first) first = day;
+  }
+  return first;
+}
+
 /**
  * all   chrome.storage.local contents; seen: the periods already opened from the banner
  * Returns { period, title, sub, ready } or null when there is nothing to show.
@@ -35,7 +52,16 @@ export function recapBanner(now, all, seen = []) {
   const lastYear = String(year - 1);
   if (month === 0 && !seen.includes(lastYear)) {
     const blocks = blocksIn(all, lastYear);
-    if (blocks) return { period: lastYear, title: `Your ${lastYear} recap is ready`, sub: `${blocks.toLocaleString('en-US')} blocked last year`, ready: true };
+    if (blocks) {
+      const weeks = Math.max(1, Math.round((new Date(year, 0, 1) - firstDayIn(all, lastYear)) / WEEK_MS));
+      const short = weeks < SHORT_YEAR_WEEKS;
+      return {
+        period: lastYear,
+        title: short ? `Your first ${weeks === 1 ? 'week' : `${weeks} weeks`} with Tracewall` : `Your ${lastYear} recap is ready`,
+        sub: `${blocks.toLocaleString('en-US')} blocked ${short ? 'since you started' : 'last year'}`,
+        ready: true,
+      };
+    }
   }
 
   if (now.getDate() <= READY_DAYS) {
