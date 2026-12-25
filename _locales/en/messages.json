@@ -1742,5 +1742,29 @@
   "options_reportButton": {
     "message": "Report a problem",
     "description": "Button that opens a prefilled issue on GitHub."
+  },
+  "history_backupTitle": {
+    "message": "Backup",
+    "description": "Bold label before the backup explanation on the history page."
+  },
+  "history_backupDetail": {
+    "message": "Save your history, recaps and badges to a file, to move them to another computer or keep them safe. The file stays with you; it lists the sites in your history, so keep it private.",
+    "description": "Explains the backup buttons. The file is saved on the user's computer and never sent."
+  },
+  "history_backupSave": {
+    "message": "Save a backup",
+    "description": "Button: downloads a backup file."
+  },
+  "history_backupRestore": {
+    "message": "Restore a backup",
+    "description": "Button: picks a backup file and merges it into this browser."
+  },
+  "history_backupRestored": {
+    "message": "Backup restored.",
+    "description": "Shown after a backup was restored; the page then reloads."
+  },
+  "history_backupInvalid": {
+    "message": "This file is not a Tracewall backup.",
+    "description": "Shown when the chosen file is not a Tracewall backup. Keep Tracewall untranslated."
   }
 }

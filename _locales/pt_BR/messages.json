@@ -1477,5 +1477,23 @@
   },
   "options_reportButton": {
     "message": "Relatar um problema"
+  },
+  "history_backupTitle": {
+    "message": "Backup"
+  },
+  "history_backupDetail": {
+    "message": "Salve seu histórico, resumos e conquistas em um arquivo, para levá-los a outro computador ou mantê-los seguros. O arquivo fica com você; ele lista os sites do seu histórico, então guarde-o com cuidado."
+  },
+  "history_backupSave": {
+    "message": "Salvar backup"
+  },
+  "history_backupRestore": {
+    "message": "Restaurar backup"
+  },
+  "history_backupRestored": {
+    "message": "Backup restaurado."
+  },
+  "history_backupInvalid": {
+    "message": "Este arquivo não é um backup do Tracewall."
   }
 }

@@ -1477,5 +1477,23 @@
   },
   "options_reportButton": {
     "message": "Signaler un problème"
+  },
+  "history_backupTitle": {
+    "message": "Sauvegarde"
+  },
+  "history_backupDetail": {
+    "message": "Enregistrez votre historique, vos récaps et vos badges dans un fichier, pour les transférer sur un autre ordinateur ou les garder en sécurité. Le fichier reste chez vous ; il contient les sites de votre historique, gardez-le privé."
+  },
+  "history_backupSave": {
+    "message": "Enregistrer une sauvegarde"
+  },
+  "history_backupRestore": {
+    "message": "Restaurer une sauvegarde"
+  },
+  "history_backupRestored": {
+    "message": "Sauvegarde restaurée."
+  },
+  "history_backupInvalid": {
+    "message": "Ce fichier n'est pas une sauvegarde Tracewall."
   }
 }

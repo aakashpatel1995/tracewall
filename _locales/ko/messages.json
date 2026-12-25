@@ -1129,5 +1129,23 @@
   },
   "options_reportButton": {
     "message": "문제 신고"
+  },
+  "history_backupTitle": {
+    "message": "백업"
+  },
+  "history_backupDetail": {
+    "message": "기록, 요약, 배지를 파일로 저장해 다른 컴퓨터로 옮기거나 안전하게 보관하세요. 파일은 내 컴퓨터에만 있고, 기록 속 사이트가 들어 있으니 비공개로 보관하세요."
+  },
+  "history_backupSave": {
+    "message": "백업 저장"
+  },
+  "history_backupRestore": {
+    "message": "백업 복원"
+  },
+  "history_backupRestored": {
+    "message": "백업을 복원했어요."
+  },
+  "history_backupInvalid": {
+    "message": "이 파일은 Tracewall 백업이 아니에요."
   }
 }

@@ -13,6 +13,7 @@ import { bannersIn } from './period.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
 import { localize, num, t, tp, uiLocale } from '../i18n.js';
+import { makeBackup, mergeBackup, readBackup } from './backup.js';
 
 localize(document);
 
@@ -634,3 +635,29 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 load();
+
+// Backup: save the history to a file, or merge one back in (./backup.js).
+const backupStatus = document.getElementById('backup-status');
+const backupFile = document.getElementById('backup-file');
+document.getElementById('backup-save').addEventListener('click', async () => {
+  const backup = makeBackup(await chrome.storage.local.get(null), chrome.runtime.getManifest().version);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+  const link = Object.assign(document.createElement('a'), { href: url, download: `tracewall-backup-${new Date().toISOString().slice(0, 10)}.json` });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+});
+document.getElementById('backup-restore').addEventListener('click', () => backupFile.click());
+backupFile.addEventListener('change', async () => {
+  const [file] = backupFile.files;
+  backupFile.value = '';
+  if (!file) return;
+  try {
+    const data = readBackup(JSON.parse(await file.text()));
+    const { changes } = mergeBackup(await chrome.storage.local.get(null), data);
+    await chrome.storage.local.set(changes);
+    backupStatus.textContent = t('history_backupRestored');
+    setTimeout(() => location.reload(), 1200);
+  } catch {
+    backupStatus.textContent = t('history_backupInvalid');
+  }
+});

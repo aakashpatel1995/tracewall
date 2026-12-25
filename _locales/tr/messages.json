@@ -1300,5 +1300,23 @@
   },
   "options_reportButton": {
     "message": "Sorun bildir"
+  },
+  "history_backupTitle": {
+    "message": "Yedek"
+  },
+  "history_backupDetail": {
+    "message": "Geçmişinizi, özetlerinizi ve rozetlerinizi bir dosyaya kaydedin; başka bir bilgisayara taşıyın ya da güvende tutun. Dosya sizde kalır; geçmişinizdeki siteleri içerir, bu yüzden gizli tutun."
+  },
+  "history_backupSave": {
+    "message": "Yedek kaydet"
+  },
+  "history_backupRestore": {
+    "message": "Yedeği geri yükle"
+  },
+  "history_backupRestored": {
+    "message": "Yedek geri yüklendi."
+  },
+  "history_backupInvalid": {
+    "message": "Bu dosya bir Tracewall yedeği değil."
   }
 }

@@ -1477,5 +1477,23 @@
   },
   "options_reportButton": {
     "message": "Segnala un problema"
+  },
+  "history_backupTitle": {
+    "message": "Backup"
+  },
+  "history_backupDetail": {
+    "message": "Salva cronologia, riepiloghi e badge in un file, per spostarli su un altro computer o tenerli al sicuro. Il file resta a te; contiene i siti della tua cronologia, quindi tienilo privato."
+  },
+  "history_backupSave": {
+    "message": "Salva un backup"
+  },
+  "history_backupRestore": {
+    "message": "Ripristina un backup"
+  },
+  "history_backupRestored": {
+    "message": "Backup ripristinato."
+  },
+  "history_backupInvalid": {
+    "message": "Questo file non è un backup di Tracewall."
   }
 }

@@ -1477,5 +1477,23 @@
   },
   "options_reportButton": {
     "message": "Informar de un problema"
+  },
+  "history_backupTitle": {
+    "message": "Copia de seguridad"
+  },
+  "history_backupDetail": {
+    "message": "Guarda tu historial, tus resúmenes y tus insignias en un archivo, para llevarlos a otro ordenador o tenerlos a salvo. El archivo se queda contigo; incluye los sitios de tu historial, así que guárdalo en privado."
+  },
+  "history_backupSave": {
+    "message": "Guardar copia"
+  },
+  "history_backupRestore": {
+    "message": "Restaurar copia"
+  },
+  "history_backupRestored": {
+    "message": "Copia restaurada."
+  },
+  "history_backupInvalid": {
+    "message": "Este archivo no es una copia de seguridad de Tracewall."
   }
 }

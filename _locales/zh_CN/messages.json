@@ -1129,5 +1129,23 @@
   },
   "options_reportButton": {
     "message": "报告问题"
+  },
+  "history_backupTitle": {
+    "message": "备份"
+  },
+  "history_backupDetail": {
+    "message": "将你的历史记录、回顾和徽章保存到文件中，以便迁移到另一台电脑或妥善保存。文件只在你手里；其中包含你历史记录里的网站，请妥善保管。"
+  },
+  "history_backupSave": {
+    "message": "保存备份"
+  },
+  "history_backupRestore": {
+    "message": "恢复备份"
+  },
+  "history_backupRestored": {
+    "message": "备份已恢复。"
+  },
+  "history_backupInvalid": {
+    "message": "此文件不是 Tracewall 备份。"
   }
 }

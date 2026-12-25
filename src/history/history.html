@@ -134,6 +134,16 @@
       </div>
     </dialog>
 
+    <section id="backup" class="backup">
+      <p><b data-i18n="history_backupTitle">Backup</b> <span data-i18n="history_backupDetail">Save your history, recaps and badges to a file, to move them to another computer or keep them safe. The file stays with you; it lists the sites in your history, so keep it private.</span></p>
+      <div class="backup-actions">
+        <button id="backup-save" type="button" class="btn" data-i18n="history_backupSave">Save a backup</button>
+        <button id="backup-restore" type="button" class="btn" data-i18n="history_backupRestore">Restore a backup</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden />
+        <span id="backup-status" role="status"></span>
+      </div>
+    </section>
+
     <p class="note" data-i18n="history_privacyNote">Tracewall records the time, the site you were on and the blocked domain, so it can show you this page. It is stored only on this device, kept for 90 days, and never sent anywhere. Incognito tabs are not recorded. Switch off “Keep history” to stop recording. For the yearly recap, each finished month is also kept as a short summary of counts and company names, without any sites. “Clear history” deletes those too.</p>
     <script src="history.js" type="module"></script>
   </body>
