@@ -727,5 +727,161 @@
   },
   "options_exemptNote": {
     "message": "사이트(example.com)를 입력하면 하위 도메인을 포함한 사이트 전체가, 전체 페이지 주소(example.com/article)를 입력하면 그 페이지만 예외로 설정돼요. 목록은 이 브라우저에 저장되며 항목을 삭제할 때까지 유지돼요."
+  },
+  "weekly_title": {
+    "message": "Tracewall과 함께한 한 주"
+  },
+  "weekly_blocked_other": {
+    "message": "$2에서 추적 시도 $1건을 차단했어요."
+  },
+  "weekly_siteCount_other": {
+    "message": "사이트 $1곳"
+  },
+  "weekly_top": {
+    "message": "그중 $2곳에서 $1이(가) 나를 따라다니려 했어요."
+  },
+  "weekly_banners_other": {
+    "message": "쿠키 배너 $1개를 거부했어요."
+  },
+  "weekly_open": {
+    "message": "클릭해서 기록 보기"
+  },
+  "options_notificationsHeading": {
+    "message": "알림"
+  },
+  "options_weeklyTitle": {
+    "message": "주간 요약"
+  },
+  "options_weeklyDetail": {
+    "message": "매주 월요일, 지난주 숫자를 이 기기에서 만들어 알림으로 보내요. Chrome이 한 번 알림 허용을 물어봐요."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome에서 알림을 허용하지 않아 주간 요약은 꺼진 상태로 유지돼요."
+  },
+  "history_statTimeSaved_other": {
+    "message": "절약 (쿠키 배너 $1개를 대신 거부)"
+  },
+  "history_timeSavedHow": {
+    "message": "배너당 5초로 보수적으로 계산했어요. 직접 거부하려면 \"옵션 관리\" 뒤에 있는 버튼을 찾아야 할 때가 많아요."
+  },
+  "history_mapTitle": {
+    "message": "회사 위치"
+  },
+  "history_mapHeadline_other": {
+    "message": "Tracewall이 차단한 회사들은 $1개국에 있어요."
+  },
+  "history_mapTopShare": {
+    "message": "1위는 $2로, 차단한 추적 시도의 $1을 차지해요."
+  },
+  "history_mapCompanies_other": {
+    "message": "회사 $1곳"
+  },
+  "history_mapNote": {
+    "message": "회사는 본사가 있는 나라로 셌어요. Tracewall이 모르는 회사의 차단은 빠져 있어요."
+  },
+  "history_mapEmpty": {
+    "message": "아직 알려진 회사에서 차단된 것이 없어요."
+  },
+  "history_mapAlt": {
+    "message": "나라마다 차단 수에 따라 크기가 다른 거품이 있는 세계 지도"
+  },
+  "history_achievementsTitle": {
+    "message": "업적"
+  },
+  "history_achievementsCount": {
+    "message": "$2개 레벨 중 $1개 달성"
+  },
+  "history_achLevel": {
+    "message": "레벨 $1 / $2"
+  },
+  "history_achLocked": {
+    "message": "아직 달성 안 함"
+  },
+  "history_achNext": {
+    "message": "다음: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 / $2"
+  },
+  "history_achMax": {
+    "message": "최고 레벨 달성"
+  },
+  "history_achShare": {
+    "message": "공유"
+  },
+  "history_achShareTitle": {
+    "message": "배지 공유하기"
+  },
+  "history_achShareText": {
+    "message": "무료 광고·추적기 차단기 Tracewall에서 \"$1\" 배지 레벨 $2에 도달했어요. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "레벨 $1"
+  },
+  "history_achCardNote": {
+    "message": "이 기기에서 만들었어요. Tracewall은 내 브라우징을 나만의 것으로 지켜요."
+  },
+  "ach_blocks_name": {
+    "message": "추적기 파괴자"
+  },
+  "ach_blocks_goal_other": {
+    "message": "추적 시도 $1건 차단"
+  },
+  "ach_banners_name": {
+    "message": "배너 버스터"
+  },
+  "ach_banners_goal_other": {
+    "message": "쿠키 배너 $1개 거부"
+  },
+  "ach_saved_name": {
+    "message": "데이터 절약왕"
+  },
+  "ach_saved_goal": {
+    "message": "데이터 $1 절약"
+  },
+  "ach_companies_name": {
+    "message": "회사 탐정"
+  },
+  "ach_companies_goal_other": {
+    "message": "회사 $1곳의 추적기 차단"
+  },
+  "ach_countries_name": {
+    "message": "세계 여행자"
+  },
+  "ach_countries_goal_other": {
+    "message": "$1개국에 있는 추적기 차단"
+  },
+  "ach_streak_name": {
+    "message": "언제나 켜짐"
+  },
+  "ach_streak_goal_other": {
+    "message": "$1일 연속 보호받기"
+  },
+  "popup_newBadge": {
+    "message": "새 배지: $1, 레벨 $2"
+  },
+  "popup_newBadges_other": {
+    "message": "새 배지 $1개"
+  },
+  "popup_seeBadges": {
+    "message": "보기 ›"
+  },
+  "recap_bannersKicker": {
+    "message": "쿠키 배너"
+  },
+  "recap_bannersCaption_other": {
+    "message": "개의 쿠키 배너를 대신 거부했어요."
+  },
+  "recap_bannersNote": {
+    "message": "클릭하는 시간을 약 $1 아꼈어요."
+  },
+  "recap_mapKicker": {
+    "message": "회사 위치"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1개국"
+  },
+  "recap_mapCaption": {
+    "message": "1위는 $2로, 추적 시도의 $1을 차지해요."
   }
 }

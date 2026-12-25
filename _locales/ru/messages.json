@@ -970,5 +970,287 @@
   },
   "options_exemptNote": {
     "message": "Введите сайт (example.com), чтобы исключить его целиком вместе с поддоменами, или полный адрес страницы (example.com/article), чтобы исключить только её. Список хранится в этом браузере, пока вы не удалите запись."
+  },
+  "weekly_title": {
+    "message": "Ваша неделя с Tracewall"
+  },
+  "weekly_blocked_one": {
+    "message": "Заблокирована $1 попытка слежки $2."
+  },
+  "weekly_blocked_few": {
+    "message": "Заблокированы $1 попытки слежки $2."
+  },
+  "weekly_blocked_many": {
+    "message": "Заблокировано $1 попыток слежки $2."
+  },
+  "weekly_blocked_other": {
+    "message": "Заблокировано $1 попытки слежки $2."
+  },
+  "weekly_siteCount_one": {
+    "message": "на $1 сайте"
+  },
+  "weekly_siteCount_few": {
+    "message": "на $1 сайтах"
+  },
+  "weekly_siteCount_many": {
+    "message": "на $1 сайтах"
+  },
+  "weekly_siteCount_other": {
+    "message": "на $1 сайта"
+  },
+  "weekly_top": {
+    "message": "$1: попытки следить за вами на $2 из них."
+  },
+  "weekly_banners_one": {
+    "message": "Отклонён $1 баннер cookie."
+  },
+  "weekly_banners_few": {
+    "message": "Отклонены $1 баннера cookie."
+  },
+  "weekly_banners_many": {
+    "message": "Отклонено $1 баннеров cookie."
+  },
+  "weekly_banners_other": {
+    "message": "Отклонено $1 баннера cookie."
+  },
+  "weekly_open": {
+    "message": "Нажмите, чтобы открыть историю"
+  },
+  "options_notificationsHeading": {
+    "message": "Уведомления"
+  },
+  "options_weeklyTitle": {
+    "message": "Итоги недели"
+  },
+  "options_weeklyDetail": {
+    "message": "Каждый понедельник — уведомление с цифрами за прошлую неделю, созданное на этом устройстве. Chrome один раз попросит разрешить уведомления."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome не разрешил уведомления, поэтому итоги недели остаются выключенными."
+  },
+  "history_statTimeSaved_one": {
+    "message": "сэкономлено: за вас отклонён $1 баннер cookie"
+  },
+  "history_statTimeSaved_few": {
+    "message": "сэкономлено: за вас отклонены $1 баннера cookie"
+  },
+  "history_statTimeSaved_many": {
+    "message": "сэкономлено: за вас отклонено $1 баннеров cookie"
+  },
+  "history_statTimeSaved_other": {
+    "message": "сэкономлено: за вас отклонено $1 баннера cookie"
+  },
+  "history_timeSavedHow": {
+    "message": "Считается по 5 секунд на баннер, с запасом: вручную часто приходится искать кнопку за «Настроить параметры»."
+  },
+  "history_mapTitle": {
+    "message": "Где они находятся"
+  },
+  "history_mapHeadline_one": {
+    "message": "Компании, заблокированные Tracewall, находятся в $1 стране."
+  },
+  "history_mapHeadline_few": {
+    "message": "Компании, заблокированные Tracewall, находятся в $1 странах."
+  },
+  "history_mapHeadline_many": {
+    "message": "Компании, заблокированные Tracewall, находятся в $1 странах."
+  },
+  "history_mapHeadline_other": {
+    "message": "Компании, заблокированные Tracewall, находятся в $1 страны."
+  },
+  "history_mapTopShare": {
+    "message": "На первом месте — $2: $1 заблокированных попыток слежки."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 компания"
+  },
+  "history_mapCompanies_few": {
+    "message": "$1 компании"
+  },
+  "history_mapCompanies_many": {
+    "message": "$1 компаний"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 компании"
+  },
+  "history_mapNote": {
+    "message": "Каждая компания учитывается по месту головного офиса. Блокировки компаний, которых Tracewall не знает, не учитываются."
+  },
+  "history_mapEmpty": {
+    "message": "Пока ничего от известных компаний не заблокировано."
+  },
+  "history_mapAlt": {
+    "message": "Карта мира с пузырём для каждой страны по числу блокировок"
+  },
+  "history_achievementsTitle": {
+    "message": "Достижения"
+  },
+  "history_achievementsCount": {
+    "message": "Пройдено уровней: $1 из $2"
+  },
+  "history_achLevel": {
+    "message": "Уровень $1 из $2"
+  },
+  "history_achLocked": {
+    "message": "Пока не получено"
+  },
+  "history_achNext": {
+    "message": "Дальше: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 из $2"
+  },
+  "history_achMax": {
+    "message": "Достигнут высший уровень"
+  },
+  "history_achShare": {
+    "message": "Поделиться"
+  },
+  "history_achShareTitle": {
+    "message": "Поделитесь значком"
+  },
+  "history_achShareText": {
+    "message": "Достигнут уровень $2 значка «$1» в Tracewall — моём бесплатном блокировщике рекламы и трекеров. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "УРОВЕНЬ $1"
+  },
+  "history_achCardNote": {
+    "message": "Создано на этом устройстве. Tracewall хранит ваш сёрфинг только у вас."
+  },
+  "ach_blocks_name": {
+    "message": "Гроза трекеров"
+  },
+  "ach_blocks_goal_one": {
+    "message": "Заблокировать $1 попытку слежки"
+  },
+  "ach_blocks_goal_few": {
+    "message": "Заблокировать $1 попытки слежки"
+  },
+  "ach_blocks_goal_many": {
+    "message": "Заблокировать $1 попыток слежки"
+  },
+  "ach_blocks_goal_other": {
+    "message": "Заблокировать $1 попытки слежки"
+  },
+  "ach_banners_name": {
+    "message": "Борец с баннерами"
+  },
+  "ach_banners_goal_one": {
+    "message": "Отклонить $1 баннер cookie"
+  },
+  "ach_banners_goal_few": {
+    "message": "Отклонить $1 баннера cookie"
+  },
+  "ach_banners_goal_many": {
+    "message": "Отклонить $1 баннеров cookie"
+  },
+  "ach_banners_goal_other": {
+    "message": "Отклонить $1 баннера cookie"
+  },
+  "ach_saved_name": {
+    "message": "Экономист трафика"
+  },
+  "ach_saved_goal": {
+    "message": "Сэкономить $1 трафика"
+  },
+  "ach_companies_name": {
+    "message": "Знаток компаний"
+  },
+  "ach_companies_goal_one": {
+    "message": "Заблокировать трекеры $1 компании"
+  },
+  "ach_companies_goal_few": {
+    "message": "Заблокировать трекеры $1 компаний"
+  },
+  "ach_companies_goal_many": {
+    "message": "Заблокировать трекеры $1 компаний"
+  },
+  "ach_companies_goal_other": {
+    "message": "Заблокировать трекеры $1 компании"
+  },
+  "ach_countries_name": {
+    "message": "Путешественник"
+  },
+  "ach_countries_goal_one": {
+    "message": "Заблокировать трекеры из $1 страны"
+  },
+  "ach_countries_goal_few": {
+    "message": "Заблокировать трекеры из $1 стран"
+  },
+  "ach_countries_goal_many": {
+    "message": "Заблокировать трекеры из $1 стран"
+  },
+  "ach_countries_goal_other": {
+    "message": "Заблокировать трекеры из $1 страны"
+  },
+  "ach_streak_name": {
+    "message": "Всегда на страже"
+  },
+  "ach_streak_goal_one": {
+    "message": "Быть под защитой $1 день подряд"
+  },
+  "ach_streak_goal_few": {
+    "message": "Быть под защитой $1 дня подряд"
+  },
+  "ach_streak_goal_many": {
+    "message": "Быть под защитой $1 дней подряд"
+  },
+  "ach_streak_goal_other": {
+    "message": "Быть под защитой $1 дня подряд"
+  },
+  "popup_newBadge": {
+    "message": "Новый значок: $1, уровень $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 новый значок"
+  },
+  "popup_newBadges_few": {
+    "message": "$1 новых значка"
+  },
+  "popup_newBadges_many": {
+    "message": "$1 новых значков"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 новых значка"
+  },
+  "popup_seeBadges": {
+    "message": "Открыть ›"
+  },
+  "recap_bannersKicker": {
+    "message": "БАННЕРЫ COOKIE"
+  },
+  "recap_bannersCaption_one": {
+    "message": "баннер cookie отклонён за вас."
+  },
+  "recap_bannersCaption_few": {
+    "message": "баннера cookie отклонены за вас."
+  },
+  "recap_bannersCaption_many": {
+    "message": "баннеров cookie отклонено за вас."
+  },
+  "recap_bannersCaption_other": {
+    "message": "баннера cookie отклонено за вас."
+  },
+  "recap_bannersNote": {
+    "message": "Это примерно $1 сэкономленных кликов."
+  },
+  "recap_mapKicker": {
+    "message": "ГДЕ ОНИ НАХОДЯТСЯ"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 страна"
+  },
+  "recap_mapTitle_few": {
+    "message": "$1 страны"
+  },
+  "recap_mapTitle_many": {
+    "message": "$1 стран"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 страны"
+  },
+  "recap_mapCaption": {
+    "message": "На первом месте — $2: $1 попыток слежки."
   }
 }

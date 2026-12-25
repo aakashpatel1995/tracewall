@@ -727,5 +727,161 @@
   },
   "options_exemptNote": {
     "message": "Ketik situs (example.com) untuk mengecualikan seluruhnya, termasuk subdomainnya, atau alamat halaman lengkap (example.com/article) untuk mengecualikan halaman itu saja. Daftar ini disimpan di browser ini dan tetap ada sampai Anda menghapus entri."
+  },
+  "weekly_title": {
+    "message": "Minggu Anda bersama Tracewall"
+  },
+  "weekly_blocked_other": {
+    "message": "$1 upaya pelacakan diblokir di $2."
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 situs"
+  },
+  "weekly_top": {
+    "message": "$1 mencoba mengikuti Anda di $2 di antaranya."
+  },
+  "weekly_banners_other": {
+    "message": "$1 banner cookie ditolak."
+  },
+  "weekly_open": {
+    "message": "Klik untuk melihat riwayat Anda"
+  },
+  "options_notificationsHeading": {
+    "message": "Notifikasi"
+  },
+  "options_weeklyTitle": {
+    "message": "Ringkasan mingguan"
+  },
+  "options_weeklyDetail": {
+    "message": "Setiap Senin, notifikasi berisi angka minggu lalu, dibuat di perangkat ini. Chrome akan meminta izin notifikasi sekali."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome tidak mengizinkan notifikasi, jadi ringkasan mingguan tetap mati."
+  },
+  "history_statTimeSaved_other": {
+    "message": "dihemat dengan menolak $1 banner cookie untuk Anda"
+  },
+  "history_timeSavedHow": {
+    "message": "Dihitung 5 detik per banner, perkiraan rendah: menolak secara manual sering berarti mencari tombol di balik \"Kelola opsi\"."
+  },
+  "history_mapTitle": {
+    "message": "Di mana mereka berada"
+  },
+  "history_mapHeadline_other": {
+    "message": "Perusahaan yang diblokir Tracewall berada di $1 negara."
+  },
+  "history_mapTopShare": {
+    "message": "$2 memimpin, dengan $1 dari upaya pelacakan yang diblokir."
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 perusahaan"
+  },
+  "history_mapNote": {
+    "message": "Setiap perusahaan dihitung di lokasi kantor pusatnya. Blokir dari perusahaan yang tidak dikenal Tracewall tidak dihitung."
+  },
+  "history_mapEmpty": {
+    "message": "Belum ada yang diblokir dari perusahaan yang dikenal."
+  },
+  "history_mapAlt": {
+    "message": "Peta dunia dengan gelembung untuk setiap negara, sesuai jumlah yang diblokir"
+  },
+  "history_achievementsTitle": {
+    "message": "Pencapaian"
+  },
+  "history_achievementsCount": {
+    "message": "$1 dari $2 level tercapai"
+  },
+  "history_achLevel": {
+    "message": "Level $1 dari $2"
+  },
+  "history_achLocked": {
+    "message": "Belum tercapai"
+  },
+  "history_achNext": {
+    "message": "Berikutnya: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 dari $2"
+  },
+  "history_achMax": {
+    "message": "Level tertinggi tercapai"
+  },
+  "history_achShare": {
+    "message": "Bagikan"
+  },
+  "history_achShareTitle": {
+    "message": "Bagikan lencana Anda"
+  },
+  "history_achShareText": {
+    "message": "Saya mencapai level $2 lencana \"$1\" di Tracewall, pemblokir iklan dan pelacak gratis saya. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "LEVEL $1"
+  },
+  "history_achCardNote": {
+    "message": "Dibuat di perangkat ini. Tracewall menjaga penjelajahan Anda tetap milik Anda."
+  },
+  "ach_blocks_name": {
+    "message": "Penghancur pelacak"
+  },
+  "ach_blocks_goal_other": {
+    "message": "Blokir $1 upaya pelacakan"
+  },
+  "ach_banners_name": {
+    "message": "Penumpas banner"
+  },
+  "ach_banners_goal_other": {
+    "message": "Tolak $1 banner cookie"
+  },
+  "ach_saved_name": {
+    "message": "Penghemat data"
+  },
+  "ach_saved_goal": {
+    "message": "Hemat $1 data"
+  },
+  "ach_companies_name": {
+    "message": "Pengintai perusahaan"
+  },
+  "ach_companies_goal_other": {
+    "message": "Blokir pelacak dari $1 perusahaan"
+  },
+  "ach_countries_name": {
+    "message": "Penjelajah dunia"
+  },
+  "ach_countries_goal_other": {
+    "message": "Blokir pelacak yang berbasis di $1 negara"
+  },
+  "ach_streak_name": {
+    "message": "Selalu aktif"
+  },
+  "ach_streak_goal_other": {
+    "message": "Terlindungi $1 hari berturut-turut"
+  },
+  "popup_newBadge": {
+    "message": "Lencana baru: $1, level $2"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 lencana baru"
+  },
+  "popup_seeBadges": {
+    "message": "Lihat ›"
+  },
+  "recap_bannersKicker": {
+    "message": "BANNER COOKIE"
+  },
+  "recap_bannersCaption_other": {
+    "message": "banner cookie ditolak untuk Anda."
+  },
+  "recap_bannersNote": {
+    "message": "Sekitar $1 waktu klik dihemat."
+  },
+  "recap_mapKicker": {
+    "message": "DI MANA MEREKA BERADA"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 negara"
+  },
+  "recap_mapCaption": {
+    "message": "$2 memimpin, dengan $1 dari upaya pelacakan."
   }
 }

@@ -42,6 +42,15 @@
     </section>
     <p class="note" data-i18n="options_privacyPermissionNote">The last four change Chrome settings, so Chrome asks you once to allow Tracewall to "change your privacy-related settings".</p>
 
+    <h2 data-i18n="options_notificationsHeading">Notifications</h2>
+    <section class="card" id="notifications">
+      <label>
+        <span><span data-i18n="options_weeklyTitle">Weekly summary</span><small data-i18n="options_weeklyDetail">Every Monday, a notification with last week's numbers, made on this device.</small></span>
+        <input id="weekly" type="checkbox" class="switch" />
+      </label>
+      <p id="weekly-note" class="note" hidden data-i18n="options_weeklyDenied">Chrome did not allow notifications, so the weekly summary stays off.</p>
+    </section>
+
     <h2 data-i18n="options_exemptHeading">Exempt sites and pages</h2>
     <p class="intro" data-i18n="options_exemptIntro">
       Tracewall does nothing on these sites and pages: no blocking, no hiding, and tracking parameters are left alone. Use this
@@ -61,5 +70,6 @@
     <p class="note" data-i18n="options_exemptNote">Type a site (example.com) to exempt all of it, including its subdomains, or a full page address (example.com/article) to exempt only that page. The list is saved in this browser and stays until you remove an entry.</p>
     <script src="options.js" type="module"></script>
     <script src="privacy.js" type="module"></script>
+    <script src="weekly.js" type="module"></script>
   </body>
 </html>

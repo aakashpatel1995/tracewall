@@ -808,5 +808,203 @@
   },
   "options_exemptNote": {
     "message": "Gib eine Website ein (example.com), um sie samt Subdomains auszunehmen, oder die vollständige Adresse einer Seite (example.com/article), um nur diese Seite auszunehmen. Die Liste wird in diesem Browser gespeichert und bleibt, bis du einen Eintrag entfernst."
+  },
+  "weekly_title": {
+    "message": "Deine Woche mit Tracewall"
+  },
+  "weekly_blocked_one": {
+    "message": "$1 Tracking-Versuch auf $2 blockiert."
+  },
+  "weekly_blocked_other": {
+    "message": "$1 Tracking-Versuche auf $2 blockiert."
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 Website"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 Websites"
+  },
+  "weekly_top": {
+    "message": "$1 wollte dir auf $2 davon folgen."
+  },
+  "weekly_banners_one": {
+    "message": "$1 Cookie-Banner abgelehnt."
+  },
+  "weekly_banners_other": {
+    "message": "$1 Cookie-Banner abgelehnt."
+  },
+  "weekly_open": {
+    "message": "Klicke, um deinen Verlauf zu sehen"
+  },
+  "options_notificationsHeading": {
+    "message": "Benachrichtigungen"
+  },
+  "options_weeklyTitle": {
+    "message": "Wochenübersicht"
+  },
+  "options_weeklyDetail": {
+    "message": "Jeden Montag eine Benachrichtigung mit den Zahlen der letzten Woche, erstellt auf diesem Gerät. Chrome fragt dich einmal, ob Benachrichtigungen erlaubt sind."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome hat Benachrichtigungen nicht erlaubt, daher bleibt die Wochenübersicht aus."
+  },
+  "history_statTimeSaved_one": {
+    "message": "gespart, weil $1 Cookie-Banner für dich abgelehnt wurde"
+  },
+  "history_statTimeSaved_other": {
+    "message": "gespart, weil $1 Cookie-Banner für dich abgelehnt wurden"
+  },
+  "history_timeSavedHow": {
+    "message": "Mit 5 Sekunden pro Banner gerechnet, eher knapp: Von Hand ablehnen heißt oft, den Knopf hinter „Optionen verwalten“ zu suchen."
+  },
+  "history_mapTitle": {
+    "message": "Wo sie sitzen"
+  },
+  "history_mapHeadline_one": {
+    "message": "Die von Tracewall blockierten Firmen sitzen in $1 Land."
+  },
+  "history_mapHeadline_other": {
+    "message": "Die von Tracewall blockierten Firmen sitzen in $1 Ländern."
+  },
+  "history_mapTopShare": {
+    "message": "An der Spitze: $2, mit $1 der blockierten Tracking-Versuche."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 Firma"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 Firmen"
+  },
+  "history_mapNote": {
+    "message": "Jede Firma zählt dort, wo ihr Hauptsitz ist. Blockierungen von Firmen, die Tracewall nicht kennt, fehlen hier."
+  },
+  "history_mapEmpty": {
+    "message": "Noch nichts von einer bekannten Firma blockiert."
+  },
+  "history_mapAlt": {
+    "message": "Weltkarte mit einer Blase pro Land, so groß wie die Zahl der Blockierungen"
+  },
+  "history_achievementsTitle": {
+    "message": "Erfolge"
+  },
+  "history_achievementsCount": {
+    "message": "$1 von $2 Stufen erreicht"
+  },
+  "history_achLevel": {
+    "message": "Stufe $1 von $2"
+  },
+  "history_achLocked": {
+    "message": "Noch nicht erreicht"
+  },
+  "history_achNext": {
+    "message": "Nächste: $1"
+  },
+  "history_achProgress": {
+    "message": "$1 von $2"
+  },
+  "history_achMax": {
+    "message": "Höchste Stufe erreicht"
+  },
+  "history_achShare": {
+    "message": "Teilen"
+  },
+  "history_achShareTitle": {
+    "message": "Abzeichen teilen"
+  },
+  "history_achShareText": {
+    "message": "Ich habe Stufe $2 des Abzeichens „$1“ in Tracewall erreicht, meinem kostenlosen Werbe- und Trackerblocker. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "STUFE $1"
+  },
+  "history_achCardNote": {
+    "message": "Auf diesem Gerät erstellt. Tracewall behält dein Surfen für dich."
+  },
+  "ach_blocks_name": {
+    "message": "Tracker-Zerschmetterer"
+  },
+  "ach_blocks_goal_one": {
+    "message": "$1 Tracking-Versuch blockieren"
+  },
+  "ach_blocks_goal_other": {
+    "message": "$1 Tracking-Versuche blockieren"
+  },
+  "ach_banners_name": {
+    "message": "Banner-Brecher"
+  },
+  "ach_banners_goal_one": {
+    "message": "$1 Cookie-Banner ablehnen"
+  },
+  "ach_banners_goal_other": {
+    "message": "$1 Cookie-Banner ablehnen"
+  },
+  "ach_saved_name": {
+    "message": "Datensparer"
+  },
+  "ach_saved_goal": {
+    "message": "$1 an Daten sparen"
+  },
+  "ach_companies_name": {
+    "message": "Firmen-Spürnase"
+  },
+  "ach_companies_goal_one": {
+    "message": "Tracker von $1 Firma blockieren"
+  },
+  "ach_companies_goal_other": {
+    "message": "Tracker von $1 Firmen blockieren"
+  },
+  "ach_countries_name": {
+    "message": "Weltenbummler"
+  },
+  "ach_countries_goal_one": {
+    "message": "Tracker aus $1 Land blockieren"
+  },
+  "ach_countries_goal_other": {
+    "message": "Tracker aus $1 Ländern blockieren"
+  },
+  "ach_streak_name": {
+    "message": "Immer an"
+  },
+  "ach_streak_goal_one": {
+    "message": "$1 Tag am Stück geschützt sein"
+  },
+  "ach_streak_goal_other": {
+    "message": "$1 Tage am Stück geschützt sein"
+  },
+  "popup_newBadge": {
+    "message": "Neues Abzeichen: $1, Stufe $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 neues Abzeichen"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 neue Abzeichen"
+  },
+  "popup_seeBadges": {
+    "message": "Ansehen ›"
+  },
+  "recap_bannersKicker": {
+    "message": "COOKIE-BANNER"
+  },
+  "recap_bannersCaption_one": {
+    "message": "Cookie-Banner für dich abgelehnt."
+  },
+  "recap_bannersCaption_other": {
+    "message": "Cookie-Banner für dich abgelehnt."
+  },
+  "recap_bannersNote": {
+    "message": "Etwa $1 Klicken gespart."
+  },
+  "recap_mapKicker": {
+    "message": "WO SIE SITZEN"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 Land"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 Länder"
+  },
+  "recap_mapCaption": {
+    "message": "An der Spitze: $2, mit $1 der Tracking-Versuche."
   }
 }

@@ -105,7 +105,8 @@ h2 + .intro {
   margin-top: 6px;
 }
 
-#privacy label {
+#privacy label,
+#notifications label {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -114,18 +115,21 @@ h2 + .intro {
   cursor: pointer;
 }
 
-#privacy label + label {
+#privacy label + label,
+#notifications label + label {
   border-top: 1px solid var(--border);
 }
 
-#privacy small {
+#privacy small,
+#notifications small {
   display: block;
   margin-top: 2px;
   color: var(--muted);
   font-size: 12px;
 }
 
-#privacy .switch {
+#privacy .switch,
+#notifications .switch {
   flex: none;
 }
 

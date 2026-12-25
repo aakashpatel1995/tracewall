@@ -11,6 +11,7 @@ import { STORE_URL } from '../history/share.js';
 import { renderShareButtons } from '../share-links.js';
 import { SUMMARY_PREFIX, averageBlockBytes, combineMonths, monthOf, summarize } from './summary.js';
 import { SLIDE_HEIGHT, SLIDE_WIDTH, buildSlides, drawSlide, monthName, recapText } from './slides.js';
+import { loadWorld } from '../places.js';
 
 localize(document);
 
@@ -34,6 +35,7 @@ await icon.decode().catch(() => {});
 // --- Data ------------------------------------------------------------------------
 
 const trackers = await loadTrackers();
+const world = await loadWorld().catch(() => null);
 const all = await chrome.storage.local.get(null);
 const thisMonth = monthOf(Date.now());
 
@@ -61,7 +63,7 @@ for (const month of months) {
   const summary = monthSummary(month);
   if (summary?.total) {
     const partial = month === thisMonth;
-    periods.push({ id: month, kind: 'month', name: monthName(month), partial, data: summary });
+    periods.push({ id: month, kind: 'month', name: monthName(month), partial, data: { ...summary, consents: all.consents?.months?.[month] ?? 0 } });
   }
 }
 for (const year of [...new Set(months.map((m) => m.slice(0, 4)))]) {
@@ -72,7 +74,8 @@ for (const year of [...new Set(months.map((m) => m.slice(0, 4)))]) {
     .sort((a, b) => a.month.localeCompare(b.month));
   if (entries.length) {
     const partial = year === thisMonth.slice(0, 4);
-    periods.push({ id: year, kind: 'year', name: year, partial, data: combineMonths(entries) });
+    const consents = Object.entries(all.consents?.months ?? {}).reduce((sum, [m, n]) => (m.startsWith(year) ? sum + n : sum), 0);
+    periods.push({ id: year, kind: 'year', name: year, partial, data: { ...combineMonths(entries), consents } });
   }
 }
 
@@ -88,7 +91,7 @@ let period = null;
 function choose(id) {
   period = periods.find((p) => p.id === id) ?? periods[0];
   select.value = period.id;
-  slides = buildSlides(period.kind, period.data, period.name, period.partial);
+  slides = buildSlides(period.kind, period.data, period.name, period.partial, world);
   textArea.value = recapText(period.kind, period.data, period.name);
   barsEl.replaceChildren(...slides.map(() => document.createElement('span')));
   for (const bar of barsEl.children) bar.append(document.createElement('i'));

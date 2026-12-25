@@ -21,6 +21,7 @@ SIEH, WER DICH VERFOLGT HAT
 • Das Popup listet jede auf der aktuellen Seite gestoppte Domain auf, mit dem Unternehmen dahinter und was sie tut: Werbung, Analyse, Sitzungsaufzeichnung und mehr
 • „Wer dir folgt“ zeigt eine Rangliste der Unternehmen, die versucht haben, dir heute, diese Woche, diesen Monat oder in 90 Tagen über die meisten Websites zu folgen, und listet die Websites auf. Teile sie als Bild, das auf deinem Gerät erstellt wird und nur Zahlen und Unternehmensnamen zeigt
 • Dein Rückblick: dein Monat oder dein Jahr in Trackern als Story, bereit für Instagram- und TikTok-Storys oder zum Teilen auf X, Facebook, LinkedIn, Reddit, WhatsApp und mehr
+• Erfolge zum Freischalten, eine Weltkarte, wo die Firmen sitzen, die dir folgen, die bei Cookie-Bannern gesparte Zeit und auf Wunsch eine wöchentliche Übersicht als Benachrichtigung
 • Eine Schätzung der gesparten Daten, pro Seite und insgesamt
 • Die Verlaufsseite zeigt deine Gesamtzahlen, die am häufigsten gestoppten Unternehmen und Domains sowie die letzte Aktivität, die du durchsuchen kannst
 

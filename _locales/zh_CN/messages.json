@@ -727,5 +727,161 @@
   },
   "options_exemptNote": {
     "message": "输入网站（example.com）可豁免整个网站及其子域名，输入完整页面地址（example.com/article）则只豁免该页面。列表保存在此浏览器中，直到你移除条目为止。"
+  },
+  "weekly_title": {
+    "message": "你与 Tracewall 的一周"
+  },
+  "weekly_blocked_other": {
+    "message": "在$2上拦截了 $1 次跟踪。"
+  },
+  "weekly_siteCount_other": {
+    "message": " $1 个网站"
+  },
+  "weekly_top": {
+    "message": "其中 $2 个网站上，$1 试图跟踪你。"
+  },
+  "weekly_banners_other": {
+    "message": "拒绝了 $1 个 Cookie 横幅。"
+  },
+  "weekly_open": {
+    "message": "点击查看历史记录"
+  },
+  "options_notificationsHeading": {
+    "message": "通知"
+  },
+  "options_weeklyTitle": {
+    "message": "每周摘要"
+  },
+  "options_weeklyDetail": {
+    "message": "每周一，在本设备上生成一条包含上周数据的通知。Chrome 会询问一次是否允许通知。"
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome 未允许通知，因此每周摘要保持关闭。"
+  },
+  "history_statTimeSaved_other": {
+    "message": "已节省（替你拒绝了 $1 个 Cookie 横幅）"
+  },
+  "history_timeSavedHow": {
+    "message": "按每个横幅 5 秒保守计算：手动拒绝常常要在“管理选项”后面找按钮。"
+  },
+  "history_mapTitle": {
+    "message": "它们在哪里"
+  },
+  "history_mapHeadline_other": {
+    "message": "Tracewall 拦截的公司分布在 $1 个国家和地区。"
+  },
+  "history_mapTopShare": {
+    "message": "$2居首，占被拦截跟踪的 $1。"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 家公司"
+  },
+  "history_mapNote": {
+    "message": "每家公司按总部所在地计算。Tracewall 不认识的公司的拦截不计入。"
+  },
+  "history_mapEmpty": {
+    "message": "还没有拦截到已知公司的内容。"
+  },
+  "history_mapAlt": {
+    "message": "世界地图，每个国家或地区一个气泡，大小按拦截数量"
+  },
+  "history_achievementsTitle": {
+    "message": "成就"
+  },
+  "history_achievementsCount": {
+    "message": "已达成 $1 / $2 个等级"
+  },
+  "history_achLevel": {
+    "message": "等级 $1 / $2"
+  },
+  "history_achLocked": {
+    "message": "尚未达成"
+  },
+  "history_achNext": {
+    "message": "下一级：$1"
+  },
+  "history_achProgress": {
+    "message": "$1 / $2"
+  },
+  "history_achMax": {
+    "message": "已达最高等级"
+  },
+  "history_achShare": {
+    "message": "分享"
+  },
+  "history_achShareTitle": {
+    "message": "分享你的徽章"
+  },
+  "history_achShareText": {
+    "message": "我在 Tracewall（我的免费广告和跟踪器拦截工具）中达到了“$1”徽章的第 $2 级。🏅"
+  },
+  "history_achCardLevel": {
+    "message": "第 $1 级"
+  },
+  "history_achCardNote": {
+    "message": "在本设备上生成。Tracewall 让你的浏览只属于你。"
+  },
+  "ach_blocks_name": {
+    "message": "跟踪器粉碎者"
+  },
+  "ach_blocks_goal_other": {
+    "message": "拦截 $1 次跟踪"
+  },
+  "ach_banners_name": {
+    "message": "横幅克星"
+  },
+  "ach_banners_goal_other": {
+    "message": "拒绝 $1 个 Cookie 横幅"
+  },
+  "ach_saved_name": {
+    "message": "流量节省家"
+  },
+  "ach_saved_goal": {
+    "message": "节省 $1 数据"
+  },
+  "ach_companies_name": {
+    "message": "公司侦探"
+  },
+  "ach_companies_goal_other": {
+    "message": "拦截 $1 家公司的跟踪器"
+  },
+  "ach_countries_name": {
+    "message": "环球旅行者"
+  },
+  "ach_countries_goal_other": {
+    "message": "拦截来自 $1 个国家和地区的跟踪器"
+  },
+  "ach_streak_name": {
+    "message": "始终开启"
+  },
+  "ach_streak_goal_other": {
+    "message": "连续 $1 天受到保护"
+  },
+  "popup_newBadge": {
+    "message": "新徽章：$1，第 $2 级"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 个新徽章"
+  },
+  "popup_seeBadges": {
+    "message": "查看 ›"
+  },
+  "recap_bannersKicker": {
+    "message": "COOKIE 横幅"
+  },
+  "recap_bannersCaption_other": {
+    "message": "个 Cookie 横幅已替你拒绝。"
+  },
+  "recap_bannersNote": {
+    "message": "大约节省了 $1 的点击时间。"
+  },
+  "recap_mapKicker": {
+    "message": "它们在哪里"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 个国家和地区"
+  },
+  "recap_mapCaption": {
+    "message": "$2居首，占跟踪的 $1。"
   }
 }

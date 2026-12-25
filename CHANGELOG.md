@@ -13,6 +13,10 @@ What changed in each version. Newest first.
 - Your recap: story slides of your month or year in trackers, from the history page and a "Your December recap" banner in the popup. In January the banner says "Your 2026 recap is ready", and in the first week of a month it offers the month just finished, until opened. Download them for stories or share to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky and Threads. Each finished month is kept as a short summary of counts and company names, without sites, so the yearly recap works after the 90 days of history.
 - Share buttons for those networks in the "Who follows you" Share dialog too.
 - Rejects cookie banners for you: on 2,000+ sites and consent tools Tracewall clicks "Reject all" (using DuckDuckGo's open-source Autoconsent), so the site stops asking. Banners it can't reject are still hidden. The switch is now called "Reject cookie banners", and the popup says when a banner was rejected on the page.
+- Achievements on the history page: six badges with levels, from "Tracker smasher" to "Globetrotter", each shareable as an image. The popup tells you when you reach a new one.
+- "Where they're based": a world map of the countries the companies following you have their head office in, on the history page and as a new recap slide.
+- Time saved on cookie banners, on the history page and as a recap slide.
+- Weekly summary: switch it on in the settings for a Monday notification with last week's numbers. Chrome asks for the notifications permission only then.
 - Available in 13 languages: English, Spanish, Portuguese (Brazil), French, German, Italian, Turkish, Russian, Hindi, Indonesian, Japanese, Korean and Chinese (Simplified). Chrome picks the language from your browser settings.
 
 ## 1.1.0 (2026-12-25)

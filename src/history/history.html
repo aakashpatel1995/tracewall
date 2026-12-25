@@ -19,6 +19,7 @@
       <div class="card stat"><strong id="stat-total">0</strong><span data-i18n="history_statTotal">requests blocked</span></div>
       <div class="card stat"><strong id="stat-companies">0</strong><span data-i18n="history_statCompanies">known companies behind them</span></div>
       <div class="card stat"><strong id="stat-domains">0</strong><span data-i18n="history_statDomains">different domains</span></div>
+      <div class="card stat" id="time-card" title="Counted at 5 seconds a banner" data-i18n-title="history_timeSavedHow"><strong id="stat-time">0 min</strong><span id="stat-time-label"></span></div>
       <div class="card stat" id="saved-card"><strong id="stat-saved">0 KB</strong><span><span data-i18n="history_statSaved">data saved, estimated</span> <button id="saved-how" type="button" class="link" data-i18n="history_savedHow">How?</button></span></div>
     </div>
     <p id="summary"></p>
@@ -44,6 +45,24 @@
       <ol id="follow-list"></ol>
       <button id="follow-all" type="button" class="link" hidden></button>
       <p class="follow-note" data-i18n="history_followNote">Counted from the sites where Tracewall blocked something. Click a company to see the sites.</p>
+    </section>
+
+    <section id="achievements" class="card">
+      <div class="section-head">
+        <h2 data-i18n="history_achievementsTitle">Achievements</h2>
+        <span id="ach-count" class="muted"></span>
+      </div>
+      <ol id="ach-list"></ol>
+    </section>
+
+    <section id="places" class="card">
+      <h2 data-i18n="history_mapTitle">Where they're based</h2>
+      <p id="map-headline"></p>
+      <div class="places-body">
+        <canvas id="map" role="img" aria-label="World map" data-i18n-aria-label="history_mapAlt" width="1440" height="540"></canvas>
+        <ol id="map-list"></ol>
+      </div>
+      <p class="follow-note" data-i18n="history_mapNote">Each company counts where its head office is.</p>
     </section>
 
     <main>

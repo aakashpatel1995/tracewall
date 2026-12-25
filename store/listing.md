@@ -33,6 +33,7 @@ SEE WHO WAS TRACKING YOU
 • The popup lists every domain stopped on the current page, with the company behind it and what it does: advertising, analytics, session replay and more
 • "Who follows you" ranks the companies that tried to follow you across the most sites today, this week, this month or over 90 days, and lists the sites. Share it as an image made on your device, showing only counts and company names
 • Your recap: a story of your month or year in trackers, ready for Instagram and TikTok stories or to share on X, Facebook, LinkedIn, Reddit, WhatsApp and more
+• Achievements to unlock, a world map of where the companies following you are based, the time saved on cookie banners, and an optional weekly summary notification
 • An estimate of the data saved, on each page and in total
 • The history page shows your totals, the companies and domains stopped most often, and recent activity you can search
 
@@ -66,6 +67,7 @@ Tracewall protects the user's privacy while browsing: it blocks advertisements, 
 - **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
 - **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
 - **webNavigation**: detects when a tab loads a new page, so the per-page blocked list resets.
+- **notifications** (optional, requested only when the user turns on "Weekly summary" on the settings page): shows one notification a week with the user's own numbers from the previous week, made on the device. Given back when the switch is turned off.
 - **privacy** (optional, requested only when the user turns on a switch on the settings page): changes the Chrome privacy settings the user chose, namely WebRTC IP handling, third-party cookies, hyperlink auditing and network prediction. Control is handed back to Chrome when the switch or the extension is turned off.
 
 ## Remote code

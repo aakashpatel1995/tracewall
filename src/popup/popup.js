@@ -7,6 +7,7 @@ import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
 import { recapBanner } from '../recap/banner.js';
+import { badgeName, parseKey } from '../achievements.js';
 import { t, tp, num, localize } from '../i18n.js';
 
 localize(document);
@@ -278,6 +279,28 @@ document.getElementById('rate-open').addEventListener('click', async () => {
   chrome.tabs.create({ url: REVIEWS_URL });
 });
 document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
+
+// New badge levels since the achievements were last seen (src/achievements.js).
+{
+  const { achievements } = await chrome.storage.local.get('achievements');
+  const fresh = Object.entries(achievements?.unlocked ?? {})
+    .filter(([, time]) => time > (achievements.seen ?? 0))
+    .map(([key]) => parseKey(key))
+    .filter(Boolean)
+    .sort((a, b) => b.level - a.level);
+  const button = document.getElementById('badge-banner');
+  if (fresh.length) {
+    const [first] = fresh;
+    document.getElementById('badge-icon').textContent = fresh.length === 1 ? first.icon : '🏅';
+    document.getElementById('badge-text').textContent =
+      fresh.length === 1 ? t('popup_newBadge', badgeName(first.id), num(first.level)) : tp('popup_newBadges', fresh.length);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html#achievements') });
+      window.close();
+    });
+  }
+}
 
 // Everything is drawn: from now on, switches slide when clicked.
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('preload')));

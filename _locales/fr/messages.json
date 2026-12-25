@@ -883,5 +883,245 @@
   },
   "options_exemptNote": {
     "message": "Saisissez un site (example.com) pour l'exclure entièrement, sous-domaines compris, ou l'adresse complète d'une page (example.com/article) pour n'exclure que cette page. La liste est enregistrée dans ce navigateur et reste jusqu'à ce que vous retiriez une entrée."
+  },
+  "weekly_title": {
+    "message": "Votre semaine avec Tracewall"
+  },
+  "weekly_blocked_one": {
+    "message": "$1 tentative de pistage bloquée sur $2."
+  },
+  "weekly_blocked_other": {
+    "message": "$1 tentatives de pistage bloquées sur $2."
+  },
+  "weekly_blocked_many": {
+    "message": "$1 de tentatives de pistage bloquées sur $2."
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 site"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 sites"
+  },
+  "weekly_siteCount_many": {
+    "message": "$1 de sites"
+  },
+  "weekly_top": {
+    "message": "$1 a tenté de vous suivre sur $2 d’entre eux."
+  },
+  "weekly_banners_one": {
+    "message": "$1 bandeau de cookies refusé."
+  },
+  "weekly_banners_other": {
+    "message": "$1 bandeaux de cookies refusés."
+  },
+  "weekly_banners_many": {
+    "message": "$1 bandeaux de cookies refusés."
+  },
+  "weekly_open": {
+    "message": "Cliquez pour voir votre historique"
+  },
+  "options_notificationsHeading": {
+    "message": "Notifications"
+  },
+  "options_weeklyTitle": {
+    "message": "Résumé hebdomadaire"
+  },
+  "options_weeklyDetail": {
+    "message": "Chaque lundi, une notification avec les chiffres de la semaine passée, créée sur cet appareil. Chrome vous demande une fois d’autoriser les notifications."
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome n’a pas autorisé les notifications, le résumé hebdomadaire reste donc désactivé."
+  },
+  "history_statTimeSaved_one": {
+    "message": "gagnées en refusant $1 bandeau de cookies pour vous"
+  },
+  "history_statTimeSaved_other": {
+    "message": "gagnées en refusant $1 bandeaux de cookies pour vous"
+  },
+  "history_statTimeSaved_many": {
+    "message": "gagnées en refusant $1 bandeaux de cookies pour vous"
+  },
+  "history_timeSavedHow": {
+    "message": "Compté à 5 secondes par bandeau, au plus bas : refuser à la main oblige souvent à chercher le bouton derrière « Gérer les options »."
+  },
+  "history_mapTitle": {
+    "message": "Où ils sont basés"
+  },
+  "history_mapHeadline_one": {
+    "message": "Les entreprises bloquées par Tracewall sont basées dans $1 pays."
+  },
+  "history_mapHeadline_other": {
+    "message": "Les entreprises bloquées par Tracewall sont basées dans $1 pays."
+  },
+  "history_mapHeadline_many": {
+    "message": "Les entreprises bloquées par Tracewall sont basées dans $1 pays."
+  },
+  "history_mapTopShare": {
+    "message": "En tête : $2, avec $1 des tentatives de pistage bloquées."
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 entreprise"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 entreprises"
+  },
+  "history_mapCompanies_many": {
+    "message": "$1 entreprises"
+  },
+  "history_mapNote": {
+    "message": "Chaque entreprise compte là où se trouve son siège. Les blocages d’entreprises que Tracewall ne connaît pas sont exclus."
+  },
+  "history_mapEmpty": {
+    "message": "Rien d’une entreprise connue n’a encore été bloqué."
+  },
+  "history_mapAlt": {
+    "message": "Carte du monde avec une bulle par pays, proportionnelle aux blocages"
+  },
+  "history_achievementsTitle": {
+    "message": "Succès"
+  },
+  "history_achievementsCount": {
+    "message": "$1 niveaux atteints sur $2"
+  },
+  "history_achLevel": {
+    "message": "Niveau $1 sur $2"
+  },
+  "history_achLocked": {
+    "message": "Pas encore atteint"
+  },
+  "history_achNext": {
+    "message": "Suivant : $1"
+  },
+  "history_achProgress": {
+    "message": "$1 sur $2"
+  },
+  "history_achMax": {
+    "message": "Niveau maximal atteint"
+  },
+  "history_achShare": {
+    "message": "Partager"
+  },
+  "history_achShareTitle": {
+    "message": "Partagez votre badge"
+  },
+  "history_achShareText": {
+    "message": "J’ai atteint le niveau $2 du badge « $1 » dans Tracewall, mon bloqueur gratuit de publicités et de traqueurs. 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "NIVEAU $1"
+  },
+  "history_achCardNote": {
+    "message": "Créé sur cet appareil. Tracewall garde votre navigation pour vous."
+  },
+  "ach_blocks_name": {
+    "message": "Broyeur de traqueurs"
+  },
+  "ach_blocks_goal_one": {
+    "message": "Bloquer $1 tentative de pistage"
+  },
+  "ach_blocks_goal_other": {
+    "message": "Bloquer $1 tentatives de pistage"
+  },
+  "ach_blocks_goal_many": {
+    "message": "Bloquer $1 de tentatives de pistage"
+  },
+  "ach_banners_name": {
+    "message": "Casseur de bandeaux"
+  },
+  "ach_banners_goal_one": {
+    "message": "Refuser $1 bandeau de cookies"
+  },
+  "ach_banners_goal_other": {
+    "message": "Refuser $1 bandeaux de cookies"
+  },
+  "ach_banners_goal_many": {
+    "message": "Refuser $1 bandeaux de cookies"
+  },
+  "ach_saved_name": {
+    "message": "Économe en données"
+  },
+  "ach_saved_goal": {
+    "message": "Économiser $1 de données"
+  },
+  "ach_companies_name": {
+    "message": "Détective d’entreprises"
+  },
+  "ach_companies_goal_one": {
+    "message": "Bloquer les traqueurs de $1 entreprise"
+  },
+  "ach_companies_goal_other": {
+    "message": "Bloquer les traqueurs de $1 entreprises"
+  },
+  "ach_companies_goal_many": {
+    "message": "Bloquer les traqueurs de $1 entreprises"
+  },
+  "ach_countries_name": {
+    "message": "Globe-trotteur"
+  },
+  "ach_countries_goal_one": {
+    "message": "Bloquer des traqueurs basés dans $1 pays"
+  },
+  "ach_countries_goal_other": {
+    "message": "Bloquer des traqueurs basés dans $1 pays"
+  },
+  "ach_countries_goal_many": {
+    "message": "Bloquer des traqueurs basés dans $1 pays"
+  },
+  "ach_streak_name": {
+    "message": "Toujours actif"
+  },
+  "ach_streak_goal_one": {
+    "message": "Être protégé $1 jour d’affilée"
+  },
+  "ach_streak_goal_other": {
+    "message": "Être protégé $1 jours d’affilée"
+  },
+  "ach_streak_goal_many": {
+    "message": "Être protégé $1 jours d’affilée"
+  },
+  "popup_newBadge": {
+    "message": "Nouveau badge : $1, niveau $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 nouveau badge"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 nouveaux badges"
+  },
+  "popup_newBadges_many": {
+    "message": "$1 nouveaux badges"
+  },
+  "popup_seeBadges": {
+    "message": "Voir ›"
+  },
+  "recap_bannersKicker": {
+    "message": "BANDEAUX DE COOKIES"
+  },
+  "recap_bannersCaption_one": {
+    "message": "bandeau de cookies refusé pour vous."
+  },
+  "recap_bannersCaption_other": {
+    "message": "bandeaux de cookies refusés pour vous."
+  },
+  "recap_bannersCaption_many": {
+    "message": "bandeaux de cookies refusés pour vous."
+  },
+  "recap_bannersNote": {
+    "message": "Environ $1 de clics en moins."
+  },
+  "recap_mapKicker": {
+    "message": "OÙ ILS SONT BASÉS"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 pays"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 pays"
+  },
+  "recap_mapTitle_many": {
+    "message": "$1 pays"
+  },
+  "recap_mapCaption": {
+    "message": "En tête : $2, avec $1 des tentatives de pistage."
   }
 }

@@ -808,5 +808,203 @@
   },
   "options_exemptNote": {
     "message": "किसी साइट को उसके सबडोमेन समेत पूरी छूट देने के लिए साइट (example.com) लिखें, या सिर्फ़ एक पेज को छूट देने के लिए पेज का पूरा पता (example.com/article) लिखें। यह सूची इसी ब्राउज़र में सेव रहती है और तब तक बनी रहती है जब तक आप कोई एंट्री हटा न दें।"
+  },
+  "weekly_title": {
+    "message": "Tracewall के साथ आपका हफ़्ता"
+  },
+  "weekly_blocked_one": {
+    "message": "$2 पर $1 ट्रैकिंग प्रयास ब्लॉक किया गया।"
+  },
+  "weekly_blocked_other": {
+    "message": "$2 पर $1 ट्रैकिंग प्रयास ब्लॉक किए गए।"
+  },
+  "weekly_siteCount_one": {
+    "message": "$1 साइट"
+  },
+  "weekly_siteCount_other": {
+    "message": "$1 साइटों"
+  },
+  "weekly_top": {
+    "message": "$1 ने इनमें से $2 पर आपको फ़ॉलो करने की कोशिश की।"
+  },
+  "weekly_banners_one": {
+    "message": "$1 कुकी बैनर अस्वीकार किया गया।"
+  },
+  "weekly_banners_other": {
+    "message": "$1 कुकी बैनर अस्वीकार किए गए।"
+  },
+  "weekly_open": {
+    "message": "अपना इतिहास देखने के लिए क्लिक करें"
+  },
+  "options_notificationsHeading": {
+    "message": "सूचनाएँ"
+  },
+  "options_weeklyTitle": {
+    "message": "साप्ताहिक सारांश"
+  },
+  "options_weeklyDetail": {
+    "message": "हर सोमवार, पिछले हफ़्ते के आँकड़ों के साथ एक सूचना, इसी डिवाइस पर बनी। Chrome एक बार सूचनाओं की अनुमति माँगेगा।"
+  },
+  "options_weeklyDenied": {
+    "message": "Chrome ने सूचनाओं की अनुमति नहीं दी, इसलिए साप्ताहिक सारांश बंद रहेगा।"
+  },
+  "history_statTimeSaved_one": {
+    "message": "बचाए, आपकी ओर से $1 कुकी बैनर अस्वीकार करके"
+  },
+  "history_statTimeSaved_other": {
+    "message": "बचाए, आपकी ओर से $1 कुकी बैनर अस्वीकार करके"
+  },
+  "history_timeSavedHow": {
+    "message": "हर बैनर के 5 सेकंड गिने गए, कम करके: हाथ से अस्वीकार करने के लिए अक्सर \"विकल्प प्रबंधित करें\" के पीछे बटन ढूँढना पड़ता है।"
+  },
+  "history_mapTitle": {
+    "message": "ये कहाँ स्थित हैं"
+  },
+  "history_mapHeadline_one": {
+    "message": "Tracewall ने जिन कंपनियों को ब्लॉक किया, वे $1 देश में स्थित हैं।"
+  },
+  "history_mapHeadline_other": {
+    "message": "Tracewall ने जिन कंपनियों को ब्लॉक किया, वे $1 देशों में स्थित हैं।"
+  },
+  "history_mapTopShare": {
+    "message": "$2 सबसे आगे है, ब्लॉक किए गए ट्रैकिंग प्रयासों के $1 के साथ।"
+  },
+  "history_mapCompanies_one": {
+    "message": "$1 कंपनी"
+  },
+  "history_mapCompanies_other": {
+    "message": "$1 कंपनियाँ"
+  },
+  "history_mapNote": {
+    "message": "हर कंपनी वहाँ गिनी जाती है जहाँ उसका मुख्यालय है। जिन कंपनियों को Tracewall नहीं जानता, उनके ब्लॉक शामिल नहीं हैं।"
+  },
+  "history_mapEmpty": {
+    "message": "अभी तक किसी जानी-मानी कंपनी का कुछ भी ब्लॉक नहीं हुआ।"
+  },
+  "history_mapAlt": {
+    "message": "दुनिया का नक्शा, हर देश के लिए ब्लॉक के हिसाब से एक बुलबुला"
+  },
+  "history_achievementsTitle": {
+    "message": "उपलब्धियाँ"
+  },
+  "history_achievementsCount": {
+    "message": "$2 में से $1 स्तर पूरे"
+  },
+  "history_achLevel": {
+    "message": "स्तर $1 / $2"
+  },
+  "history_achLocked": {
+    "message": "अभी नहीं मिला"
+  },
+  "history_achNext": {
+    "message": "अगला: $1"
+  },
+  "history_achProgress": {
+    "message": "$2 में से $1"
+  },
+  "history_achMax": {
+    "message": "सबसे ऊँचा स्तर पूरा"
+  },
+  "history_achShare": {
+    "message": "शेयर करें"
+  },
+  "history_achShareTitle": {
+    "message": "अपना बैज शेयर करें"
+  },
+  "history_achShareText": {
+    "message": "मैंने Tracewall, मेरे मुफ़्त विज्ञापन और ट्रैकर ब्लॉकर, में \"$1\" बैज का स्तर $2 पा लिया। 🏅"
+  },
+  "history_achCardLevel": {
+    "message": "स्तर $1"
+  },
+  "history_achCardNote": {
+    "message": "इसी डिवाइस पर बना। Tracewall आपकी ब्राउज़िंग आपके पास रखता है।"
+  },
+  "ach_blocks_name": {
+    "message": "ट्रैकर तोड़"
+  },
+  "ach_blocks_goal_one": {
+    "message": "$1 ट्रैकिंग प्रयास ब्लॉक करें"
+  },
+  "ach_blocks_goal_other": {
+    "message": "$1 ट्रैकिंग प्रयास ब्लॉक करें"
+  },
+  "ach_banners_name": {
+    "message": "बैनर बस्टर"
+  },
+  "ach_banners_goal_one": {
+    "message": "$1 कुकी बैनर अस्वीकार करें"
+  },
+  "ach_banners_goal_other": {
+    "message": "$1 कुकी बैनर अस्वीकार करें"
+  },
+  "ach_saved_name": {
+    "message": "डेटा बचतकर्ता"
+  },
+  "ach_saved_goal": {
+    "message": "$1 डेटा बचाएँ"
+  },
+  "ach_companies_name": {
+    "message": "कंपनी जासूस"
+  },
+  "ach_companies_goal_one": {
+    "message": "$1 कंपनी के ट्रैकर ब्लॉक करें"
+  },
+  "ach_companies_goal_other": {
+    "message": "$1 कंपनियों के ट्रैकर ब्लॉक करें"
+  },
+  "ach_countries_name": {
+    "message": "विश्व यात्री"
+  },
+  "ach_countries_goal_one": {
+    "message": "$1 देश में स्थित ट्रैकर ब्लॉक करें"
+  },
+  "ach_countries_goal_other": {
+    "message": "$1 देशों में स्थित ट्रैकर ब्लॉक करें"
+  },
+  "ach_streak_name": {
+    "message": "हमेशा चालू"
+  },
+  "ach_streak_goal_one": {
+    "message": "लगातार $1 दिन सुरक्षित रहें"
+  },
+  "ach_streak_goal_other": {
+    "message": "लगातार $1 दिन सुरक्षित रहें"
+  },
+  "popup_newBadge": {
+    "message": "नया बैज: $1, स्तर $2"
+  },
+  "popup_newBadges_one": {
+    "message": "$1 नया बैज"
+  },
+  "popup_newBadges_other": {
+    "message": "$1 नए बैज"
+  },
+  "popup_seeBadges": {
+    "message": "देखें ›"
+  },
+  "recap_bannersKicker": {
+    "message": "कुकी बैनर"
+  },
+  "recap_bannersCaption_one": {
+    "message": "कुकी बैनर आपकी ओर से अस्वीकार किया गया।"
+  },
+  "recap_bannersCaption_other": {
+    "message": "कुकी बैनर आपकी ओर से अस्वीकार किए गए।"
+  },
+  "recap_bannersNote": {
+    "message": "लगभग $1 की क्लिकिंग बची।"
+  },
+  "recap_mapKicker": {
+    "message": "ये कहाँ स्थित हैं"
+  },
+  "recap_mapTitle_one": {
+    "message": "$1 देश"
+  },
+  "recap_mapTitle_other": {
+    "message": "$1 देश"
+  },
+  "recap_mapCaption": {
+    "message": "$2 सबसे आगे है, ट्रैकिंग प्रयासों के $1 के साथ।"
   }
 }

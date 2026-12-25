@@ -50,3 +50,13 @@ export function formatBytes(bytes) {
   if (bytes < 1000 * KB * KB) return `${oneDecimal(bytes / KB / KB)} MB`;
   return `${oneDecimal(bytes / KB / KB / KB)} GB`;
 }
+
+/**
+ * A duration in the UI language: "45 sec", "38 min", "2.5 hr" (short) or
+ * "38 minutes" (long). Used for time saved on cookie banners.
+ */
+export function formatDuration(seconds, unitDisplay = 'short') {
+  const [value, unit] =
+    seconds < 60 ? [Math.round(seconds), 'second'] : seconds < 3600 ? [Math.round(seconds / 60), 'minute'] : [seconds / 3600, 'hour'];
+  return num(value, { style: 'unit', unit, unitDisplay, maximumFractionDigits: 1 });
+}

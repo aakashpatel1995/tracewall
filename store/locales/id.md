@@ -21,6 +21,7 @@ LIHAT SIAPA YANG MELACAK ANDA
 • Popup menampilkan setiap domain yang dihentikan di halaman saat ini, beserta perusahaan di baliknya dan apa yang dilakukannya: iklan, analitik, rekaman sesi, dan lainnya
 • "Siapa yang mengikuti Anda" mengurutkan perusahaan yang mencoba mengikuti Anda di paling banyak situs hari ini, minggu ini, bulan ini, atau selama 90 hari, dan menampilkan daftar situsnya. Bagikan sebagai gambar yang dibuat di perangkat Anda, yang hanya menampilkan jumlah dan nama perusahaan
 • Rekap Anda: cerita bulan atau tahun Anda dalam pelacak, siap untuk story Instagram dan TikTok atau untuk dibagikan di X, Facebook, LinkedIn, Reddit, WhatsApp, dan lainnya
+• Pencapaian untuk dibuka, peta dunia lokasi perusahaan yang mengikuti Anda, waktu yang dihemat dari banner cookie, dan notifikasi ringkasan mingguan opsional
 • Perkiraan data yang dihemat, di setiap halaman dan secara total
 • Halaman riwayat menampilkan total Anda, perusahaan dan domain yang paling sering dihentikan, serta aktivitas terbaru yang bisa Anda cari
 

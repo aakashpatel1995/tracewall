@@ -21,6 +21,7 @@ VOYEZ QUI VOUS PISTAIT
 • La fenêtre de l'extension liste chaque domaine arrêté sur la page en cours, avec l'entreprise qui se trouve derrière et ce qu'il fait : publicité, mesure d'audience, relecture de session, et plus encore
 • « Qui vous suit » classe les entreprises qui ont tenté de vous suivre sur le plus de sites aujourd'hui, cette semaine, ce mois-ci ou sur 90 jours, et liste les sites. Partagez-le sous forme d'image créée sur votre appareil, qui ne montre que des nombres et des noms d'entreprises
 • Votre récap : votre mois ou votre année en traqueurs, sous forme de story prête pour Instagram et TikTok, ou à partager sur X, Facebook, LinkedIn, Reddit, WhatsApp et ailleurs
+• Des succès à débloquer, une carte du monde des pays où sont basées les entreprises qui vous suivent, le temps gagné sur les bandeaux de cookies et, en option, un résumé hebdomadaire en notification
 • Une estimation des données économisées, sur chaque page et au total
 • La page d'historique affiche vos totaux, les entreprises et domaines les plus souvent arrêtés, et une activité récente dans laquelle vous pouvez chercher
 
