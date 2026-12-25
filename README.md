@@ -10,7 +10,7 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - Shows a per-tab blocked count on the toolbar icon
 - Estimates the data saved, on each page and in total, from typical file sizes (see `src/savings.js` for the figures and their source)
 - Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
-- "Who follows you": the history page shows which companies tried to follow you across the most sites over the last 24 hours, 7, 30 or 90 days, and on which sites
+- "Who follows you": the history page shows which companies tried to follow you across the most sites over the last 24 hours, 7, 30 or 90 days, and on which sites. **Share** turns it into an image and a ready-to-post text, made on the device and showing only counts and company names, never the sites you visited
 - Sends Global Privacy Control, asking every site not to sell or share your data
 - Optional switches on the settings page: prevent WebRTC IP leaks, block third-party cookies, turn off link-click pings and page preloading
 - One switch in the popup turns everything on or off
@@ -90,6 +90,7 @@ src/picker.js              element picker
 src/history/               history page
 src/savings.js             estimated data saved per blocked request type
 src/history/follow.js      "Who follows you": companies ranked by how many sites they followed you on
+src/history/share.js       the shareable image and post text for that report
 src/options/               settings page: privacy switches, exempt sites and pages
 src/gpc.js                 sets navigator.globalPrivacyControl in pages
 src/exempt.js              page-address helper shared by popup, options and worker
