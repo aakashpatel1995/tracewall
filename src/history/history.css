@@ -643,3 +643,14 @@ td.empty {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* The period every section follows, above the stats. */
+#period-bar {
+  margin: 0 0 12px;
+}
+
+#period-bar .btn[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}

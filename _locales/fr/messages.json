@@ -1196,29 +1196,11 @@
   "weekly_fingerprinted_many": {
     "message": "$1 de sites ont tenté de vous reconnaître par empreinte."
   },
-  "history_filterPeriodLabel": {
-    "message": "Période"
-  },
   "history_filterCompanyLabel": {
     "message": "Entreprise"
   },
   "history_filterCategoryLabel": {
     "message": "Catégorie"
-  },
-  "history_filterAnyTime": {
-    "message": "N’importe quand"
-  },
-  "history_filterToday": {
-    "message": "Aujourd’hui"
-  },
-  "history_filterDays_one": {
-    "message": "$1 dernier jour"
-  },
-  "history_filterDays_other": {
-    "message": "$1 derniers jours"
-  },
-  "history_filterDays_many": {
-    "message": "$1 derniers jours"
   },
   "history_filterAllCompanies": {
     "message": "Toutes les entreprises"
@@ -1255,5 +1237,29 @@
   },
   "options_fpUnblock": {
     "message": "Débloquer"
+  },
+  "history_periodAll": {
+    "message": "Tout"
+  },
+  "history_periodPhraseAll": {
+    "message": "jusqu’ici"
+  },
+  "history_periodLabelAll": {
+    "message": "JUSQU’ICI"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Affiche les dernières 24 heures. Stocké uniquement sur cet appareil."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Affiche le dernier jour. Stocké uniquement sur cet appareil."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Affiche les $1 derniers jours. Stocké uniquement sur cet appareil."
+  },
+  "history_summaryPeriodDays_many": {
+    "message": "Affiche les $1 derniers jours. Stocké uniquement sur cet appareil."
+  },
+  "history_summaryPeriodNone": {
+    "message": "Rien n’a été bloqué sur cette période."
   }
 }

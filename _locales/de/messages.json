@@ -1070,26 +1070,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 Websites wollten dich per Fingerprint erkennen."
   },
-  "history_filterPeriodLabel": {
-    "message": "Zeitraum"
-  },
   "history_filterCompanyLabel": {
     "message": "Unternehmen"
   },
   "history_filterCategoryLabel": {
     "message": "Kategorie"
-  },
-  "history_filterAnyTime": {
-    "message": "Jederzeit"
-  },
-  "history_filterToday": {
-    "message": "Heute"
-  },
-  "history_filterDays_one": {
-    "message": "Letzter $1 Tag"
-  },
-  "history_filterDays_other": {
-    "message": "Letzte $1 Tage"
   },
   "history_filterAllCompanies": {
     "message": "Alle Unternehmen"
@@ -1126,5 +1111,26 @@
   },
   "options_fpUnblock": {
     "message": "Freigeben"
+  },
+  "history_periodAll": {
+    "message": "Gesamt"
+  },
+  "history_periodPhraseAll": {
+    "message": "bisher"
+  },
+  "history_periodLabelAll": {
+    "message": "BISHER"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Zeigt die letzten 24 Stunden. Nur auf diesem Gerät gespeichert."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Zeigt den letzten $1 Tag. Nur auf diesem Gerät gespeichert."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Zeigt die letzten $1 Tage. Nur auf diesem Gerät gespeichert."
+  },
+  "history_summaryPeriodNone": {
+    "message": "In diesem Zeitraum wurde nichts blockiert."
   }
 }

@@ -1064,26 +1064,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 site parmak izinizi almaya çalıştı."
   },
-  "history_filterPeriodLabel": {
-    "message": "Dönem"
-  },
   "history_filterCompanyLabel": {
     "message": "Şirket"
   },
   "history_filterCategoryLabel": {
     "message": "Kategori"
-  },
-  "history_filterAnyTime": {
-    "message": "Her zaman"
-  },
-  "history_filterToday": {
-    "message": "Bugün"
-  },
-  "history_filterDays_one": {
-    "message": "Son $1 gün"
-  },
-  "history_filterDays_other": {
-    "message": "Son $1 gün"
   },
   "history_filterAllCompanies": {
     "message": "Tüm şirketler"
@@ -1120,5 +1105,26 @@
   },
   "options_fpUnblock": {
     "message": "Engeli kaldır"
+  },
+  "history_periodAll": {
+    "message": "Tümü"
+  },
+  "history_periodPhraseAll": {
+    "message": "şimdiye kadar"
+  },
+  "history_periodLabelAll": {
+    "message": "ŞİMDİYE KADAR"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Son 24 saat gösteriliyor. Yalnızca bu cihazda saklanır."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Son $1 gün gösteriliyor. Yalnızca bu cihazda saklanır."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Son $1 gün gösteriliyor. Yalnızca bu cihazda saklanır."
+  },
+  "history_summaryPeriodNone": {
+    "message": "Bu dönemde hiçbir şey engellenmedi."
   }
 }

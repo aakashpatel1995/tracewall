@@ -938,23 +938,11 @@
   "weekly_fingerprinted_other": {
     "message": "사이트 $1곳이 핑거프린트를 수집하려 했어요."
   },
-  "history_filterPeriodLabel": {
-    "message": "기간"
-  },
   "history_filterCompanyLabel": {
     "message": "회사"
   },
   "history_filterCategoryLabel": {
     "message": "카테고리"
-  },
-  "history_filterAnyTime": {
-    "message": "전체 기간"
-  },
-  "history_filterToday": {
-    "message": "오늘"
-  },
-  "history_filterDays_other": {
-    "message": "최근 $1일"
   },
   "history_filterAllCompanies": {
     "message": "모든 회사"
@@ -991,5 +979,23 @@
   },
   "options_fpUnblock": {
     "message": "차단 해제"
+  },
+  "history_periodAll": {
+    "message": "전체 기간"
+  },
+  "history_periodPhraseAll": {
+    "message": "지금까지"
+  },
+  "history_periodLabelAll": {
+    "message": "지금까지"
+  },
+  "history_summaryPeriodDay": {
+    "message": "최근 24시간을 보여 줘요. 이 기기에만 저장돼요."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "최근 $1일을 보여 줘요. 이 기기에만 저장돼요."
+  },
+  "history_summaryPeriodNone": {
+    "message": "이 기간에는 차단된 것이 없어요."
   }
 }
