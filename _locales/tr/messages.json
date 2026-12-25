@@ -344,12 +344,6 @@
   "history_noMatches": {
     "message": "Eşleşme yok."
   },
-  "history_showMore_one": {
-    "message": "Daha fazla göster ($1 kaldı)"
-  },
-  "history_showMore_other": {
-    "message": "Daha fazla göster ($1 kaldı)"
-  },
   "history_shareTitle": {
     "message": "Raporunuzu paylaşın"
   },
@@ -1069,6 +1063,57 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 site parmak izinizi almaya çalıştı."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Dönem"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Şirket"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Kategori"
+  },
+  "history_filterAnyTime": {
+    "message": "Her zaman"
+  },
+  "history_filterToday": {
+    "message": "Bugün"
+  },
+  "history_filterDays_one": {
+    "message": "Son $1 gün"
+  },
+  "history_filterDays_other": {
+    "message": "Son $1 gün"
+  },
+  "history_filterAllCompanies": {
+    "message": "Tüm şirketler"
+  },
+  "history_filterNoCompany": {
+    "message": "Bilinmeyen sahip"
+  },
+  "history_filterAllCategories": {
+    "message": "Tüm kategoriler"
+  },
+  "history_clearFilters": {
+    "message": "Filtreleri temizle"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 / $3"
+  },
+  "history_pagerLabel": {
+    "message": "Sayfalar"
+  },
+  "history_pagePrev": {
+    "message": "‹ Önceki"
+  },
+  "history_pageNext": {
+    "message": "Sonraki ›"
+  },
+  "history_pageSize": {
+    "message": "Sayfa başına satır"
+  },
+  "history_pageLabel": {
+    "message": "Sayfa $1"
   },
   "options_fpBlockedTitle": {
     "message": "Engellediğiniz parmak izi komut dosyaları"

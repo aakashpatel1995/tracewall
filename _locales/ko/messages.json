@@ -314,9 +314,6 @@
   "history_noMatches": {
     "message": "일치하는 항목이 없어요."
   },
-  "history_showMore_other": {
-    "message": "더 보기($1개 남음)"
-  },
   "history_shareTitle": {
     "message": "리포트 공유"
   },
@@ -940,6 +937,54 @@
   },
   "weekly_fingerprinted_other": {
     "message": "사이트 $1곳이 핑거프린트를 수집하려 했어요."
+  },
+  "history_filterPeriodLabel": {
+    "message": "기간"
+  },
+  "history_filterCompanyLabel": {
+    "message": "회사"
+  },
+  "history_filterCategoryLabel": {
+    "message": "카테고리"
+  },
+  "history_filterAnyTime": {
+    "message": "전체 기간"
+  },
+  "history_filterToday": {
+    "message": "오늘"
+  },
+  "history_filterDays_other": {
+    "message": "최근 $1일"
+  },
+  "history_filterAllCompanies": {
+    "message": "모든 회사"
+  },
+  "history_filterNoCompany": {
+    "message": "소유자 알 수 없음"
+  },
+  "history_filterAllCategories": {
+    "message": "모든 카테고리"
+  },
+  "history_clearFilters": {
+    "message": "필터 지우기"
+  },
+  "history_recentCount": {
+    "message": "$3개 중 $1–$2"
+  },
+  "history_pagerLabel": {
+    "message": "페이지"
+  },
+  "history_pagePrev": {
+    "message": "‹ 이전"
+  },
+  "history_pageNext": {
+    "message": "다음 ›"
+  },
+  "history_pageSize": {
+    "message": "페이지당 행 수"
+  },
+  "history_pageLabel": {
+    "message": "$1페이지"
   },
   "options_fpBlockedTitle": {
     "message": "차단한 핑거프린팅 스크립트"

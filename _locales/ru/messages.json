@@ -404,18 +404,6 @@
   "history_noMatches": {
     "message": "Совпадений нет."
   },
-  "history_showMore_one": {
-    "message": "Показать ещё (осталось $1)"
-  },
-  "history_showMore_few": {
-    "message": "Показать ещё (осталось $1)"
-  },
-  "history_showMore_many": {
-    "message": "Показать ещё (осталось $1)"
-  },
-  "history_showMore_other": {
-    "message": "Показать ещё (осталось $1)"
-  },
   "history_shareTitle": {
     "message": "Поделитесь отчётом"
   },
@@ -1345,6 +1333,63 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 сайта пытались снять ваш отпечаток."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Период"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Компания"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Категория"
+  },
+  "history_filterAnyTime": {
+    "message": "За всё время"
+  },
+  "history_filterToday": {
+    "message": "Сегодня"
+  },
+  "history_filterDays_one": {
+    "message": "Последний $1 день"
+  },
+  "history_filterDays_few": {
+    "message": "Последние $1 дня"
+  },
+  "history_filterDays_many": {
+    "message": "Последние $1 дней"
+  },
+  "history_filterDays_other": {
+    "message": "Последние $1 дня"
+  },
+  "history_filterAllCompanies": {
+    "message": "Все компании"
+  },
+  "history_filterNoCompany": {
+    "message": "Владелец неизвестен"
+  },
+  "history_filterAllCategories": {
+    "message": "Все категории"
+  },
+  "history_clearFilters": {
+    "message": "Сбросить фильтры"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 из $3"
+  },
+  "history_pagerLabel": {
+    "message": "Страницы"
+  },
+  "history_pagePrev": {
+    "message": "‹ Назад"
+  },
+  "history_pageNext": {
+    "message": "Вперёд ›"
+  },
+  "history_pageSize": {
+    "message": "Строк на странице"
+  },
+  "history_pageLabel": {
+    "message": "Страница $1"
   },
   "options_fpBlockedTitle": {
     "message": "Заблокированные вами скрипты отпечатков"

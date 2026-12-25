@@ -374,15 +374,6 @@
   "history_noMatches": {
     "message": "Sin resultados."
   },
-  "history_showMore_one": {
-    "message": "Mostrar más (queda $1)"
-  },
-  "history_showMore_many": {
-    "message": "Mostrar más (quedan $1)"
-  },
-  "history_showMore_other": {
-    "message": "Mostrar más (quedan $1)"
-  },
   "history_shareTitle": {
     "message": "Comparte tu informe"
   },
@@ -1204,6 +1195,60 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 sitios intentaron identificarte por huella digital."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Periodo"
+  },
+  "history_filterCompanyLabel": {
+    "message": "Empresa"
+  },
+  "history_filterCategoryLabel": {
+    "message": "Categoría"
+  },
+  "history_filterAnyTime": {
+    "message": "Cualquier fecha"
+  },
+  "history_filterToday": {
+    "message": "Hoy"
+  },
+  "history_filterDays_one": {
+    "message": "Último $1 día"
+  },
+  "history_filterDays_other": {
+    "message": "Últimos $1 días"
+  },
+  "history_filterDays_many": {
+    "message": "Últimos $1 días"
+  },
+  "history_filterAllCompanies": {
+    "message": "Todas las empresas"
+  },
+  "history_filterNoCompany": {
+    "message": "Propietario desconocido"
+  },
+  "history_filterAllCategories": {
+    "message": "Todas las categorías"
+  },
+  "history_clearFilters": {
+    "message": "Borrar filtros"
+  },
+  "history_recentCount": {
+    "message": "$1–$2 de $3"
+  },
+  "history_pagerLabel": {
+    "message": "Páginas"
+  },
+  "history_pagePrev": {
+    "message": "‹ Anterior"
+  },
+  "history_pageNext": {
+    "message": "Siguiente ›"
+  },
+  "history_pageSize": {
+    "message": "Filas por página"
+  },
+  "history_pageLabel": {
+    "message": "Página $1"
   },
   "options_fpBlockedTitle": {
     "message": "Scripts de huella digital que bloqueaste"

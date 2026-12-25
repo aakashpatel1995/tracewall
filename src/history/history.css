@@ -123,10 +123,29 @@ td.empty {
   color: var(--muted);
 }
 
-#filter {
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+#filter,
+.filters select,
+#page-size {
   box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+
+#filter {
+  flex: 1 1 100%;
   width: 100%;
-  margin-bottom: 8px;
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -135,8 +154,54 @@ td.empty {
   font: inherit;
 }
 
-#more {
+.recent-count {
+  margin: 4px 2px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
   margin-top: 12px;
+}
+
+#page-numbers {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pager .btn {
+  min-width: 36px;
+  padding: 5px 10px;
+}
+
+.pager .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pager .btn.current {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.pager .gap {
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+.page-size {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .note {

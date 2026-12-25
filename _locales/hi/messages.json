@@ -344,12 +344,6 @@
   "history_noMatches": {
     "message": "कोई मेल नहीं मिला।"
   },
-  "history_showMore_one": {
-    "message": "और दिखाएँ ($1 बाकी)"
-  },
-  "history_showMore_other": {
-    "message": "और दिखाएँ ($1 बाकी)"
-  },
   "history_shareTitle": {
     "message": "अपनी रिपोर्ट शेयर करें"
   },
@@ -1075,6 +1069,57 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 साइटों ने आपका फ़िंगरप्रिंट लेने की कोशिश की।"
+  },
+  "history_filterPeriodLabel": {
+    "message": "अवधि"
+  },
+  "history_filterCompanyLabel": {
+    "message": "कंपनी"
+  },
+  "history_filterCategoryLabel": {
+    "message": "श्रेणी"
+  },
+  "history_filterAnyTime": {
+    "message": "कभी भी"
+  },
+  "history_filterToday": {
+    "message": "आज"
+  },
+  "history_filterDays_one": {
+    "message": "पिछला $1 दिन"
+  },
+  "history_filterDays_other": {
+    "message": "पिछले $1 दिन"
+  },
+  "history_filterAllCompanies": {
+    "message": "सभी कंपनियाँ"
+  },
+  "history_filterNoCompany": {
+    "message": "अज्ञात मालिक"
+  },
+  "history_filterAllCategories": {
+    "message": "सभी श्रेणियाँ"
+  },
+  "history_clearFilters": {
+    "message": "फ़िल्टर हटाएँ"
+  },
+  "history_recentCount": {
+    "message": "$3 में से $1–$2"
+  },
+  "history_pagerLabel": {
+    "message": "पेज"
+  },
+  "history_pagePrev": {
+    "message": "‹ पिछला"
+  },
+  "history_pageNext": {
+    "message": "अगला ›"
+  },
+  "history_pageSize": {
+    "message": "हर पेज पर पंक्तियाँ"
+  },
+  "history_pageLabel": {
+    "message": "पेज $1"
   },
   "options_fpBlockedTitle": {
     "message": "आपके ब्लॉक किए फ़िंगरप्रिंटिंग स्क्रिप्ट"

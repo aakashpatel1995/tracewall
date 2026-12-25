@@ -459,14 +459,6 @@
     "message": "No matches.",
     "description": "Shown in the recent activity table when the filter matches nothing."
   },
-  "history_showMore_one": {
-    "message": "Show more ($1 left)",
-    "description": "Button under the recent activity table. $1 is how many rows are not shown yet."
-  },
-  "history_showMore_other": {
-    "message": "Show more ($1 left)",
-    "description": "Button under the recent activity table. $1 is how many rows are not shown yet."
-  },
   "history_shareTitle": {
     "message": "Share your report",
     "description": "Heading of the share dialog."
@@ -1434,6 +1426,74 @@
   "weekly_fingerprinted_other": {
     "message": "$1 sites tried to fingerprint you.",
     "description": "Weekly notification. $1 is the number of sites."
+  },
+  "history_filterPeriodLabel": {
+    "message": "Period",
+    "description": "Label of the period filter on the history page (screen readers)."
+  },
+  "history_filterCompanyLabel": {
+    "message": "Company",
+    "description": "Label of the company filter (screen readers)."
+  },
+  "history_filterCategoryLabel": {
+    "message": "Category",
+    "description": "Label of the category filter (screen readers)."
+  },
+  "history_filterAnyTime": {
+    "message": "Any time",
+    "description": "Period filter option: no date limit."
+  },
+  "history_filterToday": {
+    "message": "Today",
+    "description": "Period filter option."
+  },
+  "history_filterDays_one": {
+    "message": "Last $1 day",
+    "description": "Period filter option. $1 is a number of days."
+  },
+  "history_filterDays_other": {
+    "message": "Last $1 days",
+    "description": "Period filter option. $1 is a number of days."
+  },
+  "history_filterAllCompanies": {
+    "message": "All companies",
+    "description": "Company filter option: no filter."
+  },
+  "history_filterNoCompany": {
+    "message": "Unknown owner",
+    "description": "Company filter option: blocked domains whose owner is not known."
+  },
+  "history_filterAllCategories": {
+    "message": "All categories",
+    "description": "Category filter option: no filter."
+  },
+  "history_clearFilters": {
+    "message": "Clear filters",
+    "description": "Link that resets every filter."
+  },
+  "history_recentCount": {
+    "message": "$1–$2 of $3",
+    "description": "Rows shown in the recent activity table: first row, last row, total. Example: 1–50 of 1,234."
+  },
+  "history_pagerLabel": {
+    "message": "Pages",
+    "description": "Label of the page buttons under the table (screen readers)."
+  },
+  "history_pagePrev": {
+    "message": "‹ Previous",
+    "description": "Button: previous page of the table."
+  },
+  "history_pageNext": {
+    "message": "Next ›",
+    "description": "Button: next page of the table."
+  },
+  "history_pageSize": {
+    "message": "Rows per page",
+    "description": "Label next to the rows-per-page menu."
+  },
+  "history_pageLabel": {
+    "message": "Page $1",
+    "description": "Label of a page number button (screen readers). $1 is the page number."
   },
   "options_fpBlockedTitle": {
     "message": "Fingerprinting scripts you blocked",

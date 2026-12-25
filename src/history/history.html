@@ -93,14 +93,28 @@
 
       <section class="card">
         <h2 data-i18n="history_recentTitle">Recent activity</h2>
-        <input id="filter" type="search" placeholder="Filter by site, blocked domain or owner" data-i18n-placeholder="history_filterPlaceholder" />
+        <div class="filters">
+          <input id="filter" type="search" placeholder="Filter by site, blocked domain or owner" data-i18n-placeholder="history_filterPlaceholder" />
+          <select id="f-period" aria-label="Period" data-i18n-aria-label="history_filterPeriodLabel"></select>
+          <select id="f-company" aria-label="Company" data-i18n-aria-label="history_filterCompanyLabel"></select>
+          <select id="f-category" aria-label="Category" data-i18n-aria-label="history_filterCategoryLabel"></select>
+          <button id="f-clear" type="button" class="link" hidden data-i18n="history_clearFilters">Clear filters</button>
+        </div>
+        <p id="recent-count" class="recent-count"></p>
         <table>
           <thead>
             <tr><th data-i18n="history_colWhen">When</th><th data-i18n="history_colSite">On site</th><th data-i18n="history_colBlockedDomain">Blocked domain</th><th data-i18n="history_colOwner">Owner</th><th class="num" data-i18n="history_colTimes">Times</th></tr>
           </thead>
           <tbody id="recent"></tbody>
         </table>
-        <button id="more" type="button" class="btn" hidden>Show more</button>
+        <nav id="pager" class="pager" aria-label="Pages" data-i18n-aria-label="history_pagerLabel" hidden>
+          <button id="page-prev" type="button" class="btn" data-i18n="history_pagePrev">‹ Previous</button>
+          <span id="page-numbers"></span>
+          <button id="page-next" type="button" class="btn" data-i18n="history_pageNext">Next ›</button>
+          <label class="page-size"><span data-i18n="history_pageSize">Rows per page</span>
+            <select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
+          </label>
+        </nav>
       </section>
     </main>
 
