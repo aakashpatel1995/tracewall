@@ -1,0 +1,56 @@
+# Once a week, rebuilds rules/ from the latest EasyList, EasyPrivacy and EasyList Cookie List and
+# opens a pull request with the result. Nothing is merged or published automatically: releases to
+# the Chrome Web Store are made by hand. No keys or secrets are used; GitHub's built-in token for
+# this run is enough to open the pull request.
+name: Update filter rules
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays, 06:00 UTC
+  workflow_dispatch: # also runnable by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-rules
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run build
+      - run: npm test
+      - name: Open a pull request if the rules changed
+        run: |
+          if git diff --quiet -- rules; then
+            echo "Rules are already up to date."
+            exit 0
+          fi
+          today=$(date -u +%Y-%m-%d)
+          branch="update-rules-$today"
+          # Only the newest list update is worth merging.
+          for old in $(gh pr list --state open --json headRefName,number -q '.[] | select(.headRefName | startswith("update-rules-")) | .number'); do
+            gh pr close "$old" --delete-branch --comment "Superseded by a newer filter list update."
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add rules
+          git commit -m "Update filter rules ($today)"
+          git push origin "$branch"
+          printf '%s\n' \
+            "Weekly rebuild of \`rules/\` from the latest EasyList, EasyPrivacy and EasyList Cookie List. The tests passed in the run that opened this." \
+            "" \
+            "GitHub holds the tests on pull requests opened by the robot: click **Approve workflows to run** below, then merge once they pass." \
+            "" \
+            "To ship the new lists: merge this, start a version with \`npm run release -- patch \"Updated filter lists\"\`, then upload the zip in the Chrome Web Store dashboard." \
+            > body.md
+          gh pr create --head "$branch" --title "Update filter rules ($today)" --body-file body.md
