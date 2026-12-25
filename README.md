@@ -161,6 +161,10 @@ Tracewall uses three-part version numbers: `major.minor.patch`. Fixes raise the 
 
 The installed version is shown in the extension. When Chrome has a newer version ready, an "Update to v…" button appears next to it.
 
+## Filter list updates
+
+Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and, when they changed, ships them to the Chrome Web Store as a patch release, the way uBlock Origin Lite does. It only releases when main has nothing unreleased and no other version is in review; otherwise it opens a pull request with the new rules. Setup and details: [docs/auto-releases.md](docs/auto-releases.md).
+
 ## Translations
 
 Tracewall is available in English, Spanish, Portuguese (Brazil), French, German, Italian, Turkish, Russian, Hindi, Indonesian, Japanese, Korean and Chinese (Simplified). The text lives in `_locales/<language>/messages.json`, and each English message has a description for translators. To fix or add a translation, edit or add a language folder (plural forms use `_one`, `_few`, `_many` and `_other` suffixes, following CLDR), then run `npm test`: it checks that every message is present with the same placeholders. Translated store descriptions are in `store/locales/`.
