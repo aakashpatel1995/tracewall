@@ -163,7 +163,7 @@ The installed version is shown in the extension. When Chrome has a newer version
 
 ## Filter list updates
 
-Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and, when they changed, ships them to the Chrome Web Store as a patch release, the way uBlock Origin Lite does. It only releases when main has nothing unreleased and no other version is in review; otherwise it opens a pull request with the new rules. Setup and details: [docs/auto-releases.md](docs/auto-releases.md).
+Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and opens a pull request when they changed. It uses no keys or secrets, and nothing is published automatically. To ship new lists: merge that pull request (click **Approve workflows to run** first, so the tests run), start a version with `npm run release -- patch "Updated filter lists"`, and upload the zip in the Chrome Web Store dashboard. Chrome does not let an extension download new rules by itself, so new lists reach users only with a new version.
 
 ## Translations
 
