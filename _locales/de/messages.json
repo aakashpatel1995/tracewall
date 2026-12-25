@@ -1075,5 +1075,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 Websites wollten dich per Fingerprint erkennen."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Von dir blockierte Fingerprinting-Skripte"
+  },
+  "options_fpUnblock": {
+    "message": "Freigeben"
   }
 }

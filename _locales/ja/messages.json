@@ -940,5 +940,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 サイトがフィンガープリントを取得しようとしました。"
+  },
+  "options_fpBlockedTitle": {
+    "message": "ブロックしたフィンガープリントスクリプト"
+  },
+  "options_fpUnblock": {
+    "message": "ブロック解除"
   }
 }

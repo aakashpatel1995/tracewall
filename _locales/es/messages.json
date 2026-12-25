@@ -1204,5 +1204,11 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 sitios intentaron identificarte por huella digital."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts de huella digital que bloqueaste"
+  },
+  "options_fpUnblock": {
+    "message": "Desbloquear"
   }
 }

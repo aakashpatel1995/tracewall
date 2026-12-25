@@ -940,5 +940,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 个网站试图获取你的指纹。"
+  },
+  "options_fpBlockedTitle": {
+    "message": "你拦截的指纹识别脚本"
+  },
+  "options_fpUnblock": {
+    "message": "取消拦截"
   }
 }

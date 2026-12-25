@@ -7,6 +7,7 @@
 
 import { weekStart } from '../weekly.js';
 import { dateKey } from '../achievements.js';
+import { t } from '../i18n.js';
 
 const PERMISSION = { permissions: ['notifications'] };
 const box = document.getElementById('weekly');
@@ -38,4 +39,33 @@ fpBox.checked = (await chrome.storage.local.get('fingerprintWatch')).fingerprint
 fpBox.addEventListener('change', async () => {
   await chrome.storage.local.set({ fingerprintWatch: fpBox.checked });
   await chrome.runtime.sendMessage({ type: 'fingerprintWatchChanged' }).catch(() => {});
+});
+
+// Fingerprinting scripts blocked from the popup, each with Unblock: the way
+// back when blocking one breaks a site.
+async function showFingerprintBlocked() {
+  const { fingerprintBlocked = [] } = await chrome.storage.local.get('fingerprintBlocked');
+  document.getElementById('fp-blocked').hidden = !fingerprintBlocked.length;
+  document.getElementById('fp-blocked-list').replaceChildren(
+    ...fingerprintBlocked.map((host) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = host;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = t('options_fpUnblock');
+      button.addEventListener('click', async () => {
+        const hosts = fingerprintBlocked.filter((h) => h !== host);
+        await chrome.runtime.sendMessage({ type: 'setFingerprintBlocked', hosts }).catch(() => {});
+        showFingerprintBlocked();
+      });
+      li.append(name, button);
+      return li;
+    }),
+  );
+}
+showFingerprintBlocked();
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.fingerprintBlocked) showFingerprintBlocked();
 });

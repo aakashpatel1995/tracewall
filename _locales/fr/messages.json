@@ -1204,5 +1204,11 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 de sites ont tenté de vous reconnaître par empreinte."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts d’empreinte que vous avez bloqués"
+  },
+  "options_fpUnblock": {
+    "message": "Débloquer"
   }
 }

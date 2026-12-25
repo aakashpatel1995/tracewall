@@ -1069,5 +1069,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 site parmak izinizi almaya çalıştı."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Engellediğiniz parmak izi komut dosyaları"
+  },
+  "options_fpUnblock": {
+    "message": "Engeli kaldır"
   }
 }

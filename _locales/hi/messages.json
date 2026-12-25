@@ -1075,5 +1075,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 साइटों ने आपका फ़िंगरप्रिंट लेने की कोशिश की।"
+  },
+  "options_fpBlockedTitle": {
+    "message": "आपके ब्लॉक किए फ़िंगरप्रिंटिंग स्क्रिप्ट"
+  },
+  "options_fpUnblock": {
+    "message": "अनब्लॉक करें"
   }
 }

@@ -1434,5 +1434,13 @@
   "weekly_fingerprinted_other": {
     "message": "$1 sites tried to fingerprint you.",
     "description": "Weekly notification. $1 is the number of sites."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Fingerprinting scripts you blocked",
+    "description": "Settings: heading of the list of fingerprinting scripts the user blocked from the popup."
+  },
+  "options_fpUnblock": {
+    "message": "Unblock",
+    "description": "Button: stop blocking this fingerprinting script."
   }
 }

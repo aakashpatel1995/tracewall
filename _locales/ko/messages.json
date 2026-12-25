@@ -940,5 +940,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "사이트 $1곳이 핑거프린트를 수집하려 했어요."
+  },
+  "options_fpBlockedTitle": {
+    "message": "차단한 핑거프린팅 스크립트"
+  },
+  "options_fpUnblock": {
+    "message": "차단 해제"
   }
 }

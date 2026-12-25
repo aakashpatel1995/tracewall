@@ -8,7 +8,7 @@ import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
 import { recapBanner } from '../recap/banner.js';
 import { badgeName, parseKey } from '../achievements.js';
-import { sameSite } from '../fingerprint.js';
+import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 
 localize(document);
@@ -215,6 +215,17 @@ if (!blockedDomains.length) {
 const fpRecord = (await chrome.storage.session.get(`fp:${tab?.id}`))[`fp:${tab?.id}`];
 const fpScripts = fpRecord && isWebPage && state.enabled ? Object.entries(fpRecord.scripts) : [];
 let { fingerprintBlocked = [] } = await chrome.storage.local.get('fingerprintBlocked');
+// A blocked script no longer runs, so this page cannot report it. Keep showing
+// blocked scripts this site loaded before (from the history), so Undo stays in reach.
+if (isWebPage && state.enabled && fingerprintBlocked.length) {
+  const stored = await chrome.storage.local.get(null);
+  const seen = new Map();
+  for (const [key, rows] of Object.entries(stored)) {
+    if (!key.startsWith(FP_PREFIX)) continue;
+    for (const r of rows) if (r.site === url.hostname && fingerprintBlocked.includes(r.host)) seen.set(r.host, r.tech);
+  }
+  for (const [blockedHost, tech] of seen) if (!fpScripts.some(([h]) => h === blockedHost)) fpScripts.push([blockedHost, tech]);
+}
 const techniqueLabel = (tech) => t(`fp_${tech}`);
 
 function renderFingerprints() {

@@ -1345,5 +1345,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 сайта пытались снять ваш отпечаток."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Заблокированные вами скрипты отпечатков"
+  },
+  "options_fpUnblock": {
+    "message": "Разблокировать"
   }
 }

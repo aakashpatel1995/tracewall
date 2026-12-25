@@ -1204,5 +1204,11 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 siti hanno provato a riconoscerti tramite impronta."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Script di impronta digitale che hai bloccato"
+  },
+  "options_fpUnblock": {
+    "message": "Sblocca"
   }
 }

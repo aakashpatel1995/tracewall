@@ -1204,5 +1204,11 @@
   },
   "weekly_fingerprinted_many": {
     "message": "$1 sites tentaram identificar você por impressão digital."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Scripts de impressão digital que você bloqueou"
+  },
+  "options_fpUnblock": {
+    "message": "Desbloquear"
   }
 }

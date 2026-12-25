@@ -940,5 +940,11 @@
   },
   "weekly_fingerprinted_other": {
     "message": "$1 situs mencoba mengambil sidik jari Anda."
+  },
+  "options_fpBlockedTitle": {
+    "message": "Skrip sidik jari yang Anda blokir"
+  },
+  "options_fpUnblock": {
+    "message": "Buka blokir"
   }
 }
