@@ -1132,5 +1132,122 @@
   },
   "history_summaryPeriodNone": {
     "message": "इस अवधि में कुछ ब्लॉक नहीं हुआ।"
+  },
+  "ach_company_name": {
+    "message": "$1 ब्लॉकर"
+  },
+  "ach_company_goal_one": {
+    "message": "$2 को जाने वाला $1 अनुरोध ब्लॉक करें"
+  },
+  "ach_company_goal_other": {
+    "message": "$2 को जाने वाले $1 अनुरोध ब्लॉक करें"
+  },
+  "ach_days_name": {
+    "message": "पुराना दोस्त"
+  },
+  "ach_days_goal_one": {
+    "message": "Tracewall $1 दिन इस्तेमाल करें"
+  },
+  "ach_days_goal_other": {
+    "message": "Tracewall $1 दिन इस्तेमाल करें"
+  },
+  "ach_domains_name": {
+    "message": "डोमेन संग्राहक"
+  },
+  "ach_domains_goal_one": {
+    "message": "$1 ट्रैकर डोमेन ब्लॉक करें"
+  },
+  "ach_domains_goal_other": {
+    "message": "$1 अलग-अलग ट्रैकर डोमेन ब्लॉक करें"
+  },
+  "ach_sites_name": {
+    "message": "साइट यात्री"
+  },
+  "ach_sites_goal_one": {
+    "message": "$1 साइट पर सुरक्षित रहें"
+  },
+  "ach_sites_goal_other": {
+    "message": "$1 साइटों पर सुरक्षित रहें"
+  },
+  "ach_dayRecord_name": {
+    "message": "व्यस्त दिन"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "एक दिन में $1 अनुरोध ब्लॉक करें"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "एक दिन में $1 अनुरोध ब्लॉक करें"
+  },
+  "ach_ads_name": {
+    "message": "विज्ञापन रोको"
+  },
+  "ach_ads_goal_one": {
+    "message": "$1 विज्ञापन अनुरोध ब्लॉक करें"
+  },
+  "ach_ads_goal_other": {
+    "message": "$1 विज्ञापन अनुरोध ब्लॉक करें"
+  },
+  "ach_analytics_name": {
+    "message": "आँकड़ा नहीं"
+  },
+  "ach_analytics_goal_one": {
+    "message": "$1 एनालिटिक्स अनुरोध ब्लॉक करें"
+  },
+  "ach_analytics_goal_other": {
+    "message": "$1 एनालिटिक्स अनुरोध ब्लॉक करें"
+  },
+  "ach_social_name": {
+    "message": "अनफ़ॉलो"
+  },
+  "ach_social_goal_one": {
+    "message": "$1 सोशल नेटवर्क ट्रैकर ब्लॉक करें"
+  },
+  "ach_social_goal_other": {
+    "message": "$1 सोशल नेटवर्क ट्रैकर ब्लॉक करें"
+  },
+  "ach_replay_name": {
+    "message": "कोई रीप्ले नहीं"
+  },
+  "ach_replay_goal_one": {
+    "message": "$1 सेशन रिकॉर्डिंग ब्लॉक करें"
+  },
+  "ach_replay_goal_other": {
+    "message": "$1 सेशन रिकॉर्डिंग ब्लॉक करें"
+  },
+  "ach_marketing_name": {
+    "message": "अनसब्सक्राइब"
+  },
+  "ach_marketing_goal_one": {
+    "message": "$1 मार्केटिंग ट्रैकर ब्लॉक करें"
+  },
+  "ach_marketing_goal_other": {
+    "message": "$1 मार्केटिंग ट्रैकर ब्लॉक करें"
+  },
+  "ach_fpSites_name": {
+    "message": "फ़िंगरप्रिंट खोजी"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "$1 साइट पर फ़िंगरप्रिंटिंग पकड़ें"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "$1 साइटों पर फ़िंगरप्रिंटिंग पकड़ें"
+  },
+  "ach_fpBlocked_name": {
+    "message": "फ़िंगरप्रिंट रोको"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "$1 फ़िंगरप्रिंटिंग स्क्रिप्ट ब्लॉक करें"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "$1 फ़िंगरप्रिंटिंग स्क्रिप्ट ब्लॉक करें"
+  },
+  "ach_picked_name": {
+    "message": "साफ़-सफ़ाई"
+  },
+  "ach_picked_goal_one": {
+    "message": "\"कोई एलिमेंट छिपाएँ\" से $1 एलिमेंट छिपाएँ"
+  },
+  "ach_picked_goal_other": {
+    "message": "\"कोई एलिमेंट छिपाएँ\" से $1 एलिमेंट छिपाएँ"
   }
 }

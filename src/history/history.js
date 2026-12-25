@@ -4,7 +4,7 @@
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { categoryLabel, whoFollows } from './follow.js';
 import { formatBytes, formatDuration } from '../savings.js';
-import { ACHIEVEMENTS, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, goalText, measure, newlyReached, valueText } from '../achievements.js';
+import { LEVEL_COUNT, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, goalText, measure, newlyReached, valueText } from '../achievements.js';
 import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
 import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
 import { FP_PREFIX, fingerprintReport } from '../fingerprint.js';
@@ -354,8 +354,7 @@ function renderPlaces(companies) {
 async function renderAchievements(all) {
   const now = Date.now();
   const stored = all.achievements ?? { unlocked: {}, seen: 0 };
-  const dates = Object.keys(all).filter((k) => k.startsWith(HISTORY_PREFIX)).map((k) => k.slice(HISTORY_PREFIX.length));
-  const values = measure({ stats: all.stats, consents: all.consents, trackers, dates, now });
+  const values = measure(all, trackers, now);
   // Store levels reached since the background last looked, and mark all as seen.
   for (const key of newlyReached(values, stored.unlocked)) stored.unlocked[key] = now;
   const lastSeen = stored.seen ?? 0;
@@ -363,8 +362,7 @@ async function renderAchievements(all) {
   await chrome.storage.local.set({ achievements: stored });
 
   const badges = evaluate(values, stored.unlocked);
-  const levels = ACHIEVEMENTS.reduce((sum, a) => sum + a.goals.length, 0);
-  document.getElementById('ach-count').textContent = t('history_achievementsCount', num(badges.reduce((s, b) => s + b.level, 0)), num(levels));
+  document.getElementById('ach-count').textContent = t('history_achievementsCount', num(badges.reduce((s, b) => s + b.level, 0)), num(LEVEL_COUNT));
   document.getElementById('ach-list').replaceChildren(...badges.map((b) => badgeTile(b, lastSeen)));
 }
 

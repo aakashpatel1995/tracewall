@@ -997,5 +997,83 @@
   },
   "history_summaryPeriodNone": {
     "message": "이 기간에는 차단된 것이 없어요."
+  },
+  "ach_company_name": {
+    "message": "$1 차단기"
+  },
+  "ach_company_goal_other": {
+    "message": "$2 요청 $1건 차단하기"
+  },
+  "ach_days_name": {
+    "message": "오랜 친구"
+  },
+  "ach_days_goal_other": {
+    "message": "Tracewall $1일 사용하기"
+  },
+  "ach_domains_name": {
+    "message": "도메인 수집가"
+  },
+  "ach_domains_goal_other": {
+    "message": "서로 다른 추적 도메인 $1개 차단하기"
+  },
+  "ach_sites_name": {
+    "message": "사이트 여행자"
+  },
+  "ach_sites_goal_other": {
+    "message": "사이트 $1곳에서 보호받기"
+  },
+  "ach_dayRecord_name": {
+    "message": "바쁜 하루"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "하루에 $1건 차단하기"
+  },
+  "ach_ads_name": {
+    "message": "광고 멈춤"
+  },
+  "ach_ads_goal_other": {
+    "message": "광고 요청 $1건 차단하기"
+  },
+  "ach_analytics_name": {
+    "message": "통계가 아니에요"
+  },
+  "ach_analytics_goal_other": {
+    "message": "분석 요청 $1건 차단하기"
+  },
+  "ach_social_name": {
+    "message": "언팔로우"
+  },
+  "ach_social_goal_other": {
+    "message": "소셜 네트워크 추적기 $1개 차단하기"
+  },
+  "ach_replay_name": {
+    "message": "녹화 금지"
+  },
+  "ach_replay_goal_other": {
+    "message": "세션 녹화 $1건 차단하기"
+  },
+  "ach_marketing_name": {
+    "message": "수신 거부"
+  },
+  "ach_marketing_goal_other": {
+    "message": "마케팅 추적기 $1개 차단하기"
+  },
+  "ach_fpSites_name": {
+    "message": "지문 탐정"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "사이트 $1곳에서 핑거프린팅 찾기"
+  },
+  "ach_fpBlocked_name": {
+    "message": "지문 차단"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "핑거프린팅 스크립트 $1개 차단하기"
+  },
+  "ach_picked_name": {
+    "message": "깔끔쟁이"
+  },
+  "ach_picked_goal_other": {
+    "message": "\"요소 숨기기\"로 요소 $1개 숨기기"
   }
 }

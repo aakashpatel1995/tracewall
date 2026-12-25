@@ -1261,5 +1261,161 @@
   },
   "history_summaryPeriodNone": {
     "message": "Nada foi bloqueado neste período."
+  },
+  "ach_company_name": {
+    "message": "Bloqueador de $1"
+  },
+  "ach_company_goal_one": {
+    "message": "Bloquear $1 solicitação para $2"
+  },
+  "ach_company_goal_other": {
+    "message": "Bloquear $1 solicitações para $2"
+  },
+  "ach_company_goal_many": {
+    "message": "Bloquear $1 solicitações para $2"
+  },
+  "ach_days_name": {
+    "message": "Velho amigo"
+  },
+  "ach_days_goal_one": {
+    "message": "Usar o Tracewall por $1 dia"
+  },
+  "ach_days_goal_other": {
+    "message": "Usar o Tracewall por $1 dias"
+  },
+  "ach_days_goal_many": {
+    "message": "Usar o Tracewall por $1 dias"
+  },
+  "ach_domains_name": {
+    "message": "Colecionador de domínios"
+  },
+  "ach_domains_goal_one": {
+    "message": "Bloquear $1 domínio de rastreamento"
+  },
+  "ach_domains_goal_other": {
+    "message": "Bloquear $1 domínios de rastreamento diferentes"
+  },
+  "ach_domains_goal_many": {
+    "message": "Bloquear $1 domínios de rastreamento diferentes"
+  },
+  "ach_sites_name": {
+    "message": "Explorador de sites"
+  },
+  "ach_sites_goal_one": {
+    "message": "Estar protegido em $1 site"
+  },
+  "ach_sites_goal_other": {
+    "message": "Estar protegido em $1 sites"
+  },
+  "ach_sites_goal_many": {
+    "message": "Estar protegido em $1 sites"
+  },
+  "ach_dayRecord_name": {
+    "message": "Dia cheio"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Bloquear $1 solicitação em um dia"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Bloquear $1 solicitações em um dia"
+  },
+  "ach_dayRecord_goal_many": {
+    "message": "Bloquear $1 solicitações em um dia"
+  },
+  "ach_ads_name": {
+    "message": "Barra-anúncios"
+  },
+  "ach_ads_goal_one": {
+    "message": "Bloquear $1 solicitação de anúncio"
+  },
+  "ach_ads_goal_other": {
+    "message": "Bloquear $1 solicitações de anúncio"
+  },
+  "ach_ads_goal_many": {
+    "message": "Bloquear $1 solicitações de anúncio"
+  },
+  "ach_analytics_name": {
+    "message": "Não sou estatística"
+  },
+  "ach_analytics_goal_one": {
+    "message": "Bloquear $1 solicitação de análise"
+  },
+  "ach_analytics_goal_other": {
+    "message": "Bloquear $1 solicitações de análise"
+  },
+  "ach_analytics_goal_many": {
+    "message": "Bloquear $1 solicitações de análise"
+  },
+  "ach_social_name": {
+    "message": "Deixou de seguir"
+  },
+  "ach_social_goal_one": {
+    "message": "Bloquear $1 rastreador de rede social"
+  },
+  "ach_social_goal_other": {
+    "message": "Bloquear $1 rastreadores de redes sociais"
+  },
+  "ach_social_goal_many": {
+    "message": "Bloquear $1 rastreadores de redes sociais"
+  },
+  "ach_replay_name": {
+    "message": "Sem replay"
+  },
+  "ach_replay_goal_one": {
+    "message": "Bloquear $1 gravação de sessão"
+  },
+  "ach_replay_goal_other": {
+    "message": "Bloquear $1 gravações de sessão"
+  },
+  "ach_replay_goal_many": {
+    "message": "Bloquear $1 gravações de sessão"
+  },
+  "ach_marketing_name": {
+    "message": "Descadastrado"
+  },
+  "ach_marketing_goal_one": {
+    "message": "Bloquear $1 rastreador de marketing"
+  },
+  "ach_marketing_goal_other": {
+    "message": "Bloquear $1 rastreadores de marketing"
+  },
+  "ach_marketing_goal_many": {
+    "message": "Bloquear $1 rastreadores de marketing"
+  },
+  "ach_fpSites_name": {
+    "message": "Caçador de impressões"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Detectar impressão digital em $1 site"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Detectar impressão digital em $1 sites"
+  },
+  "ach_fpSites_goal_many": {
+    "message": "Detectar impressão digital em $1 sites"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Apaga-impressões"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "Bloquear $1 script de impressão digital"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Bloquear $1 scripts de impressão digital"
+  },
+  "ach_fpBlocked_goal_many": {
+    "message": "Bloquear $1 scripts de impressão digital"
+  },
+  "ach_picked_name": {
+    "message": "Faxineiro"
+  },
+  "ach_picked_goal_one": {
+    "message": "Ocultar $1 elemento com \"Ocultar um elemento\""
+  },
+  "ach_picked_goal_other": {
+    "message": "Ocultar $1 elementos com \"Ocultar um elemento\""
+  },
+  "ach_picked_goal_many": {
+    "message": "Ocultar $1 elementos com \"Ocultar um elemento\""
   }
 }

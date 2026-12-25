@@ -12,7 +12,7 @@ const executed = [];
 const session = {};
 const local = {};
 const store = (data) => ({
-  get: async (keys) => Object.fromEntries([keys].flat().map((k) => [k, data[k]])),
+  get: async (keys) => (keys == null ? { ...data } : Object.fromEntries([keys].flat().map((k) => [k, data[k]]))),
   getKeys: async () => Object.keys(data),
   set: async (obj) => Object.assign(data, obj),
   remove: async (key) => delete data[key],

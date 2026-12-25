@@ -1261,5 +1261,161 @@
   },
   "history_summaryPeriodNone": {
     "message": "Nulla è stato bloccato in questo periodo."
+  },
+  "ach_company_name": {
+    "message": "Bloccatore di $1"
+  },
+  "ach_company_goal_one": {
+    "message": "Bloccare $1 richiesta a $2"
+  },
+  "ach_company_goal_other": {
+    "message": "Bloccare $1 richieste a $2"
+  },
+  "ach_company_goal_many": {
+    "message": "Bloccare $1 richieste a $2"
+  },
+  "ach_days_name": {
+    "message": "Vecchio amico"
+  },
+  "ach_days_goal_one": {
+    "message": "Usare Tracewall per $1 giorno"
+  },
+  "ach_days_goal_other": {
+    "message": "Usare Tracewall per $1 giorni"
+  },
+  "ach_days_goal_many": {
+    "message": "Usare Tracewall per $1 giorni"
+  },
+  "ach_domains_name": {
+    "message": "Collezionista di domini"
+  },
+  "ach_domains_goal_one": {
+    "message": "Bloccare $1 dominio di tracciamento"
+  },
+  "ach_domains_goal_other": {
+    "message": "Bloccare $1 domini di tracciamento diversi"
+  },
+  "ach_domains_goal_many": {
+    "message": "Bloccare $1 domini di tracciamento diversi"
+  },
+  "ach_sites_name": {
+    "message": "Giramondo del web"
+  },
+  "ach_sites_goal_one": {
+    "message": "Essere protetto su $1 sito"
+  },
+  "ach_sites_goal_other": {
+    "message": "Essere protetto su $1 siti"
+  },
+  "ach_sites_goal_many": {
+    "message": "Essere protetto su $1 siti"
+  },
+  "ach_dayRecord_name": {
+    "message": "Giornata intensa"
+  },
+  "ach_dayRecord_goal_one": {
+    "message": "Bloccare $1 richiesta in un giorno"
+  },
+  "ach_dayRecord_goal_other": {
+    "message": "Bloccare $1 richieste in un giorno"
+  },
+  "ach_dayRecord_goal_many": {
+    "message": "Bloccare $1 richieste in un giorno"
+  },
+  "ach_ads_name": {
+    "message": "Ferma-pubblicità"
+  },
+  "ach_ads_goal_one": {
+    "message": "Bloccare $1 richiesta pubblicitaria"
+  },
+  "ach_ads_goal_other": {
+    "message": "Bloccare $1 richieste pubblicitarie"
+  },
+  "ach_ads_goal_many": {
+    "message": "Bloccare $1 richieste pubblicitarie"
+  },
+  "ach_analytics_name": {
+    "message": "Non sono una statistica"
+  },
+  "ach_analytics_goal_one": {
+    "message": "Bloccare $1 richiesta di analisi"
+  },
+  "ach_analytics_goal_other": {
+    "message": "Bloccare $1 richieste di analisi"
+  },
+  "ach_analytics_goal_many": {
+    "message": "Bloccare $1 richieste di analisi"
+  },
+  "ach_social_name": {
+    "message": "Non più seguito"
+  },
+  "ach_social_goal_one": {
+    "message": "Bloccare $1 tracker dei social"
+  },
+  "ach_social_goal_other": {
+    "message": "Bloccare $1 tracker dei social"
+  },
+  "ach_social_goal_many": {
+    "message": "Bloccare $1 tracker dei social"
+  },
+  "ach_replay_name": {
+    "message": "Niente replay"
+  },
+  "ach_replay_goal_one": {
+    "message": "Bloccare $1 registrazione di sessione"
+  },
+  "ach_replay_goal_other": {
+    "message": "Bloccare $1 registrazioni di sessione"
+  },
+  "ach_replay_goal_many": {
+    "message": "Bloccare $1 registrazioni di sessione"
+  },
+  "ach_marketing_name": {
+    "message": "Disiscritto"
+  },
+  "ach_marketing_goal_one": {
+    "message": "Bloccare $1 tracker di marketing"
+  },
+  "ach_marketing_goal_other": {
+    "message": "Bloccare $1 tracker di marketing"
+  },
+  "ach_marketing_goal_many": {
+    "message": "Bloccare $1 tracker di marketing"
+  },
+  "ach_fpSites_name": {
+    "message": "Cacciatore di impronte"
+  },
+  "ach_fpSites_goal_one": {
+    "message": "Scoprire l’impronta digitale su $1 sito"
+  },
+  "ach_fpSites_goal_other": {
+    "message": "Scoprire l’impronta digitale su $1 siti"
+  },
+  "ach_fpSites_goal_many": {
+    "message": "Scoprire l’impronta digitale su $1 siti"
+  },
+  "ach_fpBlocked_name": {
+    "message": "Ferma-impronte"
+  },
+  "ach_fpBlocked_goal_one": {
+    "message": "Bloccare $1 script di impronta digitale"
+  },
+  "ach_fpBlocked_goal_other": {
+    "message": "Bloccare $1 script di impronta digitale"
+  },
+  "ach_fpBlocked_goal_many": {
+    "message": "Bloccare $1 script di impronta digitale"
+  },
+  "ach_picked_name": {
+    "message": "Faccio ordine"
+  },
+  "ach_picked_goal_one": {
+    "message": "Nascondere $1 elemento con «Nascondi un elemento»"
+  },
+  "ach_picked_goal_other": {
+    "message": "Nascondere $1 elementi con «Nascondi un elemento»"
+  },
+  "ach_picked_goal_many": {
+    "message": "Nascondere $1 elementi con «Nascondi un elemento»"
   }
 }
