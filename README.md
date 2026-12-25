@@ -8,6 +8,7 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - Strips tracking parameters such as `utm_source` and `fbclid` from page URLs
 - Element picker: click anything on a page to hide it for good
 - Shows a per-tab blocked count on the toolbar icon
+- Estimates the data saved, on each page and in total, from typical file sizes (see `src/savings.js` for the figures and their source)
 - Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
 - "Who follows you": the history page shows which companies tried to follow you across the most sites over the last 24 hours, 7, 30 or 90 days, and on which sites
 - Sends Global Privacy Control, asking every site not to sell or share your data
@@ -87,6 +88,7 @@ src/trackers.js            looks a domain up in that file
 src/blocklog.js            records blocked requests per tab and in history
 src/picker.js              element picker
 src/history/               history page
+src/savings.js             estimated data saved per blocked request type
 src/history/follow.js      "Who follows you": companies ranked by how many sites they followed you on
 src/options/               settings page: privacy switches, exempt sites and pages
 src/gpc.js                 sets navigator.globalPrivacyControl in pages

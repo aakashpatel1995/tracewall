@@ -3,6 +3,7 @@
 
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { whoFollows } from './follow.js';
+import { formatBytes } from '../savings.js';
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
@@ -97,6 +98,12 @@ async function load() {
   document.getElementById('stat-total').textContent = (stats?.total ?? 0).toLocaleString();
   document.getElementById('stat-domains').textContent = domains.length.toLocaleString();
   document.getElementById('stat-companies').textContent = companyTotals.size.toLocaleString();
+  document.getElementById('stat-saved').textContent = `≈ ${formatBytes(stats?.bytes ?? 0)}`;
+  // Installs from before 1.2.0 have blocks from before the estimate existed.
+  const since = stats?.bytesSince && stats.since && stats.bytesSince - stats.since > 86_400_000 ? stats.bytesSince : null;
+  document.getElementById('saved-since').textContent = since
+    ? ` Counting since ${new Date(since).toLocaleDateString()}, when this estimate was added.`
+    : '';
 
   const most = companies[0]?.[1] ?? 1;
   companiesBody.replaceChildren(
@@ -205,6 +212,11 @@ followAll.addEventListener('click', () => {
 filterInput.addEventListener('input', () => {
   shown = PAGE_SIZE;
   renderRecent();
+});
+
+document.getElementById('saved-how').addEventListener('click', () => {
+  const explain = document.getElementById('saved-explain');
+  explain.hidden = !explain.hidden;
 });
 
 moreButton.addEventListener('click', () => {

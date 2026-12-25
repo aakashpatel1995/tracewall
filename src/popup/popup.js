@@ -4,6 +4,7 @@
 import { showVersion } from '../version.js';
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
+import { formatBytes } from '../savings.js';
 
 const hostEl = document.getElementById('host');
 const countEl = document.getElementById('count');
@@ -73,6 +74,10 @@ function render() {
     countNumber.textContent = n.toLocaleString();
     countNumber.hidden = false;
     countEl.textContent = `request${n === 1 ? '' : 's'} blocked on this page`;
+    if (record?.bytes) {
+      countEl.append(` · ≈ ${formatBytes(record.bytes)} saved`);
+      countEl.title = 'Estimated from typical file sizes: blocked requests are never downloaded, so their real size is unknown.';
+    }
   }
 
   const siteControls = Boolean(host) && state.enabled;

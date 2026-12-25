@@ -10,13 +10,16 @@
 // Two stores:
 //   chrome.storage.session  "tab:<id>"  what was blocked on each tab's current page
 //   chrome.storage.local    "history:<YYYY-MM-DD>"  that day's activity, newest first
-//                           "stats"                 running totals per blocked domain
+//                           "stats"                 running totals per blocked domain, and the
+//                                                   estimated data saved (src/savings.js)
 //
 // History is split into one key per day so that logging a block only rewrites
 // today's rows, however much older history there is.
 //
 // Everything stays on this device. Incognito tabs are never written to history,
 // and the user can switch history off on the history page ("historyEnabled").
+
+import { estimateBytes } from './savings.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -66,6 +69,7 @@ async function newTabRecord(tabId, site) {
   return {
     site: site ?? hostOf(tab?.url ?? ''),
     total: 0,
+    bytes: 0, // estimated data saved on this page
     domains: {},
     incognito: Boolean(tab?.incognito),
   };
@@ -90,6 +94,8 @@ async function flush() {
 
     const record = (tabs[key] ??= await newTabRecord(event.tabId));
     record.total++;
+    const bytes = estimateBytes(event.type);
+    record.bytes = (record.bytes ?? 0) + bytes;
     record.domains[event.host] = (record.domains[event.host] ?? 0) + 1;
     if (record.incognito || !historyEnabled) continue; // history is optional, see the history page
 
@@ -101,6 +107,8 @@ async function flush() {
     }
     const history = days[day];
     stats.total++;
+    stats.bytes = (stats.bytes ?? 0) + bytes;
+    stats.bytesSince ??= event.time; // installs from before 1.2.0 started counting here
     stats.domains[event.host] = (stats.domains[event.host] ?? 0) + 1;
 
     // Repeated blocks of the same domain on the same site collapse into one row.
@@ -136,7 +144,13 @@ chrome.webNavigation.onCommitted.addListener((details) => {
 chrome.webRequest.onErrorOccurred.addListener(
   (details) => {
     if (details.error !== 'net::ERR_BLOCKED_BY_CLIENT' || details.tabId < 0) return;
-    enqueue({ kind: 'block', tabId: details.tabId, host: hostOf(details.url), time: Math.round(details.timeStamp) });
+    enqueue({
+      kind: 'block',
+      tabId: details.tabId,
+      host: hostOf(details.url),
+      type: details.type,
+      time: Math.round(details.timeStamp),
+    });
   },
   { urls: ['<all_urls>'] },
 );

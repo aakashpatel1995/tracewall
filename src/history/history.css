@@ -28,7 +28,7 @@ h2 {
 
 #stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-top: 24px;
 }
@@ -269,4 +269,14 @@ td.empty {
 
 #follow-all {
   margin-top: 8px;
+}
+
+#saved-how {
+  font-size: 12px;
+}
+
+#saved-explain {
+  margin: -8px 2px 20px;
+  color: var(--muted);
+  max-width: 900px;
 }

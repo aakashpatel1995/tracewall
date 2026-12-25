@@ -18,8 +18,15 @@
       <div class="card stat"><strong id="stat-total">0</strong><span>requests blocked</span></div>
       <div class="card stat"><strong id="stat-companies">0</strong><span>known companies behind them</span></div>
       <div class="card stat"><strong id="stat-domains">0</strong><span>different domains</span></div>
+      <div class="card stat" id="saved-card"><strong id="stat-saved">0 KB</strong><span>data saved, estimated <button id="saved-how" type="button" class="link">How?</button></span></div>
     </div>
     <p id="summary"></p>
+    <p id="saved-explain" hidden>
+      Blocked requests are never downloaded, so their real size is unknown. Tracewall counts each one at a typical size for its
+      type, kept on the low side: 15 KB for a script, 8 KB for an image, 20 KB for an ad frame, 1 KB for a tracking call, and so
+      on (based on the HTTP Archive Web Almanac). Whatever a blocked ad frame would have loaded inside it is not counted, so the
+      real saving is usually higher.<span id="saved-since"></span>
+    </p>
 
     <section id="follow" class="card">
       <div class="follow-head">
