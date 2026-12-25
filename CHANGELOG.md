@@ -9,6 +9,7 @@ What changed in each version. Newest first.
 - The popup's "Exempt list" link is now "Settings".
 - "Who follows you" on the history page: the companies that tried to follow you across the most sites in the last 24 hours, 7, 30 or 90 days, and the sites they were on.
 - An estimate of the data saved by blocking, in the popup for the current page and on the history page in total. It counts each blocked request at a typical, deliberately low size for its type.
+- A Share button on "Who follows you": an image of the report and a ready-to-post text, made on this device. It shows only counts and company names, never the sites you visited.
 
 ## 1.1.0 (2026-12-25)
 

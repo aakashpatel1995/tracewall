@@ -36,6 +36,7 @@
           <button type="button" class="btn" data-days="7" aria-pressed="true">7 days</button>
           <button type="button" class="btn" data-days="30" aria-pressed="false">30 days</button>
           <button type="button" class="btn" data-days="90" aria-pressed="false">90 days</button>
+          <button id="share" type="button" class="btn primary" disabled>Share</button>
         </div>
       </div>
       <p id="follow-headline"></p>
@@ -75,6 +76,20 @@
         <button id="more" type="button" class="btn" hidden>Show more</button>
       </section>
     </main>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <h2 id="share-title">Share your report</h2>
+      <img id="share-image" alt="Your Who follows you report as an image" width="600" height="315" />
+      <p class="share-privacy">The image shows only counts and company names, never the sites you visited. It was made on this device.</p>
+      <textarea id="share-text" rows="5" aria-label="Text to post with the image"></textarea>
+      <div class="share-actions">
+        <button id="share-copy-image" type="button" class="btn primary">Copy image</button>
+        <button id="share-download" type="button" class="btn">Download image</button>
+        <button id="share-copy-text" type="button" class="btn">Copy text</button>
+        <span id="share-status" role="status"></span>
+        <button id="share-close" type="button" class="btn">Close</button>
+      </div>
+    </dialog>
 
     <p class="note">Tracewall records the time, the site you were on and the blocked domain, so it can show you this page. It is stored only on this device, kept for 90 days, and never sent anywhere. Incognito tabs are not recorded. Switch off “Keep history” to stop recording.</p>
     <script src="history.js" type="module"></script>

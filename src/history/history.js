@@ -4,6 +4,7 @@
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { whoFollows } from './follow.js';
 import { formatBytes } from '../savings.js';
+import { CARD_HEIGHT, CARD_WIDTH, drawShareCard, shareText } from './share.js';
 
 const HISTORY_PREFIX = 'history:'; // one storage key per day, see src/blocklog.js
 const TOP_LIMIT = 100;
@@ -131,9 +132,11 @@ const FOLLOW_SHOWN = 10;
 const followHeadline = document.getElementById('follow-headline');
 const followList = document.getElementById('follow-list');
 const followAll = document.getElementById('follow-all');
-const periodButtons = [...document.querySelectorAll('#follow .period button')];
+const periodButtons = [...document.querySelectorAll('#follow .period button[data-days]')];
 let followDays = 7;
 let followExpanded = false;
+let lastReport = { siteCount: 0, companies: [] };
+const shareButton = document.getElementById('share');
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -144,11 +147,16 @@ function el(tag, className, text) {
 
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 
+const periodPhrase = (days) =>
+  days === 1 ? 'in the last 24 hours' : days === 7 ? 'this week' : `in the last ${days} days`;
+const periodLabel = (days) => (days === 1 ? 'LAST 24 HOURS' : days === 7 ? 'THIS WEEK' : `LAST ${days} DAYS`);
+
 function renderFollow() {
   const since = Date.now() - followDays * 86_400_000;
   const { siteCount, companies } = whoFollows(rows, trackers, since);
-  const period =
-    followDays === 1 ? 'in the last 24 hours' : followDays === 7 ? 'this week' : `in the last ${followDays} days`;
+  const period = periodPhrase(followDays);
+  lastReport = { siteCount, companies };
+  shareButton.disabled = !companies.length;
 
   followHeadline.replaceChildren();
   if (!companies.length) {
@@ -203,6 +211,75 @@ for (const button of periodButtons) {
     renderFollow();
   });
 }
+
+// --- Share card ----------------------------------------------------------------
+
+const shareDialog = document.getElementById('share-dialog');
+const shareImage = document.getElementById('share-image');
+const shareTextArea = document.getElementById('share-text');
+const shareStatus = document.getElementById('share-status');
+let shareBlob = null;
+
+const iconImage = new Image();
+const iconReady = new Promise((resolve) => {
+  iconImage.onload = () => resolve(iconImage);
+  iconImage.onerror = () => resolve(null);
+});
+iconImage.src = chrome.runtime.getURL('icons/icon128.png');
+
+async function makeCard() {
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  drawShareCard(canvas.getContext('2d'), lastReport, {
+    label: periodLabel(followDays),
+    period: periodPhrase(followDays),
+    icon: await iconReady,
+  });
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+}
+
+const say = (text) => {
+  shareStatus.textContent = text;
+};
+
+shareButton.addEventListener('click', async () => {
+  shareBlob = await makeCard();
+  if (shareImage.src) URL.revokeObjectURL(shareImage.src);
+  shareImage.src = URL.createObjectURL(shareBlob);
+  shareTextArea.value = shareText(lastReport, periodPhrase(followDays));
+  say('');
+  shareDialog.showModal();
+});
+
+document.getElementById('share-copy-image').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareBlob })]);
+    say('Image copied. Paste it into your post.');
+  } catch {
+    say('Could not copy the image here. Use Download instead.');
+  }
+});
+
+document.getElementById('share-download').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = shareImage.src;
+  link.download = 'tracewall-who-follows-me.png';
+  link.click();
+  say('Image saved to your downloads.');
+});
+
+document.getElementById('share-copy-text').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shareTextArea.value);
+    say('Text copied.');
+  } catch {
+    shareTextArea.select();
+    say('Select the text and copy it.');
+  }
+});
+
+document.getElementById('share-close').addEventListener('click', () => shareDialog.close());
 
 followAll.addEventListener('click', () => {
   followExpanded = !followExpanded;
