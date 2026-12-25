@@ -1285,5 +1285,17 @@
   },
   "sponsor_undo": {
     "message": "Geri al"
+  },
+  "options_helpHeading": {
+    "message": "Yardım"
+  },
+  "options_reportTitle": {
+    "message": "Bir şey çalışmıyor mu?"
+  },
+  "options_reportDetail": {
+    "message": "GitHub'da Tracewall ve Chrome sürümlerinizin önceden yazıldığı yeni bir kayıt açar. Göndermeden önce her şeyi görürsünüz ve siz göndermedikçe hiçbir şey gönderilmez."
+  },
+  "options_reportButton": {
+    "message": "Sorun bildir"
   }
 }

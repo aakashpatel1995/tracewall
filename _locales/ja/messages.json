@@ -1114,5 +1114,17 @@
   },
   "sponsor_undo": {
     "message": "元に戻す"
+  },
+  "options_helpHeading": {
+    "message": "ヘルプ"
+  },
+  "options_reportTitle": {
+    "message": "うまく動かないときは"
+  },
+  "options_reportDetail": {
+    "message": "Tracewall と Chrome のバージョンを記入済みの新しい Issue を GitHub で開きます。送信前にすべて確認でき、ご自身で送信しない限り何も送られません。"
+  },
+  "options_reportButton": {
+    "message": "問題を報告"
   }
 }

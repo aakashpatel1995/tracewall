@@ -185,3 +185,24 @@ h2 + .intro {
   gap: 4px 16px;
   margin: 8px 2px 4px;
 }
+
+/* Help: "Report a problem" opens a prefilled GitHub issue. */
+.help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 2px;
+}
+
+.help-row small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#report {
+  flex: none;
+  text-decoration: none;
+}

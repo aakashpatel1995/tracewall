@@ -1462,5 +1462,17 @@
   },
   "sponsor_undo": {
     "message": "Annulla"
+  },
+  "options_helpHeading": {
+    "message": "Aiuto"
+  },
+  "options_reportTitle": {
+    "message": "Qualcosa non funziona?"
+  },
+  "options_reportDetail": {
+    "message": "Apre una nuova segnalazione su GitHub con le versioni di Tracewall e Chrome già inserite. Vedi tutto prima dell'invio, e non viene inviato nulla finché non lo invii tu."
+  },
+  "options_reportButton": {
+    "message": "Segnala un problema"
   }
 }

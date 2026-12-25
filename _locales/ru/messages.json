@@ -1645,5 +1645,17 @@
   },
   "sponsor_undo": {
     "message": "Отменить"
+  },
+  "options_helpHeading": {
+    "message": "Помощь"
+  },
+  "options_reportTitle": {
+    "message": "Что-то не работает?"
+  },
+  "options_reportDetail": {
+    "message": "Открывает новое обращение на GitHub с уже указанными версиями Tracewall и Chrome. Вы видите всё до отправки, и ничего не отправляется, пока вы сами не нажмёте «Отправить»."
+  },
+  "options_reportButton": {
+    "message": "Сообщить о проблеме"
   }
 }

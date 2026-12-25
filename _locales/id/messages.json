@@ -1114,5 +1114,17 @@
   },
   "sponsor_undo": {
     "message": "Urungkan"
+  },
+  "options_helpHeading": {
+    "message": "Bantuan"
+  },
+  "options_reportTitle": {
+    "message": "Ada yang tidak berfungsi?"
+  },
+  "options_reportDetail": {
+    "message": "Membuka laporan baru di GitHub dengan versi Tracewall dan Chrome Anda sudah terisi. Anda melihat semuanya sebelum mengirim, dan tidak ada yang terkirim kecuali Anda sendiri yang mengirimnya."
+  },
+  "options_reportButton": {
+    "message": "Laporkan masalah"
   }
 }
