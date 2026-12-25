@@ -15,7 +15,7 @@ CE QU'IL FAIT
 • Vous permet de masquer n'importe quel élément d'une page en un clic
 • Vous permet d'exclure un site entier ou une seule page qui ne se charge pas avec un bloqueur, ou que vous voulez soutenir, et garde cette liste pour vous
 • Envoie Global Privacy Control, qui demande à chaque site de ne pas vendre ni partager vos données
-• Repère les empreintes : vous prévient quand un script tente de reconnaître votre appareil sans cookies, et vous permet de le bloquer
+• Arrête les empreintes : bloque les scripts des sociétés de pistage connues qui tentent de reconnaître votre appareil sans cookies, et signale les autres avec un bouton Bloquer
 • Options pour empêcher les fuites d'IP via WebRTC, bloquer les cookies tiers, et désactiver les pings au clic sur un lien et le préchargement des pages
 • Un seul bouton active ou désactive tout
 
