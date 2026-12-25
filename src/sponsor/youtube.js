@@ -44,7 +44,19 @@
     }
   }
 
+  // Once Tracewall is reloaded or updated, a page opened before is orphaned:
+  // chrome.runtime.id goes away and sendMessage throws at once.
+  const alive = () => Boolean(chrome.runtime?.id);
+  function send(message) {
+    try {
+      chrome.runtime.sendMessage(message).catch(() => {});
+    } catch {
+      // orphaned page
+    }
+  }
+
   function onTime(event) {
+    if (!alive()) return; // stop skipping rather than skip without stats or Undo
     const video = event.target;
     if (!(video instanceof HTMLVideoElement) || !segments.length) return;
     if (video.closest('.ad-showing')) return; // a YouTube ad is playing in this player
@@ -55,7 +67,7 @@
     if (!segment) return;
     video.currentTime = segment.end;
     const seconds = segment.end - t;
-    chrome.runtime.sendMessage({ type: 'sponsorSkipped', seconds }).catch(() => {});
+    send({ type: 'sponsorSkipped', seconds });
     toast(video, segment, seconds);
   }
 
@@ -80,7 +92,7 @@
     undo.addEventListener('click', () => {
       ignored.add(segment.start);
       video.currentTime = segment.start;
-      chrome.runtime.sendMessage({ type: 'sponsorSkipped', seconds: -seconds }).catch(() => {});
+      send({ type: 'sponsorSkipped', seconds: -seconds });
       host.remove();
     });
     // Inside the player, so it shows in full screen too.

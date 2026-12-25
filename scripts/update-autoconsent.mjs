@@ -33,10 +33,12 @@ try {
   // reloaded or updated, from a page opened before, fails with "Extension
   // context invalidated". That page's script is orphaned and has nothing left
   // to do, so the error is dropped instead of filling chrome://extensions.
+  // sendMessage then throws at once rather than returning a rejected promise,
+  // so it needs try/catch; .catch() alone missed it (1.2.0).
   const content = readFileSync(join(pkg, 'dist/addon-mv3/content.bundle.js'), 'utf8');
   const SEND = 'await chrome.runtime.sendMessage(msg);';
   if (content.split(SEND).length !== 2) throw new Error(`content.bundle.js changed: expected one "${SEND}"`);
-  writeFileSync(join(vendor, 'content.js'), content.replace(SEND, 'await chrome.runtime.sendMessage(msg).catch(() => {}); // Tracewall: see scripts/update-autoconsent.mjs'));
+  writeFileSync(join(vendor, 'content.js'), content.replace(SEND, 'try { await chrome.runtime.sendMessage(msg); } catch {} // Tracewall: see scripts/update-autoconsent.mjs'));
   copyFileSync(join(pkg, 'dist/autoconsent.esm.js'), join(vendor, 'autoconsent.esm.js')); // rule filtering and page snippets
   copyFileSync(join(pkg, 'LICENSE'), join(vendor, 'LICENSE'));
   writeFileSync(
