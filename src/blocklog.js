@@ -48,6 +48,25 @@ async function pruneOldDays() {
 
 export const tabKey = (tabId) => `tab:${tabId}`;
 
+/**
+ * The toolbar badge shows how many requests were blocked on the tab's page,
+ * the same number as the popup. Chrome's own action count is not used: it
+ * also counts requests that were only given the Global Privacy Control header.
+ * A tab with nothing blocked falls back to the global text ("" or "off").
+ */
+export const badgeText = (count) => (count >= 1000 ? `${Math.floor(count / 1000)}k` : count ? String(count) : null);
+
+function setTabBadge(tabId, count) {
+  chrome.action.setBadgeText({ tabId, text: badgeText(count) }).catch(() => {}); // the tab may be gone
+}
+
+/** Show each open tab's count again (on), or clear them all so "off" shows (off). */
+export async function refreshBadges(enabled) {
+  const records = await chrome.storage.session.get(null);
+  const tabs = await chrome.tabs.query({});
+  for (const tab of tabs) setTabBadge(tab.id, enabled ? (records[tabKey(tab.id)]?.total ?? 0) : 0);
+}
+
 const hostOf = (url) => {
   try {
     return new URL(url).hostname;
@@ -127,6 +146,7 @@ async function flush() {
   }
 
   await chrome.storage.session.set(tabs);
+  for (const [key, record] of Object.entries(tabs)) setTabBadge(Number(key.slice(4)), record.total);
   if (!Object.keys(days).length) return;
 
   for (const history of Object.values(days)) history.length = Math.min(history.length, DAY_ROW_LIMIT);
