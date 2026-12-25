@@ -22,6 +22,7 @@ import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
 import { GOOGLE_SEARCH_MATCHES } from './search-ads/domains.js';
 import { handleFingerprint } from './fingerprint.js';
+import { SPONSOR_SCRIPT_ID, handleSponsorMessage, sponsorScript } from './sponsor.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const SEARCH_ADS_SCRIPT_ID = 'tracewall-search-ads';
@@ -152,7 +153,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -190,6 +191,9 @@ async function applyStateNow() {
     if (fingerprintWatch) {
       scripts.push({ ...common, id: FINGERPRINT_SCRIPT_ID, js: ['src/fingerprint/detect.js'], world: 'MAIN' });
     }
+    // Sponsor skipping on YouTube (src/sponsor.js), only once switched on in the settings.
+    const sponsor = await sponsorScript(common);
+    if (sponsor) scripts.push(sponsor);
     await chrome.scripting.registerContentScripts(scripts);
   }
 
@@ -302,6 +306,7 @@ chrome.permissions.onAdded.addListener(() => applyState());
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
+  if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
     return;

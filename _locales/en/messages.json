@@ -1678,5 +1678,49 @@
   "options_fpAutoDetail": {
     "message": "Blocks a fingerprinting script from another company as soon as it is spotted, on every site. Scripts that protect sign-in, payment or maps are left alone, and so is a site's own code. Undo from the popup or the list below.",
     "description": "Settings switch explanation."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube",
+    "description": "Settings page heading for YouTube features."
+  },
+  "options_sponsorTitle": {
+    "message": "Skip sponsors in YouTube videos",
+    "description": "Settings switch: skip sponsor segments in YouTube videos (off by default)."
+  },
+  "options_sponsorDetail": {
+    "message": "Jumps over paid sponsor messages, self-promotion and reminders to like and subscribe, as marked by the SponsorBlock community. Undo with one click.",
+    "description": "Under the sponsor-skip switch. Keep the name SponsorBlock untranslated."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Off until you switch it on, because it is the one feature that goes online. Tracewall never says which video you watch: it asks for a group of videos that share the first characters of a scrambled video ID, and picks yours out on this device. The server does see your IP address, as any website would.",
+    "description": "Privacy note under the sponsor-skip switch: only a hash prefix of the video ID is sent."
+  },
+  "options_sponsorCredit": {
+    "message": "Uses SponsorBlock data from sponsor.ajay.app",
+    "description": "Required attribution link to SponsorBlock. Keep SponsorBlock and sponsor.ajay.app untranslated."
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 segment skipped, $2 saved",
+    "description": "Settings, YouTube card. $1 is how many segments were skipped, $2 a duration such as \"38 min\"."
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 segments skipped, $2 saved",
+    "description": "Settings, YouTube card. $1 is how many segments were skipped, $2 a duration such as \"38 min\"."
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Skipped sponsor",
+    "description": "Shown in the YouTube player after jumping over a paid sponsor segment."
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Skipped self-promotion",
+    "description": "Shown in the YouTube player after jumping over the creator's self-promotion."
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Skipped subscribe reminder",
+    "description": "Shown in the YouTube player after jumping over a reminder to like and subscribe."
+  },
+  "sponsor_undo": {
+    "message": "Undo",
+    "description": "Button next to the skip message: go back and watch the skipped part."
   }
 }

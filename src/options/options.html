@@ -54,6 +54,16 @@
     </section>
     <p class="note" data-i18n="options_privacyPermissionNote">The last four change Chrome settings, so Chrome asks you once to allow Tracewall to "change your privacy-related settings".</p>
 
+    <h2 data-i18n="options_youtubeHeading">YouTube</h2>
+    <section class="card" id="youtube">
+      <label>
+        <span><span data-i18n="options_sponsorTitle">Skip sponsors in YouTube videos</span><small data-i18n="options_sponsorDetail">Jumps over paid sponsor messages, self-promotion and reminders to like and subscribe, as marked by the SponsorBlock community. Undo with one click.</small></span>
+        <input id="sponsor-skip" type="checkbox" class="switch" />
+      </label>
+      <p class="sponsor-privacy" data-i18n="options_sponsorPrivacy">Off until you switch it on, because it is the one feature that goes online. Tracewall never says which video you watch: it asks for a group of videos that share the first characters of a scrambled video ID, and picks yours out on this device. The server does see your IP address, as any website would.</p>
+      <p class="sponsor-meta"><a href="https://sponsor.ajay.app/" target="_blank" rel="noopener" data-i18n="options_sponsorCredit">Uses SponsorBlock data from sponsor.ajay.app</a><span id="sponsor-stats" hidden></span></p>
+    </section>
+
     <h2 data-i18n="options_notificationsHeading">Notifications</h2>
     <section class="card" id="notifications">
       <label>
@@ -83,5 +93,6 @@
     <script src="options.js" type="module"></script>
     <script src="privacy.js" type="module"></script>
     <script src="weekly.js" type="module"></script>
+    <script src="sponsor.js" type="module"></script>
   </body>
 </html>

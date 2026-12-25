@@ -1426,5 +1426,41 @@
   },
   "options_fpAutoDetail": {
     "message": "Blocca uno script di impronta digitale di un’altra azienda appena viene rilevato, su tutti i siti. Gli script che proteggono accesso, pagamenti o mappe restano attivi, come il codice del sito stesso. Annulla dal popup o dall’elenco qui sotto."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Salta gli sponsor nei video di YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Salta i messaggi degli sponsor, l'autopromozione e gli inviti a mettere mi piace e iscriversi, come segnalati dalla community di SponsorBlock. Annulla con un clic."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Disattivato finché non lo attivi, perché è l'unica funzione che va online. Tracewall non dice mai quale video guardi: chiede un gruppo di video il cui ID cifrato inizia allo stesso modo e trova il tuo su questo dispositivo. Il server vede il tuo indirizzo IP, come qualsiasi sito."
+  },
+  "options_sponsorCredit": {
+    "message": "Usa i dati di SponsorBlock da sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 segmento saltato, $2 risparmiati"
+  },
+  "options_sponsorStats_many": {
+    "message": "$1 di segmenti saltati, $2 risparmiati"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 segmenti saltati, $2 risparmiati"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Sponsor saltato"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Autopromozione saltata"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Invito a iscriversi saltato"
+  },
+  "sponsor_undo": {
+    "message": "Annulla"
   }
 }

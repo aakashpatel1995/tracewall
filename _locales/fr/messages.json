@@ -1426,5 +1426,41 @@
   },
   "options_fpAutoDetail": {
     "message": "Bloque un script d’empreinte d’une autre entreprise dès qu’il est repéré, sur tous les sites. Les scripts qui protègent la connexion, le paiement ou les cartes ne sont pas touchés, pas plus que le code du site lui-même. Annulez depuis la fenêtre de l’extension ou la liste ci-dessous."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Passer les sponsors dans les vidéos YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Saute les messages de sponsors, l'autopromotion et les rappels à liker et s'abonner, tels que signalés par la communauté SponsorBlock. Annulable en un clic."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Désactivé tant que vous ne l'activez pas, car c'est la seule fonction qui se connecte à Internet. Tracewall ne dit jamais quelle vidéo vous regardez : il demande un groupe de vidéos dont l'identifiant chiffré commence pareil, et retrouve la vôtre sur cet appareil. Le serveur voit votre adresse IP, comme n'importe quel site."
+  },
+  "options_sponsorCredit": {
+    "message": "Utilise les données SponsorBlock de sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 passage sauté, $2 gagnées"
+  },
+  "options_sponsorStats_many": {
+    "message": "$1 de passages sautés, $2 gagnées"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 passages sautés, $2 gagnées"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Sponsor passé"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Autopromotion passée"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Rappel d'abonnement passé"
+  },
+  "sponsor_undo": {
+    "message": "Annuler"
   }
 }

@@ -1084,5 +1084,35 @@
   },
   "options_fpAutoDetail": {
     "message": "다른 회사의 핑거프린팅 스크립트가 발견되면 바로 모든 사이트에서 차단해요. 로그인, 결제, 지도를 보호하는 스크립트와 사이트 자체 코드는 그대로 둬요. 팝업이나 아래 목록에서 취소할 수 있어요."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "YouTube 동영상의 스폰서 건너뛰기"
+  },
+  "options_sponsorDetail": {
+    "message": "SponsorBlock 커뮤니티가 표시한 유료 스폰서 광고, 자체 홍보, 좋아요·구독 요청 구간을 건너뜁니다. 한 번 클릭으로 되돌릴 수 있습니다."
+  },
+  "options_sponsorPrivacy": {
+    "message": "직접 켜기 전까지는 꺼져 있습니다. 인터넷에 연결하는 유일한 기능이기 때문입니다. Tracewall은 어떤 동영상을 보는지 알리지 않습니다. 암호화한 동영상 ID의 앞부분이 같은 동영상 묶음을 요청하고, 이 기기에서 내 동영상을 골라냅니다. 서버는 다른 웹사이트처럼 IP 주소를 볼 수 있습니다."
+  },
+  "options_sponsorCredit": {
+    "message": "sponsor.ajay.app의 SponsorBlock 데이터 사용"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1개 구간 건너뜀, $2 절약"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "스폰서를 건너뛰었습니다"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "자체 홍보를 건너뛰었습니다"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "구독 요청을 건너뛰었습니다"
+  },
+  "sponsor_undo": {
+    "message": "실행 취소"
   }
 }

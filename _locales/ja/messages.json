@@ -1084,5 +1084,35 @@
   },
   "options_fpAutoDetail": {
     "message": "他社のフィンガープリントスクリプトを検出した時点で、すべてのサイトでブロックします。ログイン、支払い、地図を守るスクリプトとサイト自身のコードはそのままです。ポップアップまたは下のリストから元に戻せます。"
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "YouTube 動画のスポンサー部分をスキップ"
+  },
+  "options_sponsorDetail": {
+    "message": "SponsorBlock コミュニティが印を付けた、有料スポンサーの宣伝、自己宣伝、高評価やチャンネル登録のお願いを飛ばします。ワンクリックで元に戻せます。"
+  },
+  "options_sponsorPrivacy": {
+    "message": "オンにするまでオフです。インターネットに接続する唯一の機能だからです。Tracewall は、どの動画を見ているかを伝えません。スクランブルした動画 ID の先頭が同じ動画のグループを問い合わせ、このデバイス上であなたの動画を選び出します。サーバーには、どのウェブサイトとも同じように IP アドレスが見えます。"
+  },
+  "options_sponsorCredit": {
+    "message": "sponsor.ajay.app の SponsorBlock データを使用"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 件スキップ、$2 節約"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "スポンサーをスキップしました"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "自己宣伝をスキップしました"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "登録のお願いをスキップしました"
+  },
+  "sponsor_undo": {
+    "message": "元に戻す"
   }
 }

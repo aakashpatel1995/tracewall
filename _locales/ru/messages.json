@@ -1606,5 +1606,44 @@
   },
   "options_fpAutoDetail": {
     "message": "Блокирует скрипт отпечатков другой компании сразу, как только он замечен, на всех сайтах. Скрипты, защищающие вход, оплату или карты, не трогаются, как и собственный код сайта. Отменить можно во всплывающем окне или в списке ниже."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "Пропускать спонсоров в видео YouTube"
+  },
+  "options_sponsorDetail": {
+    "message": "Перепрыгивает через рекламу спонсоров, самопродвижение и призывы поставить лайк и подписаться, отмеченные сообществом SponsorBlock. Отменяется одним нажатием."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Выключено, пока вы не включите, потому что это единственная функция, которая выходит в интернет. Tracewall никогда не сообщает, какое видео вы смотрите: он запрашивает группу видео, чей зашифрованный ID начинается одинаково, и выбирает ваше на этом устройстве. Сервер видит ваш IP-адрес, как любой сайт."
+  },
+  "options_sponsorCredit": {
+    "message": "Использует данные SponsorBlock с sponsor.ajay.app"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 фрагмент пропущен, сэкономлено $2"
+  },
+  "options_sponsorStats_few": {
+    "message": "$1 фрагмента пропущено, сэкономлено $2"
+  },
+  "options_sponsorStats_many": {
+    "message": "$1 фрагментов пропущено, сэкономлено $2"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 фрагмента пропущено, сэкономлено $2"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Спонсор пропущен"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Самопродвижение пропущено"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Призыв подписаться пропущен"
+  },
+  "sponsor_undo": {
+    "message": "Отменить"
   }
 }

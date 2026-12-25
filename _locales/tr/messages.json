@@ -1252,5 +1252,38 @@
   },
   "options_fpAutoDetail": {
     "message": "Başka bir şirketin parmak izi komut dosyasını fark edildiği anda tüm sitelerde engeller. Girişi, ödemeyi veya haritaları koruyan komut dosyalarına ve sitenin kendi koduna dokunulmaz. Açılır pencereden veya aşağıdaki listeden geri alın."
+  },
+  "options_youtubeHeading": {
+    "message": "YouTube"
+  },
+  "options_sponsorTitle": {
+    "message": "YouTube videolarında sponsorları atla"
+  },
+  "options_sponsorDetail": {
+    "message": "SponsorBlock topluluğunun işaretlediği ücretli sponsor mesajlarını, kendi tanıtımlarını ve beğen-abone ol hatırlatmalarını atlar. Tek tıkla geri alınır."
+  },
+  "options_sponsorPrivacy": {
+    "message": "Siz açana kadar kapalıdır, çünkü internete bağlanan tek özelliktir. Tracewall hangi videoyu izlediğinizi asla söylemez: karıştırılmış video kimliğinin ilk karakterleri aynı olan bir video grubunu ister ve sizinkini bu cihazda seçer. Sunucu, her web sitesi gibi IP adresinizi görür."
+  },
+  "options_sponsorCredit": {
+    "message": "sponsor.ajay.app adresindeki SponsorBlock verilerini kullanır"
+  },
+  "options_sponsorStats_one": {
+    "message": "$1 bölüm atlandı, $2 kazanıldı"
+  },
+  "options_sponsorStats_other": {
+    "message": "$1 bölüm atlandı, $2 kazanıldı"
+  },
+  "sponsor_skippedSponsor": {
+    "message": "Sponsor atlandı"
+  },
+  "sponsor_skippedSelfpromo": {
+    "message": "Kendi tanıtımı atlandı"
+  },
+  "sponsor_skippedInteraction": {
+    "message": "Abone hatırlatması atlandı"
+  },
+  "sponsor_undo": {
+    "message": "Geri al"
   }
 }
