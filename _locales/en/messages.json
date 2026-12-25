@@ -1427,10 +1427,6 @@
     "message": "$1 sites tried to fingerprint you.",
     "description": "Weekly notification. $1 is the number of sites."
   },
-  "history_filterPeriodLabel": {
-    "message": "Period",
-    "description": "Label of the period filter on the history page (screen readers)."
-  },
   "history_filterCompanyLabel": {
     "message": "Company",
     "description": "Label of the company filter (screen readers)."
@@ -1438,22 +1434,6 @@
   "history_filterCategoryLabel": {
     "message": "Category",
     "description": "Label of the category filter (screen readers)."
-  },
-  "history_filterAnyTime": {
-    "message": "Any time",
-    "description": "Period filter option: no date limit."
-  },
-  "history_filterToday": {
-    "message": "Today",
-    "description": "Period filter option."
-  },
-  "history_filterDays_one": {
-    "message": "Last $1 day",
-    "description": "Period filter option. $1 is a number of days."
-  },
-  "history_filterDays_other": {
-    "message": "Last $1 days",
-    "description": "Period filter option. $1 is a number of days."
   },
   "history_filterAllCompanies": {
     "message": "All companies",
@@ -1502,5 +1482,33 @@
   "options_fpUnblock": {
     "message": "Unblock",
     "description": "Button: stop blocking this fingerprinting script."
+  },
+  "history_periodAll": {
+    "message": "All time",
+    "description": "Period button: everything since Tracewall was installed."
+  },
+  "history_periodPhraseAll": {
+    "message": "so far",
+    "description": "Ends a sentence like '3 companies tried to follow you across 8 sites so far.'"
+  },
+  "history_periodLabelAll": {
+    "message": "SO FAR",
+    "description": "Period label on the share image, in capitals where the language has them."
+  },
+  "history_summaryPeriodDay": {
+    "message": "Showing the last 24 hours. Stored only on this device.",
+    "description": "Line under the stats when the 24 hours period is chosen."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Showing the last $1 day. Stored only on this device.",
+    "description": "Line under the stats. $1 is the number of days chosen."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Showing the last $1 days. Stored only on this device.",
+    "description": "Line under the stats. $1 is the number of days chosen."
+  },
+  "history_summaryPeriodNone": {
+    "message": "Nothing was blocked in this period.",
+    "description": "Added after the line above when the period has no blocks."
   }
 }

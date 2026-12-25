@@ -9,6 +9,7 @@ import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
 import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
 import { FP_PREFIX, fingerprintReport } from '../fingerprint.js';
 import { pageList } from './pages.js';
+import { bannersIn } from './period.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
 import { localize, num, t, tp, uiLocale } from '../i18n.js';
@@ -42,7 +43,6 @@ const companiesBody = document.getElementById('companies');
 const topBody = document.getElementById('top');
 const recentBody = document.getElementById('recent');
 const filterInput = document.getElementById('filter');
-const periodSelect = document.getElementById('f-period');
 const companySelect = document.getElementById('f-company');
 const categorySelect = document.getElementById('f-category');
 const clearFilters = document.getElementById('f-clear');
@@ -60,6 +60,13 @@ const ownerOf = (host) => {
 let rows = []; // every stored row, newest first, with owner, company and category
 let page = 0; // current page of recent activity, from 0
 const NO_COMPANY = '-'; // the company filter's value for domains with no known owner
+
+// The period chosen at the top of the page, in days; 0 = all time. Every
+// section follows it. Per-block history is kept 90 days, so "all time" uses
+// the running totals in stats for the counters.
+let periodDays = 0;
+const periodStart = () => (periodDays ? Date.now() - periodDays * 86_400_000 : 0);
+let allData = {}; // everything in storage, from the last load
 
 function row(cells) {
   const tr = document.createElement('tr');
@@ -80,13 +87,6 @@ function emptyRow(columns, text) {
 
 // --- Recent activity: filters and pages ---------------------------------------------
 
-/** The period filter's options: value = days back ("" = any time, "0" = today). */
-function fillPeriods() {
-  if (periodSelect.options.length) return;
-  const options = [['', t('history_filterAnyTime')], ['0', t('history_filterToday')], ...[7, 30, 90].map((d) => [String(d), tp('history_filterDays', d)])];
-  periodSelect.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
-}
-
 /** Rebuild a select's options, keeping the current choice if it still exists. */
 function fillSelect(select, allLabel, values, label = (v) => v) {
   const current = select.value;
@@ -95,7 +95,6 @@ function fillSelect(select, allLabel, values, label = (v) => v) {
 }
 
 function fillFilters() {
-  fillPeriods();
   const companies = [...new Set(rows.map((r) => r.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   fillSelect(companySelect, t('history_filterAllCompanies'), [...companies, NO_COMPANY], (v) => (v === NO_COMPANY ? t('history_filterNoCompany') : v));
   const categories = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort();
@@ -104,14 +103,7 @@ function fillFilters() {
 
 function filtered() {
   const query = filterInput.value.trim().toLowerCase();
-  const days = periodSelect.value;
-  let since = 0;
-  if (days !== '') {
-    const start = new Date();
-    start.setHours(0, 0, 0, 0);
-    start.setDate(start.getDate() - Math.max(Number(days) - 1, 0)); // "7 days" = today and the 6 before
-    since = start.getTime();
-  }
+  const since = periodStart();
   const company = companySelect.value;
   const category = categorySelect.value;
   return rows.filter(
@@ -132,7 +124,7 @@ function renderRecent() {
   page = Math.min(page, pages - 1);
   const first = page * size;
   const visible = matching.slice(first, first + size);
-  const filtering = Boolean(filterInput.value.trim() || periodSelect.value || companySelect.value || categorySelect.value);
+  const filtering = Boolean(filterInput.value.trim() || companySelect.value || categorySelect.value);
   clearFilters.hidden = !filtering;
 
   recentBody.replaceChildren(
@@ -179,26 +171,60 @@ function refilter() {
 }
 
 async function load() {
-  const all = await chrome.storage.local.get(null);
-  const { stats } = all;
-
-  rows = Object.keys(all)
+  allData = await chrome.storage.local.get(null);
+  rows = Object.keys(allData)
     .filter((key) => key.startsWith(HISTORY_PREFIX))
     .sort()
     .reverse()
-    .flatMap((key) => all[key])
+    .flatMap((key) => allData[key])
     .map((e) => {
       const match = lookupTracker(trackers, e.host);
       return { ...e, owner: ownerOf(e.host), company: match?.company ?? null, category: match?.category ?? null };
     });
   fillFilters();
+  renderAll();
+  await renderAchievements(allData); // badges count everything, whatever the period
+}
 
-  summary.textContent = stats?.total
-    ? t('history_summary', new Date(stats.since).toLocaleDateString(uiLocale()))
-    : t('history_summaryEmpty');
+/** Blocks per domain, and the totals, for the chosen period. */
+function periodTotals(stats) {
+  if (!periodDays) {
+    return { total: stats?.total ?? 0, domains: stats?.domains ?? {}, bytes: stats?.bytes ?? 0 };
+  }
+  const since = periodStart();
+  const domains = {};
+  let total = 0;
+  for (const r of rows) {
+    if (r.t < since) continue;
+    domains[r.host] = (domains[r.host] ?? 0) + r.n;
+    total += r.n;
+  }
+  // The data estimate is kept as a running total only: use its average per block.
+  const bytes = stats?.total ? Math.round((stats.bytes ?? 0) * (total / stats.total)) : 0;
+  return { total, domains, bytes };
+}
+
+function renderSummary(stats, total) {
+  if (!stats?.total) {
+    summary.textContent = t('history_summaryEmpty');
+  } else if (periodDays) {
+    summary.textContent = periodDays === 1 ? t('history_summaryPeriodDay') : tp('history_summaryPeriodDays', periodDays);
+    if (!total) summary.textContent += ` ${t('history_summaryPeriodNone')}`;
+  } else {
+    const since = stats.since ?? rows.at(-1)?.t ?? Date.now();
+    summary.textContent = t('history_summary', new Date(since).toLocaleDateString(uiLocale()));
+  }
+}
+
+/** Draw every section for the chosen period. */
+function renderAll() {
+  const all = allData;
+  const { stats } = all;
+  const { total, domains: domainCounts, bytes } = periodTotals(stats);
+  renderSummary(stats, total);
 
   const byCount = (a, b) => b[1] - a[1];
-  const domains = Object.entries(stats?.domains ?? {}).sort(byCount);
+  const domains = Object.entries(domainCounts).sort(byCount);
 
   // Add up the per-domain totals by owning company. Domains with no known
   // owner are left out of this table; they still appear in the tables below.
@@ -209,12 +235,12 @@ async function load() {
   }
   const companies = [...companyTotals].sort(byCount).slice(0, TOP_LIMIT);
 
-  document.getElementById('stat-total').textContent = num(stats?.total ?? 0);
+  document.getElementById('stat-total').textContent = num(total);
   document.getElementById('stat-domains').textContent = num(domains.length);
   document.getElementById('stat-companies').textContent = num(companyTotals.size);
-  document.getElementById('stat-saved').textContent = t('history_savedValue', formatBytes(stats?.bytes ?? 0));
+  document.getElementById('stat-saved').textContent = t('history_savedValue', formatBytes(bytes));
   // Installs from before 1.2.0 have blocks from before the estimate existed.
-  const since = stats?.bytesSince && stats.since && stats.bytesSince - stats.since > 86_400_000 ? stats.bytesSince : null;
+  const since = !periodDays && stats?.bytesSince && stats.since && stats.bytesSince - stats.since > 86_400_000 ? stats.bytesSince : null;
   document.getElementById('saved-since').textContent = since
     ? ` ${t('history_savedSince', new Date(since).toLocaleDateString(uiLocale()))}`
     : '';
@@ -235,12 +261,16 @@ async function load() {
       : [emptyRow(3, t('history_nothingBlocked'))]),
   );
 
+  page = 0;
   renderRecent();
   renderFollow();
   renderTimeSaved(all.consents);
-  renderFingerprinting(Object.keys(all).filter((k) => k.startsWith(FP_PREFIX)).flatMap((k) => all[k]), all.fingerprintBlocked ?? []);
-  renderPlaces(companyBlocks(stats?.domains, trackers));
-  await renderAchievements(all);
+  const fpSince = periodStart();
+  renderFingerprinting(
+    Object.keys(all).filter((k) => k.startsWith(FP_PREFIX)).flatMap((k) => all[k]).filter((r) => r.t >= fpSince),
+    all.fingerprintBlocked ?? [],
+  );
+  renderPlaces(companyBlocks(domainCounts, trackers));
 }
 
 // --- Fingerprinting ------------------------------------------------------------------
@@ -268,7 +298,7 @@ function renderFingerprinting(rows, blocked) {
 // --- Time saved on cookie banners --------------------------------------------------
 
 function renderTimeSaved(consents) {
-  const banners = consents?.total ?? 0;
+  const banners = bannersIn(consents, periodDays);
   document.getElementById('stat-time').textContent = formatDuration(banners * SECONDS_PER_BANNER);
   document.getElementById('stat-time-label').textContent = tp('history_statTimeSaved', banners);
 }
@@ -387,8 +417,7 @@ const FOLLOW_SHOWN = 10;
 const followHeadline = document.getElementById('follow-headline');
 const followList = document.getElementById('follow-list');
 const followAll = document.getElementById('follow-all');
-const periodButtons = [...document.querySelectorAll('#follow .period button[data-days]')];
-let followDays = 7;
+const periodButtons = [...document.querySelectorAll('#period-bar button[data-days]')];
 let followExpanded = false;
 let lastReport = { siteCount: 0, companies: [] };
 const shareButton = document.getElementById('share');
@@ -401,14 +430,13 @@ function el(tag, className, text) {
 }
 
 const periodPhrase = (days) =>
-  days === 1 ? t('history_periodPhraseDay') : days === 7 ? t('history_periodPhraseWeek') : tp('history_periodPhraseDays', days);
+  !days ? t('history_periodPhraseAll') : days === 1 ? t('history_periodPhraseDay') : days === 7 ? t('history_periodPhraseWeek') : tp('history_periodPhraseDays', days);
 const periodLabel = (days) =>
-  days === 1 ? t('history_periodLabelDay') : days === 7 ? t('history_periodLabelWeek') : tp('history_periodLabelDays', days);
+  !days ? t('history_periodLabelAll') : days === 1 ? t('history_periodLabelDay') : days === 7 ? t('history_periodLabelWeek') : tp('history_periodLabelDays', days);
 
 function renderFollow() {
-  const since = Date.now() - followDays * 86_400_000;
-  const { siteCount, companies } = whoFollows(rows, trackers, since);
-  const period = periodPhrase(followDays);
+  const { siteCount, companies } = whoFollows(rows, trackers, periodStart());
+  const period = periodPhrase(periodDays);
   lastReport = { siteCount, companies };
   shareButton.disabled = !companies.length;
 
@@ -416,7 +444,9 @@ function renderFollow() {
   if (!companies.length) {
     followHeadline.textContent = siteCount
       ? t('history_followNoneKnown', period)
-      : t('history_followNothing', period);
+      : periodDays
+        ? t('history_followNothing', period)
+        : t('history_summaryEmpty');
   } else {
     const [top] = companies;
     const text = `${t('history_followHeadline', mark(0), tp('history_siteCount', siteCount), period)} ${tp(
@@ -465,9 +495,9 @@ function renderFollow() {
 
 for (const button of periodButtons) {
   button.addEventListener('click', () => {
-    followDays = Number(button.dataset.days);
+    periodDays = Number(button.dataset.days);
     for (const b of periodButtons) b.setAttribute('aria-pressed', String(b === button));
-    renderFollow();
+    renderAll();
   });
 }
 
@@ -491,8 +521,8 @@ async function makeCard() {
   canvas.width = CARD_WIDTH;
   canvas.height = CARD_HEIGHT;
   drawShareCard(canvas.getContext('2d'), lastReport, {
-    label: periodLabel(followDays),
-    period: periodPhrase(followDays),
+    label: periodLabel(periodDays),
+    period: periodPhrase(periodDays),
     icon: await iconReady,
   });
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
@@ -518,7 +548,7 @@ function openShare(blob, text, title = t('history_shareTitle'), file = 'tracewal
 }
 
 shareButton.addEventListener('click', async () => {
-  openShare(await makeCard(), shareText(lastReport, periodPhrase(followDays)));
+  openShare(await makeCard(), shareText(lastReport, periodPhrase(periodDays)));
 });
 
 document.getElementById('share-copy-image').addEventListener('click', async () => {
@@ -564,9 +594,9 @@ followAll.addEventListener('click', () => {
 });
 
 filterInput.addEventListener('input', refilter);
-for (const select of [periodSelect, companySelect, categorySelect, pageSizeSelect]) select.addEventListener('change', refilter);
+for (const select of [companySelect, categorySelect, pageSizeSelect]) select.addEventListener('change', refilter);
 clearFilters.addEventListener('click', () => {
-  filterInput.value = periodSelect.value = companySelect.value = categorySelect.value = '';
+  filterInput.value = companySelect.value = categorySelect.value = '';
   refilter();
 });
 document.getElementById('page-prev').addEventListener('click', () => goToPage(page - 1));

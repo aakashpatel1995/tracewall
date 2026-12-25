@@ -938,23 +938,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 situs mencoba mengambil sidik jari Anda."
   },
-  "history_filterPeriodLabel": {
-    "message": "Periode"
-  },
   "history_filterCompanyLabel": {
     "message": "Perusahaan"
   },
   "history_filterCategoryLabel": {
     "message": "Kategori"
-  },
-  "history_filterAnyTime": {
-    "message": "Kapan saja"
-  },
-  "history_filterToday": {
-    "message": "Hari ini"
-  },
-  "history_filterDays_other": {
-    "message": "$1 hari terakhir"
   },
   "history_filterAllCompanies": {
     "message": "Semua perusahaan"
@@ -991,5 +979,23 @@
   },
   "options_fpUnblock": {
     "message": "Buka blokir"
+  },
+  "history_periodAll": {
+    "message": "Semua"
+  },
+  "history_periodPhraseAll": {
+    "message": "sejauh ini"
+  },
+  "history_periodLabelAll": {
+    "message": "SEJAUH INI"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Menampilkan 24 jam terakhir. Hanya disimpan di perangkat ini."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Menampilkan $1 hari terakhir. Hanya disimpan di perangkat ini."
+  },
+  "history_summaryPeriodNone": {
+    "message": "Tidak ada yang diblokir dalam periode ini."
   }
 }

@@ -1334,32 +1334,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 сайта пытались снять ваш отпечаток."
   },
-  "history_filterPeriodLabel": {
-    "message": "Период"
-  },
   "history_filterCompanyLabel": {
     "message": "Компания"
   },
   "history_filterCategoryLabel": {
     "message": "Категория"
-  },
-  "history_filterAnyTime": {
-    "message": "За всё время"
-  },
-  "history_filterToday": {
-    "message": "Сегодня"
-  },
-  "history_filterDays_one": {
-    "message": "Последний $1 день"
-  },
-  "history_filterDays_few": {
-    "message": "Последние $1 дня"
-  },
-  "history_filterDays_many": {
-    "message": "Последние $1 дней"
-  },
-  "history_filterDays_other": {
-    "message": "Последние $1 дня"
   },
   "history_filterAllCompanies": {
     "message": "Все компании"
@@ -1396,5 +1375,32 @@
   },
   "options_fpUnblock": {
     "message": "Разблокировать"
+  },
+  "history_periodAll": {
+    "message": "Всё время"
+  },
+  "history_periodPhraseAll": {
+    "message": "на данный момент"
+  },
+  "history_periodLabelAll": {
+    "message": "НА ДАННЫЙ МОМЕНТ"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Показаны последние 24 часа. Хранится только на этом устройстве."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Показан последний $1 день. Хранится только на этом устройстве."
+  },
+  "history_summaryPeriodDays_few": {
+    "message": "Показаны последние $1 дня. Хранится только на этом устройстве."
+  },
+  "history_summaryPeriodDays_many": {
+    "message": "Показаны последние $1 дней. Хранится только на этом устройстве."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Показаны последние $1 дня. Хранится только на этом устройстве."
+  },
+  "history_summaryPeriodNone": {
+    "message": "За этот период ничего не заблокировано."
   }
 }

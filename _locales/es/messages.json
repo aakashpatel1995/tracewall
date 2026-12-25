@@ -1196,29 +1196,11 @@
   "weekly_fingerprinted_many": {
     "message": "$1 sitios intentaron identificarte por huella digital."
   },
-  "history_filterPeriodLabel": {
-    "message": "Periodo"
-  },
   "history_filterCompanyLabel": {
     "message": "Empresa"
   },
   "history_filterCategoryLabel": {
     "message": "Categoría"
-  },
-  "history_filterAnyTime": {
-    "message": "Cualquier fecha"
-  },
-  "history_filterToday": {
-    "message": "Hoy"
-  },
-  "history_filterDays_one": {
-    "message": "Último $1 día"
-  },
-  "history_filterDays_other": {
-    "message": "Últimos $1 días"
-  },
-  "history_filterDays_many": {
-    "message": "Últimos $1 días"
   },
   "history_filterAllCompanies": {
     "message": "Todas las empresas"
@@ -1255,5 +1237,29 @@
   },
   "options_fpUnblock": {
     "message": "Desbloquear"
+  },
+  "history_periodAll": {
+    "message": "Todo"
+  },
+  "history_periodPhraseAll": {
+    "message": "hasta ahora"
+  },
+  "history_periodLabelAll": {
+    "message": "HASTA AHORA"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Mostrando las últimas 24 horas. Guardado solo en este dispositivo."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Mostrando el último $1 día. Guardado solo en este dispositivo."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Mostrando los últimos $1 días. Guardado solo en este dispositivo."
+  },
+  "history_summaryPeriodDays_many": {
+    "message": "Mostrando los últimos $1 días. Guardado solo en este dispositivo."
+  },
+  "history_summaryPeriodNone": {
+    "message": "No se bloqueó nada en este periodo."
   }
 }

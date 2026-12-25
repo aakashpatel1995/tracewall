@@ -938,23 +938,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 サイトがフィンガープリントを取得しようとしました。"
   },
-  "history_filterPeriodLabel": {
-    "message": "期間"
-  },
   "history_filterCompanyLabel": {
     "message": "企業"
   },
   "history_filterCategoryLabel": {
     "message": "カテゴリ"
-  },
-  "history_filterAnyTime": {
-    "message": "すべての期間"
-  },
-  "history_filterToday": {
-    "message": "今日"
-  },
-  "history_filterDays_other": {
-    "message": "過去 $1 日間"
   },
   "history_filterAllCompanies": {
     "message": "すべての企業"
@@ -991,5 +979,23 @@
   },
   "options_fpUnblock": {
     "message": "ブロック解除"
+  },
+  "history_periodAll": {
+    "message": "全期間"
+  },
+  "history_periodPhraseAll": {
+    "message": "これまでに"
+  },
+  "history_periodLabelAll": {
+    "message": "これまで"
+  },
+  "history_summaryPeriodDay": {
+    "message": "過去 24 時間を表示しています。このデバイスにのみ保存されます。"
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "過去 $1 日間を表示しています。このデバイスにのみ保存されます。"
+  },
+  "history_summaryPeriodNone": {
+    "message": "この期間にブロックされたものはありません。"
   }
 }

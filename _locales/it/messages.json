@@ -1196,29 +1196,11 @@
   "weekly_fingerprinted_many": {
     "message": "$1 siti hanno provato a riconoscerti tramite impronta."
   },
-  "history_filterPeriodLabel": {
-    "message": "Periodo"
-  },
   "history_filterCompanyLabel": {
     "message": "Azienda"
   },
   "history_filterCategoryLabel": {
     "message": "Categoria"
-  },
-  "history_filterAnyTime": {
-    "message": "Sempre"
-  },
-  "history_filterToday": {
-    "message": "Oggi"
-  },
-  "history_filterDays_one": {
-    "message": "Ultimo $1 giorno"
-  },
-  "history_filterDays_other": {
-    "message": "Ultimi $1 giorni"
-  },
-  "history_filterDays_many": {
-    "message": "Ultimi $1 giorni"
   },
   "history_filterAllCompanies": {
     "message": "Tutte le aziende"
@@ -1255,5 +1237,29 @@
   },
   "options_fpUnblock": {
     "message": "Sblocca"
+  },
+  "history_periodAll": {
+    "message": "Sempre"
+  },
+  "history_periodPhraseAll": {
+    "message": "finora"
+  },
+  "history_periodLabelAll": {
+    "message": "FINORA"
+  },
+  "history_summaryPeriodDay": {
+    "message": "Ultime 24 ore. Salvato solo su questo dispositivo."
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "Ultimo $1 giorno. Salvato solo su questo dispositivo."
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "Ultimi $1 giorni. Salvato solo su questo dispositivo."
+  },
+  "history_summaryPeriodDays_many": {
+    "message": "Ultimi $1 giorni. Salvato solo su questo dispositivo."
+  },
+  "history_summaryPeriodNone": {
+    "message": "Nulla è stato bloccato in questo periodo."
   }
 }

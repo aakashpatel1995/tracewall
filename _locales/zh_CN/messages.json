@@ -938,23 +938,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 个网站试图获取你的指纹。"
   },
-  "history_filterPeriodLabel": {
-    "message": "时间段"
-  },
   "history_filterCompanyLabel": {
     "message": "公司"
   },
   "history_filterCategoryLabel": {
     "message": "类别"
-  },
-  "history_filterAnyTime": {
-    "message": "全部时间"
-  },
-  "history_filterToday": {
-    "message": "今天"
-  },
-  "history_filterDays_other": {
-    "message": "最近 $1 天"
   },
   "history_filterAllCompanies": {
     "message": "所有公司"
@@ -991,5 +979,23 @@
   },
   "options_fpUnblock": {
     "message": "取消拦截"
+  },
+  "history_periodAll": {
+    "message": "全部时间"
+  },
+  "history_periodPhraseAll": {
+    "message": "迄今为止"
+  },
+  "history_periodLabelAll": {
+    "message": "迄今为止"
+  },
+  "history_summaryPeriodDay": {
+    "message": "显示最近 24 小时。仅存储在此设备上。"
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "显示最近 $1 天。仅存储在此设备上。"
+  },
+  "history_summaryPeriodNone": {
+    "message": "此期间没有拦截任何内容。"
   }
 }

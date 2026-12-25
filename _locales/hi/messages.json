@@ -1070,26 +1070,11 @@
   "weekly_fingerprinted_other": {
     "message": "$1 साइटों ने आपका फ़िंगरप्रिंट लेने की कोशिश की।"
   },
-  "history_filterPeriodLabel": {
-    "message": "अवधि"
-  },
   "history_filterCompanyLabel": {
     "message": "कंपनी"
   },
   "history_filterCategoryLabel": {
     "message": "श्रेणी"
-  },
-  "history_filterAnyTime": {
-    "message": "कभी भी"
-  },
-  "history_filterToday": {
-    "message": "आज"
-  },
-  "history_filterDays_one": {
-    "message": "पिछला $1 दिन"
-  },
-  "history_filterDays_other": {
-    "message": "पिछले $1 दिन"
   },
   "history_filterAllCompanies": {
     "message": "सभी कंपनियाँ"
@@ -1126,5 +1111,26 @@
   },
   "options_fpUnblock": {
     "message": "अनब्लॉक करें"
+  },
+  "history_periodAll": {
+    "message": "अब तक का सब"
+  },
+  "history_periodPhraseAll": {
+    "message": "अब तक"
+  },
+  "history_periodLabelAll": {
+    "message": "अब तक"
+  },
+  "history_summaryPeriodDay": {
+    "message": "पिछले 24 घंटे दिखाए जा रहे हैं। सिर्फ़ इसी डिवाइस पर सेव।"
+  },
+  "history_summaryPeriodDays_one": {
+    "message": "पिछला $1 दिन दिखाया जा रहा है। सिर्फ़ इसी डिवाइस पर सेव।"
+  },
+  "history_summaryPeriodDays_other": {
+    "message": "पिछले $1 दिन दिखाए जा रहे हैं। सिर्फ़ इसी डिवाइस पर सेव।"
+  },
+  "history_summaryPeriodNone": {
+    "message": "इस अवधि में कुछ ब्लॉक नहीं हुआ।"
   }
 }
