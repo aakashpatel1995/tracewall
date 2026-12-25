@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Tracewall: Pemblokir Iklan & Pelacak"
+  },
   "extDescription": {
     "message": "Memblokir iklan dan pelacak, menunjukkan siapa yang melacak Anda, dan menyimpan riwayat di perangkat Anda. Gratis dan open source."
   },

@@ -4,7 +4,9 @@ Copy these into the developer dashboard when you submit.
 
 ## Name
 
-Tracewall
+Tracewall: Ad Blocker & Tracker Blocker
+
+Comes from the extension itself (`extName` in `_locales/*/messages.json`), translated for each language, so it cannot be typed in the dashboard. The short name in the toolbar stays Tracewall.
 
 ## Short description (132 characters max)
 

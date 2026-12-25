@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Tracewall: bloqueador de anúncios e rastreadores"
+  },
   "extDescription": {
     "message": "Bloqueia anúncios e rastreadores, mostra quem rastreava você e guarda o histórico no seu dispositivo. Grátis e de código aberto."
   },
