@@ -2,6 +2,16 @@
 
 What changed in each version. Newest first.
 
+## 1.3.0 (2026-12-26)
+
+- Skip sponsor segments in YouTube videos, off by default: paid sponsor reads, self-promotion and subscribe reminders marked by the SponsorBlock community, with one-click Undo. Only a 5-character hash prefix of the video ID is sent, never the ID.
+- Share a newly unlocked achievement straight from the popup.
+- Report a problem on the settings page opens a prefilled GitHub issue with your Tracewall, Chrome and system versions. Nothing is sent until you submit it.
+- The store name is now "Tracewall: Ad Blocker & Tracker Blocker", in 13 languages.
+- Busy days keep every block: older rows are merged by site and hour instead of dropped.
+- Save your history, recaps and badges to a backup file and restore them on another computer. Settings are not included.
+- Fixed "Extension context invalidated" errors in pages left open while Tracewall updates.
+
 ## 1.2.0 (2026-12-25)
 
 - Sends Global Privacy Control, asking every site not to sell or share your data. On by default; switch it off on the settings page.

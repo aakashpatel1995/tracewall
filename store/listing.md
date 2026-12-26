@@ -32,6 +32,7 @@ WHAT IT DOES
 • Stops fingerprinting: blocks known tracking companies' scripts that try to recognise your device without cookies, and warns about the rest with a Block button
 • Optional switches to prevent WebRTC IP leaks, block third-party cookies, and turn off link-click pings and page preloading
 • One switch turns everything off and on
+• Skips sponsor segments in YouTube videos, if you switch it on: paid sponsor reads, self-promotion and subscribe reminders, as marked by the SponsorBlock community, with one-click Undo
 
 SEE WHO WAS TRACKING YOU
 • The popup lists every domain stopped on the current page, with the company behind it and what it does: advertising, analytics, session replay and more
@@ -42,15 +43,17 @@ SEE WHO WAS TRACKING YOU
 • The history page shows your totals, the companies and domains stopped most often, and recent activity you can search
 
 PRIVATE BY DESIGN
-• No data leaves your device. No servers, no analytics, no accounts
+• Nothing leaves your device: no servers, no analytics, no accounts. The one exception is YouTube sponsor skipping, off until you switch it on: it then asks SponsorBlock for segments using only the first characters of a scrambled video ID, never which video you watch
 • To show you what was stopped, Tracewall keeps a history of the time, the site you were on and the domain involved. It is stored only in your browser, kept for 90 days, and can be cleared or switched off at any time
 • Incognito tabs are never recorded
+• Save your history, recaps and badges to a backup file and restore them on another computer. No account or cloud needed
 
 OPEN SOURCE
 Tracewall is free software under the GPL-3.0 licence. The code is small and documented, so you can read exactly what it does or contribute.
 
 Filter rules are derived from EasyList, EasyPrivacy and the EasyList Cookie List, © The EasyList authors, licensed under GPL-3.0 / CC BY-SA 3.0.
 Cookie banners are rejected with DuckDuckGo's Autoconsent, © DuckDuckGo, Inc., licensed under MPL-2.0.
+Sponsor segments come from SponsorBlock (sponsor.ajay.app), licensed under CC BY-NC-SA 4.0.
 
 ABOUT THE PERMISSION WARNING
 When you install Tracewall, Chrome warns that it can "read and change all your data on all websites". Any extension of this kind needs that access to filter requests and hide advert containers on the pages you visit. Tracewall uses it only for that, on your device.
@@ -60,13 +63,13 @@ Tracewall does not remove video adverts inside YouTube or Twitch streams, and so
 
 ## Single purpose
 
-Tracewall protects the user's privacy while browsing: it blocks advertisements, trackers and cookie consent banners, sends Global Privacy Control, and shows the user what was blocked.
+Tracewall protects the user's privacy while browsing: it blocks advertisements, trackers and cookie consent banners, sends Global Privacy Control, and shows the user what was blocked. If the user switches it on, it also skips paid sponsor segments in YouTube videos, which are adverts too.
 
 ## Permission justifications
 
 - **declarativeNetRequest**: applies the bundled filter rules that block ad and tracker requests and strip tracking parameters from URLs, and adds the Global Privacy Control header (Sec-GPC: 1) to requests.
-- **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the exemptions must work on every site the user visits.
-- **scripting**: injects the CSS that hides ad containers, and the element picker when the user clicks "Hide an element".
+- **Host permission (all sites)**: ads and trackers appear on any website, so the rules, the hiding of ad containers, and the exemptions must work on every site the user visits. It also lets the optional YouTube sponsor skipping (off by default) fetch segment data from sponsor.ajay.app.
+- **scripting**: injects the CSS that hides ad containers, the element picker when the user clicks "Hide an element", and, only when the user switches it on, the script that skips sponsor segments on YouTube.
 - **storage**: saves the user's settings (exempt sites and pages, hidden elements) and the local block history.
 - **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
 - **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
@@ -76,15 +79,14 @@ Tracewall protects the user's privacy while browsing: it blocks advertisements, 
 
 ## Remote code
 
-No. All code and rules are bundled in the package.
+No. All code and rules are bundled in the package. The optional sponsor skipping downloads only data (segment start and end times as JSON) from sponsor.ajay.app, never code.
 
 ## Data usage disclosures
 
-The dashboard asks what user data the extension collects. Tracewall stores browsing activity (which sites had requests blocked) on the device and transmits nothing.
+The dashboard asks what user data the extension collects. Tracewall keeps browsing activity (which sites had requests blocked) on the device only. Since 1.3.0 there is one transmission, and only when the user switches on YouTube sponsor skipping (off by default): the first 5 characters of a SHA-256 hash of each YouTube video's ID go to sponsor.ajay.app, with no cookies and no referrer.
 
-- The policy does not say whether data that never leaves the device counts as "collected". AdBlock, Adblock Plus and Ghostery all declare that they do not collect or use user data.
-- Cautious option: tick **Web history** and rely on the listing and privacy policy to explain it is local only. This shows a "handles web history" line on your listing.
-- Either way, the store page and the extension itself must describe the history feature prominently. The description above and the note on the history page do this.
+- Tick **Web history**: with sponsor skipping on, a hash prefix derived from the videos the user opens leaves the device. Being upfront here is safer than a rejection or takedown later. The listing and PRIVACY.md explain that it is opt-in and that the full ID is never sent.
+- In the justification box, paste: "Only if the user turns on YouTube sponsor skipping (off by default): the first 5 characters of a SHA-256 hash of the YouTube video ID are sent to the SponsorBlock API (sponsor.ajay.app) to look up sponsor segments. No cookies, no referrer, no video ID, nothing stored. All other browsing data stays on the device."
 - Certify all three statements: not sold to third parties, not used for unrelated purposes, not used for creditworthiness or lending.
 
 ## Privacy policy URL
