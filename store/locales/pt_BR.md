@@ -18,6 +18,7 @@ O QUE ELE FAZ
 • Barra a impressão digital: bloqueia scripts de empresas de rastreamento conhecidas que tentam reconhecer seu dispositivo sem cookies, e avisa sobre os demais com um botão Bloquear
 • Chaves opcionais para evitar vazamentos de IP pelo WebRTC, bloquear cookies de terceiros e desativar os pings de cliques em links e o pré-carregamento de páginas
 • Uma única chave liga e desliga tudo
+• Pula os patrocínios dos vídeos do YouTube se você ativar: publicidade paga, autopromoção e pedidos de inscrição, marcados pela comunidade do SponsorBlock, com Desfazer em um clique
 
 VEJA QUEM ESTAVA RASTREANDO VOCÊ
 • O pop-up lista cada domínio barrado na página atual, com a empresa por trás dele e o que ela faz: publicidade, análise, gravação de sessão e mais
@@ -28,15 +29,17 @@ VEJA QUEM ESTAVA RASTREANDO VOCÊ
 • A página de histórico mostra seus totais, as empresas e os domínios barrados com mais frequência e a atividade recente, que você pode pesquisar
 
 PRIVADO DESDE A CONCEPÇÃO
-• Nenhum dado sai do seu dispositivo. Sem servidores, sem análises, sem contas
+• Nada sai do seu dispositivo: sem servidores, sem análises, sem contas. A única exceção é pular patrocínios do YouTube, desligado até você ativar: aí ele pede os trechos ao SponsorBlock usando só os primeiros caracteres de um ID de vídeo embaralhado, nunca qual vídeo você está vendo
 • Para mostrar o que foi barrado, o Tracewall guarda um histórico com a hora, o site em que você estava e o domínio envolvido. Ele fica armazenado apenas no seu navegador, é mantido por 90 dias e pode ser apagado ou desativado a qualquer momento
 • As guias anônimas nunca são registradas
+• Salve seu histórico, resumos e conquistas em um arquivo de backup e restaure-os em outro computador. Sem conta nem nuvem
 
 CÓDIGO ABERTO
 O Tracewall é software livre sob a licença GPL-3.0. O código é pequeno e documentado, então você pode ler exatamente o que ele faz ou contribuir.
 
 As regras de filtragem são derivadas da EasyList, da EasyPrivacy e da EasyList Cookie List, © The EasyList authors, sob as licenças GPL-3.0 / CC BY-SA 3.0.
 Os avisos de cookies são recusados com o Autoconsent do DuckDuckGo, © DuckDuckGo, Inc., sob a licença MPL-2.0.
+Os trechos patrocinados vêm do SponsorBlock (sponsor.ajay.app), sob a licença CC BY-NC-SA 4.0.
 
 SOBRE O AVISO DE PERMISSÃO
 Quando você instala o Tracewall, o Chrome avisa que ele pode "ler e alterar todos os seus dados em todos os sites". Qualquer extensão desse tipo precisa desse acesso para filtrar solicitações e ocultar os espaços de anúncios nas páginas que você visita. O Tracewall usa esse acesso só para isso, no seu dispositivo.

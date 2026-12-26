@@ -18,6 +18,7 @@ FUNGSINYA
 • Menghentikan sidik jari: memblokir skrip perusahaan pelacak terkenal yang mencoba mengenali perangkat Anda tanpa cookie, dan memperingatkan sisanya dengan tombol Blokir
 • Tombol opsional untuk mencegah kebocoran IP lewat WebRTC, memblokir cookie pihak ketiga, serta mematikan ping klik tautan dan pramuat halaman
 • Satu tombol untuk menyalakan dan mematikan semuanya
+• Melewati bagian sponsor di video YouTube jika Anda menyalakannya: iklan berbayar, promosi diri, dan ajakan berlangganan, sesuai tanda dari komunitas SponsorBlock, dengan Urungkan sekali klik
 
 LIHAT SIAPA YANG MELACAK ANDA
 • Popup menampilkan setiap domain yang dihentikan di halaman saat ini, beserta perusahaan di baliknya dan apa yang dilakukannya: iklan, analitik, rekaman sesi, dan lainnya
@@ -28,15 +29,17 @@ LIHAT SIAPA YANG MELACAK ANDA
 • Halaman riwayat menampilkan total Anda, perusahaan dan domain yang paling sering dihentikan, serta aktivitas terbaru yang bisa Anda cari
 
 PRIVAT SEJAK AWAL
-• Tidak ada data yang keluar dari perangkat Anda. Tanpa server, tanpa analitik, tanpa akun
+• Tidak ada yang keluar dari perangkat Anda: tanpa server, tanpa analitik, tanpa akun. Satu-satunya pengecualian adalah lewati sponsor YouTube, mati sampai Anda menyalakannya: fitur itu lalu meminta segmen ke SponsorBlock hanya dengan beberapa karakter awal ID video yang diacak, tidak pernah video mana yang Anda tonton
 • Untuk menunjukkan apa yang dihentikan, Tracewall menyimpan riwayat berisi waktu, situs yang sedang Anda buka, dan domain yang terlibat. Riwayat ini hanya disimpan di browser Anda, disimpan selama 90 hari, dan bisa dihapus atau dimatikan kapan saja
 • Tab Samaran tidak pernah dicatat
+• Simpan riwayat, rekap, dan lencana Anda ke file cadangan lalu pulihkan di komputer lain. Tanpa akun, tanpa cloud
 
 OPEN SOURCE
 Tracewall adalah perangkat lunak bebas dengan lisensi GPL-3.0. Kodenya kecil dan terdokumentasi, sehingga Anda bisa membaca dengan tepat apa yang dilakukannya atau ikut berkontribusi.
 
 Aturan filter berasal dari EasyList, EasyPrivacy, dan EasyList Cookie List, © The EasyList authors, dilisensikan di bawah GPL-3.0 / CC BY-SA 3.0.
 Banner cookie ditolak dengan Autoconsent dari DuckDuckGo, © DuckDuckGo, Inc., dilisensikan di bawah MPL-2.0.
+Segmen sponsor berasal dari SponsorBlock (sponsor.ajay.app), dilisensikan di bawah CC BY-NC-SA 4.0.
 
 TENTANG PERINGATAN IZIN
 Saat Anda memasang Tracewall, Chrome memperingatkan bahwa ekstensi ini dapat "membaca dan mengubah semua data Anda di semua situs". Ekstensi apa pun yang sejenis memerlukan akses ini untuk memfilter permintaan dan menyembunyikan wadah iklan di halaman yang Anda kunjungi. Tracewall hanya menggunakannya untuk itu, di perangkat Anda.

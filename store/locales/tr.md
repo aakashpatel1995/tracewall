@@ -18,6 +18,7 @@ NE YAPAR
 • Parmak izini durdurur: cihazınızı çerez olmadan tanımaya çalışan bilinen izleme şirketlerinin komut dosyalarını engeller, diğerleri için Engelle düğmesiyle uyarır
 • WebRTC IP sızıntılarını önlemek, üçüncü taraf çerezlerini engellemek, bağlantı tıklama ping'lerini ve sayfa önyüklemeyi kapatmak için isteğe bağlı düğmeler
 • Tek bir düğme her şeyi kapatıp açar
+• Açarsanız YouTube videolarındaki sponsor bölümlerini atlar: ücretli tanıtımlar, kendi reklamı ve abone olma çağrıları, SponsorBlock topluluğunun işaretlediği gibi, tek tıkla Geri al ile
 
 SİZİ KİMLER TAKİP EDİYORDU, GÖRÜN
 • Açılır pencere, geçerli sayfada durdurulan her alan adını, arkasındaki şirketle ve ne yaptığıyla birlikte listeler: reklam, analiz, oturum kaydı ve daha fazlası
@@ -28,15 +29,17 @@ SİZİ KİMLER TAKİP EDİYORDU, GÖRÜN
 • Geçmiş sayfası toplamlarınızı, en sık durdurulan şirketleri ve alan adlarını ve içinde arama yapabileceğiniz son etkinliği gösterir
 
 TASARIMDAN GİZLİ
-• Hiçbir veri cihazınızdan çıkmaz. Sunucu yok, analiz yok, hesap yok
+• Hiçbir şey cihazınızdan çıkmaz: sunucu yok, analiz yok, hesap yok. Tek istisna, siz açana kadar kapalı olan YouTube sponsor atlamadır: açıldığında SponsorBlock'a yalnızca karıştırılmış video kimliğinin ilk birkaç karakteriyle sorar, hangi videoyu izlediğinizi asla söylemez
 • Neyin durdurulduğunu size gösterebilmek için Tracewall saati, bulunduğunuz siteyi ve ilgili alan adını içeren bir geçmiş tutar. Bu geçmiş yalnızca tarayıcınızda saklanır, 90 gün tutulur ve istediğiniz zaman temizlenebilir veya kapatılabilir
 • Gizli sekmeler asla kaydedilmez
+• Geçmişinizi, özetlerinizi ve rozetlerinizi bir yedek dosyasına kaydedin ve başka bir bilgisayarda geri yükleyin. Hesap ya da bulut gerekmez
 
 AÇIK KAYNAK
 Tracewall, GPL-3.0 lisanslı özgür bir yazılımdır. Kodu küçük ve belgelenmiştir; böylece tam olarak ne yaptığını okuyabilir ya da katkıda bulunabilirsiniz.
 
 Filtre kuralları EasyList, EasyPrivacy ve EasyList Cookie List'ten türetilmiştir, © EasyList yazarları, GPL-3.0 / CC BY-SA 3.0 lisanslıdır.
 Çerez bildirimleri DuckDuckGo'nun Autoconsent'i ile reddedilir, © DuckDuckGo, Inc., MPL-2.0 lisanslıdır.
+Sponsor bölümleri SponsorBlock'tan (sponsor.ajay.app) gelir ve CC BY-NC-SA 4.0 ile lisanslıdır.
 
 İZİN UYARISI HAKKINDA
 Tracewall'u yüklediğinizde Chrome, uzantının "tüm web sitelerindeki tüm verilerinizi okuyup değiştirebileceği" uyarısını gösterir. Bu türden her uzantının, ziyaret ettiğiniz sayfalarda istekleri filtrelemek ve reklam alanlarını gizlemek için bu erişime ihtiyacı vardır. Tracewall bunu yalnızca bu amaçla, cihazınızda kullanır.

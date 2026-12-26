@@ -18,6 +18,7 @@ COSA FA
 • Ferma l'impronta digitale: blocca gli script delle aziende di tracciamento note che cercano di riconoscere il tuo dispositivo senza cookie, e segnala gli altri con un pulsante Blocca
 • Interruttori facoltativi per impedire le fughe di IP tramite WebRTC, bloccare i cookie di terze parti e disattivare i ping sui clic dei link e il precaricamento delle pagine
 • Un solo interruttore spegne e riaccende tutto
+• Salta le sponsorizzazioni nei video di YouTube se lo attivi: messaggi pagati, autopromozione e inviti a iscriversi, segnalati dalla community di SponsorBlock, con Annulla in un clic
 
 SCOPRI CHI TI STAVA TRACCIANDO
 • Il popup elenca ogni dominio fermato nella pagina attuale, con l'azienda che c'è dietro e cosa fa: pubblicità, analisi, registrazione delle sessioni e altro
@@ -28,15 +29,17 @@ SCOPRI CHI TI STAVA TRACCIANDO
 • La pagina della cronologia mostra i tuoi totali, le aziende e i domini fermati più spesso e l'attività recente, in cui puoi cercare
 
 PRIVATO PER PROGETTAZIONE
-• Nessun dato lascia il tuo dispositivo. Niente server, niente analisi, niente account
+• Nulla lascia il tuo dispositivo: niente server, niente statistiche, niente account. L'unica eccezione è il salto degli sponsor su YouTube, spento finché non lo attivi: allora chiede i segmenti a SponsorBlock usando solo i primi caratteri di un ID video cifrato, mai quale video stai guardando
 • Per mostrarti cosa è stato fermato, Tracewall conserva una cronologia con l'ora, il sito su cui ti trovavi e il dominio coinvolto. È salvata solo nel tuo browser, conservata per 90 giorni e puoi cancellarla o disattivarla in qualsiasi momento
 • Le schede in incognito non vengono mai registrate
+• Salva cronologia, riepiloghi e badge in un file di backup e ripristinali su un altro computer. Senza account né cloud
 
 OPEN SOURCE
 Tracewall è software libero con licenza GPL-3.0. Il codice è piccolo e documentato, quindi puoi leggere esattamente cosa fa o contribuire.
 
 Le regole dei filtri derivano da EasyList, EasyPrivacy ed EasyList Cookie List, © The EasyList authors, con licenza GPL-3.0 / CC BY-SA 3.0.
 I banner dei cookie vengono rifiutati con Autoconsent di DuckDuckGo, © DuckDuckGo, Inc., con licenza MPL-2.0.
+I segmenti sponsorizzati provengono da SponsorBlock (sponsor.ajay.app), con licenza CC BY-NC-SA 4.0.
 
 INFORMAZIONI SULL'AVVISO DI AUTORIZZAZIONE
 Quando installi Tracewall, Chrome avvisa che può "leggere e modificare tutti i tuoi dati su tutti i siti web". Qualsiasi estensione di questo tipo ha bisogno di questo accesso per filtrare le richieste e nascondere gli spazi pubblicitari nelle pagine che visiti. Tracewall lo usa solo per questo, sul tuo dispositivo.
