@@ -100,4 +100,5 @@ Established blockers show 4 or 5 screenshots; two is the minimum that looks comp
 - `screenshot-1.png` (1280×800): the popup
 - `screenshot-2.png` (1280×800): the history page
 - `promo-small.png` (440×280): small promo tile
+- `marquee.png` (1400×560): marquee promo tile, used only if Google features the extension
 - Store icon: use `icons/icon128.png`
