@@ -4,19 +4,28 @@ Upload `dist/tracewall-firefox-<version>.zip` (made by `npm run package`) at
 https://addons.mozilla.org/developers/ → **Submit a New Add-on** → **On this site**.
 
 The Firefox build is the same code as the Chrome one with a Firefox manifest
-(`firefoxManifest()` in `scripts/package.mjs`). Firefox for Android is not
-enabled yet: it needs testing on a phone first.
+(`firefoxManifest()` in `scripts/package.mjs`). It works on Firefox for
+Android too (tested on Firefox 162): at upload, tick both **Firefox** and
+**Firefox for Android**.
+
+## Texts in every language
+`node scripts/firefox-listing.mjs` writes `dist/firefox-listing/<lang>.txt`
+(name, summary, description) for all 13 languages, made from the Chrome Web
+Store texts with the Firefox changes below already applied. Paste English
+first; then on the listing page use **Add translations** (or the language
+menu) for the others.
 
 ## Name
 Tracewall: Ad Blocker & Tracker Blocker
 
 ## Summary (250 characters max)
+The store's short description, in each language. English:
 Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.
 
 ## Description
-Use the English detailed description in `listing.md`, with two changes for Firefox:
-- Leave out "block third-party cookies" from the optional switches: Firefox already isolates third-party cookies (Total Cookie Protection), so Tracewall hides that switch.
-- Leave out the "ABOUT THE PERMISSION WARNING" paragraph's Chrome wording, or change "Chrome" to "Firefox": Firefox warns that it can "access your data for all websites".
+From `dist/firefox-listing/<lang>.txt`. Compared with the Chrome texts:
+- "block third-party cookies" is left out of the optional switches: Firefox already isolates third-party cookies (Total Cookie Protection), so Tracewall hides that switch.
+- The permission-warning paragraph says Firefox, which warns that the add-on can access your data for all websites.
 
 ## Categories
 **Privacy & Security**
