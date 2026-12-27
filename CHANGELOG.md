@@ -2,6 +2,10 @@
 
 What changed in each version. Newest first.
 
+## 1.6.0 (2026-12-27)
+
+- Clean black-and-volt look across the extension: popup, history, settings, recap story slides and share cards. Black text on every volt button. Brighter grey text and calmer warning boxes. The recap can be read by screen readers and respects reduce motion. Off switches and keyboard focus are easier to see. New store screenshots in 13 languages, with the welcome page and settings added.
+
 ## 1.5.2 (2026-12-27)
 
 - New logo and icons: the Tracewall wall in volt and black
