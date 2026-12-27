@@ -113,7 +113,7 @@ export function markdown(md, lang = 'en') {
   return { title, html: out.join('\n') };
 }
 
-const LOGO = '<svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><rect x="8" y="8" width="112" height="112" rx="30" fill="#CEFF1A"/><circle cx="30" cy="64" r="6.5" fill="#0A0B08" opacity=".35"/><circle cx="54" cy="64" r="9" fill="#0A0B08" opacity=".7"/><rect x="78" y="28" width="18" height="72" rx="9" fill="#0A0B08"/></svg>';
+const LOGO = '<svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><rect x="8" y="8" width="112" height="112" rx="30" fill="#CEFF1A"/><circle cx="30" cy="64" r="6.5" fill="#000" opacity=".35"/><circle cx="54" cy="64" r="9" fill="#000" opacity=".7"/><rect x="78" y="28" width="18" height="72" rx="9" fill="#000"/></svg>';
 const FAVICON = `data:image/svg+xml,${encodeURIComponent(LOGO.replace(' class="mark"', ' xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', ''))}`;
 
 // Black, white and volt, with clean spacing: the look of every page of the site

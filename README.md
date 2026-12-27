@@ -128,7 +128,7 @@ scripts/build-rules.mjs    downloads the lists and writes rules/
 scripts/convert.test.mjs   tests for the converter
 scripts/package.mjs        builds the zip for the Chrome Web Store
 src/theme.css              colours shared by the popup and history page
-icons/logo.svg             logo source; the PNG icons are rendered from it
+icons/logo.svg             logo source; the PNG icons are rendered from it (icon16 from logo-16.svg)
 store/                     store listing text, screenshots and promo tile
 PRIVACY.md                 privacy policy
 rules/                     generated output (do not edit by hand)

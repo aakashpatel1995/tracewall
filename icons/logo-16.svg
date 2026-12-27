@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- logo.svg drawn on the 16-pixel grid, so the smallest toolbar icon stays sharp.
+       rsvg-convert -w 16 -h 16 logo-16.svg -o icon16.png -->
+  <rect x="1" y="1" width="14" height="14" rx="4" fill="#CEFF1A"/>
+  <rect x="3" y="7" width="2" height="2" fill="#000" opacity=".4"/>
+  <rect x="6" y="6.5" width="2" height="3" rx="1" fill="#000" opacity=".75"/>
+  <rect x="10" y="3" width="2" height="10" rx="1" fill="#000"/>
+</svg>
