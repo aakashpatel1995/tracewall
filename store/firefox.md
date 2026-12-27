@@ -25,7 +25,7 @@ Use the English detailed description in `listing.md`, with two changes for Firef
 ad blocker, privacy, anti-tracking, tracker, cookie banners
 
 ## Support and homepage
-- Homepage: https://aakashpatel1995.github.io/tracewall/
+- Homepage: https://tracewall.azee.ca/
 - Support site: https://github.com/aakashpatel1995/tracewall/issues
 - Privacy policy: paste PRIVACY.md (AMO asks for the text, or a link)
 
