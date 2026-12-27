@@ -37,12 +37,12 @@ export function shareText(report, period) {
 // --- Drawing -------------------------------------------------------------------
 
 const COLORS = {
-  bg: '#14112b',
-  bgEdge: '#231c5c',
+  bg: '#000000',
+  bgEdge: '#141a02',
   text: '#ffffff',
-  muted: '#b8b3e6',
-  accent: '#9d8fff',
-  track: '#2d2766',
+  muted: '#9a9a9a',
+  accent: '#ceff1a',
+  track: '#262626',
 };
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 

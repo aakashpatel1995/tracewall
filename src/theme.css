@@ -1,74 +1,61 @@
 /* Shared colours and basics for the popup and the history page. */
 :root {
-  color-scheme: light dark;
+  /* Black, white and volt: the same look as the website. Dark only, because
+     volt text can't be read on white. */
+  color-scheme: dark;
 
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --text: #14171f;
-  --muted: #667085;
-  --border: #e4e7ec;
+  --bg: #000000;
+  --surface: #111111;
+  --text: #ffffff;
+  --muted: #a8a8a8;
+  --border: #2a2a2a;
+  --control: #6b6b6b;
 
-  --brand: #5442e0;
-  --brand-hover: #4330c9;
-  --brand-soft: #eceafe;
-  --on-brand: #ffffff;
+  --brand: #ceff1a;
+  --brand-hover: #dcff5c;
+  --brand-soft: #1f2608;
+  --on-brand: #000000;
 
-  --ok: #12855a;
-  --ok-soft: #e3f5ec;
-  --warn: #b25e09;
-  --warn-soft: #fdf1dc;
+  --ok: #4ade9a;
+  --ok-soft: #12301f;
+  --warn: #f5b755;
+  --warn-soft: #3a2a0e;
 
   /* One colour per tracker category (data/trackers.json). */
-  --cat-advertising: #e5432d;
-  --cat-analytics: #2f6fed;
-  --cat-social: #8b5cf6;
-  --cat-session-replay: #d98a00;
-  --cat-marketing: #0f9d94;
-  --cat-consent-management: #64748b;
-  --cat-anti-adblock: #db2777;
-  --cat-error-monitoring: #78716c;
-  --cat-unknown: #b6bcc8;
+  --cat-advertising: #ff5a45;
+  --cat-analytics: #4d8bff;
+  --cat-social: #a37bff;
+  --cat-session-replay: #f0a21a;
+  --cat-marketing: #22c3b8;
+  --cat-consent-management: #8a95a8;
+  --cat-anti-adblock: #ff4d9a;
+  --cat-error-monitoring: #a8a29e;
+  --cat-unknown: #4b5362;
 
-  --radius: 10px;
-}
+  --radius: 6px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1218;
-    --surface: #181c25;
-    --text: #f2f4f7;
-    --muted: #98a2b3;
-    --border: #2a303c;
-
-    --brand: #9d8fff;
-    --brand-hover: #b3a8ff;
-    --brand-soft: #262057;
-    --on-brand: #120d33;
-
-    --ok: #4ade9a;
-    --ok-soft: #12301f;
-    --warn: #f5b755;
-    --warn-soft: #3a2a0e;
-
-    --cat-unknown: #4b5362;
-  }
+  /* Thin, quiet scrollbars */
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 14px/1.5 Inter, -apple-system, 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .wordmark {
-  font-size: 17px;
-  letter-spacing: -0.01em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
 }
 
 .wordmark b {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--brand);
 }
 
@@ -84,7 +71,9 @@ button {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+a:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
@@ -92,7 +81,7 @@ input:focus-visible {
 .btn {
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text);
   font-weight: 600;
@@ -154,7 +143,7 @@ input:focus-visible {
   height: 20px;
   margin: 0;
   border-radius: 999px;
-  background: var(--border);
+  background: var(--control); /* 3:1 against the page, so an off switch is still visible */
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -168,12 +157,16 @@ input:focus-visible {
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   transition: transform 0.15s;
 }
 
 .switch:checked {
   background: var(--brand);
+}
+
+.switch:checked::before {
+  background: #000;
 }
 
 .switch:checked::before {

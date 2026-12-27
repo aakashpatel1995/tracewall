@@ -37,6 +37,7 @@
 color-scheme:dark;font-family:Inter,-apple-system,"Helvetica Neue","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400}
 a{color:var(--text);text-decoration-color:var(--volt);text-underline-offset:3px}a:hover{color:var(--volt)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
 .glow{display:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:30px 0}
@@ -53,7 +54,7 @@ h1:lang(ja),h1:lang(zh-CN),h1:lang(ko),h1:lang(hi){letter-spacing:0;line-height:
 .hero{padding:120px 0 120px;text-align:center}.hero .lead{margin:30px auto 48px}
 .btn{display:inline-block;padding:17px 34px;border-radius:2px;background:var(--volt);color:var(--ink);font-weight:600;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--volt);transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:transparent;color:var(--volt)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}.btn.ghost:hover{border-color:var(--text);color:var(--text)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #6b6b6b}.btn.ghost:hover{border-color:var(--text);color:var(--text)}
 .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:56px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase}.facts b{color:var(--text);font-weight:500}
 .soon{color:var(--muted);font-size:13px;margin:22px 0 0;letter-spacing:.04em}
@@ -71,13 +72,13 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
-.stats span{display:block;margin-top:8px;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
+.stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.tools input,.tools select{padding:15px 16px;border:1px solid var(--line-2);border-radius:0;font:inherit;font-size:14px;min-width:280px;background:transparent;color:var(--text)}
+.tools input,.tools select{padding:15px 16px;border:1px solid #6b6b6b;border-radius:0;font:inherit;font-size:14px;min-width:280px;background:transparent;color:var(--text)}
 .tools input:focus,.tools select:focus{outline:none;border-color:var(--volt)}
 .scroll{overflow-x:auto;border-top:1px solid var(--line-2)}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
-thead th{background:var(--bg);position:sticky;top:0;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+thead th{background:var(--bg);position:sticky;top:0;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 tbody th{font-weight:500}
 #tracker-table td:last-child{white-space:nowrap}
 .tag{display:inline-block;padding:0;margin:0 10px 2px 0;font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -87,7 +88,7 @@ tbody th{font-weight:500}
 #tracker-count{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
 footer{padding:72px 0 80px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text)}
-.flinks{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0 0 28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.flinks{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0 0 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .langs{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 28px}.langs a[aria-current]{color:var(--text)}
 .doc{max-width:760px;padding:96px 0 120px}.doc h1{font-size:clamp(36px,4.8vw,60px);margin-bottom:40px}
 .doc h2{font-size:22px;margin:64px 0 16px;letter-spacing:-.015em}.doc p,.doc li{color:#c4c4c4;font-size:17px;line-height:1.75}.doc strong{color:var(--text);font-weight:600}
@@ -95,11 +96,11 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 .doc ul{padding-left:20px}.doc li{margin:10px 0}.doc li::marker{color:var(--volt)}
 .faq h2{padding-top:44px;border-top:1px solid var(--line);margin-top:44px}
 .notice{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:14px;margin:32px 0 0}
-.bye{max-width:960px;padding:96px 0 72px}.ask{margin:88px 0 0;padding-bottom:20px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.bye{max-width:960px;padding:96px 0 72px}.ask{margin:88px 0 0;line-height:1.5;padding-bottom:20px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .reasons{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .reasons .card{display:flex;flex-direction:column;border-top:0;border-left:0}.reasons .card p{flex:1;color:var(--muted);margin:0 0 32px}
 .reasons h3{margin:0 0 12px;font-size:20px;font-weight:500;letter-spacing:-.015em}.num{display:block;font-size:12px;font-weight:500;color:var(--volt);letter-spacing:.2em;margin-bottom:28px}
-.reasons .btn{align-self:flex-start;padding:14px 24px;font-size:11px}
+.reasons .btn{align-self:flex-start;padding:14px 24px;font-size:12px}
 .back{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:72px 0 24px;padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .back h2{margin:0;font-size:28px}
 .nf{padding:160px 0 180px;text-align:center}.nf .big{font-size:12px;letter-spacing:.3em;color:var(--volt);margin:0 0 28px;font-weight:500}
@@ -137,7 +138,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 </div></section>
 
 <section id="screens"><h2>Pantallas</h2><p class="lead">Las pantallas 2, 3, 4 y 6 usan un historial de ejemplo.</p>
-<div class="shots"><figure><img src="../img/1-popup.png" alt="La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo</figcaption></figure><figure><img src="../img/2-follow.png" alt="Quién te sigue: las empresas que te siguieron por más sitios" loading="lazy" width="1280" height="800"><figcaption>Quién te sigue: las empresas que te siguieron por más sitios</figcaption></figure><figure><img src="../img/3-map.png" alt="Dónde tienen su sede las empresas que intentaron rastrearte" loading="lazy" width="1280" height="800"><figcaption>Dónde tienen su sede las empresas que intentaron rastrearte</figcaption></figure><figure><img src="../img/4-recap.png" alt="Resúmenes mensuales y anuales para compartir" loading="lazy" width="1280" height="800"><figcaption>Resúmenes mensuales y anuales para compartir</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Un aviso cuando un script intenta identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>Un aviso cuando un script intenta identificar tu dispositivo</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Logros: 22 insignias con 165 niveles" loading="lazy" width="1280" height="800"><figcaption>Logros: 22 insignias con 165 niveles</figcaption></figure></div></section>
+<div class="shots"><figure><img src="../img/1-popup.png" alt="La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo</figcaption></figure><figure><img src="../img/2-follow.png" alt="Quién te sigue: las empresas que te siguieron por más sitios" loading="lazy" width="1280" height="800"><figcaption>Quién te sigue: las empresas que te siguieron por más sitios</figcaption></figure><figure><img src="../img/3-map.png" alt="Dónde tienen su sede las empresas que intentaron rastrearte" loading="lazy" width="1280" height="800"><figcaption>Dónde tienen su sede las empresas que intentaron rastrearte</figcaption></figure><figure><img src="../img/4-recap.png" alt="Resúmenes mensuales y anuales para compartir" loading="lazy" width="1280" height="800"><figcaption>Resúmenes mensuales y anuales para compartir</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Un aviso cuando un script intenta identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>Un aviso cuando un script intenta identificar tu dispositivo</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Logros: 22 insignias con 165 niveles" loading="lazy" width="1280" height="800"><figcaption>Logros: 22 insignias con 165 niveles</figcaption></figure><figure><img src="../img/7-welcome.png" alt="La página de bienvenida que se abre al instalar" loading="lazy" width="1280" height="800"><figcaption>La página de bienvenida que se abre al instalar</figcaption></figure><figure><img src="../img/8-settings.png" alt="Ajustes: interruptores de privacidad extra, saltar patrocinios de YouTube y sitios excluidos" loading="lazy" width="1280" height="800"><figcaption>Ajustes: interruptores de privacidad extra, saltar patrocinios de YouTube y sitios excluidos</figcaption></figure></div></section>
 
 <section id="numbers"><h2>En cifras</h2>
 <div class="stats">

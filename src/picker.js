@@ -11,7 +11,7 @@
   const overlay = document.createElement('div');
   overlay.style.cssText =
     'position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;' +
-    'background:rgba(84,66,224,.25);border:2px solid #5442e0;display:none';
+    'background:rgba(206,255,26,.22);border:2px solid #ceff1a;display:none';
 
   const hint = document.createElement('div');
   // A classic script, so it cannot import src/i18n.js: ask Chrome directly.
