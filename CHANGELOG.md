@@ -2,6 +2,10 @@
 
 What changed in each version. Newest first.
 
+## 1.5.2 (2026-12-27)
+
+- New logo and icons: the Tracewall wall in volt and black
+
 ## 1.5.1 (2026-12-27)
 
 - New clean look for the welcome page and website: black, white and volt, with more space
