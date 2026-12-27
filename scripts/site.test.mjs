@@ -103,3 +103,13 @@ test('the extra pages: links stay on the site, goodbye page is not indexed, 404 
   const nf = notFoundPage();
   for (const l of Object.keys(LANGS)) assert.ok(nf.includes(`"lang":"${LANGS[l].hreflang}"`), l);
 });
+
+test('robots.txt welcomes AI crawlers and llms.txt links real pages', async () => {
+  const { robots, llms, SITE } = await import('./build-site.mjs');
+  assert.match(robots(), /User-agent: GPTBot\nAllow: \//);
+  assert.match(robots(), new RegExp(`Sitemap: ${SITE}sitemap.xml`));
+  const text = llms();
+  assert.match(text, /^# Tracewall\n\n> /);
+  for (const [, url] of text.matchAll(/\]\((https?:[^)]+)\)/g)) assert.match(url, /^https:\/\//);
+  assert.match(text, /github\.com\/aakashpatel1995\/tracewall/);
+});

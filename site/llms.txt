@@ -1,0 +1,16 @@
+# Tracewall
+
+> Free, open-source (GPL-3.0) ad and tracker blocker for Chrome, Firefox (desktop and Android), Opera and other Chromium browsers. It shows which companies followed you across sites. Nothing leaves your device: no account, no telemetry.
+
+Tracewall blocks ads and trackers with Manifest V3 rules, rejects cookie banners for you, sends Global Privacy Control and warns when a script tries to fingerprint your device. It keeps 90 days of history on the device only, with a "Who follows you" report, a map of where tracking companies are based, and monthly and yearly recaps that can be shared as images. The interface and website are in 13 languages.
+
+## Pages
+- [Home](https://tracewall.azee.ca/): features, screenshots and install links
+- [FAQ](https://tracewall.azee.ca/faq/): how blocking, exemptions, cookie banners and fingerprinting work
+- [Privacy](https://tracewall.azee.ca/privacy/): what Tracewall stores and why nothing is sent anywhere
+
+## Install
+- [Chrome Web Store](https://chromewebstore.google.com/detail/tracewall/hlplclffpgjedclekknpmnidcabjiejo?utm_source=site): Chrome, Brave, Edge, Opera, Vivaldi
+
+## Source
+- [GitHub repository](https://github.com/aakashpatel1995/tracewall): code, releases and changelog
