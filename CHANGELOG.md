@@ -2,6 +2,11 @@
 
 What changed in each version. Newest first.
 
+## 1.4.1 (2026-12-27)
+
+- Firefox for Android: the popup fills the phone screen, and its links (settings, history, recap) open properly.
+- All pages now size themselves for phone screens.
+
 ## 1.4.0 (2026-12-27)
 
 - Now on Firefox: the same Tracewall for Firefox on computers, from Firefox Add-ons.

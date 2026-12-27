@@ -11,6 +11,17 @@ import { badgeName, parseKey } from '../achievements.js';
 import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 
+// Firefox for Android opens the popup as a full page (see popup.css), and
+// pages opened from it would load behind it, so it closes itself there.
+const MOBILE = /Android/.test(navigator.userAgent);
+if (MOBILE) document.documentElement.classList.add('mobile');
+
+/** Open a page in a new tab; on a phone, also close the popup to show it. */
+async function openTab(url) {
+  await chrome.tabs.create({ url });
+  if (MOBILE) window.close();
+}
+
 localize(document);
 
 const hostEl = document.getElementById('host');
@@ -272,12 +283,14 @@ function renderFingerprints() {
 }
 renderFingerprints();
 
-document.getElementById('open-exempt').addEventListener('click', () => chrome.runtime.openOptionsPage());
+// Firefox for Android ignores openOptionsPage() from the popup.
+document.getElementById('open-exempt').addEventListener('click', () =>
+  MOBILE ? openTab(chrome.runtime.getURL('src/options/options.html')) : chrome.runtime.openOptionsPage());
 
 showVersion(document.getElementById('version'), document.getElementById('update'));
 
 const openRecap = (period) =>
-  chrome.tabs.create({ url: chrome.runtime.getURL(`src/recap/recap.html${period ? `?period=${period}` : ''}`) });
+  openTab(chrome.runtime.getURL(`src/recap/recap.html${period ? `?period=${period}` : ''}`));
 document.getElementById('open-recap').addEventListener('click', () => openRecap());
 showRecapBanner();
 
@@ -300,7 +313,7 @@ async function showRecapBanner() {
 }
 
 document.getElementById('open-history').addEventListener('click', () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL('src/history/history.html') });
+  openTab(chrome.runtime.getURL('src/history/history.html'));
 });
 
 // --- Filter lists ----------------------------------------------------------
@@ -339,7 +352,7 @@ async function closeRatePrompt() {
 }
 document.getElementById('rate-open').addEventListener('click', async () => {
   await closeRatePrompt();
-  chrome.tabs.create({ url: REVIEWS_URL });
+  openTab(REVIEWS_URL);
 });
 document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
 

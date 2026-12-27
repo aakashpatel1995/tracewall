@@ -3,6 +3,14 @@ body {
   padding: 14px;
 }
 
+/* Firefox for Android shows the popup as a full page: use the screen's width. */
+html.mobile body {
+  width: auto;
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 16px;
+}
+
 header {
   display: flex;
   align-items: center;
