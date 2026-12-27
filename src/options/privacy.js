@@ -15,6 +15,17 @@ import { t } from '../i18n.js';
 const note = document.getElementById('privacy-note');
 const privacyBoxes = [...document.querySelectorAll('input[data-privacy]')];
 
+// Firefox offers no third-party cookie switch to extensions, and already
+// isolates third-party cookies by default (Total Cookie Protection).
+if (navigator.userAgent.includes('Firefox/')) {
+  const box = document.querySelector('[data-privacy="thirdPartyCookies"]');
+  if (box) {
+    box.closest('label').remove();
+    privacyBoxes.splice(privacyBoxes.indexOf(box), 1);
+  }
+}
+
+
 function showNote(text) {
   note.textContent = text;
   note.hidden = !text;

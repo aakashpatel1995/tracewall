@@ -201,7 +201,8 @@ async function applyStateNow() {
   await applyPrivacySettings(enabled);
 
   // 3. Toolbar badge: the per-tab blocked count when on (set by src/blocklog.js), "off" when off.
-  await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: false });
+  // Firefox has no setExtensionActionOptions (and no built-in count to turn off).
+  await chrome.declarativeNetRequest.setExtensionActionOptions?.({ displayActionCountAsBadgeText: false });
   await chrome.action.setBadgeText({ text: enabled ? '' : t('popup_badgeOff') });
   await refreshBadges(enabled);
 }

@@ -27,6 +27,7 @@ import { SUMMARY_PREFIX, averageBlockBytes, monthOf, summarize } from './recap/s
 import { checkAchievements } from './achievements.js';
 import { maybeWeeklySummary } from './weekly.js';
 import { compactDay } from './compact.js';
+import { wasBlocked } from './blocked.js';
 
 const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at once
 const RETENTION_DAYS = 90; // older days are deleted
@@ -197,13 +198,20 @@ async function rollUpMonths() {
 // A new page loaded in a tab: reset that tab's list.
 chrome.webNavigation.onCommitted.addListener((details) => {
   if (details.frameId !== 0) return;
+  navigating.delete(details.tabId);
   enqueue({ kind: 'page', tabId: details.tabId, host: hostOf(details.url), time: Math.round(details.timeStamp) });
 });
+
+// Tabs that are leaving their page (Firefox aborts their requests).
+const navigating = new Set();
+chrome.webNavigation.onBeforeNavigate.addListener(({ tabId, frameId }) => frameId === 0 && navigating.add(tabId));
+chrome.webNavigation.onErrorOccurred.addListener(({ tabId, frameId }) => frameId === 0 && navigating.delete(tabId));
+chrome.tabs.onRemoved.addListener((tabId) => navigating.add(tabId)); // closing aborts too
 
 // A request was blocked.
 chrome.webRequest.onErrorOccurred.addListener(
   (details) => {
-    if (details.error !== 'net::ERR_BLOCKED_BY_CLIENT' || details.tabId < 0) return;
+    if (details.tabId < 0 || !wasBlocked(details, navigating.has(details.tabId))) return;
     enqueue({
       kind: 'block',
       tabId: details.tabId,

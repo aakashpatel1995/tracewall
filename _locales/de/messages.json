@@ -759,7 +759,7 @@
     "message": "Chrome hat die Änderung nicht erlaubt, die Einstellung bleibt also, wie sie war."
   },
   "options_privacyPermissionNote": {
-    "message": "Die letzten vier ändern Chrome-Einstellungen. Chrome bittet dich daher einmal, Tracewall zu erlauben, „deine Datenschutzeinstellungen zu ändern“."
+    "message": "Die Schalter ab „WebRTC-IP-Lecks verhindern“ ändern Chrome-Einstellungen. Chrome bittet dich daher einmal, Tracewall zu erlauben, „deine Datenschutzeinstellungen zu ändern“."
   },
   "options_exemptHeading": {
     "message": "Ausgenommene Websites und Seiten"

@@ -1012,7 +1012,7 @@
     "description": "Note in the Privacy section when the user declines Chrome's permission prompt."
   },
   "options_privacyPermissionNote": {
-    "message": "The last four change Chrome settings, so Chrome asks you once to allow Tracewall to \"change your privacy-related settings\".",
+    "message": "The switches from \"Prevent WebRTC IP leaks\" down change Chrome settings, so Chrome asks you once to allow Tracewall to \"change your privacy-related settings\".",
     "description": "Note under the Privacy switches. The quoted words should match how Chrome phrases the \"privacy\" permission prompt in your language."
   },
   "options_exemptHeading": {

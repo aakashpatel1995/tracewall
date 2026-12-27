@@ -25,6 +25,11 @@ export function setMessages(messages) {
   fallback = messages;
 }
 
+// Messages name Chrome; Firefox users read Firefox instead. The name is
+// written the same way in every language.
+const IN_FIREFOX = Boolean(globalThis.navigator?.userAgent?.includes('Firefox/'));
+const forBrowser = (message) => (IN_FIREFOX ? message.replace(/Chrome/g, 'Firefox') : message);
+
 const chromeI18n = () => globalThis.chrome?.i18n?.getMessage ? globalThis.chrome.i18n : null;
 
 /** The language the UI is shown in, e.g. "en-US", "pt-BR", "ja". */
@@ -37,7 +42,7 @@ function lookup(key, subs) {
   const i18n = chromeI18n();
   if (i18n) {
     const message = i18n.getMessage(key, subs);
-    return message === '' ? null : message;
+    return message === '' ? null : forBrowser(message);
   }
   const raw = fallback?.[key]?.message;
   if (raw == null) return null;

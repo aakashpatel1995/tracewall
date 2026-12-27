@@ -831,7 +831,7 @@
     "message": "Chrome no permitió el cambio, así que este ajuste sigue como estaba."
   },
   "options_privacyPermissionNote": {
-    "message": "Los cuatro últimos cambian ajustes de Chrome, así que Chrome te pedirá una vez que permitas a Tracewall \"cambiar tu configuración de privacidad\"."
+    "message": "Los interruptores desde \"Evitar filtraciones de IP por WebRTC\" hacia abajo cambian ajustes de Chrome, así que Chrome te pedirá una vez que permitas a Tracewall \"cambiar tu configuración de privacidad\"."
   },
   "options_exemptHeading": {
     "message": "Sitios y páginas excluidos"

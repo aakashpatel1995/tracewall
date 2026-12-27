@@ -681,7 +681,7 @@
     "message": "Chrome が変更を許可しなかったため、この設定は元のままです。"
   },
   "options_privacyPermissionNote": {
-    "message": "最後の 4 つは Chrome の設定を変更するため、Tracewall に「プライバシー関連の設定の変更」を許可するよう Chrome が一度だけ確認します。"
+    "message": "「WebRTC による IP 漏洩を防止」から下のスイッチは Chrome の設定を変更するため、Tracewall に「プライバシー関連の設定の変更」を許可するよう Chrome が一度だけ確認します。"
   },
   "options_exemptHeading": {
     "message": "除外するサイトとページ"

@@ -831,7 +831,7 @@
     "message": "O Chrome não permitiu a alteração, então esta configuração continua como estava."
   },
   "options_privacyPermissionNote": {
-    "message": "As quatro últimas alteram configurações do Chrome, então o Chrome pede uma vez que você permita ao Tracewall \"alterar suas configurações relacionadas à privacidade\"."
+    "message": "As chaves a partir de \"Evitar vazamentos de IP pelo WebRTC\" alteram configurações do Chrome, então o Chrome pede uma vez que você permita ao Tracewall \"alterar suas configurações relacionadas à privacidade\"."
   },
   "options_exemptHeading": {
     "message": "Sites e páginas liberados"
