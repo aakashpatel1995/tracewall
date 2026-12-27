@@ -7,7 +7,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build-site.mjs', 'data/trackers.json', 'src/places.js', 'store/gallery/chrome-store/**', 'rules/**', 'manifest.json']
+    paths: ['site/**', 'scripts/build-site.mjs', 'scripts/site-strings.mjs', 'data/trackers.json', 'src/places.js', 'store/gallery/chrome-store/**', 'rules/**', 'manifest.json']
   workflow_dispatch:
 
 permissions:

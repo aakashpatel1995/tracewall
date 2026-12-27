@@ -34,7 +34,11 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 
 Most people should install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo): it updates itself.
 
-**Firefox:** a Firefox build is made by `npm run package` (`dist/tracewall-firefox-<version>.zip`, same code, Firefox manifest) and is being prepared for Firefox Add-ons. To try it now, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `dist/firefox/manifest.json`. See `store/firefox.md`.
+**Other browsers**
+
+- **Edge, Brave, Opera, Vivaldi:** install from the Chrome Web Store link above.
+- **Firefox (desktop and Android):** waiting for Firefox Add-ons approval. The same code is built with a Firefox manifest by `npm run package` (`dist/tracewall-firefox-<version>.zip`, also attached to each release). To try it now on desktop, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `dist/firefox/manifest.json`. See `store/firefox.md`.
+- **Safari and iPhone/iPad:** not yet.
 
 ### From source
 
@@ -141,7 +145,7 @@ These are the honest gaps compared with a mature blocker such as uBlock Origin. 
 - **Procedural cosmetic filters** (`:-abp-has`, `:has-text`, `#?#`) are skipped.
 - **Cosmetic exceptions** (`#@#`) are handled bluntly: an excepted generic selector is dropped on every site.
 - **Rules update only when the extension does.** MV3 does not allow downloading new rule files at runtime.
-- **Firefox** is not supported yet.
+- **Firefox** reports blocked requests less precisely than Chrome, so on Firefox only blocked third-party requests are counted in the history.
 
 `npm run build` prints how many filters were skipped per list.
 
@@ -158,7 +162,7 @@ To label more trackers, add the domain under its company and category in `data/t
 
 When you teach the converter a new filter option, add a test for it in `scripts/convert.test.mjs`. To check which rule matches a URL, load the extension unpacked and call `chrome.declarativeNetRequest.testMatchOutcome({ url, type, initiator })` from the service worker console.
 
-Other ideas: a custom-rules editor, more filter lists (regional lists), and a Firefox build.
+Other ideas: a custom-rules editor, more filter lists (regional lists), and a Safari build.
 
 ## Publishing
 

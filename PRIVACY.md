@@ -1,8 +1,10 @@
 # Tracewall privacy policy
 
-Last updated: 24 December 2026
+Last updated: 27 December 2026
 
 Tracewall does not collect, transmit, sell or share any data. It has no servers, no analytics and no accounts. Everything it stores stays in your browser on your device.
+
+This policy covers Tracewall in every browser it runs in, including Chrome and Firefox (on computers and Android). Where it says Chrome, Firefox works the same way.
 
 ## What is stored on your device
 
