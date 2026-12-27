@@ -1,5 +1,9 @@
 # Tracewall
 
+**[Get Tracewall from the Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo)** · works in Chrome, Brave, Opera, Vivaldi and other Chromium browsers
+
+[Website](https://aakashpatel1995.github.io/tracewall/) · [FAQ](FAQ.md) · [Report a bug](https://github.com/aakashpatel1995/tracewall/issues/new/choose) · [Ask a question](https://github.com/aakashpatel1995/tracewall/discussions) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+
 An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
 
 - Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy
@@ -27,6 +31,10 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - No build framework, no data collection; the only bundled library is Autoconsent
 
 ## Install
+
+Most people should install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo): it updates itself.
+
+### From source
 
 1. Open `chrome://extensions`
 2. Turn on **Developer mode** (top right)

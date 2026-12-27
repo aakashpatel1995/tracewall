@@ -1,0 +1,13 @@
+# Blank issues stay enabled so the "Report a problem" link in the settings page
+# (src/options/report.js) can open a prefilled issue.
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/aakashpatel1995/tracewall/discussions
+    about: Ask a question or suggest a feature here.
+  - name: Frequently asked questions
+    url: https://github.com/aakashpatel1995/tracewall/blob/main/FAQ.md
+    about: Broken sites, missed ads, YouTube ads, privacy and more.
+  - name: Security problem
+    url: https://github.com/aakashpatel1995/tracewall/security/advisories/new
+    about: Report security issues privately, not in a public issue.
