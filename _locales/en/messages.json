@@ -1766,5 +1766,121 @@
   "history_backupInvalid": {
     "message": "This file is not a Tracewall backup.",
     "description": "Shown when the chosen file is not a Tracewall backup. Keep Tracewall untranslated."
+  },
+  "welcome_title": {
+    "message": "Welcome to Tracewall",
+    "description": "Title of the welcome page opened once after install."
+  },
+  "welcome_kicker": {
+    "message": "You're protected",
+    "description": "Small label above the welcome headline."
+  },
+  "welcome_h1": {
+    "message": "The wall is up.",
+    "description": "Welcome page headline. Short and punchy: Tracewall puts a wall between the user and trackers."
+  },
+  "welcome_lead": {
+    "message": "Ads and trackers are now blocked on every site you visit. Three quick steps to get the most out of Tracewall:",
+    "description": "Welcome page intro."
+  },
+  "welcome_step1H": {
+    "message": "Pin it to your toolbar",
+    "description": "Welcome step 1 title."
+  },
+  "welcome_step1": {
+    "message": "Click the puzzle-piece icon next to the address bar, then the pin next to Tracewall. Its icon then shows how many trackers each page tried.",
+    "description": "Welcome step 1 on computers."
+  },
+  "welcome_step1Mobile": {
+    "message": "Open your browser's menu, then Extensions, then Tracewall, to see what each page tried.",
+    "description": "Welcome step 1 on Android phones, where there is no toolbar to pin to."
+  },
+  "welcome_step2H": {
+    "message": "Browse as usual",
+    "description": "Welcome step 2 title."
+  },
+  "welcome_step2": {
+    "message": "Open any news site, then click Tracewall to see what it stopped and which companies were behind it.",
+    "description": "Welcome step 2."
+  },
+  "welcome_step3H": {
+    "message": "See who follows you",
+    "description": "Welcome step 3 title. Same idea as the 'Who follows you' report."
+  },
+  "welcome_step3": {
+    "message": "After a few days, your history shows the companies that followed you across the most sites, and where they're based.",
+    "description": "Welcome step 3."
+  },
+  "welcome_openHistory": {
+    "message": "Open my history",
+    "description": "Button on the welcome page."
+  },
+  "welcome_alsoH": {
+    "message": "Already working for you",
+    "description": "Heading above four feature cards on the welcome page."
+  },
+  "welcome_feat1H": {
+    "message": "Cookie banners rejected",
+    "description": "Feature card title."
+  },
+  "welcome_feat1": {
+    "message": "Clicks “Reject all” for you where it can, and hides the rest.",
+    "description": "Feature card text."
+  },
+  "welcome_feat2H": {
+    "message": "Fingerprinting spotted",
+    "description": "Feature card title."
+  },
+  "welcome_feat2": {
+    "message": "Warns when a script tries to recognise your device, and blocks known ones.",
+    "description": "Feature card text."
+  },
+  "welcome_feat3H": {
+    "message": "Sponsored results hidden",
+    "description": "Feature card title."
+  },
+  "welcome_feat3": {
+    "message": "Removes the ads mixed into Google search results.",
+    "description": "Feature card text."
+  },
+  "welcome_feat4H": {
+    "message": "YouTube sponsors skipped",
+    "description": "Feature card title."
+  },
+  "welcome_feat4": {
+    "message": "Optional: switch it on in Settings to jump over sponsor segments.",
+    "description": "Feature card text."
+  },
+  "welcome_openSettings": {
+    "message": "Open settings",
+    "description": "Button on the welcome page."
+  },
+  "welcome_privacyH": {
+    "message": "Nothing leaves your device",
+    "description": "Heading of the privacy promise on the welcome page."
+  },
+  "welcome_privacy": {
+    "message": "No account, no analytics, no servers. Your history stays in this browser, and removing Tracewall deletes it.",
+    "description": "Privacy promise on the welcome page."
+  },
+  "welcome_brokeH": {
+    "message": "If a site breaks",
+    "description": "Heading on the welcome page."
+  },
+  "welcome_broke": {
+    "message": "Click Tracewall on that site and choose “$1”. The site reloads without blocking.",
+    "description": "$1 = the popup button's label for exempting a site (popup_exemptSite), filled in by the page."
+  },
+  "welcome_faq": {
+    "message": "Questions? Read the FAQ",
+    "description": "Link on the welcome page to the FAQ on the website."
+  },
+  "welcome_report": {
+    "message": "Report a problem",
+    "description": "Link on the welcome page."
+  },
+  "welcome_footer": {
+    "message": "Tracewall is free and open source (GPL-3.0).",
+    "description": "Footer of the welcome page."
   }
 }

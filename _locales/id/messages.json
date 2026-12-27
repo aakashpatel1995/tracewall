@@ -1147,5 +1147,92 @@
   },
   "history_backupInvalid": {
     "message": "File ini bukan cadangan Tracewall."
+  },
+  "welcome_title": {
+    "message": "Selamat datang di Tracewall"
+  },
+  "welcome_kicker": {
+    "message": "Anda terlindungi"
+  },
+  "welcome_h1": {
+    "message": "Kini Anda di balik tembok."
+  },
+  "welcome_lead": {
+    "message": "Iklan dan pelacak kini diblokir di setiap situs yang Anda kunjungi. Tiga langkah cepat untuk memaksimalkan Tracewall:"
+  },
+  "welcome_step1H": {
+    "message": "Sematkan ke toolbar"
+  },
+  "welcome_step1": {
+    "message": "Klik ikon kepingan puzzle di sebelah bilah alamat, lalu pin di sebelah Tracewall. Ikonnya lalu menunjukkan berapa banyak pelacak yang dicoba setiap halaman."
+  },
+  "welcome_step1Mobile": {
+    "message": "Buka menu browser Anda, lalu Ekstensi, lalu Tracewall, untuk melihat apa yang dicoba setiap halaman."
+  },
+  "welcome_step2H": {
+    "message": "Browsing seperti biasa"
+  },
+  "welcome_step2": {
+    "message": "Buka situs berita mana saja, lalu klik Tracewall untuk melihat apa yang dihentikannya dan perusahaan mana yang ada di baliknya."
+  },
+  "welcome_step3H": {
+    "message": "Lihat siapa yang mengikuti Anda"
+  },
+  "welcome_step3": {
+    "message": "Setelah beberapa hari, riwayat Anda menunjukkan perusahaan yang mengikuti Anda di paling banyak situs, dan di mana mereka berada."
+  },
+  "welcome_openHistory": {
+    "message": "Buka riwayat saya"
+  },
+  "welcome_alsoH": {
+    "message": "Sudah bekerja untuk Anda"
+  },
+  "welcome_feat1H": {
+    "message": "Banner cookie ditolak"
+  },
+  "welcome_feat1": {
+    "message": "Mengeklik “Tolak semua” untuk Anda jika bisa, dan menyembunyikan sisanya."
+  },
+  "welcome_feat2H": {
+    "message": "Sidik jari terdeteksi"
+  },
+  "welcome_feat2": {
+    "message": "Memperingatkan saat skrip mencoba mengenali perangkat Anda, dan memblokir skrip yang sudah dikenal."
+  },
+  "welcome_feat3H": {
+    "message": "Hasil bersponsor disembunyikan"
+  },
+  "welcome_feat3": {
+    "message": "Menghapus iklan yang terselip di hasil penelusuran Google."
+  },
+  "welcome_feat4H": {
+    "message": "Sponsor YouTube dilewati"
+  },
+  "welcome_feat4": {
+    "message": "Opsional: aktifkan di Setelan untuk melompati segmen sponsor."
+  },
+  "welcome_openSettings": {
+    "message": "Buka setelan"
+  },
+  "welcome_privacyH": {
+    "message": "Tidak ada yang keluar dari perangkat Anda"
+  },
+  "welcome_privacy": {
+    "message": "Tanpa akun, tanpa analitik, tanpa server. Riwayat Anda tetap di browser ini, dan menghapus Tracewall akan menghapusnya."
+  },
+  "welcome_brokeH": {
+    "message": "Jika situs rusak"
+  },
+  "welcome_broke": {
+    "message": "Klik Tracewall di situs itu dan pilih “$1”. Situs akan dimuat ulang tanpa pemblokiran."
+  },
+  "welcome_faq": {
+    "message": "Ada pertanyaan? Baca FAQ"
+  },
+  "welcome_report": {
+    "message": "Laporkan masalah"
+  },
+  "welcome_footer": {
+    "message": "Tracewall gratis dan open source (GPL-3.0)."
   }
 }

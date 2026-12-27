@@ -1147,5 +1147,92 @@
   },
   "history_backupInvalid": {
     "message": "このファイルは Tracewall のバックアップではありません。"
+  },
+  "welcome_title": {
+    "message": "Tracewall へようこそ"
+  },
+  "welcome_kicker": {
+    "message": "保護が有効になりました"
+  },
+  "welcome_h1": {
+    "message": "壁ができました。"
+  },
+  "welcome_lead": {
+    "message": "これで、アクセスするすべてのサイトで広告とトラッカーがブロックされます。Tracewall を使いこなすための 3 つのかんたんなステップ："
+  },
+  "welcome_step1H": {
+    "message": "ツールバーに固定する"
+  },
+  "welcome_step1": {
+    "message": "アドレスバーの横にあるパズルのアイコンをクリックし、Tracewall の横にあるピンをクリックします。アイコンに、各ページが仕掛けてきたトラッカーの数が表示されるようになります。"
+  },
+  "welcome_step1Mobile": {
+    "message": "ブラウザのメニューを開き、「拡張機能」、「Tracewall」の順に選ぶと、各ページが何を仕掛けてきたかを確認できます。"
+  },
+  "welcome_step2H": {
+    "message": "いつもどおりブラウジング"
+  },
+  "welcome_step2": {
+    "message": "ニュースサイトをどれか開いてから Tracewall をクリックすると、何をブロックしたか、その背後にどの企業がいたかがわかります。"
+  },
+  "welcome_step3H": {
+    "message": "あなたを追跡する企業を見る"
+  },
+  "welcome_step3": {
+    "message": "数日たつと、最も多くのサイトであなたを追跡した企業と、その所在地が履歴に表示されます。"
+  },
+  "welcome_openHistory": {
+    "message": "履歴を開く"
+  },
+  "welcome_alsoH": {
+    "message": "すでに働いている機能"
+  },
+  "welcome_feat1H": {
+    "message": "Cookie バナーを拒否"
+  },
+  "welcome_feat1": {
+    "message": "できる場合は「すべて拒否」を代わりにクリックし、それ以外は非表示にします。"
+  },
+  "welcome_feat2H": {
+    "message": "フィンガープリントを検出"
+  },
+  "welcome_feat2": {
+    "message": "スクリプトがデバイスを識別しようとすると警告し、既知のものはブロックします。"
+  },
+  "welcome_feat3H": {
+    "message": "スポンサー結果を非表示"
+  },
+  "welcome_feat3": {
+    "message": "Google 検索結果に紛れ込んだ広告を取り除きます。"
+  },
+  "welcome_feat4H": {
+    "message": "YouTube のスポンサーをスキップ"
+  },
+  "welcome_feat4": {
+    "message": "オプション：設定でオンにすると、スポンサー部分を飛ばせます。"
+  },
+  "welcome_openSettings": {
+    "message": "設定を開く"
+  },
+  "welcome_privacyH": {
+    "message": "デバイスの外には何も出ません"
+  },
+  "welcome_privacy": {
+    "message": "アカウントも分析ツールもサーバーもありません。履歴はこのブラウザにとどまり、Tracewall を削除すると消去されます。"
+  },
+  "welcome_brokeH": {
+    "message": "サイトが崩れたら"
+  },
+  "welcome_broke": {
+    "message": "そのサイトで Tracewall をクリックし、「$1」を選んでください。サイトがブロックなしで再読み込みされます。"
+  },
+  "welcome_faq": {
+    "message": "質問がありますか？よくある質問を読む"
+  },
+  "welcome_report": {
+    "message": "問題を報告"
+  },
+  "welcome_footer": {
+    "message": "Tracewall は無料でオープンソースです（GPL-3.0）。"
   }
 }

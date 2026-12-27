@@ -2,6 +2,13 @@
 
 What changed in each version. Newest first.
 
+## 1.5.0 (2026-12-27)
+
+- Welcome page: opens once after install, with how to pin Tracewall and get started
+- Goodbye page: if you remove Tracewall, a page in your language asks what went wrong (it carries nothing but the language)
+- Website: new ink-and-volt look; privacy policy and FAQ pages in all 13 languages
+- Turkish: the recap banner reads naturally for a single week
+
 ## 1.4.1 (2026-12-27)
 
 - Firefox for Android: the popup fills the phone screen, and its links (settings, history, recap) open properly.

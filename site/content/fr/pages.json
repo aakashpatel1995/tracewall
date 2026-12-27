@@ -1,0 +1,24 @@
+{
+  "navPrivacy": "Confidentialité",
+  "navFaq": "FAQ",
+  "faqTitle": "Questions fréquentes",
+  "privacyTitle": "Politique de confidentialité",
+  "translationNote": "Ceci est une traduction. En cas de différence avec la version anglaise, c'est la version anglaise qui s'applique.",
+  "readEnglish": "Lire la version anglaise",
+  "backHome": "Retour à Tracewall",
+  "byeTitle": "Tracewall a été désinstallé",
+  "byeLead": "Votre historique et vos paramètres sont partis avec lui. Rien n'a jamais été envoyé nulle part, donc rien ne reste derrière.",
+  "byeAsk": "Qu'est-ce qui n'a pas marché ? Une minute de votre temps aide à corriger le problème pour tout le monde.",
+  "byeReasons": [
+    ["Un site ne marchait plus", "La prochaine fois, ouvrez Tracewall sur ce site et choisissez « {exempt} » : le site se recharge sans blocage. Dites-nous de quel site il s'agit et les règles seront corrigées.", "Signaler un site cassé", "report"],
+    ["Des pubs s'affichaient encore", "Certaines publicités viennent du site lui-même et sont difficiles à distinguer du contenu. Dites-nous où vous les avez vues.", "Signaler des pubs non bloquées", "report"],
+    ["C'était déroutant", "La FAQ répond aux questions les plus courantes en deux minutes.", "Lire la FAQ", "faq"],
+    ["Autre chose", "Idées, questions et critiques sont toutes les bienvenues.", "Lancer une discussion", "discuss"]
+  ],
+  "byeBack": "Vous avez changé d'avis ?",
+  "byeReinstall": "Réinstaller Tracewall",
+  "byeNote": "Cette page n'a ni statistiques d'audience ni cookies. Nous ne savons pas qui est parti : vous seul pouvez nous le dire.",
+  "nfTitle": "Page introuvable",
+  "nfLead": "Cette page n'existe pas. Les traqueurs qui voulaient vous suivre jusqu'ici non plus.",
+  "nfHome": "Aller à la page d'accueil"
+}

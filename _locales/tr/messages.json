@@ -1324,5 +1324,92 @@
   },
   "history_backupInvalid": {
     "message": "Bu dosya bir Tracewall yedeği değil."
+  },
+  "welcome_title": {
+    "message": "Tracewall'a hoş geldiniz"
+  },
+  "welcome_kicker": {
+    "message": "Korunuyorsunuz"
+  },
+  "welcome_h1": {
+    "message": "Duvar örüldü."
+  },
+  "welcome_lead": {
+    "message": "Reklamlar ve takipçiler artık ziyaret ettiğiniz her sitede engelleniyor. Tracewall'dan en iyi şekilde yararlanmak için üç hızlı adım:"
+  },
+  "welcome_step1H": {
+    "message": "Araç çubuğuna sabitleyin"
+  },
+  "welcome_step1": {
+    "message": "Adres çubuğunun yanındaki yapboz parçası simgesine, ardından Tracewall'un yanındaki raptiyeye tıklayın. Simgesi bundan sonra her sayfanın kaç takipçi denediğini gösterir."
+  },
+  "welcome_step1Mobile": {
+    "message": "Her sayfanın neler denediğini görmek için tarayıcınızın menüsünü, ardından Uzantılar'ı, sonra Tracewall'u açın."
+  },
+  "welcome_step2H": {
+    "message": "Her zamanki gibi gezinin"
+  },
+  "welcome_step2": {
+    "message": "Herhangi bir haber sitesini açın, ardından neleri durdurduğunu ve arkasında hangi şirketlerin olduğunu görmek için Tracewall'a tıklayın."
+  },
+  "welcome_step3H": {
+    "message": "Sizi kimlerin takip ettiğini görün"
+  },
+  "welcome_step3": {
+    "message": "Birkaç gün sonra geçmişiniz, sizi en çok sitede takip eden şirketleri ve bu şirketlerin nerede bulunduğunu gösterir."
+  },
+  "welcome_openHistory": {
+    "message": "Geçmişimi aç"
+  },
+  "welcome_alsoH": {
+    "message": "Şimdiden sizin için çalışıyor"
+  },
+  "welcome_feat1H": {
+    "message": "Çerez bildirimleri reddedilir"
+  },
+  "welcome_feat1": {
+    "message": "Mümkün olduğunda sizin yerinize “Tümünü reddet”e tıklar, kalanları gizler."
+  },
+  "welcome_feat2H": {
+    "message": "Parmak izi fark edilir"
+  },
+  "welcome_feat2": {
+    "message": "Bir komut dosyası cihazınızı tanımaya çalıştığında uyarır ve bilinenleri engeller."
+  },
+  "welcome_feat3H": {
+    "message": "Sponsorlu sonuçlar gizlenir"
+  },
+  "welcome_feat3": {
+    "message": "Google arama sonuçlarına karışan reklamları kaldırır."
+  },
+  "welcome_feat4H": {
+    "message": "YouTube sponsorları atlanır"
+  },
+  "welcome_feat4": {
+    "message": "İsteğe bağlı: sponsor bölümlerini atlamak için Ayarlar'dan açın."
+  },
+  "welcome_openSettings": {
+    "message": "Ayarları aç"
+  },
+  "welcome_privacyH": {
+    "message": "Cihazınızdan hiçbir şey çıkmaz"
+  },
+  "welcome_privacy": {
+    "message": "Hesap yok, analitik yok, sunucu yok. Geçmişiniz bu tarayıcıda kalır ve Tracewall'u kaldırmak onu siler."
+  },
+  "welcome_brokeH": {
+    "message": "Bir site bozulursa"
+  },
+  "welcome_broke": {
+    "message": "O sitede Tracewall'a tıklayın ve “$1” seçeneğini seçin. Site engelleme olmadan yeniden yüklenir."
+  },
+  "welcome_faq": {
+    "message": "Sorularınız mı var? SSS'yi okuyun"
+  },
+  "welcome_report": {
+    "message": "Sorun bildir"
+  },
+  "welcome_footer": {
+    "message": "Tracewall ücretsiz ve açık kaynaktır (GPL-3.0)."
   }
 }

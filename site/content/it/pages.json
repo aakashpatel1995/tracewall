@@ -1,0 +1,24 @@
+{
+  "navPrivacy": "Privacy",
+  "navFaq": "FAQ",
+  "faqTitle": "Domande frequenti",
+  "privacyTitle": "Informativa sulla privacy",
+  "translationNote": "Questa è una traduzione. Se differisce dalla versione inglese, vale la versione inglese.",
+  "readEnglish": "Leggi la versione inglese",
+  "backHome": "Torna a Tracewall",
+  "byeTitle": "Tracewall è stato rimosso",
+  "byeLead": "La tua cronologia e le tue impostazioni se ne sono andate con lui. Non è mai stato inviato nulla da nessuna parte, quindi non resta niente.",
+  "byeAsk": "Cosa non ha funzionato? Un minuto del tuo tempo aiuta a sistemarlo per tutti.",
+  "byeReasons": [
+    ["Un sito non funzionava", "La prossima volta apri Tracewall su quel sito e scegli «{exempt}»: il sito si ricarica senza blocchi. Dicci quale sito era e le regole verranno corrette.", "Segnala un sito che non funziona", "report"],
+    ["Vedevo ancora pubblicità", "Alcune pubblicità arrivano dal sito stesso e sono difficili da distinguere dai contenuti. Dicci dove le hai viste.", "Segnala pubblicità non bloccate", "report"],
+    ["Era poco chiaro", "Le FAQ rispondono alle domande più comuni in due minuti.", "Leggi le FAQ", "faq"],
+    ["Altro", "Idee, domande e critiche sono tutte benvenute.", "Apri una discussione", "discuss"]
+  ],
+  "byeBack": "Hai cambiato idea?",
+  "byeReinstall": "Reinstalla Tracewall",
+  "byeNote": "Questa pagina non ha statistiche né cookie. Non sappiamo chi se n'è andato: solo tu puoi dircelo.",
+  "nfTitle": "Pagina non trovata",
+  "nfLead": "Questa pagina non esiste. E nemmeno i tracker che volevano seguirti fin qui.",
+  "nfHome": "Vai alla pagina iniziale"
+}

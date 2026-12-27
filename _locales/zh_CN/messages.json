@@ -1147,5 +1147,92 @@
   },
   "history_backupInvalid": {
     "message": "此文件不是 Tracewall 备份。"
+  },
+  "welcome_title": {
+    "message": "欢迎使用 Tracewall"
+  },
+  "welcome_kicker": {
+    "message": "你已受到保护"
+  },
+  "welcome_h1": {
+    "message": "墙已筑起。"
+  },
+  "welcome_lead": {
+    "message": "现在，你访问的每个网站上的广告和追踪器都会被拦截。三个简单步骤，让 Tracewall 发挥最大作用："
+  },
+  "welcome_step1H": {
+    "message": "固定到工具栏"
+  },
+  "welcome_step1": {
+    "message": "点击地址栏旁边的拼图图标，再点击 Tracewall 旁边的图钉。之后它的图标会显示每个页面尝试加载了多少追踪器。"
+  },
+  "welcome_step1Mobile": {
+    "message": "打开浏览器菜单，依次选择“扩展程序”和 Tracewall，即可查看每个页面尝试了什么。"
+  },
+  "welcome_step2H": {
+    "message": "照常浏览"
+  },
+  "welcome_step2": {
+    "message": "随便打开一个新闻网站，然后点击 Tracewall，看看它拦截了什么，以及背后是哪些公司。"
+  },
+  "welcome_step3H": {
+    "message": "看看谁在跟踪你"
+  },
+  "welcome_step3": {
+    "message": "几天之后，你的记录会显示在最多网站上跟踪你的公司，以及它们位于哪里。"
+  },
+  "welcome_openHistory": {
+    "message": "打开我的记录"
+  },
+  "welcome_alsoH": {
+    "message": "已经在为你工作"
+  },
+  "welcome_feat1H": {
+    "message": "拒绝 Cookie 横幅"
+  },
+  "welcome_feat1": {
+    "message": "能拒绝的地方替你点击“全部拒绝”，其余的直接隐藏。"
+  },
+  "welcome_feat2H": {
+    "message": "发现指纹识别"
+  },
+  "welcome_feat2": {
+    "message": "当有脚本试图识别你的设备时发出警告，并拦截已知的脚本。"
+  },
+  "welcome_feat3H": {
+    "message": "隐藏赞助结果"
+  },
+  "welcome_feat3": {
+    "message": "去除混在 Google 搜索结果中的广告。"
+  },
+  "welcome_feat4H": {
+    "message": "跳过 YouTube 赞助片段"
+  },
+  "welcome_feat4": {
+    "message": "可选：在设置中开启后即可跳过赞助片段。"
+  },
+  "welcome_openSettings": {
+    "message": "打开设置"
+  },
+  "welcome_privacyH": {
+    "message": "没有任何数据离开你的设备"
+  },
+  "welcome_privacy": {
+    "message": "没有账户，没有分析工具，没有服务器。你的记录只保存在这个浏览器中，移除 Tracewall 就会将其删除。"
+  },
+  "welcome_brokeH": {
+    "message": "如果网站显示异常"
+  },
+  "welcome_broke": {
+    "message": "在该网站上点击 Tracewall，选择“$1”。网站会在不拦截的情况下重新加载。"
+  },
+  "welcome_faq": {
+    "message": "有疑问？阅读常见问题"
+  },
+  "welcome_report": {
+    "message": "报告问题"
+  },
+  "welcome_footer": {
+    "message": "Tracewall 免费且开源（GPL-3.0）。"
   }
 }
