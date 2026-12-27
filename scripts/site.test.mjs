@@ -62,6 +62,44 @@ test('each page is in its language and points to all the others', async () => {
   const visible = de.replace(/<script[\s\S]*?<\/script>/g, '').replace(/data-(all|some)="[^"]*"/g, '');
   assert.doesNotMatch(visible, /\{\w+\}/); // every placeholder filled
   assert.match(page('en'), /src="img\/1-popup.png"/);
-  assert.equal((sitemap().match(/<loc>/g) ?? []).length, Object.keys(LANGS).length);
+  assert.equal((sitemap().match(/<loc>/g) ?? []).length, 3 * Object.keys(LANGS).length); // home, faq, privacy
   assert.equal(pageUrl('zh_CN'), 'https://tracewall.azee.ca/zh-cn/');
+});
+
+test('privacy, FAQ and goodbye texts exist in every language, shaped like the English', async () => {
+  const { LANGS } = await import('./site-strings.mjs');
+  const { pageTexts } = await import('./build-site.mjs');
+  const shape = (v) => (Array.isArray(v) ? v.map(shape) : typeof v);
+  const en = pageTexts('en');
+  const headings = (md) => md.split('\n').filter((l) => l.startsWith('## ')).length;
+  const links = (md) => [...md.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
+  const source = { privacy: readFileSync(new URL('PRIVACY.md', root), 'utf8'), faq: readFileSync(new URL('FAQ.md', root), 'utf8') };
+  for (const lang of Object.keys(LANGS).filter((l) => l !== 'en')) {
+    const p = pageTexts(lang);
+    for (const [key, value] of Object.entries(en)) {
+      assert.deepEqual(shape(p[key]), shape(value), `${lang} pages.json ${key}`);
+    }
+    assert.deepEqual(p.byeReasons.map((r) => r[3]), en.byeReasons.map((r) => r[3]), `${lang} bye targets`);
+    assert.ok(p.byeReasons.every((r, i) => r[1].includes('{exempt}') === en.byeReasons[i][1].includes('{exempt}')), `${lang} {exempt}`);
+    for (const kind of ['privacy', 'faq']) {
+      const md = readFileSync(new URL(`site/content/${lang}/${kind}.md`, root), 'utf8');
+      assert.equal(headings(md), headings(source[kind]), `${lang} ${kind} headings`);
+      assert.deepEqual(links(md), links(source[kind]), `${lang} ${kind} links`);
+    }
+  }
+});
+
+test('the extra pages: links stay on the site, goodbye page is not indexed, 404 knows every language', async () => {
+  const { docPage, byePage, notFoundPage } = await import('./build-site.mjs');
+  const { LANGS } = await import('./site-strings.mjs');
+  const faq = docPage('de', 'faq');
+  assert.match(faq, /<html lang="de">/);
+  assert.match(faq, /href="https:\/\/tracewall.azee.ca\/de\/privacy\/"/);
+  assert.doesNotMatch(faq, /PRIVACY\.md/);
+  const bye = byePage('ja');
+  assert.match(bye, /noindex/);
+  assert.doesNotMatch(bye.replace(/<script[\s\S]*?<\/script>/g, ''), /\{\w+\}/);
+  assert.match(bye, /utm_source=bye/);
+  const nf = notFoundPage();
+  for (const l of Object.keys(LANGS)) assert.ok(nf.includes(`"lang":"${LANGS[l].hreflang}"`), l);
 });

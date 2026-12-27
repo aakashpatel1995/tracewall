@@ -16,6 +16,7 @@
 //   - elements the user hid by hand with the picker (src/picker.js)
 //   - the log of what was blocked (src/blocklog.js)
 
+import { WELCOME_PAGE, goodbyeUrl } from './pages-links.js';
 import { refreshBadges } from './blocklog.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
@@ -290,13 +291,19 @@ async function addCustomSelector(hostname, selector, sender) {
   await hideSelectors([selector], sender);
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // Used only by the popup, to wait a few days before asking for a rating.
   const { installedAt } = await chrome.storage.local.get('installedAt');
   if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
+  // A first install opens the welcome page (part of the extension; loads nothing online).
+  if (reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL(WELCOME_PAGE) }).catch(() => {});
   await chrome.action.setBadgeBackgroundColor({ color: '#1f2937' });
   await applyState();
 });
+
+// Removing Tracewall opens the goodbye page on its website, in the browser's
+// language. The address carries nothing else.
+chrome.runtime.setUninstallURL?.(goodbyeUrl(chrome.i18n.getUILanguage()));
 
 // Re-apply on every browser start, so the browser's state can never drift
 // from the saved settings.

@@ -1,0 +1,24 @@
+{
+  "navPrivacy": "Gizlilik",
+  "navFaq": "SSS",
+  "faqTitle": "Sıkça sorulan sorular",
+  "privacyTitle": "Gizlilik politikası",
+  "translationNote": "Bu bir çeviridir. İngilizce sürümden farklıysa İngilizce sürüm geçerlidir.",
+  "readEnglish": "İngilizce sürümü okuyun",
+  "backHome": "Tracewall'a dön",
+  "byeTitle": "Tracewall kaldırıldı",
+  "byeLead": "Geçmişiniz ve ayarlarınız da onunla birlikte gitti. Hiçbir şey hiçbir yere gönderilmedi, bu yüzden geride hiçbir şey kalmadı.",
+  "byeAsk": "Ne ters gitti? Bir dakikanızı ayırmanız, sorunu herkes için düzeltmemize yardımcı olur.",
+  "byeReasons": [
+    ["Bir site bozuldu", "Bir dahaki sefere o sitede Tracewall'u açın ve “{exempt}” seçeneğini seçin: site engelleme olmadan yeniden yüklenir. Hangi site olduğunu bize söyleyin, kurallar düzeltilsin.", "Bozuk bir siteyi bildir", "report"],
+    ["Reklamlar hâlâ görünüyordu", "Bazı reklamlar sitenin kendisinden gelir ve içerikten ayırt etmek zordur. Onları nerede gördüğünüzü bize söyleyin.", "Kaçan reklamları bildir", "report"],
+    ["Kafa karıştırıcıydı", "SSS, en sık sorulan soruları iki dakikada yanıtlar.", "SSS'yi okuyun", "faq"],
+    ["Başka bir şey", "Fikirler, sorular ve şikayetler, hepsi memnuniyetle karşılanır.", "Bir tartışma başlat", "discuss"]
+  ],
+  "byeBack": "Fikrinizi mi değiştirdiniz?",
+  "byeReinstall": "Tracewall'u yeniden yükle",
+  "byeNote": "Bu sayfada analitik ve çerez yoktur. Kimin ayrıldığını bilmiyoruz: bunu bize yalnızca siz söyleyebilirsiniz.",
+  "nfTitle": "Sayfa bulunamadı",
+  "nfLead": "Bu sayfa yok. Sizi buraya kadar takip etmek isteyen takipçiler de yok.",
+  "nfHome": "Ana sayfaya git"
+}

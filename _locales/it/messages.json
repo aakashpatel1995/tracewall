@@ -1495,5 +1495,92 @@
   },
   "history_backupInvalid": {
     "message": "Questo file non è un backup di Tracewall."
+  },
+  "welcome_title": {
+    "message": "Benvenuto in Tracewall"
+  },
+  "welcome_kicker": {
+    "message": "Sei protetto"
+  },
+  "welcome_h1": {
+    "message": "Il muro è alzato."
+  },
+  "welcome_lead": {
+    "message": "Pubblicità e tracker ora vengono bloccati su ogni sito che visiti. Tre passaggi veloci per ottenere il massimo da Tracewall:"
+  },
+  "welcome_step1H": {
+    "message": "Fissalo alla barra degli strumenti"
+  },
+  "welcome_step1": {
+    "message": "Fai clic sull'icona del pezzo di puzzle accanto alla barra degli indirizzi, poi sulla puntina accanto a Tracewall. La sua icona mostrerà quanti tracker ha provato a caricare ogni pagina."
+  },
+  "welcome_step1Mobile": {
+    "message": "Apri il menu del browser, poi Estensioni, poi Tracewall, per vedere cosa ha provato a fare ogni pagina."
+  },
+  "welcome_step2H": {
+    "message": "Naviga come sempre"
+  },
+  "welcome_step2": {
+    "message": "Apri un qualsiasi sito di notizie, poi fai clic su Tracewall per vedere cosa ha fermato e quali aziende c'erano dietro."
+  },
+  "welcome_step3H": {
+    "message": "Scopri chi ti segue"
+  },
+  "welcome_step3": {
+    "message": "Dopo qualche giorno, la cronologia mostra le aziende che ti hanno seguito sul maggior numero di siti, e dove hanno sede."
+  },
+  "welcome_openHistory": {
+    "message": "Apri la mia cronologia"
+  },
+  "welcome_alsoH": {
+    "message": "Già al lavoro per te"
+  },
+  "welcome_feat1H": {
+    "message": "Banner dei cookie rifiutati"
+  },
+  "welcome_feat1": {
+    "message": "Fa clic per te su «Rifiuta tutto» quando può, e nasconde il resto."
+  },
+  "welcome_feat2H": {
+    "message": "Impronte digitali individuate"
+  },
+  "welcome_feat2": {
+    "message": "Ti avvisa quando uno script cerca di riconoscere il tuo dispositivo, e blocca quelli noti."
+  },
+  "welcome_feat3H": {
+    "message": "Risultati sponsorizzati nascosti"
+  },
+  "welcome_feat3": {
+    "message": "Rimuove la pubblicità mescolata ai risultati di ricerca di Google."
+  },
+  "welcome_feat4H": {
+    "message": "Sponsor di YouTube saltati"
+  },
+  "welcome_feat4": {
+    "message": "Facoltativo: attivalo nelle Impostazioni per saltare i segmenti sponsorizzati."
+  },
+  "welcome_openSettings": {
+    "message": "Apri le impostazioni"
+  },
+  "welcome_privacyH": {
+    "message": "Niente esce dal tuo dispositivo"
+  },
+  "welcome_privacy": {
+    "message": "Nessun account, nessuna statistica, nessun server. La cronologia resta in questo browser, e rimuovendo Tracewall viene eliminata."
+  },
+  "welcome_brokeH": {
+    "message": "Se un sito non funziona"
+  },
+  "welcome_broke": {
+    "message": "Fai clic su Tracewall su quel sito e scegli «$1». Il sito si ricarica senza blocchi."
+  },
+  "welcome_faq": {
+    "message": "Domande? Leggi le FAQ"
+  },
+  "welcome_report": {
+    "message": "Segnala un problema"
+  },
+  "welcome_footer": {
+    "message": "Tracewall è gratuito e open source (GPL-3.0)."
   }
 }

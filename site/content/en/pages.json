@@ -1,0 +1,24 @@
+{
+  "navPrivacy": "Privacy",
+  "navFaq": "FAQ",
+  "faqTitle": "Frequently asked questions",
+  "privacyTitle": "Privacy policy",
+  "translationNote": "This is a translation. If it differs from the English version, the English version applies.",
+  "readEnglish": "Read the English version",
+  "backHome": "Back to Tracewall",
+  "byeTitle": "Tracewall has been removed",
+  "byeLead": "Your history and settings went with it. Nothing was ever sent anywhere, so nothing is left behind.",
+  "byeAsk": "What went wrong? A minute of your time helps fix it for everyone.",
+  "byeReasons": [
+    ["A site broke", "Next time, open Tracewall on that site and choose “{exempt}”: the site reloads without blocking. Tell us which site and the rules get fixed.", "Report a broken site", "report"],
+    ["Ads still showed", "Some ads come from the site itself and are hard to tell apart from content. Tell us where you saw them.", "Report missed ads", "report"],
+    ["It was confusing", "The FAQ answers the most common questions in two minutes.", "Read the FAQ", "faq"],
+    ["Something else", "Ideas, questions and complaints are all welcome.", "Start a discussion", "discuss"]
+  ],
+  "byeBack": "Changed your mind?",
+  "byeReinstall": "Reinstall Tracewall",
+  "byeNote": "This page has no analytics and no cookies. We don't know who left: only you can tell us.",
+  "nfTitle": "Page not found",
+  "nfLead": "This page doesn't exist. Neither do the trackers that wanted to follow you here.",
+  "nfHome": "Go to the home page"
+}

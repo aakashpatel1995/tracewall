@@ -1147,5 +1147,92 @@
   },
   "history_backupInvalid": {
     "message": "이 파일은 Tracewall 백업이 아니에요."
+  },
+  "welcome_title": {
+    "message": "Tracewall에 오신 걸 환영해요"
+  },
+  "welcome_kicker": {
+    "message": "보호가 시작됐어요"
+  },
+  "welcome_h1": {
+    "message": "벽을 세웠어요."
+  },
+  "welcome_lead": {
+    "message": "이제 방문하는 모든 사이트에서 광고와 트래커가 차단돼요. Tracewall을 제대로 쓰는 간단한 세 단계예요:"
+  },
+  "welcome_step1H": {
+    "message": "툴바에 고정하기"
+  },
+  "welcome_step1": {
+    "message": "주소창 옆의 퍼즐 조각 아이콘을 클릭한 다음, Tracewall 옆의 핀을 클릭하세요. 그러면 아이콘에 각 페이지가 시도한 트래커 수가 표시돼요."
+  },
+  "welcome_step1Mobile": {
+    "message": "브라우저 메뉴를 열고 확장 프로그램, Tracewall 순서로 누르면 각 페이지가 무엇을 시도했는지 볼 수 있어요."
+  },
+  "welcome_step2H": {
+    "message": "평소처럼 둘러보기"
+  },
+  "welcome_step2": {
+    "message": "아무 뉴스 사이트나 연 다음 Tracewall을 클릭해 보세요. 무엇을 막았는지, 그 뒤에 어떤 기업이 있었는지 볼 수 있어요."
+  },
+  "welcome_step3H": {
+    "message": "나를 따라다니는 기업 보기"
+  },
+  "welcome_step3": {
+    "message": "며칠 지나면 기록에서 가장 많은 사이트에서 나를 따라다닌 기업과 그 기업이 있는 곳을 볼 수 있어요."
+  },
+  "welcome_openHistory": {
+    "message": "내 기록 열기"
+  },
+  "welcome_alsoH": {
+    "message": "이미 일하고 있는 기능"
+  },
+  "welcome_feat1H": {
+    "message": "쿠키 배너 거부"
+  },
+  "welcome_feat1": {
+    "message": "가능한 곳에서는 '모두 거부'를 대신 눌러 주고, 나머지는 숨겨요."
+  },
+  "welcome_feat2H": {
+    "message": "핑거프린팅 감지"
+  },
+  "welcome_feat2": {
+    "message": "스크립트가 내 기기를 알아보려고 하면 알려 주고, 알려진 스크립트는 차단해요."
+  },
+  "welcome_feat3H": {
+    "message": "스폰서 결과 숨기기"
+  },
+  "welcome_feat3": {
+    "message": "Google 검색 결과에 섞인 광고를 없애요."
+  },
+  "welcome_feat4H": {
+    "message": "YouTube 스폰서 건너뛰기"
+  },
+  "welcome_feat4": {
+    "message": "선택 사항: 설정에서 켜면 스폰서 구간을 건너뛰어요."
+  },
+  "welcome_openSettings": {
+    "message": "설정 열기"
+  },
+  "welcome_privacyH": {
+    "message": "아무것도 내 기기 밖으로 나가지 않아요"
+  },
+  "welcome_privacy": {
+    "message": "계정도, 분석 도구도, 서버도 없어요. 기록은 이 브라우저에만 남고, Tracewall을 삭제하면 함께 지워져요."
+  },
+  "welcome_brokeH": {
+    "message": "사이트가 깨지면"
+  },
+  "welcome_broke": {
+    "message": "그 사이트에서 Tracewall을 클릭하고 '$1'을 선택하세요. 사이트가 차단 없이 다시 로드돼요."
+  },
+  "welcome_faq": {
+    "message": "궁금한 점이 있나요? 자주 묻는 질문 읽기"
+  },
+  "welcome_report": {
+    "message": "문제 신고하기"
+  },
+  "welcome_footer": {
+    "message": "Tracewall은 무료 오픈소스예요(GPL-3.0)."
   }
 }

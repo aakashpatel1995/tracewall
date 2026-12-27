@@ -1,0 +1,24 @@
+{
+  "navPrivacy": "Privasi",
+  "navFaq": "FAQ",
+  "faqTitle": "Pertanyaan umum",
+  "privacyTitle": "Kebijakan privasi",
+  "translationNote": "Ini adalah terjemahan. Jika berbeda dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku.",
+  "readEnglish": "Baca versi bahasa Inggris",
+  "backHome": "Kembali ke Tracewall",
+  "byeTitle": "Tracewall telah dihapus",
+  "byeLead": "Riwayat dan setelan Anda ikut terhapus. Tidak ada yang pernah dikirim ke mana pun, jadi tidak ada yang tertinggal.",
+  "byeAsk": "Apa yang salah? Satu menit dari Anda membantu memperbaikinya untuk semua orang.",
+  "byeReasons": [
+    ["Ada situs yang rusak", "Lain kali, buka Tracewall di situs itu dan pilih “{exempt}”: situs akan dimuat ulang tanpa pemblokiran. Beri tahu kami situs mana, dan aturannya akan diperbaiki.", "Laporkan situs yang rusak", "report"],
+    ["Iklan masih muncul", "Sebagian iklan berasal dari situs itu sendiri dan sulit dibedakan dari konten. Beri tahu kami di mana Anda melihatnya.", "Laporkan iklan yang lolos", "report"],
+    ["Membingungkan", "FAQ menjawab pertanyaan yang paling umum dalam dua menit.", "Baca FAQ", "faq"],
+    ["Hal lain", "Ide, pertanyaan, dan keluhan, semuanya kami terima dengan senang hati.", "Mulai diskusi", "discuss"]
+  ],
+  "byeBack": "Berubah pikiran?",
+  "byeReinstall": "Pasang ulang Tracewall",
+  "byeNote": "Halaman ini tidak memakai analitik maupun cookie. Kami tidak tahu siapa yang pergi: hanya Anda yang bisa memberi tahu kami.",
+  "nfTitle": "Halaman tidak ditemukan",
+  "nfLead": "Halaman ini tidak ada. Begitu juga pelacak yang ingin mengikuti Anda sampai ke sini.",
+  "nfHome": "Ke halaman beranda"
+}
