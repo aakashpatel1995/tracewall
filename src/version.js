@@ -34,7 +34,7 @@ export async function showVersion(versionEl, updateEl) {
   if (Date.now() - updateCheckedAt > CHECK_EVERY_MS) {
     await chrome.storage.local.set({ updateCheckedAt: Date.now() });
     try {
-      const result = await chrome.runtime.requestUpdateCheck();
+      const result = await chrome.runtime.requestUpdateCheck?.(); // not in Firefox, which updates by itself
       if (result?.status === 'update_available') {
         updateReady = result.version;
         await chrome.storage.local.set({ updateReady });

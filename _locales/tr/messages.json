@@ -753,7 +753,7 @@
     "message": "Chrome bu değişikliğe izin vermedi, bu yüzden ayar olduğu gibi kalıyor."
   },
   "options_privacyPermissionNote": {
-    "message": "Son dördü Chrome ayarlarını değiştirir. Bu yüzden Chrome, Tracewall'un “gizlilikle ilgili ayarlarınızı değiştirmesine” izin vermeniz için bir kez sorar."
+    "message": "“WebRTC IP sızıntılarını önle” ve altındaki anahtarlar Chrome ayarlarını değiştirir. Bu yüzden Chrome, Tracewall'un “gizlilikle ilgili ayarlarınızı değiştirmesine” izin vermeniz için bir kez sorar."
   },
   "options_exemptHeading": {
     "message": "Muaf siteler ve sayfalar"

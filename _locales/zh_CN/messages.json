@@ -681,7 +681,7 @@
     "message": "Chrome 未允许此更改，因此该设置保持不变。"
   },
   "options_privacyPermissionNote": {
-    "message": "最后四项会更改 Chrome 设置，因此 Chrome 会询问你一次，是否允许 Tracewall“更改您的隐私相关设置”。"
+    "message": "从“防止 WebRTC 泄露 IP”往下的开关会更改 Chrome 设置，因此 Chrome 会询问你一次，是否允许 Tracewall“更改您的隐私相关设置”。"
   },
   "options_exemptHeading": {
     "message": "豁免的网站和页面"

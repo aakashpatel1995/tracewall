@@ -681,7 +681,7 @@
     "message": "Chrome tidak mengizinkan perubahan ini, jadi setelan tetap seperti sebelumnya."
   },
   "options_privacyPermissionNote": {
-    "message": "Empat setelan terakhir mengubah setelan Chrome, jadi Chrome akan meminta Anda sekali untuk mengizinkan Tracewall \"mengubah setelan terkait privasi Anda\"."
+    "message": "Setelan mulai dari \"Cegah kebocoran IP lewat WebRTC\" ke bawah mengubah setelan Chrome, jadi Chrome akan meminta Anda sekali untuk mengizinkan Tracewall \"mengubah setelan terkait privasi Anda\"."
   },
   "options_exemptHeading": {
     "message": "Situs dan halaman yang dikecualikan"

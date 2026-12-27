@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Tracewall: 광고 및 추적기 차단"
+    "message": "Tracewall: 광고 및 트래커 차단"
   },
   "extDescription": {
     "message": "광고와 트래커를 차단하고, 누가 나를 추적했는지 보여 주며, 기록은 내 기기에만 보관해요. 무료 오픈소스예요."
@@ -681,7 +681,7 @@
     "message": "Chrome에서 변경을 허용하지 않아 이 설정은 그대로 유지돼요."
   },
   "options_privacyPermissionNote": {
-    "message": "마지막 네 가지는 Chrome 설정을 바꾸기 때문에, Chrome이 Tracewall에 '개인정보 보호 관련 설정 변경'을 허용할지 한 번 물어봐요."
+    "message": "'WebRTC IP 유출 방지'부터 아래 스위치는 Chrome 설정을 바꾸기 때문에, Chrome이 Tracewall에 '개인정보 보호 관련 설정 변경'을 허용할지 한 번 물어봐요."
   },
   "options_exemptHeading": {
     "message": "예외 사이트 및 페이지"

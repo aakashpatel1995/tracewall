@@ -34,6 +34,8 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 
 Most people should install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo): it updates itself.
 
+**Firefox:** a Firefox build is made by `npm run package` (`dist/tracewall-firefox-<version>.zip`, same code, Firefox manifest) and is being prepared for Firefox Add-ons. To try it now, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `dist/firefox/manifest.json`. See `store/firefox.md`.
+
 ### From source
 
 1. Open `chrome://extensions`

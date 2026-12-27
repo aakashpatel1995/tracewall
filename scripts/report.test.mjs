@@ -20,3 +20,11 @@ test('missing details are left out', () => {
   const body = new URL(reportUrl({ version: '1.2.0', chrome: '', platform: '', lang: 'fr' })).searchParams.get('body');
   assert.match(body, /Tracewall 1\.2\.0 · fr$/);
 });
+
+test('the footer names Firefox when run there', async () => {
+  const { browserName } = await import('../src/options/report.js');
+  assert.equal(browserName('Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0'), 'Firefox 159');
+  assert.equal(browserName('Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'), 'Chrome 143');
+  const body = new URL(reportUrl({ version: '1.3.0', browser: 'Firefox 159', platform: '', lang: 'en' })).searchParams.get('body');
+  assert.match(body, /Tracewall 1\.3\.0 · Firefox 159 · en/);
+});

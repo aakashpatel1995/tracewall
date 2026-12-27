@@ -831,7 +831,7 @@
     "message": "Chrome n'a pas autorisé la modification : ce réglage reste inchangé."
   },
   "options_privacyPermissionNote": {
-    "message": "Les quatre derniers modifient des paramètres de Chrome : Chrome vous demande donc une fois d'autoriser Tracewall à « modifier vos paramètres de confidentialité »."
+    "message": "Les interrupteurs à partir de « Empêcher les fuites d'IP via WebRTC » modifient des paramètres de Chrome : Chrome vous demande donc une fois d'autoriser Tracewall à « modifier vos paramètres de confidentialité »."
   },
   "options_exemptHeading": {
     "message": "Sites et pages exclus"

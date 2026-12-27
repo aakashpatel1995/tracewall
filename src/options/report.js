@@ -7,7 +7,7 @@
 
 export const ISSUES = 'https://github.com/aakashpatel1995/tracewall/issues/new';
 
-export function reportUrl({ version, chrome, platform, lang }) {
+export function reportUrl({ version, browser, chrome, platform, lang }) {
   const body = [
     '**What happened?**',
     '',
@@ -19,20 +19,24 @@ export function reportUrl({ version, chrome, platform, lang }) {
     '',
     '',
     '---',
-    [`Tracewall ${version}`, chrome && `Chrome ${chrome}`, platform, lang].filter(Boolean).join(' · '),
+    [`Tracewall ${version}`, browser || (chrome && `Chrome ${chrome}`), platform, lang].filter(Boolean).join(' · '),
   ].join('\n');
   return `${ISSUES}?${new URLSearchParams({ body })}`;
 }
 
-function chromeVersion(ua) {
-  return /Chrome\/(\d+)/.exec(ua)?.[1] ?? '';
+/** "Firefox 159" or "Chrome 143" from a user agent string. */
+export function browserName(ua) {
+  const firefox = /Firefox\/(\d+)/.exec(ua)?.[1];
+  if (firefox) return `Firefox ${firefox}`;
+  const chrome = /Chrome\/(\d+)/.exec(ua)?.[1];
+  return chrome ? `Chrome ${chrome}` : '';
 }
 
 if (globalThis.document) {
   const link = document.getElementById('report');
   link.href = reportUrl({
     version: chrome.runtime.getManifest().version,
-    chrome: chromeVersion(navigator.userAgent),
+    browser: browserName(navigator.userAgent),
     platform: navigator.userAgentData?.platform ?? '',
     lang: chrome.i18n.getUILanguage(),
   });
