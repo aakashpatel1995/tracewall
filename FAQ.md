@@ -28,9 +28,12 @@ No. Ads inside YouTube and Twitch streams can't be blocked reliably with Chrome'
 
 uBlock Origin Lite is an excellent, very efficient blocker focused only on blocking. Tracewall blocks with similar community lists and adds the part blockers usually hide: which companies were tracking you, from where, on which sites, with a history, a "Who follows you" report, monthly and yearly recaps, fingerprinting warnings and cookie banners rejected for you. If you only want blocking, uBlock Origin Lite is a great choice.
 
-## Is there a Firefox, Edge or Safari version?
+## Does it work in other browsers, or on my phone?
 
-Not yet. Edge can install it from the Chrome Web Store: open the store page in Edge and allow extensions from other stores. Firefox and Safari versions may come later.
+- **Edge, Brave, Opera and Vivaldi:** install it from the Chrome Web Store. In Edge, open the store page and allow extensions from other stores.
+- **Firefox, on computers and Android:** a Firefox version is ready and waiting for approval on Firefox Add-ons. It will be linked here and on the website once it's live.
+- **Safari, iPhone and iPad:** not yet. Safari needs a separate app, and its extensions can't see which requests were blocked, so the history wouldn't work there.
+- **Android:** use Firefox for Android (above). Chrome on Android doesn't support extensions.
 
 ## How do I move my history to another computer?
 
