@@ -5,7 +5,7 @@
 // at runtime go in. Run with: npm run package
 //
 //   dist/tracewall-<version>.zip          Chrome Web Store (also Edge and Opera)
-//   dist/tracewall-firefox-<version>.zip  Firefox Add-ons (desktop; Android not tested yet)
+//   dist/tracewall-firefox-<version>.zip  Firefox Add-ons (desktop and Android)
 //
 // The Firefox build is the same code with a Firefox manifest (see
 // firefoxManifest below). Uses the system `zip` command.
@@ -33,6 +33,8 @@ export function firefoxManifest(manifest) {
       // segments, which is the feature itself, not data collection.)
       data_collection_permissions: { required: ['none'] },
     },
+    // Firefox for Android: tested on Firefox 162 (Pixel 9 Pro emulator).
+    gecko_android: { strict_min_version: '142.0' },
   };
   return m;
 }
