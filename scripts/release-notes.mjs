@@ -24,6 +24,7 @@ export function releaseNotes(changelog, version) {
   return `## What's new\n\n${entry}\n\n## Install\n\n` +
     `- **Chrome and other Chromium browsers:** [Chrome Web Store](${STORE}). ` +
     'New versions appear there after Google\'s review, usually within a few days; this is normal.\n' +
+    '- **Firefox:** from Firefox Add-ons once it is listed there. `tracewall-firefox-' + version + '.zip` below is the same build, for the store upload.\n' +
     `- **From source:** download \`tracewall-${version}.zip\` below, unzip it, and use **Load unpacked** in \`chrome://extensions\`.\n\n` +
     '[Full changelog](https://github.com/aakashpatel1995/tracewall/blob/main/CHANGELOG.md) · ' +
     '[FAQ](https://github.com/aakashpatel1995/tracewall/blob/main/FAQ.md) · ' +

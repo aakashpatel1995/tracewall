@@ -2,6 +2,13 @@
 
 What changed in each version. Newest first.
 
+## 1.4.0 (2026-12-27)
+
+- Now on Firefox: the same Tracewall for Firefox on computers, from Firefox Add-ons.
+- On Firefox, the blocked list counts only requests to other companies, because Firefox reports a blocked request the same way as one a site cancels itself.
+- The settings page note about the privacy switches now names the first switch it covers instead of counting them.
+- Korean: the name now says 트래커, like the description.
+
 ## 1.3.0 (2026-12-26)
 
 - Skip sponsor segments in YouTube videos, off by default: paid sponsor reads, self-promotion and subscribe reminders marked by the SponsorBlock community, with one-click Undo. Only a 5-character hash prefix of the video ID is sent, never the ID.
