@@ -22,16 +22,10 @@ const hourName = (h) => (h === 0 ? t('recap_hourMidnight') : h === 12 ? t('recap
 export const monthName = (yyyyMm) =>
   new Intl.DateTimeFormat(uiLocale(), { month: 'long', year: 'numeric' }).format(new Date(Number(yyyyMm.slice(0, 4)), Number(yyyyMm.slice(5, 7)) - 1, 1));
 
-const PALETTES = [
-  ['#21137a', '#7b5cff'], // violet
-  ['#4d0b42', '#e8457c'], // magenta
-  ['#04363a', '#17b4a6'], // teal
-  ['#561800', '#ff7a2f'], // orange
-  ['#0a1c57', '#3d7bff'], // blue
-  ['#1b380a', '#7fc645'], // green
-  ['#3a0c0c', '#ff5a52'], // red
-  ['#14112b', '#5442e0'], // night
-];
+// Black, white and volt, like the website. Each slide's glow sits in a slightly
+// different place, so the story still moves.
+const VOLT = '#ceff1a';
+const MUTED = '#9a9a9a';
 
 // The privacy type, from what was blocked most: message keys for its name and line.
 const PERSONAS = {
@@ -185,7 +179,7 @@ export function buildSlides(kind, data, period, partial = false, world = null) {
     caption: t('recap_outroCaption'),
   });
 
-  return slides.map((slide, i) => ({ ...slide, palette: PALETTES[i % PALETTES.length], index: i, period }));
+  return slides.map((slide, i) => ({ ...slide, index: i, period }));
 }
 
 /** Post text for sharing the recap. */
@@ -271,44 +265,40 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
   const H = SLIDE_HEIGHT;
   const pad = 96;
   const p = ease(progress);
-  const [dark, bright] = slide.palette;
 
-  // Background: gradient and two soft circles that move a little per slide.
-  const g = ctx.createLinearGradient(0, 0, W * 0.4, H);
-  g.addColorStop(0, bright);
-  g.addColorStop(1, dark);
-  ctx.fillStyle = g;
+  // Background: black, with a soft volt glow that moves a little per slide.
+  ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 0.14;
-  ctx.fillStyle = '#ffffff';
   const k = slide.index * 1.7;
-  ctx.beginPath();
-  ctx.arc(W * (0.75 + 0.15 * Math.sin(k)), H * (0.18 + 0.05 * Math.cos(k)) - 40 * (1 - p), 360, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(W * (0.1 + 0.1 * Math.cos(k)), H * (0.86 + 0.04 * Math.sin(k)) + 40 * (1 - p), 260, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
+  const gx = W * (0.7 + 0.25 * Math.sin(k));
+  const gy = H * (0.12 + 0.08 * Math.cos(k)) - 40 * (1 - p);
+  const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, 900);
+  glow.addColorStop(0, 'rgba(206,255,26,0.16)');
+  glow.addColorStop(1, 'rgba(206,255,26,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
 
   ctx.fillStyle = '#ffffff';
   ctx.textBaseline = 'alphabetic';
   ctx.globalAlpha = Math.min(1, progress * 3);
 
   // Kicker
-  ctx.letterSpacing = '6px';
-  for (let size = 40; size >= 24; size -= 2) {
-    ctx.font = `800 ${size}px ${FONT}`;
+  ctx.letterSpacing = '10px';
+  ctx.fillStyle = VOLT;
+  for (let size = 34; size >= 22; size -= 2) {
+    ctx.font = `500 ${size}px ${FONT}`;
     if (ctx.measureText(slide.kicker).width <= W - pad * 2) break;
   }
   ctx.fillText(slide.kicker, pad, 470);
   ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#ffffff';
 
   const textWidth = W - pad * 2;
   let y = 600;
   switch (slide.type) {
     case 'intro':
     case 'outro': {
-      fitFont(ctx, slide.title, 800, 124, textWidth);
+      fitFont(ctx, slide.title, 500, 124, textWidth);
       y = lines(ctx, slide.title, pad, y + 60, 140);
       ctx.font = `500 52px ${FONT}`;
       ctx.globalAlpha *= 0.9;
@@ -317,9 +307,11 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
     }
     case 'number': {
       const value = n(slide.value * p);
-      fitFont(ctx, value, 900, 260, textWidth);
+      fitFont(ctx, value, 400, 260, textWidth);
+      ctx.fillStyle = VOLT;
       ctx.fillText(value, pad, y + 220);
-      ctx.font = `600 64px ${FONT}`;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `400 64px ${FONT}`;
       y = lines(ctx, slide.caption, pad, y + 360, 84);
       if (slide.note) {
         ctx.font = `400 44px ${FONT}`;
@@ -329,14 +321,14 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       break;
     }
     case 'map': {
-      fitFont(ctx, slide.title, 900, 170, textWidth);
+      fitFont(ctx, slide.title, 500, 170, textWidth);
       ctx.fillText(slide.title, pad, y + 150);
-      ctx.font = `600 60px ${FONT}`;
+      ctx.font = `400 60px ${FONT}`;
       y = lines(ctx, slide.caption, pad, y + 290, 78);
       ctx.globalAlpha = 1;
       const mapW = W - 60;
       const mapY = Math.max(y + 20, 980);
-      const mapH = drawMap(ctx, slide.world, slide.countries, { x: 30, y: mapY, w: mapW, progress, size: 0.055 });
+      const mapH = drawMap(ctx, slide.world, slide.countries, { x: 30, y: mapY, w: mapW, progress, size: 0.055, bubble: VOLT, ring: 'rgba(206,255,26,0.4)', land: 'rgba(255,255,255,0.2)' });
       // The top three countries under the map, above the footer
       ctx.font = `600 42px ${FONT}`;
       const listY = Math.min(mapY + mapH + 80, H - 200 - 2 * 58);
@@ -352,9 +344,11 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
     case 'saved': {
       const amount = slide.unit === 'GB' ? (slide.value / 1024) * p : slide.value * p;
       const text = `≈ ${amount >= 100 ? n(amount) : num(amount, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${slide.unit}`;
-      fitFont(ctx, text, 900, 220, textWidth);
+      fitFont(ctx, text, 400, 220, textWidth);
+      ctx.fillStyle = VOLT;
       ctx.fillText(text, pad, y + 200);
-      ctx.font = `600 64px ${FONT}`;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `400 64px ${FONT}`;
       y = lines(ctx, slide.caption, pad, y + 340, 84);
       ctx.font = `400 40px ${FONT}`;
       ctx.globalAlpha *= 0.75;
@@ -362,9 +356,9 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       break;
     }
     case 'top': {
-      fitFont(ctx, slide.title, 900, 190, textWidth);
+      fitFont(ctx, slide.title, 500, 190, textWidth);
       ctx.fillText(slide.title, pad, y + 170);
-      ctx.font = `600 64px ${FONT}`;
+      ctx.font = `400 64px ${FONT}`;
       y = lines(ctx, slide.caption, pad, y + 310, 84);
       ctx.font = `italic 500 52px ${FONT}`;
       ctx.globalAlpha *= 0.85;
@@ -372,30 +366,32 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       break;
     }
     case 'list': {
-      fitFont(ctx, slide.title, 800, 110, textWidth);
+      fitFont(ctx, slide.title, 500, 110, textWidth);
       y = lines(ctx, slide.title, pad, y + 40, 124) + 50;
       for (const [i, row] of slide.rows.entries()) {
         const rowY = y + i * 150;
         ctx.font = `500 48px ${FONT}`;
         const valueWidth = ctx.measureText(row.value).width;
         ctx.fillText(row.value, W - pad - valueWidth, rowY);
-        ctx.font = `700 56px ${FONT}`;
+        ctx.font = `500 56px ${FONT}`;
         let label = row.label;
         const room = textWidth - Math.max(300, valueWidth + 60);
         while (ctx.measureText(label).width > room && label.length > 4) label = `${label.slice(0, -2)}…`;
         ctx.fillText(`${num(i + 1)}  ${label}`, pad, rowY);
-        ctx.globalAlpha = 0.25;
-        rounded(ctx, pad, rowY + 34, textWidth, 26, 13);
+        ctx.globalAlpha = 0.14;
+        rounded(ctx, pad, rowY + 40, textWidth, 8, 4);
         ctx.globalAlpha = 1;
         const grow = ease(progress * 1.4 - i * 0.12);
-        rounded(ctx, pad, rowY + 34, Math.max(textWidth * row.share * grow, 26), 26, 13);
+        ctx.fillStyle = VOLT;
+        rounded(ctx, pad, rowY + 40, Math.max(textWidth * row.share * grow, 8), 8, 4);
+        ctx.fillStyle = '#ffffff';
       }
       break;
     }
     case 'peak': {
-      fitFont(ctx, slide.title, 900, 150, textWidth);
+      fitFont(ctx, slide.title, 500, 150, textWidth);
       y = lines(ctx, slide.title, pad, y + 120, 160);
-      ctx.font = `600 60px ${FONT}`;
+      ctx.font = `400 60px ${FONT}`;
       // A caption wrapped onto more lines leaves less room for the bars.
       const extra = lines(ctx, slide.caption, pad, y + 30, 76) - (y + 30 + 76);
       const tallest = Math.max(380 - extra, 150);
@@ -405,10 +401,10 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
       const base = 1500;
       slide.hours.forEach((v, h) => {
         const height = Math.max((v / most) * tallest * ease(progress * 1.3 - h * 0.015), 8);
-        ctx.globalAlpha = v === most ? 1 : 0.55;
-        rounded(ctx, pad + h * barW + 4, base - height, barW - 8, height, 8);
+        ctx.fillStyle = v === most ? VOLT : 'rgba(255,255,255,0.35)';
+        rounded(ctx, pad + h * barW + 4, base - height, barW - 8, height, 4);
       });
-      ctx.globalAlpha = 0.8;
+      ctx.fillStyle = MUTED;
       ctx.font = `500 34px ${FONT}`;
       const [first, middle, last] = [clock(0), clock(12), clock(23)];
       ctx.fillText(first, pad, base + 56);
@@ -418,14 +414,14 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
     }
     case 'persona': {
       // A badge, then the name
-      ctx.globalAlpha = 0.2;
+      ctx.fillStyle = 'rgba(206,255,26,0.14)';
       ctx.beginPath();
       ctx.arc(W / 2, 800, 190 * (0.8 + 0.2 * p), 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffffff';
       if (icon) ctx.drawImage(icon, W / 2 - 100, 700, 200, 200);
       ctx.textAlign = 'center';
-      fitFont(ctx, slide.title, 900, 140, textWidth);
+      fitFont(ctx, slide.title, 500, 140, textWidth);
       ctx.fillText(slide.title, W / 2, 1150);
       ctx.font = `500 54px ${FONT}`;
       lines(ctx, slide.caption, W / 2, 1270, 72, W - pad);
@@ -436,11 +432,19 @@ export function drawSlide(ctx, slide, progress = 1, icon = null) {
 
   // Footer: logo, name and period on every slide
   ctx.globalAlpha = 1;
-  if (icon) ctx.drawImage(icon, pad, H - 180, 72, 72);
-  ctx.font = `700 46px ${FONT}`;
-  ctx.fillText('Tracewall', pad + (icon ? 92 : 0), H - 128);
-  ctx.font = `500 34px ${FONT}`;
-  ctx.globalAlpha = 0.8;
-  ctx.fillText(t('recap_footer', slide.period), pad + (icon ? 92 : 0), H - 82);
-  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.fillRect(pad, H - 230, W - pad * 2, 2);
+  if (icon) ctx.drawImage(icon, pad, H - 180, 64, 64);
+  const textX = pad + (icon ? 90 : 0);
+  ctx.letterSpacing = '12px';
+  ctx.font = `600 36px ${FONT}`;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('TRACE', textX, H - 132);
+  ctx.fillStyle = VOLT;
+  ctx.fillText('WALL', textX + ctx.measureText('TRACE').width, H - 132);
+  ctx.letterSpacing = '0px';
+  ctx.font = `500 32px ${FONT}`;
+  ctx.fillStyle = MUTED;
+  ctx.fillText(t('recap_footer', slide.period), textX, H - 84);
+  ctx.fillStyle = '#ffffff';
 }

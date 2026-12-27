@@ -325,7 +325,6 @@ function renderPlaces(companies) {
   const gap = /[。！？]$/.test(first) ? '' : ' '; // no space after a Chinese or Japanese full stop
   fillRich(headline, `${first}${gap}${t('history_mapTopShare', mark(0), countryName(top.code))}`, [el('strong', '', share)]);
 
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const css = getComputedStyle(document.documentElement);
   const brand = css.getPropertyValue('--brand').trim();
   const ctx = mapCanvas.getContext('2d');
@@ -334,7 +333,7 @@ function renderPlaces(companies) {
     x: 0,
     y: 0,
     w: mapCanvas.width,
-    land: dark ? 'rgba(255,255,255,0.22)' : 'rgba(16,24,40,0.18)',
+    land: 'rgba(255,255,255,0.22)',
     bubble: brand,
     ring: brand,
   });

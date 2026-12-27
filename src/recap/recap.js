@@ -17,7 +17,9 @@ localize(document);
 
 const HISTORY_PREFIX = 'history:';
 const SLIDE_MS = 5000; // time on each slide while playing
-const INTRO_MS = 1200; // count-ups and bars grow over this long
+// Count-ups and bars grow over this long; at once for people who turned motion off.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INTRO_MS = calm ? 1 : 1200;
 
 const canvas = document.getElementById('slide');
 const ctx = canvas.getContext('2d');
@@ -84,7 +86,7 @@ for (const year of [...new Set(months.map((m) => m.slice(0, 4)))]) {
 let slides = [];
 let current = 0;
 let shownAt = 0;
-let playing = true;
+let playing = !calm; // no auto-advance when motion is reduced
 let freezeAt = 0; // while paused, the slide's clock stops here (ms into the slide)
 let period = null;
 
@@ -104,6 +106,10 @@ function go(index) {
   shownAt = performance.now();
   freezeAt = INTRO_MS; // a slide opened while paused still finishes its animation
   counter.textContent = t('recap_counter', num(current + 1), num(slides.length));
+  // The slide is a picture: give screen readers its words.
+  const s = slides[current];
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', [s.kicker, s.title, s.value != null ? num(Math.round(s.value)) : '', s.caption, s.note, s.quip, ...(s.rows ?? []).map((r) => `${r.label} ${r.value}`)].filter(Boolean).join('. '));
 }
 
 function frame(now) {
@@ -167,6 +173,7 @@ if (!periods.length) {
   document.getElementById('back').addEventListener('click', () => go(current - 1));
   document.getElementById('forward').addEventListener('click', () => go(current + 1));
   playButton.addEventListener('click', () => setPlaying(!playing));
+  setPlaying(playing); // shows "Play" when motion is reduced
   document.addEventListener('keydown', (event) => {
     if (event.target === textArea || event.target === select) return;
     if (event.key === 'ArrowRight') go(current + 1);

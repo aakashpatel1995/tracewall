@@ -24,8 +24,8 @@ function fit(ctx, text, weight, size, maxWidth) {
 export function drawBadgeCard(ctx, badge, icon = null) {
   const S = BADGE_CARD_SIZE;
   const g = ctx.createLinearGradient(0, 0, S * 0.6, S);
-  g.addColorStop(0, '#7b5cff');
-  g.addColorStop(1, '#14112b');
+  g.addColorStop(0, '#2b3600');
+  g.addColorStop(1, '#000000');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
 

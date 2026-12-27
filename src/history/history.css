@@ -137,7 +137,7 @@ td.empty {
   box-sizing: border-box;
   padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: inherit;
   font: inherit;
@@ -148,7 +148,7 @@ td.empty {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: inherit;
   font: inherit;
@@ -187,7 +187,7 @@ td.empty {
 .pager .btn.current {
   border-color: var(--brand);
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .pager .gap {
@@ -351,7 +351,7 @@ td.empty {
   width: min(680px, calc(100vw - 48px));
   padding: 22px 24px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: inherit;
 }
@@ -364,7 +364,7 @@ td.empty {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 #share-image.square {
@@ -383,7 +383,7 @@ td.empty {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: inherit;
   font: inherit;
@@ -452,7 +452,7 @@ td.empty {
   align-items: center;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .badge-icon {
@@ -472,8 +472,7 @@ td.empty {
 }
 
 .badge.fresh {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-soft);
+  border-color: rgb(206 255 26 / 0.45);
 }
 
 .badge-name {
@@ -657,7 +656,7 @@ td.empty {
 #period-bar .btn[aria-pressed='true'] {
   border-color: var(--brand);
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 /* Backup: save to a file and restore from one (src/history/backup.js). */
@@ -679,4 +678,16 @@ td.empty {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+/* Achievement cards: a quiet outlined Share, so six cards don't shout */
+.badge-foot .btn.share.primary {
+  border: 1px solid rgb(206 255 26 / 0.5);
+  background: transparent;
+  color: var(--brand);
+}
+
+.badge-foot .btn.share.primary:hover {
+  background: var(--brand);
+  color: var(--on-brand);
 }
