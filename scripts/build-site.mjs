@@ -241,6 +241,33 @@ function footer(lang, sub = '') {
 </div></footer>`;
 }
 
+// Search engines and AI assistants may read every page.
+const AI_BOTS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Amazonbot', 'Meta-ExternalAgent', 'DuckAssistBot'];
+export function robots() {
+  return `User-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE}sitemap.xml\n`;
+}
+
+/** A short guide for AI assistants (llmstxt.org), in English. */
+export function llms() {
+  return `# Tracewall
+
+> Free, open-source (GPL-3.0) ad and tracker blocker for Chrome, Firefox (desktop and Android), Opera and other Chromium browsers. It shows which companies followed you across sites. Nothing leaves your device: no account, no telemetry.
+
+Tracewall blocks ads and trackers with Manifest V3 rules, rejects cookie banners for you, sends Global Privacy Control and warns when a script tries to fingerprint your device. It keeps 90 days of history on the device only, with a "Who follows you" report, a map of where tracking companies are based, and monthly and yearly recaps that can be shared as images. The interface and website are in 13 languages.
+
+## Pages
+- [Home](${SITE}): features, screenshots and install links
+- [FAQ](${SITE}faq/): how blocking, exemptions, cookie banners and fingerprinting work
+- [Privacy](${SITE}privacy/): what Tracewall stores and why nothing is sent anywhere
+
+## Install
+- [Chrome Web Store](${STORE_URL}): Chrome, Brave, Edge, Opera, Vivaldi
+
+## Source
+- [GitHub repository](https://github.com/${REPO}): code, releases and changelog
+`;
+}
+
 export function sitemap() {
   const urls = ['', 'faq/', 'privacy/'].flatMap((sub) => {
     const alternates = Object.keys(LANGS).map((l) => `<xhtml:link rel="alternate" hreflang="${LANGS[l].hreflang}" href="${pageUrl(l, sub)}"/>`).join('');
@@ -473,6 +500,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   write('site/404.html', notFoundPage());
   writeFileSync(new URL('site/sitemap.xml', root), sitemap());
-  writeFileSync(new URL('site/robots.txt', root), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+  writeFileSync(new URL('site/robots.txt', root), robots());
+  writeFileSync(new URL('site/llms.txt', root), llms());
   console.log(`site written in ${Object.keys(LANGS).length} languages`);
 }
