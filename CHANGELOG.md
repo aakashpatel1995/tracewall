@@ -2,6 +2,10 @@
 
 What changed in each version. Newest first.
 
+## 1.5.1 (2026-12-27)
+
+- New clean look for the welcome page and website: black, white and volt, with more space
+
 ## 1.5.0 (2026-12-27)
 
 - Welcome page: opens once after install, with how to pin Tracewall and get started
