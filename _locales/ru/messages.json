@@ -68,6 +68,9 @@
   "popup_pickElement": {
     "message": "Скрыть элемент…"
   },
+  "popup_reportAds": {
+    "message": "На этом сайте всё ещё видна реклама?"
+  },
   "popup_reloadToApply": {
     "message": "Перезагрузить страницу"
   },

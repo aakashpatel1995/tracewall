@@ -83,6 +83,10 @@
     "message": "Hide an element…",
     "description": "Popup button that starts the element picker, letting the user click something on the page to hide it. Short button text."
   },
+  "popup_reportAds": {
+    "message": "Ads still showing on this site?",
+    "description": "Popup link that opens a pre-filled GitHub issue to report that ads still show on the current site. Only the site name is shared, and the user submits it themselves."
+  },
   "popup_reloadToApply": {
     "message": "Reload page to apply",
     "description": "Popup button shown after a setting change; reloads the tab so the change takes effect."

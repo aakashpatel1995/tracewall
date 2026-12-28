@@ -59,6 +59,9 @@
   "popup_pickElement": {
     "message": "Sembunyikan elemen…"
   },
+  "popup_reportAds": {
+    "message": "Masih ada iklan di situs ini?"
+  },
   "popup_reloadToApply": {
     "message": "Muat ulang untuk menerapkan"
   },

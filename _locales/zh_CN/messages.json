@@ -59,6 +59,9 @@
   "popup_pickElement": {
     "message": "隐藏元素…"
   },
+  "popup_reportAds": {
+    "message": "这个网站上仍有广告？"
+  },
   "popup_reloadToApply": {
     "message": "重新加载页面以应用"
   },

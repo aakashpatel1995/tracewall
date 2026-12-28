@@ -10,6 +10,7 @@ import { recapBanner } from '../recap/banner.js';
 import { badgeName, parseKey } from '../achievements.js';
 import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
+import { adLeakUrl, browserName } from '../options/report.js';
 
 // Firefox for Android opens the popup as a full page (see popup.css), and
 // pages opened from it would load behind it, so it closes itself there.
@@ -35,6 +36,7 @@ const togglePage = document.getElementById('toggle-page');
 const pickButton = document.getElementById('pick');
 const reloadButton = document.getElementById('reload');
 const resetCustom = document.getElementById('reset-custom');
+const reportAds = document.getElementById('report-ads');
 
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const url = tab?.url ? new URL(tab.url) : null;
@@ -107,6 +109,9 @@ function render() {
   togglePage.hidden = siteExempt || !page;
   togglePage.textContent = pageExempt ? t('popup_unexemptPage') : t('popup_exemptPage');
   togglePage.classList.toggle('primary', pageExempt);
+
+  // Only where Tracewall is actually blocking: a report from a paused site says nothing.
+  reportAds.hidden = !siteControls || paused;
 
   const hidden = host ? (state.customSelectors[host]?.length ?? 0) : 0;
   resetCustom.hidden = !siteControls || !hidden;
@@ -288,6 +293,19 @@ document.getElementById('open-exempt').addEventListener('click', () =>
   MOBILE ? openTab(chrome.runtime.getURL('src/options/options.html')) : chrome.runtime.openOptionsPage());
 
 showVersion(document.getElementById('version'), document.getElementById('update'));
+
+// "Ads still showing on this site?": a pre-filled GitHub issue with this site's
+// name (no page address) that the user reviews and submits themselves.
+reportAds.addEventListener('click', () =>
+  openTab(
+    adLeakUrl({
+      hostname: url.hostname,
+      version: chrome.runtime.getManifest().version,
+      browser: browserName(navigator.userAgent),
+      platform: navigator.userAgentData?.platform ?? '',
+      lang: chrome.i18n.getUILanguage(),
+    }),
+  ));
 
 const openRecap = (period) =>
   openTab(chrome.runtime.getURL(`src/recap/recap.html${period ? `?period=${period}` : ''}`));

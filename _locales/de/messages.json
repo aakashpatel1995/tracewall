@@ -62,6 +62,9 @@
   "popup_pickElement": {
     "message": "Element ausblenden…"
   },
+  "popup_reportAds": {
+    "message": "Siehst du hier noch Werbung?"
+  },
   "popup_reloadToApply": {
     "message": "Neu laden zum Übernehmen"
   },
