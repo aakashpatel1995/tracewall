@@ -15,6 +15,7 @@ An open-source ad and tracker blocker for Chrome (and other Chromium browsers), 
 - Estimates the data saved, on each page and in total, from typical file sizes (see `src/savings.js` for the figures and their source)
 - Lists what was blocked on the current page, with a full history page of totals, most-blocked domains and recent activity
 - "Who follows you": the history page shows which companies tried to follow you across the most sites over the last 24 hours, 7, 30 or 90 days, and on which sites. **Share** turns it into an image and a ready-to-post text, made on the device and showing only counts and company names, never the sites you visited
+- What you can do: open a company in "Who follows you" for links to its own pages: turn off personalized ads and see or delete your data in your Google, Meta, Amazon, Microsoft or other account (this follows you to your phone and other browsers), its opt-out page, and its privacy policy. The links are built in and checked by hand; nothing is sent until you click one
 - **Your recap**: a story-style recap of your month or year in trackers: the total, your top follower, the leaderboard, what they wanted, peak tracking hour, data saved and your privacy type. Download the 1080 × 1920 slides for Instagram or TikTok stories, or share to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky and Threads. Made on your device, never showing the sites you visited
 - **Hides sponsored results on Google search**: the ads above and below the results, sponsored products, and ads inside the AI Overview, on 60 Google country domains. Part of "Block ads". Bing, DuckDuckGo, Yahoo, Ecosia and Startpage ads are already covered by EasyList. See `src/search-ads/`
 - **Spots and blocks fingerprinting**: notices scripts that try to recognise your device without cookies (by drawing hidden text, rendering sound, testing fonts, or reading the graphics card and device details) and lists them in the popup and the history. Scripts of known tracking companies and fingerprinting vendors are blocked automatically (switch in the settings); scripts that protect sign-in, payment or maps, and a site's own code, never are. Any other third-party script can be blocked from the popup, and every block can be undone. See `src/fingerprint/detect.js` and `src/fingerprint.js`
@@ -115,6 +116,7 @@ src/picker.js              element picker
 src/history/               history page
 src/savings.js             estimated data saved per blocked request type
 src/history/follow.js      "Who follows you": companies ranked by how many sites they followed you on
+src/optouts.js             Each company's ad settings, data, opt-out and privacy policy links
 src/history/share.js       the shareable image and post text for that report
 src/recap/                 the monthly and yearly recap: story slides, summaries kept per month
 src/share-links.js         share buttons for X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, Bluesky, Threads

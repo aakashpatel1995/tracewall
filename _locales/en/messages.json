@@ -371,6 +371,30 @@
     "message": "Counted from the sites where Tracewall blocked something. Click a company to see the sites.",
     "description": "Note under the 'Who follows you' list."
   },
+  "history_optTitle": {
+    "message": "What you can do",
+    "description": "Heading above links to a tracking company's own settings and privacy pages, inside a row of 'Who follows you'."
+  },
+  "history_optAds": {
+    "message": "Turn off personalized ads",
+    "description": "Link to the ad settings in the user's account at this company (e.g. Google, Meta)."
+  },
+  "history_optData": {
+    "message": "See or delete your data",
+    "description": "Link to the page where the user can see, download or delete what the company keeps about them."
+  },
+  "history_optOptout": {
+    "message": "Opt out",
+    "description": "Link to the company's own opt-out page, for people without an account there."
+  },
+  "history_optPolicy": {
+    "message": "Privacy policy",
+    "description": "Link to the company's privacy policy."
+  },
+  "history_optAccountNote": {
+    "message": "These change settings in your $1 account, so they also apply on your phone and other browsers.",
+    "description": "Under the links. $1 = company name, e.g. 'Google'."
+  },
   "history_category_Advertising": {
     "message": "Advertising",
     "description": "Tracker category shown next to company names."

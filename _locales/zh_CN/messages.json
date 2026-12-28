@@ -248,6 +248,24 @@
   "history_followNote": {
     "message": "统计来自 Tracewall 拦截过内容的网站。点击公司即可查看相关网站。"
   },
+  "history_optTitle": {
+    "message": "你可以做什么"
+  },
+  "history_optAds": {
+    "message": "关闭个性化广告"
+  },
+  "history_optData": {
+    "message": "查看或删除你的数据"
+  },
+  "history_optOptout": {
+    "message": "选择退出"
+  },
+  "history_optPolicy": {
+    "message": "隐私政策"
+  },
+  "history_optAccountNote": {
+    "message": "这些会更改你的 $1 账号设置，因此在手机和其他浏览器上同样生效。"
+  },
   "history_category_Advertising": {
     "message": "广告"
   },

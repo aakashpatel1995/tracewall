@@ -248,6 +248,24 @@
   "history_followNote": {
     "message": "Dihitung dari situs tempat Tracewall memblokir sesuatu. Klik perusahaan untuk melihat situsnya."
   },
+  "history_optTitle": {
+    "message": "Yang bisa Anda lakukan"
+  },
+  "history_optAds": {
+    "message": "Matikan iklan yang dipersonalisasi"
+  },
+  "history_optData": {
+    "message": "Lihat atau hapus data Anda"
+  },
+  "history_optOptout": {
+    "message": "Berhenti ikut serta"
+  },
+  "history_optPolicy": {
+    "message": "Kebijakan privasi"
+  },
+  "history_optAccountNote": {
+    "message": "Ini mengubah pengaturan akun $1 Anda, jadi juga berlaku di ponsel dan browser lain."
+  },
   "history_category_Advertising": {
     "message": "Iklan"
   },

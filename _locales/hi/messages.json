@@ -278,6 +278,24 @@
   "history_followNote": {
     "message": "उन साइटों से गिना गया जहाँ Tracewall ने कुछ ब्लॉक किया। साइटें देखने के लिए किसी कंपनी पर क्लिक करें।"
   },
+  "history_optTitle": {
+    "message": "आप क्या कर सकते हैं"
+  },
+  "history_optAds": {
+    "message": "व्यक्तिगत विज्ञापन बंद करें"
+  },
+  "history_optData": {
+    "message": "अपना डेटा देखें या हटाएँ"
+  },
+  "history_optOptout": {
+    "message": "ऑप्ट आउट करें"
+  },
+  "history_optPolicy": {
+    "message": "प्राइवेसी पॉलिसी"
+  },
+  "history_optAccountNote": {
+    "message": "ये आपके $1 अकाउंट की सेटिंग बदलते हैं, इसलिए ये आपके फ़ोन और दूसरे ब्राउज़र पर भी लागू होते हैं।"
+  },
   "history_category_Advertising": {
     "message": "विज्ञापन"
   },

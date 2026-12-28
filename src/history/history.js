@@ -3,6 +3,7 @@
 
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { categoryLabel, whoFollows } from './follow.js';
+import { optOutLinks } from '../optouts.js';
 import { formatBytes, formatDuration } from '../savings.js';
 import { LEVEL_COUNT, SECONDS_PER_BANNER, badgeName, companyBlocks, evaluate, goalText, measure, newlyReached, valueText } from '../achievements.js';
 import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
@@ -442,6 +443,25 @@ const periodPhrase = (days) =>
 const periodLabel = (days) =>
   !days ? t('history_periodLabelAll') : days === 1 ? t('history_periodLabelDay') : days === 7 ? t('history_periodLabelWeek') : tp('history_periodLabelDays', days);
 
+const OPT_LABELS = { ads: 'history_optAds', data: 'history_optData', optout: 'history_optOptout', policy: 'history_optPolicy' };
+
+/** "What you can do": links to the company's own settings and privacy pages. */
+function optOutPanel(company, links) {
+  const box = el('div', 'optouts');
+  box.append(el('p', 'opt-title', t('history_optTitle')));
+  const row = el('div', 'opt-links');
+  for (const [kind, url] of links) {
+    const a = el('a', kind === 'policy' ? 'opt-link quiet' : 'opt-link', t(OPT_LABELS[kind]));
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    row.append(a);
+  }
+  box.append(row);
+  if (links.some(([kind]) => kind === 'ads' || kind === 'data')) box.append(el('p', 'opt-note', t('history_optAccountNote', company)));
+  return box;
+}
+
 function renderFollow() {
   const { siteCount, companies } = whoFollows(rows, trackers, periodStart());
   const period = periodPhrase(periodDays);
@@ -489,6 +509,8 @@ function renderFollow() {
       summaryEl.append(who, meter, reach);
       const details = el('details');
       details.append(summaryEl, el('p', 'sites', sites.join(', ')));
+      const links = optOutLinks(company);
+      if (links.length) details.append(optOutPanel(company, links));
       const li = el('li');
       li.append(details);
       return li;

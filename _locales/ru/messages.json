@@ -338,6 +338,24 @@
   "history_followNote": {
     "message": "Подсчитано по сайтам, где Tracewall что-то заблокировал. Нажмите на компанию, чтобы увидеть сайты."
   },
+  "history_optTitle": {
+    "message": "Что можно сделать"
+  },
+  "history_optAds": {
+    "message": "Отключить персонализированную рекламу"
+  },
+  "history_optData": {
+    "message": "Посмотреть или удалить свои данные"
+  },
+  "history_optOptout": {
+    "message": "Отказаться"
+  },
+  "history_optPolicy": {
+    "message": "Политика конфиденциальности"
+  },
+  "history_optAccountNote": {
+    "message": "Это настройки вашего аккаунта $1, поэтому они действуют и на телефоне, и в других браузерах."
+  },
   "history_category_Advertising": {
     "message": "Реклама"
   },
