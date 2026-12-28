@@ -2,6 +2,10 @@
 
 What changed in each version. Newest first.
 
+## 1.7.0 (2026-12-28)
+
+- What you can do: open a company in "Who follows you" for links to turn off its personalized ads and see or delete your data in your account (Google, Meta, Amazon, Microsoft, LinkedIn, X, Reddit and more), its own opt-out page, and its privacy policy. About 100 companies, links checked by hand, in all 13 languages. Rows now show an arrow and fit on phone screens.
+
 ## 1.6.0 (2026-12-27)
 
 - Clean black-and-volt look across the extension: popup, history, settings, recap story slides and share cards. Black text on every volt button. Brighter grey text and calmer warning boxes. The recap can be read by screen readers and respects reduce motion. Off switches and keyboard focus are easier to see. New store screenshots in 13 languages, with the welcome page and settings added.

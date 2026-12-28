@@ -308,6 +308,24 @@
   "history_followNote": {
     "message": "Contado a partir dos sites onde o Tracewall bloqueou algo. Clique em uma empresa para ver os sites."
   },
+  "history_optTitle": {
+    "message": "O que você pode fazer"
+  },
+  "history_optAds": {
+    "message": "Desativar anúncios personalizados"
+  },
+  "history_optData": {
+    "message": "Ver ou excluir seus dados"
+  },
+  "history_optOptout": {
+    "message": "Recusar"
+  },
+  "history_optPolicy": {
+    "message": "Política de privacidade"
+  },
+  "history_optAccountNote": {
+    "message": "Estes links mudam as configurações da sua conta $1, então valem também no celular e em outros navegadores."
+  },
   "history_category_Advertising": {
     "message": "Publicidade"
   },

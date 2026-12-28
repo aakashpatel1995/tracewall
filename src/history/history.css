@@ -272,7 +272,7 @@ td.empty {
 
 #follow-list summary {
   display: grid;
-  grid-template-columns: minmax(140px, 1.2fr) 3fr 14em;
+  grid-template-columns: minmax(140px, 1.2fr) 3fr 14em 12px;
   align-items: center;
   gap: 14px;
   padding: 8px 2px;
@@ -282,6 +282,35 @@ td.empty {
 
 #follow-list summary::-webkit-details-marker {
   display: none;
+}
+
+/* A small arrow: the row opens to the sites and what you can do */
+#follow-list summary::after {
+  content: "›";
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+#follow-list details[open] summary::after {
+  transform: rotate(90deg);
+  color: var(--brand);
+}
+
+@media (max-width: 600px) {
+  #follow-list summary {
+    grid-template-columns: 1fr auto 12px;
+    gap: 10px;
+  }
+
+  #follow-list .meter {
+    display: none;
+  }
+}
+
+#follow-list summary:hover .who {
+  color: var(--brand);
 }
 
 #follow-list .who {
@@ -319,6 +348,66 @@ td.empty {
   margin: 0 2px 10px;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+
+#follow-list .optouts {
+  margin: 0 2px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+#follow-list .opt-title {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#follow-list .opt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#follow-list .opt-link {
+  padding: 6px 12px;
+  border: 1px solid rgb(206 255 26 / 0.5);
+  border-radius: var(--radius);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#follow-list .opt-link::after {
+  content: " ↗";
+}
+
+#follow-list .opt-link:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+#follow-list .opt-link.quiet {
+  border-color: var(--border);
+  color: var(--text);
+  font-weight: 500;
+}
+
+#follow-list .opt-link.quiet:hover {
+  border-color: var(--text);
+  background: transparent;
+  color: var(--text);
+}
+
+#follow-list .opt-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 #follow-list .empty {

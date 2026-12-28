@@ -1,6 +1,6 @@
 {
   "name": "tracewall",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Open-source ad and tracker blocker (Chrome MV3)",
   "private": true,
   "type": "module",

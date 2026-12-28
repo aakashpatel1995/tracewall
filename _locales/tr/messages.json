@@ -278,6 +278,24 @@
   "history_followNote": {
     "message": "Tracewall'un bir şey engellediği sitelere göre sayılır. Siteleri görmek için bir şirkete tıklayın."
   },
+  "history_optTitle": {
+    "message": "Neler yapabilirsiniz"
+  },
+  "history_optAds": {
+    "message": "Kişiselleştirilmiş reklamları kapat"
+  },
+  "history_optData": {
+    "message": "Verilerinizi görün veya silin"
+  },
+  "history_optOptout": {
+    "message": "Devre dışı bırak"
+  },
+  "history_optPolicy": {
+    "message": "Gizlilik politikası"
+  },
+  "history_optAccountNote": {
+    "message": "Bunlar $1 hesabınızdaki ayarları değiştirir; bu yüzden telefonunuzda ve diğer tarayıcılarda da geçerlidir."
+  },
   "history_category_Advertising": {
     "message": "Reklam"
   },

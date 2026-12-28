@@ -248,6 +248,24 @@
   "history_followNote": {
     "message": "Tracewall が何かをブロックしたサイトから集計しています。企業をクリックするとサイトが表示されます。"
   },
+  "history_optTitle": {
+    "message": "できること"
+  },
+  "history_optAds": {
+    "message": "パーソナライズ広告をオフにする"
+  },
+  "history_optData": {
+    "message": "自分のデータを確認・削除する"
+  },
+  "history_optOptout": {
+    "message": "オプトアウト"
+  },
+  "history_optPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "history_optAccountNote": {
+    "message": "$1 アカウントの設定を変更するため、スマートフォンや他のブラウザにも反映されます。"
+  },
   "history_category_Advertising": {
     "message": "広告"
   },

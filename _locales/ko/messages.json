@@ -248,6 +248,24 @@
   "history_followNote": {
     "message": "Tracewall이 무언가를 차단한 사이트를 기준으로 집계했어요. 기업을 클릭하면 사이트 목록이 보여요."
   },
+  "history_optTitle": {
+    "message": "할 수 있는 일"
+  },
+  "history_optAds": {
+    "message": "맞춤 광고 끄기"
+  },
+  "history_optData": {
+    "message": "내 데이터 보기 또는 삭제"
+  },
+  "history_optOptout": {
+    "message": "수신 거부"
+  },
+  "history_optPolicy": {
+    "message": "개인정보 처리방침"
+  },
+  "history_optAccountNote": {
+    "message": "$1 계정 설정을 바꾸므로 휴대폰과 다른 브라우저에도 적용돼요."
+  },
   "history_category_Advertising": {
     "message": "광고"
   },
