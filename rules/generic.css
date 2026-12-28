@@ -5118,7 +5118,6 @@
 .ad-notice-small{display:none!important}
 .ad-observer{display:none!important}
 .ad-oms{display:none!important}
-.ad-on{display:none!important}
 .ad-on-top{display:none!important}
 .ad-one{display:none!important}
 .ad-other{display:none!important}
@@ -5291,7 +5290,6 @@
 .ad-skyscraper2{display:none!important}
 .ad-skyscraper3{display:none!important}
 .ad-slider{display:none!important}
-.ad-slot{display:none!important}
 .ad-slot--container{display:none!important}
 .ad-slot--inline{display:none!important}
 .ad-slot--mostpop{display:none!important}
@@ -13327,5 +13325,16 @@ div[id^="zergnet-widget"]{display:none!important}
 .ad.reform-top{display:none!important}
 .reform-top-container{display:none!important}
 .section-subheader > .section-hotel-prices-header{display:none!important}
+[id^="abgc"]{display:none!important}
+[id^="abgb"]{display:none!important}
+.abgc{display:none!important}
+.abgb{display:none!important}
+[class*="adchoices" i]{display:none!important}
+[id*="adchoices" i]{display:none!important}
+img[src*="adchoices" i]{display:none!important}
+img[alt="AdChoices" i]{display:none!important}
+a[href*="adssettings.google.com/whythisad"]{display:none!important}
+a[href*="privacy.us.criteo.com/adcenter"]{display:none!important}
+[data-tracewall-check]{display:none!important}
 #cxense-recs-in-article{display:none!important}
 .embed-responsive-trendmd{display:none!important}

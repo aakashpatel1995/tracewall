@@ -7,7 +7,7 @@
 // To add a list: add it here AND add a matching entry to
 // declarative_net_request.rule_resources in manifest.json.
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { compile, buildCosmetics, buildCssBundle, parseStyleRule, selectorsToCss } from './lib/convert.mjs';
@@ -17,7 +17,7 @@ import { TRACKING_PARAMS } from './lib/tracking-params.mjs';
 // specific.json, in rules/<id>.css and rules/<id>-specific.json, so its switch
 // in the popup turns the hiding off too (see applyStateNow in background.js).
 const LISTS = [
-  { id: 'ads', url: 'https://easylist.to/easylist/easylist.txt' },
+  { id: 'ads', url: 'https://easylist.to/easylist/easylist.txt', extra: 'tracewall-filters.txt' },
   { id: 'privacy', url: 'https://easylist.to/easylist/easyprivacy.txt' },
   {
     // EasyList Cookie List. The uBlock Origin build of the same list adds
@@ -32,6 +32,7 @@ const LISTS = [
 
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'rules');
 await mkdir(outDir, { recursive: true });
+const libDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'lib');
 
 async function download(url) {
   const response = await fetch(url);
@@ -43,7 +44,11 @@ const allCosmetics = [];
 let totalRules = 0;
 
 for (const list of LISTS) {
-  const { rules, cosmetics, stats } = compile(await download(list.url));
+  let text = await download(list.url);
+  // Tracewall's own filters (scripts/lib/), added after the list so they
+  // compile with it and follow the same switch in the popup.
+  if (list.extra) text += '\n' + (await readFile(path.join(libDir, list.extra), 'utf8'));
+  const { rules, cosmetics, stats } = compile(text);
 
   await writeFile(path.join(outDir, `${list.id}.json`), JSON.stringify(rules));
   totalRules += rules.length;
