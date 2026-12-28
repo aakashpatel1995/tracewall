@@ -178,18 +178,18 @@ Upload the zip in the Chrome Web Store developer dashboard. `store/listing.md` h
 
 ## Versions and releases
 
-Tracewall uses three-part version numbers: `major.minor.patch`. Fixes raise the last number, new features the middle one, breaking changes the first. Every change that reaches users gets a new number, and [CHANGELOG.md](CHANGELOG.md) says what changed.
+Tracewall's version numbers are release dates: `year.month.day`, such as `2026.12.28`, with `.1`, `.2` added for another release the same day (`2026.12.28.1`). Every change that reaches users gets a new number, and [CHANGELOG.md](CHANGELOG.md) says what changed. Versions up to 1.7.0 used `major.minor.patch`; date versions are higher, so stores accept them as updates.
 
-1. `npm run release -- patch "What changed"` (or `minor` / `major`). This updates `manifest.json`, `package.json` and `CHANGELOG.md` together; a test fails if they ever disagree.
+1. `npm run release -- "What changed"`. It sets today's date as the version and updates `manifest.json`, `package.json` and `CHANGELOG.md` together; a test fails if they ever disagree.
 2. Commit on a branch and open a pull request.
-3. After merging, tag it: `git tag v1.2.3 && git push origin v1.2.3`. GitHub then builds the zip and publishes it as a release.
+3. After merging, tag it: `git tag v2026.12.28 && git push origin v2026.12.28` (with the new version). GitHub then builds the zip and publishes it as a release.
 4. Upload that zip in the Chrome Web Store dashboard. Chrome updates installed copies by itself, usually within a few hours.
 
 The installed version is shown in the extension. When Chrome has a newer version ready, an "Update to v…" button appears next to it.
 
 ## Filter list updates
 
-Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and opens a pull request when they changed. It uses no keys or secrets, and nothing is published automatically. To ship new lists: merge that pull request (click **Approve workflows to run** first, so the tests run), start a version with `npm run release -- patch "Updated filter lists"`, and upload the zip in the Chrome Web Store dashboard. Chrome does not let an extension download new rules by itself, so new lists reach users only with a new version.
+Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and opens a pull request when they changed. It uses no keys or secrets, and nothing is published automatically. To ship new lists: merge that pull request (click **Approve workflows to run** first, so the tests run), start a version with `npm run release -- "Updated filter lists"`, and upload the zip in the Chrome Web Store dashboard. Chrome does not let an extension download new rules by itself, so new lists reach users only with a new version.
 
 ## Translations
 

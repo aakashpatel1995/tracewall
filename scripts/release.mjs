@@ -1,33 +1,30 @@
 // Copyright (C) 2026 Aakash Patel. Part of Tracewall.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Starts a new version. Every change that reaches users gets its own number.
+// Starts a new version. Every change that reaches users gets its own number,
+// and the number is the release date (see scripts/lib/calver.mjs):
 //
-//   npm run release -- patch "Fixed the thing"      1.2.3 -> 1.2.4  (fixes)
-//   npm run release -- minor "Added a feature"      1.2.3 -> 1.3.0  (new features)
-//   npm run release -- major "Big change"           1.2.3 -> 2.0.0  (breaking changes)
+//   npm run release -- "Fixed the thing" ["another change" ...]
+//
+//   today 28 Dec 2026     -> 2026.12.28
+//   again the same day    -> 2026.12.28.1
 //
 // It updates the version in manifest.json and package.json (and the lock
 // file) and adds an entry to CHANGELOG.md. Nothing is committed or published.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { nextVersion } from './lib/calver.mjs';
 
-const [kind, ...notes] = process.argv.slice(2);
-const at = { major: 0, minor: 1, patch: 2 }[kind];
-if (at === undefined) {
-  console.error('Usage: npm run release -- <patch|minor|major> "what changed" ["another change" ...]');
-  process.exit(1);
-}
+let notes = process.argv.slice(2);
+// The old "patch | minor | major" word is no longer needed: drop it.
+if (['patch', 'minor', 'major'].includes(notes[0])) notes = notes.slice(1);
 
 const root = new URL('../', import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
 const write = (file, data) => writeFileSync(new URL(file, root), JSON.stringify(data, null, 2) + '\n');
 
 const manifest = read('manifest.json');
-const parts = manifest.version.split('.').map(Number);
-parts[at] += 1;
-for (let i = at + 1; i < 3; i++) parts[i] = 0;
-const next = parts.join('.');
+const next = nextVersion(manifest.version);
 
 manifest.version = next;
 write('manifest.json', manifest);
@@ -41,7 +38,9 @@ if (existsSync(new URL('package-lock.json', root))) {
   write('package-lock.json', lock);
 }
 
-const date = new Date().toISOString().slice(0, 10);
+// Local date, matching the version number.
+const now = new Date();
+const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 const lines = (notes.length ? notes : ['(describe what changed)']).map((note) => `- ${note}`).join('\n');
 const changelogUrl = new URL('CHANGELOG.md', root);
 const old = readFileSync(changelogUrl, 'utf8');

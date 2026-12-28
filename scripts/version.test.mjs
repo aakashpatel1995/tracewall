@@ -19,7 +19,7 @@ test('isNewer compares dotted versions as numbers', () => {
 
 test('manifest.json, package.json and CHANGELOG.md agree on the version', () => {
   const version = JSON.parse(read('manifest.json')).version;
-  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.match(version, /^\d+(\.\d+){2,3}$/);
   assert.equal(JSON.parse(read('package.json')).version, version);
   // The newest entry in the changelog is the current version: run "npm run release" to bump.
   assert.equal(read('CHANGELOG.md').match(/^## (\S+)/m)?.[1], version);
