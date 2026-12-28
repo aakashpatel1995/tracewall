@@ -8,6 +8,14 @@
 ! once they notice an ad blocker. Seen on weather.com (2026-12-28).
 ||loopsknitting.com^$third-party
 ||pluginsforyou.com^$third-party
+! Admiral (getadmiral.com): reloads ads and shows "you're using an ad
+! blocker" walls through look-alike domains. Seen on foxnews.com,
+! cbsnews.com and futbin.com (2026-12-28).
+||getadmiral.com^$third-party
+||speedhelper.com^$third-party
+||vesselposition.com^$third-party
+||succeedscene.com^$third-party
+||analyzetrace.com^$third-party
 ! The empty "Advertisement" box left where weather.com's top ad was.
 weather.com##section.adContainer
 

@@ -62,6 +62,9 @@
   "popup_pickElement": {
     "message": "कोई एलिमेंट छिपाएँ…"
   },
+  "popup_reportAds": {
+    "message": "इस साइट पर अब भी विज्ञापन दिख रहे हैं?"
+  },
   "popup_reloadToApply": {
     "message": "लागू करने के लिए पेज रीलोड करें"
   },

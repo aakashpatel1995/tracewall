@@ -59,6 +59,9 @@
   "popup_pickElement": {
     "message": "要素を非表示にする…"
   },
+  "popup_reportAds": {
+    "message": "このサイトにまだ広告が表示されますか？"
+  },
   "popup_reloadToApply": {
     "message": "再読み込みして適用"
   },

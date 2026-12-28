@@ -65,6 +65,9 @@
   "popup_pickElement": {
     "message": "Ocultar um elemento…"
   },
+  "popup_reportAds": {
+    "message": "Ainda vê anúncios neste site?"
+  },
   "popup_reloadToApply": {
     "message": "Recarregar para aplicar"
   },

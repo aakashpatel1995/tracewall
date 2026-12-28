@@ -62,6 +62,9 @@
   "popup_pickElement": {
     "message": "Bir öğeyi gizle…"
   },
+  "popup_reportAds": {
+    "message": "Bu sitede hâlâ reklam mı görüyorsunuz?"
+  },
   "popup_reloadToApply": {
     "message": "Uygulamak için yeniden yükle"
   },

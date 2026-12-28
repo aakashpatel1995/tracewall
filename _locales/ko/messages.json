@@ -59,6 +59,9 @@
   "popup_pickElement": {
     "message": "요소 숨기기…"
   },
+  "popup_reportAds": {
+    "message": "이 사이트에 아직 광고가 보이나요?"
+  },
   "popup_reloadToApply": {
     "message": "새로고침해서 적용"
   },

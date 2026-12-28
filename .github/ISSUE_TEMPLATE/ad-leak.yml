@@ -1,0 +1,28 @@
+# Opened from the popup's "Ads still showing on this site?" link
+# (src/options/report.js adLeakUrl), which fills in the site and versions.
+name: Ads still showing on a site
+description: Tracewall is on, but this site still shows ads or an "ad blocker detected" pop-up.
+title: "Ads on "
+labels: [ad-leak]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Only the site name below is shared, never the page you were on. Everything on this form is public once you submit it.
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      description: Just the site name, e.g. example.com.
+      placeholder: example.com
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see? (optional)
+      description: Where on the page, what kind of ad (banner, video, "Sponsored" post, pop-up)? A screenshot helps.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Filled in by Tracewall.

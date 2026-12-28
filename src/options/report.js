@@ -24,6 +24,23 @@ export function reportUrl({ version, browser, chrome, platform, lang }) {
   return `${ISSUES}?${new URLSearchParams({ body })}`;
 }
 
+/**
+ * "Ads still showing on this site?" in the popup: opens the ad-leak issue form
+ * (.github/ISSUE_TEMPLATE/ad-leak.yml) with the site's hostname and versions
+ * filled in. Only the hostname, never the page's path or address. Nothing is
+ * sent by Tracewall; the user sees the issue and submits it, or not.
+ */
+export function adLeakUrl({ hostname, version, browser, platform, lang }) {
+  const host = String(hostname ?? '').toLowerCase();
+  const params = new URLSearchParams({
+    template: 'ad-leak.yml',
+    title: `Ads on ${host}`,
+    site: host,
+    versions: [`Tracewall ${version}`, browser, platform, lang].filter(Boolean).join(' · '),
+  });
+  return `${ISSUES}?${params}`;
+}
+
 /** "Firefox 159" or "Chrome 143" from a user agent string. */
 export function browserName(ua) {
   const firefox = /Firefox\/(\d+)/.exec(ua)?.[1];
@@ -32,8 +49,9 @@ export function browserName(ua) {
   return chrome ? `Chrome ${chrome}` : '';
 }
 
-if (globalThis.document) {
-  const link = document.getElementById('report');
+// The settings page's "Report a problem" link (the popup imports this file too).
+const link = globalThis.document?.getElementById('report');
+if (link) {
   link.href = reportUrl({
     version: chrome.runtime.getManifest().version,
     browser: browserName(navigator.userAgent),

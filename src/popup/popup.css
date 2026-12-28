@@ -111,13 +111,15 @@ body.off #lists {
   display: none;
 }
 
-#reset-custom {
+#reset-custom,
+#report-ads {
   display: block;
   margin: 8px auto 0;
   font-size: 13px;
 }
 
-#reset-custom[hidden] {
+#reset-custom[hidden],
+#report-ads[hidden] {
   display: none;
 }
 
