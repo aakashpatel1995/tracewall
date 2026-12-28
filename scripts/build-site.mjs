@@ -231,11 +231,13 @@ function topBar(lang, nav = true) {
 ${nav ? `<nav class="main"><a href="${home}#features">${esc(s.navFeatures)}</a><a href="${home}#trackers">${esc(s.navTrackers)}</a><a href="${pageUrl(lang, 'faq/')}">${esc(p.navFaq)}</a><a href="${pageUrl(lang, 'privacy/')}">${esc(p.navPrivacy)}</a><a href="https://github.com/${REPO}">GitHub</a></nav>` : ''}</header></div>`;
 }
 
+const ALTERNATIVETO_URL = 'https://alternativeto.net/software/tracewall/about/';
+
 function footer(lang, sub = '') {
   const s = STRINGS[lang], L = LANGS[lang];
   const store = `${STORE_URL}&hl=${L.store}`;
   return `<footer><div class="wrap">
-<p class="flinks"><a href="${store}">${esc(s.store)}</a>${FIREFOX_URL ? `<a href="${FIREFOX_URL}">Firefox Add-ons</a>` : ''}<a href="https://github.com/${REPO}">${esc(s.source)}</a><a href="${pageUrl(lang, 'faq/')}">${esc(s.faq)}</a><a href="${pageUrl(lang, 'privacy/')}">${esc(s.privacy)}</a><a href="https://github.com/${REPO}/issues/new/choose">${esc(s.report)}</a></p>
+<p class="flinks"><a href="${store}">${esc(s.store)}</a>${FIREFOX_URL ? `<a href="${FIREFOX_URL}">Firefox Add-ons</a>` : ''}<a href="https://github.com/${REPO}">${esc(s.source)}</a><a href="${pageUrl(lang, 'faq/')}">${esc(s.faq)}</a><a href="${pageUrl(lang, 'privacy/')}">${esc(s.privacy)}</a><a href="https://github.com/${REPO}/issues/new/choose">${esc(s.report)}</a><a href="${ALTERNATIVETO_URL}">AlternativeTo</a></p>
 <nav class="langs" aria-label="${esc(s.language)}">${Object.keys(LANGS).map((l) => `<a href="${pageUrl(l, sub)}" hreflang="${LANGS[l].hreflang}" lang="${LANGS[l].hreflang}"${l === lang ? ' aria-current="page"' : ''}>${esc(LANGS[l].name)}</a>`).join('')}</nav>
 <p>${esc(s.footer)}</p>
 </div></footer>`;
