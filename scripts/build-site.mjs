@@ -204,7 +204,7 @@ function head(lang, { title, description, sub = '', alternates = true, robots = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+${lang === 'en' && sub === '' ? '<meta name="msvalidate.01" content="22AB7765495C3E81E98EEA03B7B5BA63">\n' : ''}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<link rel="canonical" href="${pageUrl(lang, sub)}">
 ${alternates ? `${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${LANGS[l].hreflang}" href="${pageUrl(l, sub)}">`).join('\n')}
