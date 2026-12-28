@@ -259,6 +259,26 @@ async function injectSpecificCss(hostname, sender) {
   await injectCss([...selectors.map(hideRule), ...cookieRules].join('\n'), sender);
 }
 
+/**
+ * A page stripped the hiding stylesheets (src/content.js noticed): put them
+ * back as user styles, which the page cannot override, then the site's own.
+ */
+async function restoreCosmetics(hostname, sender) {
+  const tabUrl = sender.tab.url ?? '';
+  const tabHost = tabUrl ? new URL(tabUrl).hostname : '';
+  if (!(await isEnabled())) return;
+  if (isAllowlisted(tabHost, await getAllowlist())) return;
+  if ((await getExemptPages()).includes(pageKey(tabUrl))) return;
+  const files = ['rules/generic.css'];
+  if (await isCookieHidingOn()) files.push('rules/cookies.css');
+  await chrome.scripting.insertCSS({
+    target: { tabId: sender.tab.id, frameIds: [sender.frameId] },
+    files,
+    origin: 'USER',
+  });
+  await injectSpecificCss(hostname, sender);
+}
+
 // Cookie-banner rules for single sites, { "example.com": ["sel{...}", ...] },
 // already rendered as CSS rules: some undo a scroll lock instead of hiding.
 let cookieRules;
@@ -317,6 +337,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
+    return;
+  }
+  if (message?.type === 'cosmetic-restore' && sender.tab) {
+    restoreCosmetics(message.hostname, sender).catch(() => {});
     return;
   }
   if (message?.type === 'fingerprint' && sender.tab) {

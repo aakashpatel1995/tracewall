@@ -1,0 +1,31 @@
+! Tracewall's own filters, in Adblock Plus syntax. scripts/build-rules.mjs
+! adds them to the end of EasyList, so they compile into rules/ads.json,
+! rules/generic.css and rules/specific.json and follow the "Block ads" switch.
+! Keep each entry narrow and say where it was seen.
+
+! --- Ad recovery ---
+! Services that load blocked ads again through scrambled, look-alike domains
+! once they notice an ad blocker. Seen on weather.com (2026-12-28).
+||loopsknitting.com^$third-party
+||pluginsforyou.com^$third-party
+! The empty "Advertisement" box left where weather.com's top ad was.
+weather.com##section.adContainer
+
+! --- AdChoices ---
+! The small "AdChoices" / "Why this ad?" badges ads carry, which stay behind
+! when the ad itself is hidden, and the AdChoices boxes sites wrap them in.
+##[id^="abgc"]
+##[id^="abgb"]
+##.abgc
+##.abgb
+##[class*="adchoices" i]
+##[id*="adchoices" i]
+##img[src*="adchoices" i]
+##img[alt="AdChoices" i]
+##a[href*="adssettings.google.com/whythisad"]
+##a[href*="privacy.us.criteo.com/adcenter"]
+
+! --- Self-check ---
+! Lets src/content.js notice when a page has stripped the hiding stylesheet
+! and put it back. Matches nothing on real pages.
+##[data-tracewall-check]
