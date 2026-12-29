@@ -32,8 +32,9 @@ test('the content script probes the selector generic.css hides', () => {
   assert.match(read('src/background.js'), /cosmetic-restore/);
 });
 
-test('Facebook: the right-hand Sponsored box is hidden', async () => {
+test('Facebook: the right-hand Sponsored box and feed ads are hidden', async () => {
   const { readFileSync } = await import('node:fs');
   const specific = JSON.parse(readFileSync(new URL('../rules/specific.json', import.meta.url), 'utf8'));
   assert.ok(specific['facebook.com'].includes('[role="complementary"] section:has(a[attributionsrc])'));
+  assert.ok(specific['facebook.com'].includes('[role="main"] div[data-virtualized]:has([data-ad-rendering-role^="cta"])'));
 });
