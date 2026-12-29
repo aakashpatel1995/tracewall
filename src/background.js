@@ -33,6 +33,9 @@ const COOKIE_RULESET_ID = 'cookies';
 const GPC_SCRIPT_ID = 'tracewall-gpc';
 const GPC_RULESET_ID = 'gpc';
 const FINGERPRINT_SCRIPT_ID = 'tracewall-fingerprint';
+const YOUTUBE_SCRIPT_ID = 'tracewall-youtube';
+const YOUTUBE_CSS_ID = 'tracewall-youtube-css';
+const YOUTUBE_MATCHES = ['*://*.youtube.com/*', '*://*.youtube-nocookie.com/*'];
 
 // Chrome privacy settings Tracewall can change, each behind a switch on the
 // settings page. They need the optional "privacy" permission, which the
@@ -154,7 +157,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID, YOUTUBE_SCRIPT_ID, YOUTUBE_CSS_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -177,6 +180,11 @@ async function applyStateNow() {
     if (rulesets.includes(ADS_RULESET_ID)) {
       // Sponsored results on Google search, which EasyList leaves alone (src/search-ads/).
       scripts.push({ ...common, id: SEARCH_ADS_SCRIPT_ID, matches: GOOGLE_SEARCH_MATCHES, allFrames: false, css: ['src/search-ads/google.css'], js: ['src/search-ads/google.js'] });
+      // YouTube video ads (src/youtube/): drop the ad schedule from the video
+      // data before the player reads it, skip any ad that plays anyway, and
+      // hide the ad boxes around the player. Embeds on other sites too.
+      scripts.push({ ...common, id: YOUTUBE_SCRIPT_ID, matches: YOUTUBE_MATCHES, js: ['src/youtube/ads.js'], world: 'MAIN' });
+      scripts.push({ ...common, id: YOUTUBE_CSS_ID, matches: YOUTUBE_MATCHES, css: ['src/youtube/ads.css'] });
     }
     if (rulesets.includes(COOKIE_RULESET_ID)) {
       // Click "Reject all" where Autoconsent knows the banner (src/consent.js),

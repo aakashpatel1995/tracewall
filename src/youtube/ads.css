@@ -1,0 +1,26 @@
+/* Copyright (C) 2026 Aakash Patel. Part of Tracewall.
+   SPDX-License-Identifier: GPL-3.0-or-later
+   YouTube ad boxes around the player: the sidebar "companion" ad, overlay
+   banners on the video, promoted results and the home-page banner. */
+#player-ads,
+ytd-companion-slot-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-action-companion-ad-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-display-ad-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+#masthead-ad,
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.ytp-ad-image-overlay,
+.ytp-featured-product,
+ytm-promoted-sparkles-web-renderer,
+ytm-companion-ad-renderer,
+ad-slot-renderer {
+  display: none !important;
+}
