@@ -1,12 +1,15 @@
 # Portuguese – Brazil (pt_BR)
 
 ## Short description
-Bloqueia anúncios e rastreadores, mostra quem rastreava você e guarda o histórico no seu dispositivo. Grátis e de código aberto.
+Bloqueador de anúncios grátis para todo site: bloqueia anúncios, pop-ups, vídeo, rastreadores e banners de cookies. Código aberto.
 
 ## Detailed description
-O Tracewall ergue um muro entre você e as empresas que seguem seus passos pela web. Ele barra anúncios e rastreadores antes que carreguem e mostra exatamente o que barrou.
+O Tracewall é um bloqueador de anúncios gratuito e de código aberto para todos os sites. Ele bloqueia anúncios, pop-ups, anúncios em vídeo e rastreadores antes que carreguem, recusa os banners de cookies por você e mostra exatamente quais empresas estavam seguindo você. Nada sai do seu dispositivo.
 
 O QUE ELE FAZ
+• Bloqueia anúncios em vídeo antes e durante os vídeos, e oculta os quadros de anúncio ao redor do player
+• Fecha abas e janelas de anúncios pop-up e pop-under
+• Oculta as barreiras de "desative seu bloqueador de anúncios" e as matérias "patrocinadas" disfarçadas de artigos
 • Bloqueia solicitações de anúncios e rastreadores usando as listas de filtros EasyList e EasyPrivacy, mantidas pela comunidade
 • Oculta resultados patrocinados na pesquisa Google, incluindo anúncios na Visão geral criada por IA
 • Clica em "Recusar tudo" nos avisos de cookies por você (mais de 2.000 sites e ferramentas de consentimento) e oculta o resto, com uma chave para desativar isso

@@ -1,12 +1,15 @@
 # German (de)
 
 ## Short description
-Blockiert Werbung und Tracker, zeigt, wer dich verfolgt hat, und speichert deinen Verlauf auf deinem Gerät. Kostenlos, Open Source.
+Kostenloser Werbeblocker für jede Website: blockiert Werbung, Pop-ups, Videowerbung, Tracker und Cookie-Banner. Open Source, lokal.
 
 ## Detailed description
-Tracewall baut eine Mauer zwischen dir und den Unternehmen, die dir durchs Web folgen. Es stoppt Werbung und Tracker, bevor sie laden, und zeigt dir genau, was es gestoppt hat.
+Tracewall ist ein kostenloser Open-Source-Werbeblocker für jede Website. Er blockiert Werbung, Pop-ups, Videowerbung und Tracker, bevor sie laden, lehnt Cookie-Banner für dich ab und zeigt dir genau, welche Firmen dir gefolgt sind. Nichts verlässt dein Gerät.
 
 WAS ES TUT
+• Blockiert Videowerbung vor und während Videos und blendet die Werbeflächen rund um den Player aus
+• Schließt Pop-up- und Pop-under-Werbung in neuen Tabs und Fenstern
+• Blendet „Schalte deinen Werbeblocker aus“-Sperren aus, ebenso „Gesponserte“ Beiträge, die wie Artikel aussehen
 • Blockiert Werbe- und Tracker-Anfragen mit den von der Community gepflegten Filterlisten EasyList und EasyPrivacy
 • Blendet gesponserte Ergebnisse in der Google-Suche aus, auch Anzeigen in der KI-Übersicht
 • Klickt bei Cookie-Bannern für dich auf „Alle ablehnen“ (über 2.000 Websites und Consent-Tools) und blendet den Rest aus, mit einem Schalter, um das abzuschalten

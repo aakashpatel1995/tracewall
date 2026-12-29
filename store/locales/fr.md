@@ -1,12 +1,15 @@
 # French (fr)
 
 ## Short description
-Bloque les pubs et les traqueurs, montre qui vous pistait et garde votre historique sur votre appareil. Gratuit et open source.
+Bloqueur de pubs gratuit pour tous les sites : bloque pubs, pop-ups, pubs vidéo, traqueurs et bandeaux cookies. Open source, local.
 
 ## Detailed description
-Tracewall dresse un mur entre vous et les entreprises qui suivent votre trace sur le web. Il arrête les publicités et les traqueurs avant leur chargement, et vous montre exactement ce qu'il a arrêté.
+Tracewall est un bloqueur de publicités gratuit et open source pour tous les sites. Il bloque les pubs, les pop-ups, les pubs vidéo et les traqueurs avant leur chargement, refuse les bandeaux de cookies pour vous et vous montre exactement quelles entreprises vous suivaient. Rien ne quitte votre appareil.
 
 CE QU'IL FAIT
+• Bloque les publicités vidéo avant et pendant les vidéos, et masque les encarts publicitaires autour du lecteur
+• Ferme les onglets et fenêtres de publicités pop-up et pop-under
+• Masque les murs « désactivez votre bloqueur de pubs » et les contenus « sponsorisés » déguisés en articles
 • Bloque les requêtes publicitaires et de pistage grâce aux listes de filtres EasyList et EasyPrivacy, maintenues par la communauté
 • Masque les résultats sponsorisés dans la recherche Google, y compris les annonces de l’aperçu IA
 • Clique pour vous sur « Tout refuser » dans les bandeaux de cookies (plus de 2 000 sites et outils de consentement) et masque les autres, avec un bouton pour désactiver cette fonction
