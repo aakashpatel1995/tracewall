@@ -126,7 +126,7 @@ async function strictSites() {
 /**
  * Start watching new tabs and tab moves. `shouldBlock(openerUrl)` says whether
  * Tracewall is on for the page; `onBlocked(tabId, url)` is told of each pop-up
- * closed or takeover undone. Returns `recordClick(tabId, click)`, to be fed
+ * closed or takeover undone, and the page it came from: onBlocked(tabId, url, fromUrl). Returns `recordClick(tabId, click)`, to be fed
  * the user's clicks from src/content.js.
  */
 export function watchPopups({ shouldBlock, onBlocked = () => {} }) {
@@ -152,10 +152,10 @@ export function watchPopups({ shouldBlock, onBlocked = () => {} }) {
     await chrome.storage.local.set({ strictPopups: { ...sites, [site]: 'auto' } });
   };
 
-  const close = async (tabId, openerTabId, url) => {
+  const close = async (tabId, opener, url) => {
     if (!watched.delete(tabId)) return; // already closed by another check
     await chrome.tabs.remove(tabId).catch(() => {});
-    onBlocked(openerTabId, url);
+    onBlocked(opener.tabId, url, opener.url);
   };
 
   const check = async (tabId, url) => {
@@ -168,16 +168,22 @@ export function watchPopups({ shouldBlock, onBlocked = () => {} }) {
     const opener = await entry.opener;
     if (!opener.url || !(await shouldBlock(opener.url))) return;
     if (isPopupAd(url, opener.url, await loadData())) {
-      await close(tabId, opener.tabId, url);
+      await close(tabId, opener, url);
       markAuto(opener.url);
       return;
     }
-    // Strict: judge the first real address the tab is opened at.
-    if (entry.strictDone || !/^https?:/i.test(url) || !(await strictFor(opener.url))) return;
+    // Judge the first real address the tab is opened at: was it a link the user clicked?
+    if (entry.strictDone || !/^https?:/i.test(url)) return;
     entry.strictDone = true;
     // The click can reach us a moment after the tab opens.
     if (!clicks.has(opener.tabId)) await new Promise((r) => setTimeout(r, 300));
-    if (!strictAllows(url, opener.url, clicks.get(opener.tabId))) await close(tabId, opener.tabId, url);
+    if (strictAllows(url, opener.url, clicks.get(opener.tabId))) return;
+    if (await strictFor(opener.url)) {
+      await close(tabId, opener, url);
+      return;
+    }
+    // Not strict here: leave it open, but let the popup offer "Pop-up ad? Close it".
+    chrome.storage.session.set({ [`opened:${tabId}`]: { fromUrl: opener.url, openerTabId: opener.tabId } }).catch(() => {});
   };
 
   chrome.webNavigation.onCreatedNavigationTarget.addListener(({ sourceTabId, tabId, url }) => {
@@ -219,7 +225,7 @@ export function watchPopups({ shouldBlock, onBlocked = () => {} }) {
     clicks.delete(tabId);
     lastUrl.set(tabId, prevUrl);
     await chrome.tabs.goBack(tabId).catch(() => chrome.tabs.update(tabId, { url: prevUrl }).catch(() => {}));
-    onBlocked(tabId, url);
+    onBlocked(tabId, url, prevUrl);
   });
 
   chrome.tabs.onRemoved.addListener((tabId) => {
@@ -227,6 +233,7 @@ export function watchPopups({ shouldBlock, onBlocked = () => {} }) {
     clicks.delete(tabId);
     opened.delete(tabId);
     lastUrl.delete(tabId);
+    chrome.storage.session.remove(`opened:${tabId}`).catch(() => {});
   });
 
   return function recordClick(tabId, { href = '', overlay = false } = {}) {

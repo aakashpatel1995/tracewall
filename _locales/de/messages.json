@@ -1438,5 +1438,47 @@
   },
   "welcome_footer": {
     "message": "Tracewall ist kostenlos und Open Source (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Pop-up-Stopper"
+  },
+  "ach_popups_goal_one": {
+    "message": "$1 Werbe-Pop-up schließen"
+  },
+  "ach_popups_goal_other": {
+    "message": "$1 Werbe-Pop-ups schließen"
+  },
+  "history_popupsTitle": {
+    "message": "Werbe-Pop-ups"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall hat $1 Werbe-Pop-up für dich geschlossen."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall hat $1 Werbe-Pop-ups für dich geschlossen."
+  },
+  "history_popupsEmpty": {
+    "message": "Noch keine Werbe-Pop-ups. Öffnet eine Website eines, schließt Tracewall es und listet die Website hier auf."
+  },
+  "history_popupsTo": {
+    "message": "Wollte zuletzt $1 öffnen"
+  },
+  "history_popupsStrict": {
+    "message": "Strenge Pop-up-Sperre an"
+  },
+  "history_popupsCount_one": {
+    "message": "$1 geschlossen"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 geschlossen"
+  },
+  "history_popupsNote": {
+    "message": "Gespeichert werden nur Website-Namen, auf diesem Gerät."
+  },
+  "popup_popupAdClose": {
+    "message": "Werbe-Pop-up von $1? Schließen"
+  },
+  "popup_popupAdReport": {
+    "message": "Schließen und melden"
   }
 }

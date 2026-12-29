@@ -1609,5 +1609,56 @@
   },
   "welcome_footer": {
     "message": "Tracewall è gratuito e open source (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Ferma pop-up"
+  },
+  "ach_popups_goal_one": {
+    "message": "Chiudi $1 pop-up pubblicitario"
+  },
+  "ach_popups_goal_other": {
+    "message": "Chiudi $1 pop-up pubblicitari"
+  },
+  "ach_popups_goal_many": {
+    "message": "Chiudi $1 pop-up pubblicitari"
+  },
+  "history_popupsTitle": {
+    "message": "Pop-up pubblicitari"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall ha chiuso $1 pop-up pubblicitario per te."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall ha chiuso $1 pop-up pubblicitari per te."
+  },
+  "history_popupsHeadline_many": {
+    "message": "Tracewall ha chiuso $1 pop-up pubblicitari per te."
+  },
+  "history_popupsEmpty": {
+    "message": "Ancora nessun pop-up pubblicitario. Quando un sito ne apre uno, Tracewall lo chiude e mostra qui il sito."
+  },
+  "history_popupsTo": {
+    "message": "Ha provato ad aprire $1"
+  },
+  "history_popupsStrict": {
+    "message": "Blocco rigido dei pop-up attivo"
+  },
+  "history_popupsCount_one": {
+    "message": "$1 chiuso"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 chiusi"
+  },
+  "history_popupsCount_many": {
+    "message": "$1 chiusi"
+  },
+  "history_popupsNote": {
+    "message": "Vengono conservati solo i nomi dei siti, su questo dispositivo."
+  },
+  "popup_popupAdClose": {
+    "message": "Pop-up pubblicitario da $1? Chiudilo"
+  },
+  "popup_popupAdReport": {
+    "message": "Chiudi e segnala"
   }
 }

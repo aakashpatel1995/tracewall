@@ -191,6 +191,17 @@ label {
   cursor: pointer;
 }
 
+.popup-ad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.popup-ad .btn {
+  width: 100%;
+}
+
 .strict {
   margin-top: 6px;
 }

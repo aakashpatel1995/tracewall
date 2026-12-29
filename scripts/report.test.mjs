@@ -5,7 +5,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reportUrl, ISSUES } from '../src/options/report.js';
+import { reportUrl, ISSUES, popupLeakUrl } from '../src/options/report.js';
 
 test('the issue link carries versions and no page', () => {
   const url = new URL(reportUrl({ version: '1.2.0', chrome: '143', platform: 'macOS', lang: 'en-US' }));
@@ -46,4 +46,14 @@ test('the ad-leak issue form exists, is labelled, and has the fields the link fi
   const form = readFileSync(new URL('../.github/ISSUE_TEMPLATE/ad-leak.yml', import.meta.url), 'utf8');
   assert.match(form, /^labels: \[ad-leak\]$/m);
   for (const id of ['site', 'versions', 'details']) assert.match(form, new RegExp(`id: ${id}$`, 'm'));
+});
+
+test('pop-up report: only the two site names, labelled ad-leak form', () => {
+  const url = new URL(popupLeakUrl({ from: 'Stream.Example', to: 'ad.example', version: '2026.12.30', browser: 'Chrome 143', platform: 'macOS', lang: 'en' }));
+  assert.ok(url.href.startsWith(ISSUES));
+  assert.equal(url.searchParams.get('template'), 'ad-leak.yml');
+  assert.equal(url.searchParams.get('site'), 'stream.example');
+  assert.equal(url.searchParams.get('title'), 'Pop-up ads on stream.example');
+  assert.match(url.searchParams.get('details'), /stream\.example opened a tab to ad\.example/);
+  assert.equal(url.searchParams.get('versions'), 'Tracewall 2026.12.30 · Chrome 143 · macOS · en');
 });

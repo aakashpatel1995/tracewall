@@ -41,6 +41,23 @@ export function adLeakUrl({ hostname, version, browser, platform, lang }) {
   return `${ISSUES}?${params}`;
 }
 
+/**
+ * "Report this pop-up" in the popup, shown on a tab another page opened: the
+ * same ad-leak form, with the site that opened it and the site the pop-up
+ * went to. Site names only. The user sees the issue and submits it, or not.
+ */
+export function popupLeakUrl({ from, to, version, browser, platform, lang }) {
+  const site = String(from ?? '').toLowerCase();
+  const params = new URLSearchParams({
+    template: 'ad-leak.yml',
+    title: `Pop-up ads on ${site}`,
+    site,
+    details: `A pop-up ad got through: ${site} opened a tab to ${String(to ?? '').toLowerCase()}.`,
+    versions: [`Tracewall ${version}`, browser, platform, lang].filter(Boolean).join(' · '),
+  });
+  return `${ISSUES}?${params}`;
+}
+
 /** "Firefox 159" or "Chrome 143" from a user agent string. */
 export function browserName(ua) {
   const firefox = /Firefox\/(\d+)/.exec(ua)?.[1];

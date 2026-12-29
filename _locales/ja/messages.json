@@ -1261,5 +1261,38 @@
   },
   "welcome_footer": {
     "message": "Tracewall は無料でオープンソースです（GPL-3.0）。"
+  },
+  "ach_popups_name": {
+    "message": "ポップアップストッパー"
+  },
+  "ach_popups_goal_other": {
+    "message": "広告ポップアップを $1 回閉じる"
+  },
+  "history_popupsTitle": {
+    "message": "広告ポップアップ"
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall が広告ポップアップを $1 回閉じました。"
+  },
+  "history_popupsEmpty": {
+    "message": "まだ広告ポップアップはありません。サイトが開くと Tracewall が閉じ、ここにサイトを表示します。"
+  },
+  "history_popupsTo": {
+    "message": "最後に開こうとした先：$1"
+  },
+  "history_popupsStrict": {
+    "message": "ポップアップの厳格ブロック：オン"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 回閉じた"
+  },
+  "history_popupsNote": {
+    "message": "保存されるのはサイト名だけで、この端末の中です。"
+  },
+  "popup_popupAdClose": {
+    "message": "$1 の広告ポップアップ？ 閉じる"
+  },
+  "popup_popupAdReport": {
+    "message": "閉じて報告する"
   }
 }

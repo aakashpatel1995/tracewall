@@ -10,7 +10,7 @@ import { recapBanner } from '../recap/banner.js';
 import { badgeName, parseKey } from '../achievements.js';
 import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
-import { adLeakUrl, browserName } from '../options/report.js';
+import { adLeakUrl, browserName, popupLeakUrl } from '../options/report.js';
 import { siteOf, isStrictValue } from '../popups.js';
 
 // Firefox for Android opens the popup as a full page (see popup.css), and
@@ -188,6 +188,32 @@ strictSwitch.addEventListener('change', async () => {
   await chrome.storage.local.set({ strictPopups: state.strictPopups });
   render();
 });
+
+// A pop-up that got through: a page on another site opened this tab, and not from a link the user clicked.
+// One click closes it and turns on strict pop-up blocking for that site;
+// "Close it and report it" also opens a pre-filled report the user reviews.
+// src/popups.js marks tabs a page opened without a click on a link to them.
+const openedBy = isWebPage && state.enabled ? (await chrome.storage.session.get(`opened:${tab.id}`))[`opened:${tab.id}`] : null;
+const opener = openedBy ? { id: openedBy.openerTabId, url: openedBy.fromUrl } : null;
+const openerUrl = opener ? new URL(opener.url) : null;
+if (openerUrl && siteOf(openerUrl.hostname.toLowerCase()) !== site) {
+  const from = openerUrl.hostname.replace(/^www\./, '');
+  const closeButton = document.getElementById('popup-ad-close');
+  closeButton.textContent = t('popup_popupAdClose', from);
+  document.getElementById('popup-ad').hidden = false;
+  const closePopup = (reportUrl) =>
+    send({ type: 'closePopup', tabId: tab.id, openerTabId: opener.id, url: tab.url, fromUrl: opener.url, reportUrl });
+  closeButton.addEventListener('click', () => closePopup());
+  document.getElementById('popup-ad-report').addEventListener('click', () =>
+    closePopup(popupLeakUrl({
+      from: openerUrl.hostname,
+      to: url.hostname,
+      version: chrome.runtime.getManifest().version,
+      browser: browserName(navigator.userAgent),
+      platform: navigator.userAgentData?.platform ?? '',
+      lang: chrome.i18n.getUILanguage(),
+    })));
+}
 
 // Element picker: hide anything on the page by clicking it.
 pickButton.addEventListener('click', async () => {

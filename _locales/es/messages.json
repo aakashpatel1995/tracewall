@@ -1609,5 +1609,56 @@
   },
   "welcome_footer": {
     "message": "Tracewall es gratis y de código abierto (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Freno a las ventanas"
+  },
+  "ach_popups_goal_one": {
+    "message": "Cierra $1 ventana emergente de anuncio"
+  },
+  "ach_popups_goal_other": {
+    "message": "Cierra $1 ventanas emergentes de anuncios"
+  },
+  "ach_popups_goal_many": {
+    "message": "Cierra $1 ventanas emergentes de anuncios"
+  },
+  "history_popupsTitle": {
+    "message": "Ventanas emergentes de anuncios"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall cerró $1 ventana emergente de anuncio por ti."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall cerró $1 ventanas emergentes de anuncios por ti."
+  },
+  "history_popupsHeadline_many": {
+    "message": "Tracewall cerró $1 ventanas emergentes de anuncios por ti."
+  },
+  "history_popupsEmpty": {
+    "message": "Aún no hay ventanas emergentes de anuncios. Cuando un sitio abra una, Tracewall la cerrará y mostrará el sitio aquí."
+  },
+  "history_popupsTo": {
+    "message": "Último intento: abrir $1"
+  },
+  "history_popupsStrict": {
+    "message": "Bloqueo estricto de ventanas activado"
+  },
+  "history_popupsCount_one": {
+    "message": "$1 cerrada"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 cerradas"
+  },
+  "history_popupsCount_many": {
+    "message": "$1 cerradas"
+  },
+  "history_popupsNote": {
+    "message": "Solo se guardan nombres de sitios, en este dispositivo."
+  },
+  "popup_popupAdClose": {
+    "message": "¿Anuncio emergente de $1? Ciérralo"
+  },
+  "popup_popupAdReport": {
+    "message": "Cerrar y reportar"
   }
 }

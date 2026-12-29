@@ -37,6 +37,7 @@ test('measure and evaluate badge levels', () => {
   const values = measure({
     stats,
     consents: { total: 12 },
+    popups: { total: 7, sites: { 'stream.example': { n: 7, t: now, to: 'ad.example' } } },
     installedAt: now - 10 * 86_400_000,
     fingerprintBlocked: ['fp.net'],
     customSelectors: { 'a.com': ['.x', '.y'], 'b.com': ['.z'] },
@@ -45,7 +46,7 @@ test('measure and evaluate badge levels', () => {
     'fingerprints:2026-12-24': [{ t: now, site: 'c.com', host: 'fp.net', tech: ['canvas'] }],
   }, trackers, now);
   assert.deepEqual(values, {
-    blocks: 1500, banners: 12, saved: 12 * 1024 * 1024, companies: 3, countries: 3, domains: 4, days: 11, fpBlocked: 1, picked: 3,
+    blocks: 1500, banners: 12, popups: 7, saved: 12 * 1024 * 1024, companies: 3, countries: 3, domains: 4, days: 11, fpBlocked: 1, picked: 3,
     streak: 2, sites: 2, dayRecord: 110, fpSites: 1,
     ads: 1200, analytics: 200, social: 0, replay: 0, marketing: 0, google: 900, meta: 0, amazon: 0, microsoft: 0,
   });
@@ -55,6 +56,7 @@ test('measure and evaluate badge levels', () => {
   assert.equal(badges.blocks.next, 2500);
   assert.ok(Math.abs(badges.blocks.progress - 500 / 1500) < 1e-9);
   assert.equal(badges.banners.level, 3); // 1, 5, 10
+  assert.equal(badges.popups.level, 2); // 1, 5
   assert.equal(badges.countries.level, 2); // 2, 3
   assert.equal(badges.google.level, 1);
   assert.equal(badges.dayRecord.level, 1);

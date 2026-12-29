@@ -1261,5 +1261,38 @@
   },
   "welcome_footer": {
     "message": "Tracewall은 무료 오픈소스예요(GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "팝업 차단왕"
+  },
+  "ach_popups_goal_other": {
+    "message": "광고 팝업 $1개 닫기"
+  },
+  "history_popupsTitle": {
+    "message": "광고 팝업"
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall이 광고 팝업 $1개를 닫았습니다."
+  },
+  "history_popupsEmpty": {
+    "message": "아직 광고 팝업이 없습니다. 사이트가 팝업을 열면 Tracewall이 닫고 여기에 사이트를 표시합니다."
+  },
+  "history_popupsTo": {
+    "message": "마지막으로 $1 열기를 시도함"
+  },
+  "history_popupsStrict": {
+    "message": "엄격한 팝업 차단 켜짐"
+  },
+  "history_popupsCount_other": {
+    "message": "$1개 닫음"
+  },
+  "history_popupsNote": {
+    "message": "사이트 이름만 이 기기에 보관됩니다."
+  },
+  "popup_popupAdClose": {
+    "message": "$1의 광고 팝업인가요? 닫기"
+  },
+  "popup_popupAdReport": {
+    "message": "닫고 신고하기"
   }
 }

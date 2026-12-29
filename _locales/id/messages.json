@@ -1261,5 +1261,38 @@
   },
   "welcome_footer": {
     "message": "Tracewall gratis dan open source (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Penghenti pop-up"
+  },
+  "ach_popups_goal_other": {
+    "message": "Tutup $1 pop-up iklan"
+  },
+  "history_popupsTitle": {
+    "message": "Pop-up iklan"
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall menutup $1 pop-up iklan untukmu."
+  },
+  "history_popupsEmpty": {
+    "message": "Belum ada pop-up iklan. Saat sebuah situs membukanya, Tracewall menutupnya dan mencantumkan situsnya di sini."
+  },
+  "history_popupsTo": {
+    "message": "Terakhir mencoba membuka $1"
+  },
+  "history_popupsStrict": {
+    "message": "Pemblokiran pop-up ketat aktif"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 ditutup"
+  },
+  "history_popupsNote": {
+    "message": "Hanya nama situs yang disimpan, di perangkat ini."
+  },
+  "popup_popupAdClose": {
+    "message": "Pop-up iklan dari $1? Tutup"
+  },
+  "popup_popupAdReport": {
+    "message": "Tutup dan laporkan"
   }
 }
