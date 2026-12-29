@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>Qué hace</h2><p class="lead">Todo funciona en tu navegador. Tracewall no tiene servidores, así que no hay adónde enviar tu navegación.</p>
 <div class="features">
-<div><h3>Bloquea anuncios y rastreadores</h3><p>15.034 reglas de red de EasyList, EasyPrivacy y EasyList Cookie List, y 16.520 reglas que ocultan los huecos de anuncios.</p></div>
+<div><h3>Bloquea anuncios y rastreadores</h3><p>17.262 reglas de red de EasyList, EasyPrivacy y EasyList Cookie List, y 52.722 reglas que ocultan los huecos de anuncios.</p></div>
 <div><h3>Quién te sigue</h3><p>Las empresas que te siguieron por más sitios, en qué sitios estaban y un mapa de dónde tienen su sede.</p></div>
 <div><h3>Rechaza los avisos de cookies</h3><p>Pulsa «Rechazar todo» por ti cuando conoce el aviso, y oculta el resto.</p></div>
 <div><h3>Detecta el fingerprinting</h3><p>Te avisa cuando un script intenta reconocer tu dispositivo sin cookies, y bloquea automáticamente los rastreadores conocidos.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>Copia de seguridad</h3><p>Guarda tu historial en un archivo y llévalo a otro ordenador. Sin cuenta.</p></div>
 </div></section>
 
+<section id="coverage"><h2>Dónde bloquea anuncios</h2><p class="lead">Probado en estos sitios y mantenido con una versión nueva cada día. En el resto, las mismas listas bloquean las redes de anuncios habituales.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>Anuncios de vídeo antes y durante los vídeos, y los recuadros de anuncios alrededor del reproductor.</p></div>
+<div><h3>YouTube Music</h3><p>Los anuncios entre canciones.</p></div>
+<div><h3>Twitch</h3><p>Los anuncios del directo se silencian y se tapan hasta que vuelve la emisión.</p></div>
+<div><h3>Facebook</h3><p>Publicaciones patrocinadas en el feed, la columna derecha y Marketplace.</p></div>
+<div><h3>Búsqueda de Google</h3><p>Resultados y productos patrocinados, y anuncios en la Vista general creada con IA.</p></div>
+<div><h3>Sitios de vídeos y descargas</h3><p>Pestañas emergentes, redirecciones y falsos botones de «Descargar».</p></div>
+<div><h3>Sitios chinos, rusos, japoneses y coreanos</h3><p>Listas de anuncios regionales, para sitios como bilibili, Sina, NetEase, Sohu, Naver, Daum, Dzen y Mail.ru.</p></div>
+<div><h3>Todos los demás sitios</h3><p>22.353 sitios con sus propias reglas de ocultación, y las reglas de EasyList en todas partes.</p></div>
+</div></section>
+
 <section id="screens"><h2>Pantallas</h2><p class="lead">Las pantallas 2, 3, 4 y 6 usan un historial de ejemplo.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>La ventana emergente: qué se bloqueó en esta página y quién intentó identificar tu dispositivo</figcaption></figure><figure><img src="../img/2-follow.png" alt="Quién te sigue: las empresas que te siguieron por más sitios" loading="lazy" width="1280" height="800"><figcaption>Quién te sigue: las empresas que te siguieron por más sitios</figcaption></figure><figure><img src="../img/3-map.png" alt="Dónde tienen su sede las empresas que intentaron rastrearte" loading="lazy" width="1280" height="800"><figcaption>Dónde tienen su sede las empresas que intentaron rastrearte</figcaption></figure><figure><img src="../img/4-recap.png" alt="Resúmenes mensuales y anuales para compartir" loading="lazy" width="1280" height="800"><figcaption>Resúmenes mensuales y anuales para compartir</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Un aviso cuando un script intenta identificar tu dispositivo" loading="lazy" width="1280" height="800"><figcaption>Un aviso cuando un script intenta identificar tu dispositivo</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Logros: 23 insignias con 177 niveles" loading="lazy" width="1280" height="800"><figcaption>Logros: 23 insignias con 177 niveles</figcaption></figure><figure><img src="../img/7-welcome.png" alt="La página de bienvenida que se abre al instalar" loading="lazy" width="1280" height="800"><figcaption>La página de bienvenida que se abre al instalar</figcaption></figure><figure><img src="../img/8-settings.png" alt="Ajustes: interruptores de privacidad extra, saltar patrocinios de YouTube y sitios excluidos" loading="lazy" width="1280" height="800"><figcaption>Ajustes: interruptores de privacidad extra, saltar patrocinios de YouTube y sitios excluidos</figcaption></figure></div></section>
 
 <section id="numbers"><h2>En cifras</h2>
 <div class="stats">
-<div><b>15.034</b><span>reglas de bloqueo de red</span></div>
+<div><b>83.325</b><span>reglas en total</span></div>
+<div><b>22.353</b><span>sitios con reglas propias</span></div>
+<div><b>17.262</b><span>reglas de bloqueo de red</span></div>
 <div><b>96</b><span>empresas de rastreo con nombre</span></div>
 <div><b>196</b><span>de sus dominios reconocidos</span></div>
 <div><b>17</b><span>países donde tienen su sede</span></div>

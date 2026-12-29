@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>できること</h2><p class="lead">すべてブラウザー内で動作します。Tracewall にはサーバーがないため、閲覧データの送信先もありません。</p>
 <div class="features">
-<div><h3>広告とトラッカーをブロック</h3><p>EasyList、EasyPrivacy、EasyList Cookie List の 15,034 件のネットワークルールに加え、残った広告枠を隠す 16,520 件のルール。</p></div>
+<div><h3>広告とトラッカーをブロック</h3><p>EasyList、EasyPrivacy、EasyList Cookie List の 17,262 件のネットワークルールに加え、残った広告枠を隠す 52,722 件のルール。</p></div>
 <div><h3>あなたを追う企業</h3><p>最も多くのサイトであなたを追いかけた企業、その企業がいたサイト、本社所在地の地図。</p></div>
 <div><h3>Cookie バナーを拒否</h3><p>知っているバナーでは「すべて拒否」を代わりにクリックし、それ以外は非表示にします。</p></div>
 <div><h3>フィンガープリントを検出</h3><p>スクリプトが Cookie なしで端末を識別しようとすると警告し、既知のトラッカーは自動でブロックします。</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>バックアップと復元</h3><p>履歴をファイルに保存して、別のパソコンに移せます。アカウントは不要です。</p></div>
 </div></section>
 
+<section id="coverage"><h2>広告をブロックする場所</h2><p class="lead">これらのサイトでテスト済みで、毎日の新バージョンで対応を続けています。それ以外のサイトでも、同じリストが一般的な広告ネットワークをブロックします。</p>
+<div class="features">
+<div><h3>YouTube</h3><p>動画の前や途中の広告と、プレーヤー周りの広告枠。</p></div>
+<div><h3>YouTube Music</h3><p>曲と曲の間の広告。</p></div>
+<div><h3>Twitch</h3><p>配信の広告は、配信が戻るまでミュートして隠します。</p></div>
+<div><h3>Facebook</h3><p>フィード、右側の列、Marketplace のスポンサー投稿。</p></div>
+<div><h3>Google 検索</h3><p>スポンサーの検索結果と商品、AI による概要の広告。</p></div>
+<div><h3>動画・ダウンロードサイト</h3><p>勝手に開くタブ、リダイレクト、偽の「ダウンロード」ボタン。</p></div>
+<div><h3>中国・ロシア・日本・韓国のサイト</h3><p>地域の広告リストで、bilibili、Sina、NetEase、Sohu、Naver、Daum、Dzen、Mail.ru などに対応。</p></div>
+<div><h3>その他のすべてのサイト</h3><p>専用の非表示ルールがある 22,353 のサイトと、すべてのサイトで EasyList のルール。</p></div>
+</div></section>
+
 <section id="screens"><h2>画面</h2><p class="lead">画面 2、3、4、6 はサンプルの閲覧履歴を使っています。</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="ポップアップ：このページでブロックしたものと、フィンガープリントを試みた相手" loading="lazy" width="1280" height="800"><figcaption>ポップアップ：このページでブロックしたものと、フィンガープリントを試みた相手</figcaption></figure><figure><img src="../img/2-follow.png" alt="あなたを追う企業：最も多くのサイトであなたを追いかけた企業" loading="lazy" width="1280" height="800"><figcaption>あなたを追う企業：最も多くのサイトであなたを追いかけた企業</figcaption></figure><figure><img src="../img/3-map.png" alt="あなたを追跡しようとした企業の所在地" loading="lazy" width="1280" height="800"><figcaption>あなたを追跡しようとした企業の所在地</figcaption></figure><figure><img src="../img/4-recap.png" alt="共有できる月間・年間のまとめ" loading="lazy" width="1280" height="800"><figcaption>共有できる月間・年間のまとめ</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="スクリプトが端末のフィンガープリントを取ろうとしたときの警告" loading="lazy" width="1280" height="800"><figcaption>スクリプトが端末のフィンガープリントを取ろうとしたときの警告</figcaption></figure><figure><img src="../img/6-achievements.png" alt="実績：177 段階の 23 種類のバッジ" loading="lazy" width="1280" height="800"><figcaption>実績：177 段階の 23 種類のバッジ</figcaption></figure><figure><img src="../img/7-welcome.png" alt="インストール後に開くようこそページ" loading="lazy" width="1280" height="800"><figcaption>インストール後に開くようこそページ</figcaption></figure><figure><img src="../img/8-settings.png" alt="設定：追加のプライバシースイッチ、YouTube スポンサーのスキップ、除外サイト" loading="lazy" width="1280" height="800"><figcaption>設定：追加のプライバシースイッチ、YouTube スポンサーのスキップ、除外サイト</figcaption></figure></div></section>
 
 <section id="numbers"><h2>数字で見る</h2>
 <div class="stats">
-<div><b>15,034</b><span>件のネットワークブロックルール</span></div>
+<div><b>83,325</b><span>ルールの合計</span></div>
+<div><b>22,353</b><span>専用ルールがあるサイト</span></div>
+<div><b>17,262</b><span>件のネットワークブロックルール</span></div>
 <div><b>96</b><span>社のトラッカー企業を特定</span></div>
 <div><b>196</b><span>件のドメインを認識</span></div>
 <div><b>17</b><span>か国に本社</span></div>

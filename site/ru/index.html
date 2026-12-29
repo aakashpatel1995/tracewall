@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>Что он умеет</h2><p class="lead">Всё работает в вашем браузере. У Tracewall нет серверов, поэтому вашу историю просмотра некуда отправлять.</p>
 <div class="features">
-<div><h3>Блокирует рекламу и трекеры</h3><p>15 034 сетевых правил из EasyList, EasyPrivacy и EasyList Cookie List, а также 16 520 правил, скрывающих оставшиеся рекламные блоки.</p></div>
+<div><h3>Блокирует рекламу и трекеры</h3><p>17 262 сетевых правил из EasyList, EasyPrivacy и EasyList Cookie List, а также 52 722 правил, скрывающих оставшиеся рекламные блоки.</p></div>
 <div><h3>Кто за вами следит</h3><p>Компании, следившие за вами на наибольшем числе сайтов, сайты, где они были, и карта их штаб-квартир.</p></div>
 <div><h3>Отклоняет баннеры cookie</h3><p>Нажимает «Отклонить все» за вас, если знает баннер, и скрывает остальные.</p></div>
 <div><h3>Замечает фингерпринтинг</h3><p>Предупреждает, когда скрипт пытается опознать ваше устройство без cookie, и автоматически блокирует известные трекеры.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>Резервная копия</h3><p>Сохраните историю в файл и перенесите её на другой компьютер. Аккаунт не нужен.</p></div>
 </div></section>
 
+<section id="coverage"><h2>Где блокируется реклама</h2><p class="lead">Проверено на этих сайтах и поддерживается новой версией каждый день. На остальных сайтах те же списки блокируют обычные рекламные сети.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>Видеореклама до и во время роликов и рекламные блоки вокруг плеера.</p></div>
+<div><h3>YouTube Music</h3><p>Реклама между треками.</p></div>
+<div><h3>Twitch</h3><p>Реклама в трансляции заглушается и закрывается, пока трансляция не вернётся.</p></div>
+<div><h3>Facebook</h3><p>Спонсорские публикации в ленте, правой колонке и Marketplace.</p></div>
+<div><h3>Поиск Google</h3><p>Спонсорские результаты и товары, а также реклама в обзоре от ИИ.</p></div>
+<div><h3>Сайты с видео и файлами</h3><p>Всплывающие вкладки, перенаправления и поддельные кнопки «Скачать».</p></div>
+<div><h3>Китайские, русские, японские и корейские сайты</h3><p>Региональные списки рекламы для таких сайтов, как bilibili, Sina, NetEase, Sohu, Naver, Daum, Дзен и Mail.ru.</p></div>
+<div><h3>Все остальные сайты</h3><p>22 353 сайтов со своими правилами скрытия и правила EasyList везде.</p></div>
+</div></section>
+
 <section id="screens"><h2>Экраны</h2><p class="lead">На экранах 2, 3, 4 и 6 — пример истории просмотра.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="Окно расширения: что заблокировано на этой странице и кто пытался снять отпечаток устройства" loading="lazy" width="1280" height="800"><figcaption>Окно расширения: что заблокировано на этой странице и кто пытался снять отпечаток устройства</figcaption></figure><figure><img src="../img/2-follow.png" alt="Кто за вами следит: компании, следившие за вами на наибольшем числе сайтов" loading="lazy" width="1280" height="800"><figcaption>Кто за вами следит: компании, следившие за вами на наибольшем числе сайтов</figcaption></figure><figure><img src="../img/3-map.png" alt="Где находятся компании, пытавшиеся вас отследить" loading="lazy" width="1280" height="800"><figcaption>Где находятся компании, пытавшиеся вас отследить</figcaption></figure><figure><img src="../img/4-recap.png" alt="Итоги месяца и года, которыми можно поделиться" loading="lazy" width="1280" height="800"><figcaption>Итоги месяца и года, которыми можно поделиться</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Предупреждение, когда скрипт пытается снять отпечаток устройства" loading="lazy" width="1280" height="800"><figcaption>Предупреждение, когда скрипт пытается снять отпечаток устройства</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Достижения: 23 значка со 177 уровнями" loading="lazy" width="1280" height="800"><figcaption>Достижения: 23 значка со 177 уровнями</figcaption></figure><figure><img src="../img/7-welcome.png" alt="Страница приветствия, которая открывается после установки" loading="lazy" width="1280" height="800"><figcaption>Страница приветствия, которая открывается после установки</figcaption></figure><figure><img src="../img/8-settings.png" alt="Настройки: дополнительные переключатели приватности, пропуск спонсоров YouTube и исключённые сайты" loading="lazy" width="1280" height="800"><figcaption>Настройки: дополнительные переключатели приватности, пропуск спонсоров YouTube и исключённые сайты</figcaption></figure></div></section>
 
 <section id="numbers"><h2>В цифрах</h2>
 <div class="stats">
-<div><b>15 034</b><span>правил сетевой блокировки</span></div>
+<div><b>83 325</b><span>правил всего</span></div>
+<div><b>22 353</b><span>сайтов со своими правилами</span></div>
+<div><b>17 262</b><span>правил сетевой блокировки</span></div>
 <div><b>96</b><span>компаний-трекеров по названию</span></div>
 <div><b>196</b><span>их доменов распознано</span></div>
 <div><b>17</b><span>стран, где они находятся</span></div>

@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>Was es kann</h2><p class="lead">Alles läuft in deinem Browser. Tracewall hat keine Server, an die dein Surfverhalten gehen könnte.</p>
 <div class="features">
-<div><h3>Blockiert Werbung und Tracker</h3><p>15.034 Netzwerkregeln aus EasyList, EasyPrivacy und der EasyList Cookie List, dazu 16.520 Regeln, die übrige Werbeflächen ausblenden.</p></div>
+<div><h3>Blockiert Werbung und Tracker</h3><p>17.262 Netzwerkregeln aus EasyList, EasyPrivacy und der EasyList Cookie List, dazu 52.722 Regeln, die übrige Werbeflächen ausblenden.</p></div>
 <div><h3>Wer dir folgt</h3><p>Die Firmen, die dir über die meisten Websites gefolgt sind, auf welchen Seiten sie waren, und eine Karte, wo sie sitzen.</p></div>
 <div><h3>Lehnt Cookie-Banner ab</h3><p>Klickt für dich auf „Alle ablehnen“, wo es das Banner kennt, und blendet den Rest aus.</p></div>
 <div><h3>Erkennt Fingerprinting</h3><p>Warnt, wenn ein Skript dein Gerät ohne Cookies wiedererkennen will, und blockiert bekannte Tracker automatisch.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>Sichern und wiederherstellen</h3><p>Speichere deinen Verlauf in einer Datei und nimm ihn auf einen anderen Computer mit. Ganz ohne Konto.</p></div>
 </div></section>
 
+<section id="coverage"><h2>Wo es Werbung blockiert</h2><p class="lead">Auf diesen Websites getestet und mit einer neuen Version jeden Tag aktuell gehalten. Überall sonst blockieren dieselben Listen die üblichen Werbenetzwerke.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>Videowerbung vor und während Videos und die Werbeflächen rund um den Player.</p></div>
+<div><h3>YouTube Music</h3><p>Die Werbung zwischen den Songs.</p></div>
+<div><h3>Twitch</h3><p>Stream-Werbung wird stummgeschaltet und verdeckt, bis der Stream zurück ist.</p></div>
+<div><h3>Facebook</h3><p>Gesponserte Beiträge im Feed, in der rechten Spalte und im Marketplace.</p></div>
+<div><h3>Google-Suche</h3><p>Gesponserte Ergebnisse und Produkte sowie Werbung in der KI-Übersicht.</p></div>
+<div><h3>Video- und Download-Seiten</h3><p>Pop-up-Tabs, Weiterleitungen und falsche „Download“-Buttons.</p></div>
+<div><h3>Chinesische, russische, japanische und koreanische Websites</h3><p>Regionale Werbelisten, für Websites wie bilibili, Sina, NetEase, Sohu, Naver, Daum, Dzen und Mail.ru.</p></div>
+<div><h3>Alle anderen Websites</h3><p>22.353 Websites mit eigenen Ausblenderegeln und überall die EasyList-Regeln.</p></div>
+</div></section>
+
 <section id="screens"><h2>Bildschirme</h2><p class="lead">Die Bilder 2, 3, 4 und 6 zeigen einen Beispielverlauf.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="Das Popup: was auf dieser Seite blockiert wurde und wer dich per Fingerprinting erkennen wollte" loading="lazy" width="1280" height="800"><figcaption>Das Popup: was auf dieser Seite blockiert wurde und wer dich per Fingerprinting erkennen wollte</figcaption></figure><figure><img src="../img/2-follow.png" alt="Wer dir folgt: die Firmen, die dir über die meisten Websites gefolgt sind" loading="lazy" width="1280" height="800"><figcaption>Wer dir folgt: die Firmen, die dir über die meisten Websites gefolgt sind</figcaption></figure><figure><img src="../img/3-map.png" alt="Wo die Firmen sitzen, die dich verfolgen wollten" loading="lazy" width="1280" height="800"><figcaption>Wo die Firmen sitzen, die dich verfolgen wollten</figcaption></figure><figure><img src="../img/4-recap.png" alt="Monats- und Jahresrückblicke zum Teilen" loading="lazy" width="1280" height="800"><figcaption>Monats- und Jahresrückblicke zum Teilen</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Eine Warnung, wenn ein Skript dein Gerät per Fingerprinting erkennen will" loading="lazy" width="1280" height="800"><figcaption>Eine Warnung, wenn ein Skript dein Gerät per Fingerprinting erkennen will</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Erfolge: 23 Abzeichen mit 177 Stufen" loading="lazy" width="1280" height="800"><figcaption>Erfolge: 23 Abzeichen mit 177 Stufen</figcaption></figure><figure><img src="../img/7-welcome.png" alt="Die Willkommensseite, die sich nach der Installation öffnet" loading="lazy" width="1280" height="800"><figcaption>Die Willkommensseite, die sich nach der Installation öffnet</figcaption></figure><figure><img src="../img/8-settings.png" alt="Einstellungen: zusätzliche Privatsphäre-Schalter, YouTube-Sponsoren überspringen und ausgenommene Websites" loading="lazy" width="1280" height="800"><figcaption>Einstellungen: zusätzliche Privatsphäre-Schalter, YouTube-Sponsoren überspringen und ausgenommene Websites</figcaption></figure></div></section>
 
 <section id="numbers"><h2>In Zahlen</h2>
 <div class="stats">
-<div><b>15.034</b><span>Netzwerk-Blockierregeln</span></div>
+<div><b>83.325</b><span>Regeln insgesamt</span></div>
+<div><b>22.353</b><span>Websites mit eigenen Regeln</span></div>
+<div><b>17.262</b><span>Netzwerk-Blockierregeln</span></div>
 <div><b>96</b><span>Tracker-Firmen mit Namen</span></div>
 <div><b>196</b><span>ihrer Domains erkannt</span></div>
 <div><b>17</b><span>Länder, in denen sie sitzen</span></div>

@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>주요 기능</h2><p class="lead">모든 기능이 브라우저 안에서 작동합니다. Tracewall에는 서버가 없어서 방문 기록을 보낼 곳이 없습니다.</p>
 <div class="features">
-<div><h3>광고와 트래커 차단</h3><p>EasyList, EasyPrivacy, EasyList Cookie List의 네트워크 규칙 15,034개와 남은 광고 자리를 숨기는 규칙 16,520개.</p></div>
+<div><h3>광고와 트래커 차단</h3><p>EasyList, EasyPrivacy, EasyList Cookie List의 네트워크 규칙 17,262개와 남은 광고 자리를 숨기는 규칙 52,722개.</p></div>
 <div><h3>나를 따라다니는 회사</h3><p>가장 많은 사이트에서 나를 따라다닌 회사, 그 회사가 있던 사이트, 본사 위치 지도.</p></div>
 <div><h3>쿠키 배너 거부</h3><p>알고 있는 배너에서는 &quot;모두 거부&quot;를 대신 누르고, 나머지는 숨깁니다.</p></div>
 <div><h3>핑거프린팅 감지</h3><p>스크립트가 쿠키 없이 기기를 식별하려 하면 경고하고, 알려진 트래커는 자동으로 차단합니다.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>백업과 복원</h3><p>기록을 파일로 저장해 다른 컴퓨터로 옮길 수 있습니다. 계정은 필요 없습니다.</p></div>
 </div></section>
 
+<section id="coverage"><h2>광고를 차단하는 곳</h2><p class="lead">이 사이트들에서 테스트했고, 매일 새 버전으로 계속 관리해요. 그 밖의 사이트에서도 같은 목록이 흔한 광고 네트워크를 차단해요.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>영상 전과 중간의 동영상 광고, 그리고 플레이어 주변의 광고 상자.</p></div>
+<div><h3>YouTube Music</h3><p>노래 사이의 광고.</p></div>
+<div><h3>Twitch</h3><p>방송 광고는 방송이 돌아올 때까지 음소거하고 가려요.</p></div>
+<div><h3>Facebook</h3><p>피드, 오른쪽 열, Marketplace의 스폰서 게시물.</p></div>
+<div><h3>Google 검색</h3><p>스폰서 검색 결과와 상품, AI 개요의 광고.</p></div>
+<div><h3>동영상·다운로드 사이트</h3><p>팝업 탭, 리디렉션, 가짜 &quot;다운로드&quot; 버튼.</p></div>
+<div><h3>중국·러시아·일본·한국 사이트</h3><p>지역 광고 목록으로 bilibili, Sina, NetEase, Sohu, 네이버, 다음, Dzen, Mail.ru 같은 사이트를 지원해요.</p></div>
+<div><h3>그 밖의 모든 사이트</h3><p>전용 숨김 규칙이 있는 사이트 22,353곳, 그리고 모든 사이트에 EasyList 규칙.</p></div>
+</div></section>
+
 <section id="screens"><h2>화면</h2><p class="lead">화면 2, 3, 4, 6은 예시 방문 기록을 사용합니다.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="팝업: 이 페이지에서 차단된 항목과 핑거프린팅을 시도한 곳" loading="lazy" width="1280" height="800"><figcaption>팝업: 이 페이지에서 차단된 항목과 핑거프린팅을 시도한 곳</figcaption></figure><figure><img src="../img/2-follow.png" alt="나를 따라다니는 회사: 가장 많은 사이트에서 나를 따라다닌 회사" loading="lazy" width="1280" height="800"><figcaption>나를 따라다니는 회사: 가장 많은 사이트에서 나를 따라다닌 회사</figcaption></figure><figure><img src="../img/3-map.png" alt="나를 추적하려 한 회사들의 본사 위치" loading="lazy" width="1280" height="800"><figcaption>나를 추적하려 한 회사들의 본사 위치</figcaption></figure><figure><img src="../img/4-recap.png" alt="공유할 수 있는 월간·연간 요약" loading="lazy" width="1280" height="800"><figcaption>공유할 수 있는 월간·연간 요약</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="스크립트가 기기 핑거프린팅을 시도할 때의 경고" loading="lazy" width="1280" height="800"><figcaption>스크립트가 기기 핑거프린팅을 시도할 때의 경고</figcaption></figure><figure><img src="../img/6-achievements.png" alt="업적: 177단계의 배지 23개" loading="lazy" width="1280" height="800"><figcaption>업적: 177단계의 배지 23개</figcaption></figure><figure><img src="../img/7-welcome.png" alt="설치 후 열리는 환영 페이지" loading="lazy" width="1280" height="800"><figcaption>설치 후 열리는 환영 페이지</figcaption></figure><figure><img src="../img/8-settings.png" alt="설정: 추가 개인정보 보호 스위치, YouTube 스폰서 건너뛰기, 제외한 사이트" loading="lazy" width="1280" height="800"><figcaption>설정: 추가 개인정보 보호 스위치, YouTube 스폰서 건너뛰기, 제외한 사이트</figcaption></figure></div></section>
 
 <section id="numbers"><h2>숫자로 보기</h2>
 <div class="stats">
-<div><b>15,034</b><span>네트워크 차단 규칙</span></div>
+<div><b>83,325</b><span>전체 규칙</span></div>
+<div><b>22,353</b><span>전용 규칙이 있는 사이트</span></div>
+<div><b>17,262</b><span>네트워크 차단 규칙</span></div>
 <div><b>96</b><span>이름이 확인된 트래커 회사</span></div>
 <div><b>196</b><span>인식한 도메인</span></div>
 <div><b>17</b><span>본사가 있는 국가</span></div>

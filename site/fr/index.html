@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>Ce que fait Tracewall</h2><p class="lead">Tout fonctionne dans votre navigateur. Tracewall n&#39;a pas de serveur : votre navigation n&#39;est envoyée nulle part.</p>
 <div class="features">
-<div><h3>Bloque les pubs et les traqueurs</h3><p>15 034 règles réseau issues d’EasyList, EasyPrivacy et EasyList Cookie List, plus 16 520 règles qui masquent les emplacements de pub restants.</p></div>
+<div><h3>Bloque les pubs et les traqueurs</h3><p>17 262 règles réseau issues d’EasyList, EasyPrivacy et EasyList Cookie List, plus 52 722 règles qui masquent les emplacements de pub restants.</p></div>
 <div><h3>Qui vous suit</h3><p>Les entreprises qui vous ont suivi sur le plus de sites, les sites où elles étaient, et une carte de leurs sièges.</p></div>
 <div><h3>Refuse les bandeaux de cookies</h3><p>Clique sur « Tout refuser » pour vous quand il connaît le bandeau, et masque les autres.</p></div>
 <div><h3>Repère le fingerprinting</h3><p>Vous prévient quand un script tente de reconnaître votre appareil sans cookies, et bloque automatiquement les traqueurs connus.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>Sauvegarde et restauration</h3><p>Enregistrez votre historique dans un fichier et retrouvez-le sur un autre ordinateur. Sans compte.</p></div>
 </div></section>
 
+<section id="coverage"><h2>Où il bloque les publicités</h2><p class="lead">Testé sur ces sites et maintenu avec une nouvelle version chaque jour. Partout ailleurs, les mêmes listes bloquent les réseaux publicitaires habituels.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>Les publicités vidéo avant et pendant les vidéos, et les encarts autour du lecteur.</p></div>
+<div><h3>YouTube Music</h3><p>Les publicités entre les morceaux.</p></div>
+<div><h3>Twitch</h3><p>Les publicités du live sont coupées et masquées jusqu’au retour du stream.</p></div>
+<div><h3>Facebook</h3><p>Les publications sponsorisées dans le fil, la colonne de droite et Marketplace.</p></div>
+<div><h3>Recherche Google</h3><p>Les résultats et produits sponsorisés, et les publicités dans l’Aperçu IA.</p></div>
+<div><h3>Sites de vidéos et de téléchargement</h3><p>Les onglets pop-up, les redirections et les faux boutons « Télécharger ».</p></div>
+<div><h3>Sites chinois, russes, japonais et coréens</h3><p>Des listes publicitaires régionales, pour des sites comme bilibili, Sina, NetEase, Sohu, Naver, Daum, Dzen et Mail.ru.</p></div>
+<div><h3>Tous les autres sites</h3><p>22 353 sites avec leurs propres règles de masquage, et les règles EasyList partout.</p></div>
+</div></section>
+
 <section id="screens"><h2>Écrans</h2><p class="lead">Les écrans 2, 3, 4 et 6 utilisent un historique d’exemple.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="La fenêtre : ce qui a été bloqué sur cette page, et qui a tenté de vous identifier par fingerprinting" loading="lazy" width="1280" height="800"><figcaption>La fenêtre : ce qui a été bloqué sur cette page, et qui a tenté de vous identifier par fingerprinting</figcaption></figure><figure><img src="../img/2-follow.png" alt="Qui vous suit : les entreprises qui vous ont suivi sur le plus de sites" loading="lazy" width="1280" height="800"><figcaption>Qui vous suit : les entreprises qui vous ont suivi sur le plus de sites</figcaption></figure><figure><img src="../img/3-map.png" alt="Où se trouvent les entreprises qui ont tenté de vous traquer" loading="lazy" width="1280" height="800"><figcaption>Où se trouvent les entreprises qui ont tenté de vous traquer</figcaption></figure><figure><img src="../img/4-recap.png" alt="Des bilans mensuels et annuels à partager" loading="lazy" width="1280" height="800"><figcaption>Des bilans mensuels et annuels à partager</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Une alerte quand un script tente d’identifier votre appareil" loading="lazy" width="1280" height="800"><figcaption>Une alerte quand un script tente d’identifier votre appareil</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Succès : 23 badges à 177 niveaux" loading="lazy" width="1280" height="800"><figcaption>Succès : 23 badges à 177 niveaux</figcaption></figure><figure><img src="../img/7-welcome.png" alt="La page d’accueil qui s’ouvre après l’installation" loading="lazy" width="1280" height="800"><figcaption>La page d’accueil qui s’ouvre après l’installation</figcaption></figure><figure><img src="../img/8-settings.png" alt="Réglages : options de confidentialité en plus, sponsors YouTube sautés et sites exemptés" loading="lazy" width="1280" height="800"><figcaption>Réglages : options de confidentialité en plus, sponsors YouTube sautés et sites exemptés</figcaption></figure></div></section>
 
 <section id="numbers"><h2>En chiffres</h2>
 <div class="stats">
-<div><b>15 034</b><span>règles de blocage réseau</span></div>
+<div><b>83 325</b><span>règles au total</span></div>
+<div><b>22 353</b><span>sites avec leurs propres règles</span></div>
+<div><b>17 262</b><span>règles de blocage réseau</span></div>
 <div><b>96</b><span>entreprises de traçage nommées</span></div>
 <div><b>196</b><span>de leurs domaines reconnus</span></div>
 <div><b>17</b><span>pays où elles sont basées</span></div>
