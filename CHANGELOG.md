@@ -2,6 +2,11 @@
 
 What changed in each version. Newest first.
 
+## 2026.12.29.2 (2026-12-29)
+
+- Pop-up and pop-under ads: new tabs and windows that pages open to ad addresses are closed (about 2,700 pop-up filters from EasyList). Exempt sites keep their pop-ups.
+- Clearer store summary in all 13 languages.
+
 ## 2026.12.29.1 (2026-12-29)
 
 - YouTube: after a removed ad, videos often start sooner (the player's built-in wait is skipped where YouTube uses it).
