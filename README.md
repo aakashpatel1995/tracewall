@@ -6,7 +6,7 @@
 
 An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
 
-- Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy
+- Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy, plus regional lists for Chinese, Russian, Japanese and Korean sites (only their rules for named sites and ad servers, see `scripts/lib/regional.mjs`)
 - Rejects cookie consent banners: clicks "Reject all" for you on 2,000+ sites and consent tools (DuckDuckGo's Autoconsent), and hides the rest with the EasyList Cookie List. One switch in the popup turns both off
 - Hides leftover ad containers on the page
 - Strips tracking parameters such as `utm_source` and `fbclid` from page URLs
@@ -189,7 +189,7 @@ The installed version is shown in the extension. When Chrome has a newer version
 
 ## Filter list updates
 
-Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy and EasyList Cookie List and opens a pull request when they changed. It uses no keys or secrets, and nothing is published automatically. To ship new lists: merge that pull request (click **Approve workflows to run** first, so the tests run), start a version with `npm run release -- "Updated filter lists"`, and upload the zip in the Chrome Web Store dashboard. Chrome does not let an extension download new rules by itself, so new lists reach users only with a new version.
+Every Monday a GitHub workflow rebuilds the blocking rules from the latest EasyList, EasyPrivacy, EasyList Cookie List and the regional lists and opens a pull request when they changed. It uses no keys or secrets, and nothing is published automatically. To ship new lists: merge that pull request (click **Approve workflows to run** first, so the tests run), start a version with `npm run release -- "Updated filter lists"`, and upload the zip in the Chrome Web Store dashboard. Chrome does not let an extension download new rules by itself, so new lists reach users only with a new version.
 
 ## Translations
 
@@ -203,7 +203,7 @@ GPL-3.0-or-later. See `LICENSE`.
 
 Tracewall is and stays free. Anyone may share or change the code under the GPL, and every changed version must stay free and open too. The name "Tracewall" and its logo are not part of that licence: see [TRADEMARKS.md](TRADEMARKS.md).
 
-The files in `rules/` are derived from EasyList, EasyPrivacy and the EasyList Cookie List, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0, except `rules/autoconsent.json`.
+The files in `rules/` are derived from EasyList, EasyPrivacy and the EasyList Cookie List, © The EasyList authors, which are dual-licensed under GPL-3.0 and CC BY-SA 3.0, except `rules/autoconsent.json`. `rules/ads.json`, `rules/popups.json` and `rules/specific.json` also include rules from [EasyList China](https://github.com/easylist/easylistchina) and [RU AdList](https://github.com/easylist/ruadlist) (© their authors, same licences as EasyList), the [AdGuard Japanese filter](https://github.com/AdguardTeam/AdguardFilters) (© AdGuard, GPL-3.0) and [List-KR](https://github.com/List-KR/List-KR) (© the List-KR authors, GPL-3.0).
 
 `src/vendor/autoconsent/` and `rules/autoconsent.json` are DuckDuckGo's [Autoconsent](https://github.com/duckduckgo/autoconsent), © DuckDuckGo, Inc., under the Mozilla Public License 2.0 (`src/vendor/autoconsent/LICENSE`), unmodified. The MPL-2.0 allows them to be combined with GPL-3.0 code.
 

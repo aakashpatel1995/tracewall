@@ -13,12 +13,25 @@ import path from 'node:path';
 import { compile, buildCosmetics, buildCssBundle, parseStyleRule, selectorsToCss } from './lib/convert.mjs';
 import { TRACKING_PARAMS } from './lib/tracking-params.mjs';
 import { compilePopups } from './lib/popups.mjs';
+import { regionalOnly } from './lib/regional.mjs';
 
 // A list with `separateCss` keeps its cosmetic rules out of generic.css and
 // specific.json, in rules/<id>.css and rules/<id>-specific.json, so its switch
 // in the popup turns the hiding off too (see applyStateNow in background.js).
 const LISTS = [
-  { id: 'ads', url: 'https://easylist.to/easylist/easylist.txt', extra: 'tracewall-filters.txt' },
+  {
+    id: 'ads',
+    url: 'https://easylist.to/easylist/easylist.txt',
+    extra: 'tracewall-filters.txt',
+    // Regional lists for sites EasyList covers lightly. Only their parts that
+    // cannot touch other sites are taken (see regionalOnly below).
+    regional: [
+      'https://easylist-downloads.adblockplus.org/easylistchina.txt', // EasyList China (GPL-3.0 / CC BY-SA 3.0)
+      'https://easylist-downloads.adblockplus.org/advblock.txt', // RU AdList (CC BY-SA 3.0)
+      'https://filters.adtidy.org/extension/ublock/filters/7.txt', // AdGuard Japanese filter (GPL-3.0)
+      'https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-uBlockOrigin.txt', // List-KR (GPL-3.0)
+    ],
+  },
   { id: 'privacy', url: 'https://easylist.to/easylist/easyprivacy.txt' },
   {
     // EasyList Cookie List. The uBlock Origin build of the same list adds
@@ -49,6 +62,7 @@ for (const list of LISTS) {
   // Tracewall's own filters (scripts/lib/), added after the list so they
   // compile with it and follow the same switch in the popup.
   if (list.extra) text += '\n' + (await readFile(path.join(libDir, list.extra), 'utf8'));
+  for (const url of list.regional ?? []) text += '\n' + regionalOnly(await download(url));
   const { rules, cosmetics, stats } = compile(text);
   // Pop-up filters, which blocking rules cannot express (src/popups.js).
   if (list.id === 'ads') {
