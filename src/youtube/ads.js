@@ -91,7 +91,7 @@
   replace(window, 'fetch', (origFetch) => ({ fetch(input, init) {
     const url = typeof input === 'string' ? input : input?.url ?? String(input);
     const p = origFetch.call(this, input, init);
-    if (!/\/youtubei\/v1\/(player|next)\b/.test(url)) return p;
+    if (!/\/youtubei\/v1\/(player|next)\b|\/get_watch\b|\/playlist\?/.test(url)) return p;
     return p.then(async (res) => {
       try {
         const text = await res.clone().text();
@@ -117,6 +117,14 @@
       // Already locked by the page: the other paths still apply.
     }
   }
+
+  // 3. The wait: when the ad schedule is gone, YouTube's player starts a
+  // 17-second timer (with a built-in function as its callback) before the
+  // video may play. Let that timer, and only that one, fire at once.
+  replace(window, 'setTimeout', (real) => ({ setTimeout(fn, delay, ...rest) {
+    if (+delay === 17000 && typeof fn === 'function' && toString.call(fn).includes('[native code]')) delay = 17;
+    return real.call(this, fn, delay, ...rest);
+  } }).setTimeout);
 
   // 2. Skip any ad that plays anyway.
   let mutedByUs = false;
