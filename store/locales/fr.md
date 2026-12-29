@@ -45,4 +45,4 @@ Les passages sponsorisés proviennent de SponsorBlock (sponsor.ajay.app), sous l
 Quand vous installez Tracewall, Chrome indique qu'il peut « lire et modifier toutes vos données sur tous les sites Web ». Toute extension de ce type a besoin de cet accès pour filtrer les requêtes et masquer les emplacements publicitaires sur les pages que vous visitez. Tracewall ne l'utilise que pour cela, sur votre appareil.
 
 LIMITES CONNUES
-Tracewall ne supprime pas les publicités vidéo dans les flux YouTube ou Twitch, et certains sites peuvent encore détecter qu'il est utilisé.
+Tracewall ne supprime pas les publicités dans les flux Twitch. Sur YouTube, la vidéo peut attendre à peu près la durée de la publicité supprimée, et certains sites peuvent encore détecter qu'il est utilisé.

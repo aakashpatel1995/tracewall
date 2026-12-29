@@ -45,4 +45,4 @@ TENTANG PERINGATAN IZIN
 Saat Anda memasang Tracewall, Chrome memperingatkan bahwa ekstensi ini dapat "membaca dan mengubah semua data Anda di semua situs". Ekstensi apa pun yang sejenis memerlukan akses ini untuk memfilter permintaan dan menyembunyikan wadah iklan di halaman yang Anda kunjungi. Tracewall hanya menggunakannya untuk itu, di perangkat Anda.
 
 BATASAN YANG DIKETAHUI
-Tracewall tidak menghapus iklan video di dalam siaran YouTube atau Twitch, dan beberapa situs mungkin masih bisa mendeteksi bahwa Tracewall sedang digunakan.
+Tracewall tidak menghapus iklan di dalam siaran Twitch. Di YouTube, video mungkin menunggu kira-kira selama durasi iklan yang dihapus, dan beberapa situs mungkin masih bisa mendeteksi bahwa Tracewall sedang digunakan.

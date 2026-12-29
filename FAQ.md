@@ -22,7 +22,7 @@ Tracewall uses the community EasyList and EasyPrivacy filter lists, updated with
 
 ## Does it block YouTube or Twitch video ads?
 
-No. Ads inside YouTube and Twitch streams can't be blocked reliably with Chrome's Manifest V3 rules. Tracewall can skip **sponsor segments** (paid reads by the creator) in YouTube videos if you switch that on.
+YouTube: yes. Ads before and during videos are removed, and the ad boxes beside the player are hidden. When YouTube had planned an ad, it sometimes holds the video back for about the ad's length, so you may see a short black wait instead of the ad. YouTube changes often: if ads come back, use **Ads still showing on this site?** in the popup. Twitch: no, its ads are built into the stream. Tracewall can also skip **sponsor segments** (paid reads by the creator) in YouTube videos if you switch that on.
 
 ## How is Tracewall different from uBlock Origin Lite?
 

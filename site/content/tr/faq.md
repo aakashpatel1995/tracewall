@@ -22,7 +22,7 @@ Tracewall, her sürümle güncellenen topluluk filtre listeleri EasyList ve Easy
 
 ## YouTube veya Twitch video reklamlarını engelliyor mu?
 
-Hayır. YouTube ve Twitch yayınlarının içindeki reklamlar, Chrome'un Manifest V3 kurallarıyla güvenilir şekilde engellenemez. Bunu açarsanız Tracewall, YouTube videolarındaki **sponsor bölümlerini** (içerik üreticisinin okuduğu ücretli tanıtımlar) atlayabilir.
+YouTube: evet. Videolardan önce ve video sırasında çıkan reklamlar kaldırılır, oynatıcının yanındaki reklam kutuları gizlenir. YouTube bir reklam planlamışsa videoyu bazen yaklaşık o reklamın süresi kadar bekletir; bu yüzden reklam yerine kısa bir süre siyah ekran görebilirsiniz. YouTube sık değişir: reklamlar geri gelirse açılır penceredeki **Bu sitede hâlâ reklam mı görüyorsunuz?** bağlantısını kullanın. Twitch: hayır, reklamları yayının içine gömülüdür. Bunu açarsanız Tracewall, YouTube videolarındaki **sponsor bölümlerini** (içerik üreticisinin okuduğu ücretli tanıtımlar) de atlayabilir.
 
 ## Tracewall'un uBlock Origin Lite'tan farkı ne?
 
