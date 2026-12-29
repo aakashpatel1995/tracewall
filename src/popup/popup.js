@@ -11,6 +11,7 @@ import { badgeName, parseKey } from '../achievements.js';
 import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 import { adLeakUrl, browserName } from '../options/report.js';
+import { siteOf, isStrictValue } from '../popups.js';
 
 // Firefox for Android opens the popup as a full page (see popup.css), and
 // pages opened from it would load behind it, so it closes itself there.
@@ -37,12 +38,16 @@ const pickButton = document.getElementById('pick');
 const reloadButton = document.getElementById('reload');
 const resetCustom = document.getElementById('reset-custom');
 const reportAds = document.getElementById('report-ads');
+const strictRow = document.getElementById('strict-row');
+const strictSwitch = document.getElementById('strict');
+const strictAuto = document.getElementById('strict-auto');
 
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const url = tab?.url ? new URL(tab.url) : null;
 const isWebPage = url && (url.protocol === 'http:' || url.protocol === 'https:');
 const host = isWebPage ? url.hostname.replace(/^www\./, '') : null;
 const page = isWebPage ? pageKey(tab.url) : null; // this exact page, without query string
+const site = isWebPage ? siteOf(url.hostname.toLowerCase()) : null; // "news.bbc.co.uk" -> "bbc.co.uk"
 
 // What the service worker logged for this tab's current page (src/blocklog.js).
 const key = `tab:${tab?.id}`;
@@ -56,12 +61,13 @@ const record = stored && url && stored.site === url.hostname ? stored : null;
 // not reloaded behind the user's back. A change that only applies to newly
 // loaded pages shows a "Reload page to apply" button instead.
 
-const saved = await chrome.storage.local.get(['enabled', 'allowlist', 'exemptPages', 'customSelectors']);
+const saved = await chrome.storage.local.get(['enabled', 'allowlist', 'exemptPages', 'customSelectors', 'strictPopups']);
 const state = {
   enabled: saved.enabled ?? true,
   allowlist: saved.allowlist ?? [], // exempt sites
   exemptPages: saved.exemptPages ?? [], // exempt single pages
   customSelectors: saved.customSelectors ?? {},
+  strictPopups: saved.strictPopups ?? {}, // site -> 'on' | 'auto' | 'off'
   needsReload: false,
 };
 
@@ -117,6 +123,12 @@ function render() {
   resetCustom.hidden = !siteControls || !hidden;
   resetCustom.textContent = tp('popup_restoreHidden', hidden);
 
+  // Strict pop-up blocking for this site (src/popups.js).
+  const strict = state.strictPopups[site];
+  strictRow.hidden = !siteControls || paused;
+  strictSwitch.checked = isStrictValue(strict);
+  strictAuto.hidden = strict !== 'auto';
+
   reloadButton.hidden = !(state.needsReload && host);
 }
 
@@ -165,6 +177,15 @@ togglePage.addEventListener('click', async () => {
     state.needsReload = true;
   }
   togglePage.disabled = false;
+  render();
+});
+
+// Strict pop-up blocking: every new tab this site opens that the user did not
+// click a link to is closed. Turned off here, it stays off (no automatic re-enable).
+strictSwitch.addEventListener('change', async () => {
+  const { strictPopups = {} } = await chrome.storage.local.get('strictPopups');
+  state.strictPopups = { ...strictPopups, [site]: strictSwitch.checked ? 'on' : 'off' };
+  await chrome.storage.local.set({ strictPopups: state.strictPopups });
   render();
 });
 

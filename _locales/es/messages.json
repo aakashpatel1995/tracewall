@@ -68,6 +68,12 @@
   "popup_reportAds": {
     "message": "¿Sigues viendo anuncios en este sitio?"
   },
+  "popup_strictPopups": {
+    "message": "Bloquear todas las ventanas emergentes de este sitio"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Activado porque este sitio abrió ventanas emergentes con anuncios"
+  },
   "popup_reloadToApply": {
     "message": "Recargar para aplicar"
   },

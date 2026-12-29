@@ -62,6 +62,12 @@
   "popup_reportAds": {
     "message": "这个网站上仍有广告？"
   },
+  "popup_strictPopups": {
+    "message": "拦截此网站的所有弹出窗口"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "已开启，因为此网站打开过广告弹窗"
+  },
   "popup_reloadToApply": {
     "message": "重新加载页面以应用"
   },

@@ -170,3 +170,21 @@ document.addEventListener('tracewall:fp', (event) => {
     // not ours, or not well formed
   }
 });
+
+// Strict pop-up blocking (src/popups.js) lets a site open a new tab only where
+// the user clicked a link to. Tell the service worker what each click was on:
+// the link's address, and whether that link is stretched invisibly over the
+// page, the usual trick for turning any click into an ad tab.
+const reportClick = (target) => {
+  const link = target instanceof Element ? target.closest('a[href]') : null;
+  let overlay = false;
+  if (link) {
+    const r = link.getBoundingClientRect();
+    const big = r.width * r.height > innerWidth * innerHeight * 0.4;
+    const empty = !(link.innerText || '').trim() && !link.querySelector('img, picture, video, svg, canvas');
+    overlay = big && (empty || Number(getComputedStyle(link).opacity) < 0.1);
+  }
+  chrome.runtime.sendMessage({ type: 'click', href: link?.href ?? '', overlay }).catch(() => {});
+};
+addEventListener('pointerdown', (event) => { if (event.isTrusted) reportClick(event.target); }, true);
+addEventListener('keydown', (event) => { if (event.isTrusted && event.key === 'Enter') reportClick(event.target); }, true);

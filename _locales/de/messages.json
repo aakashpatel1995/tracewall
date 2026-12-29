@@ -65,6 +65,12 @@
   "popup_reportAds": {
     "message": "Siehst du hier noch Werbung?"
   },
+  "popup_strictPopups": {
+    "message": "Alle Pop-ups auf dieser Website blockieren"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Eingeschaltet, weil diese Website Werbe-Pop-ups geöffnet hat"
+  },
   "popup_reloadToApply": {
     "message": "Neu laden zum Übernehmen"
   },

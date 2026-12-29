@@ -339,8 +339,9 @@ chrome.runtime.setUninstallURL?.(goodbyeUrl(chrome.i18n.getUILanguage()));
 chrome.runtime.onStartup.addListener(() => applyState());
 
 // Pop-up ads (src/popups.js): close new tabs a page opens to an ad address,
-// while Tracewall and its ads list are on and the page is not exempt.
-watchPopups({
+// and send back tabs an ad takes over, while Tracewall and its ads list are on
+// and the page is not exempt.
+const recordClick = watchPopups({
   shouldBlock: async (openerUrl) => {
     if (!(await isEnabled())) return false;
     if (!(await chrome.declarativeNetRequest.getEnabledRulesets()).includes(ADS_RULESET_ID)) return false;
@@ -357,6 +358,10 @@ chrome.permissions.onAdded.addListener(() => applyState());
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
   if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
+  if (message?.type === 'click' && sender.tab) {
+    recordClick(sender.tab.id, message); // strict pop-up blocking, src/popups.js
+    return;
+  }
   if (message?.type === 'cosmetic' && sender.tab) {
     injectSpecificCss(message.hostname, sender).catch(() => {});
     return;

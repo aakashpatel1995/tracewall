@@ -62,6 +62,12 @@
   "popup_reportAds": {
     "message": "このサイトにまだ広告が表示されますか？"
   },
+  "popup_strictPopups": {
+    "message": "このサイトのポップアップをすべてブロック"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "このサイトが広告のポップアップを開いたため、オンにしました"
+  },
   "popup_reloadToApply": {
     "message": "再読み込みして適用"
   },

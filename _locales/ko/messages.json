@@ -62,6 +62,12 @@
   "popup_reportAds": {
     "message": "이 사이트에 아직 광고가 보이나요?"
   },
+  "popup_strictPopups": {
+    "message": "이 사이트의 모든 팝업 차단"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "이 사이트가 광고 팝업을 열어서 켜졌습니다"
+  },
   "popup_reloadToApply": {
     "message": "새로고침해서 적용"
   },

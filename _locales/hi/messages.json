@@ -65,6 +65,12 @@
   "popup_reportAds": {
     "message": "इस साइट पर अब भी विज्ञापन दिख रहे हैं?"
   },
+  "popup_strictPopups": {
+    "message": "इस साइट के सभी पॉप-अप रोकें"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "चालू किया गया, क्योंकि इस साइट ने विज्ञापन वाले पॉप-अप खोले"
+  },
   "popup_reloadToApply": {
     "message": "लागू करने के लिए पेज रीलोड करें"
   },
