@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>यह क्या करता है</h2><p class="lead">सब कुछ आपके ब्राउज़र में चलता है। Tracewall का कोई सर्वर नहीं है, इसलिए आपकी ब्राउज़िंग कहीं भेजी ही नहीं जाती।</p>
 <div class="features">
-<div><h3>विज्ञापन और ट्रैकर ब्लॉक करता है</h3><p>EasyList, EasyPrivacy और EasyList Cookie List के 15,034 नेटवर्क नियम, साथ में 16,520 नियम जो बचे हुए विज्ञापन बॉक्स छिपाते हैं।</p></div>
+<div><h3>विज्ञापन और ट्रैकर ब्लॉक करता है</h3><p>EasyList, EasyPrivacy और EasyList Cookie List के 17,262 नेटवर्क नियम, साथ में 52,722 नियम जो बचे हुए विज्ञापन बॉक्स छिपाते हैं।</p></div>
 <div><h3>कौन आपका पीछा करता है</h3><p>वे कंपनियाँ जिन्होंने सबसे ज़्यादा साइटों पर आपका पीछा किया, वे किन साइटों पर थीं, और उनके मुख्यालय का नक्शा।</p></div>
 <div><h3>कुकी बैनर अस्वीकार करता है</h3><p>जिन बैनरों को यह पहचानता है उन पर आपके लिए &quot;सभी अस्वीकार करें&quot; दबाता है, और बाकी को छिपा देता है।</p></div>
 <div><h3>फ़िंगरप्रिंटिंग पकड़ता है</h3><p>जब कोई स्क्रिप्ट बिना कुकी के आपके डिवाइस को पहचानने की कोशिश करे तो चेतावनी देता है, और जाने-माने ट्रैकर अपने-आप ब्लॉक करता है।</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>बैकअप और रीस्टोर</h3><p>अपना इतिहास एक फ़ाइल में सेव करें और दूसरे कंप्यूटर पर ले जाएँ। कोई खाता नहीं चाहिए।</p></div>
 </div></section>
 
+<section id="coverage"><h2>यह कहाँ विज्ञापन रोकता है</h2><p class="lead">इन साइटों पर टेस्ट किया गया, और हर दिन नए वर्शन से चालू रखा जाता है। बाकी हर जगह वही सूचियाँ आम विज्ञापन नेटवर्क रोकती हैं।</p>
+<div class="features">
+<div><h3>YouTube</h3><p>वीडियो से पहले और बीच के विज्ञापन, और प्लेयर के आसपास के विज्ञापन बॉक्स।</p></div>
+<div><h3>YouTube Music</h3><p>गानों के बीच के विज्ञापन।</p></div>
+<div><h3>Twitch</h3><p>स्ट्रीम के विज्ञापन म्यूट करके तब तक ढके रहते हैं जब तक स्ट्रीम वापस न आए।</p></div>
+<div><h3>Facebook</h3><p>फ़ीड, दाएँ कॉलम और Marketplace में प्रायोजित पोस्ट।</p></div>
+<div><h3>Google सर्च</h3><p>प्रायोजित नतीजे और प्रोडक्ट, और AI Overview में विज्ञापन।</p></div>
+<div><h3>वीडियो और डाउनलोड साइटें</h3><p>पॉप-अप टैब, रीडायरेक्ट और नकली &quot;डाउनलोड&quot; बटन।</p></div>
+<div><h3>चीनी, रूसी, जापानी और कोरियाई साइटें</h3><p>क्षेत्रीय विज्ञापन सूचियाँ, bilibili, Sina, NetEase, Sohu, Naver, Daum, Dzen और Mail.ru जैसी साइटों के लिए।</p></div>
+<div><h3>बाकी सभी साइटें</h3><p>अपने छिपाने के नियमों वाली 22,353 साइटें, और हर जगह EasyList के नियम।</p></div>
+</div></section>
+
 <section id="screens"><h2>स्क्रीन</h2><p class="lead">स्क्रीन 2, 3, 4 और 6 में नमूना ब्राउज़िंग इतिहास है।</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="पॉपअप: इस पेज पर क्या ब्लॉक हुआ, और किसने आपका फ़िंगरप्रिंट लेने की कोशिश की" loading="lazy" width="1280" height="800"><figcaption>पॉपअप: इस पेज पर क्या ब्लॉक हुआ, और किसने आपका फ़िंगरप्रिंट लेने की कोशिश की</figcaption></figure><figure><img src="../img/2-follow.png" alt="कौन आपका पीछा करता है: सबसे ज़्यादा साइटों पर पीछा करने वाली कंपनियाँ" loading="lazy" width="1280" height="800"><figcaption>कौन आपका पीछा करता है: सबसे ज़्यादा साइटों पर पीछा करने वाली कंपनियाँ</figcaption></figure><figure><img src="../img/3-map.png" alt="आपको ट्रैक करने की कोशिश करने वाली कंपनियाँ कहाँ स्थित हैं" loading="lazy" width="1280" height="800"><figcaption>आपको ट्रैक करने की कोशिश करने वाली कंपनियाँ कहाँ स्थित हैं</figcaption></figure><figure><img src="../img/4-recap.png" alt="शेयर करने लायक मासिक और सालाना रीकैप" loading="lazy" width="1280" height="800"><figcaption>शेयर करने लायक मासिक और सालाना रीकैप</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="जब कोई स्क्रिप्ट आपके डिवाइस का फ़िंगरप्रिंट ले तो चेतावनी" loading="lazy" width="1280" height="800"><figcaption>जब कोई स्क्रिप्ट आपके डिवाइस का फ़िंगरप्रिंट ले तो चेतावनी</figcaption></figure><figure><img src="../img/6-achievements.png" alt="उपलब्धियाँ: 177 स्तरों वाले 23 बैज" loading="lazy" width="1280" height="800"><figcaption>उपलब्धियाँ: 177 स्तरों वाले 23 बैज</figcaption></figure><figure><img src="../img/7-welcome.png" alt="इंस्टॉल करने के बाद खुलने वाला स्वागत पेज" loading="lazy" width="1280" height="800"><figcaption>इंस्टॉल करने के बाद खुलने वाला स्वागत पेज</figcaption></figure><figure><img src="../img/8-settings.png" alt="सेटिंग्स: अतिरिक्त प्राइवेसी स्विच, YouTube स्पॉन्सर छोड़ना और छूट वाली साइटें" loading="lazy" width="1280" height="800"><figcaption>सेटिंग्स: अतिरिक्त प्राइवेसी स्विच, YouTube स्पॉन्सर छोड़ना और छूट वाली साइटें</figcaption></figure></div></section>
 
 <section id="numbers"><h2>आँकड़ों में</h2>
 <div class="stats">
-<div><b>15,034</b><span>नेटवर्क ब्लॉकिंग नियम</span></div>
+<div><b>83,325</b><span>कुल नियम</span></div>
+<div><b>22,353</b><span>अपने नियमों वाली साइटें</span></div>
+<div><b>17,262</b><span>नेटवर्क ब्लॉकिंग नियम</span></div>
 <div><b>96</b><span>नाम से पहचानी गई ट्रैकर कंपनियाँ</span></div>
 <div><b>196</b><span>उनके पहचाने गए डोमेन</span></div>
 <div><b>17</b><span>देश जहाँ वे स्थित हैं</span></div>

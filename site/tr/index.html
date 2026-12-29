@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>Neler yapar</h2><p class="lead">Her şey tarayıcınızda çalışır. Tracewall’un sunucusu yoktur, yani gezinme verileriniz hiçbir yere gönderilmez.</p>
 <div class="features">
-<div><h3>Reklamları ve izleyicileri engeller</h3><p>EasyList, EasyPrivacy ve EasyList Cookie List’ten 15.034 ağ kuralı, ayrıca kalan reklam alanlarını gizleyen 16.520 kural.</p></div>
+<div><h3>Reklamları ve izleyicileri engeller</h3><p>EasyList, EasyPrivacy ve EasyList Cookie List’ten 17.262 ağ kuralı, ayrıca kalan reklam alanlarını gizleyen 52.722 kural.</p></div>
 <div><h3>Sizi kim takip ediyor</h3><p>Sizi en çok sitede takip eden şirketler, bulundukları siteler ve merkezlerinin haritası.</p></div>
 <div><h3>Çerez bildirimlerini reddeder</h3><p>Tanıdığı bildirimlerde sizin yerinize “Tümünü reddet”e tıklar, kalanları gizler.</p></div>
 <div><h3>Parmak izi takibini fark eder</h3><p>Bir betik cihazınızı çerezsiz tanımaya çalıştığında uyarır ve bilinen izleyicileri otomatik engeller.</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>Yedekleme ve geri yükleme</h3><p>Geçmişinizi bir dosyaya kaydedin ve başka bir bilgisayara taşıyın. Hesap gerekmez.</p></div>
 </div></section>
 
+<section id="coverage"><h2>Reklamları nerede engeller</h2><p class="lead">Bu sitelerde test edildi ve her gün yeni bir sürümle çalışır durumda tutuluyor. Diğer her yerde aynı listeler yaygın reklam ağlarını engeller.</p>
+<div class="features">
+<div><h3>YouTube</h3><p>Videolardan önce ve sırasında çıkan video reklamları ve oynatıcının etrafındaki reklam kutuları.</p></div>
+<div><h3>YouTube Music</h3><p>Şarkılar arasındaki reklamlar.</p></div>
+<div><h3>Twitch</h3><p>Yayın reklamları, yayın geri gelene kadar sessize alınır ve kapatılır.</p></div>
+<div><h3>Facebook</h3><p>Akıştaki, sağ sütundaki ve Marketplace’teki sponsorlu gönderiler.</p></div>
+<div><h3>Google Arama</h3><p>Sponsorlu sonuçlar ve ürünler, ayrıca Yapay Zeka Genel Bakış’taki reklamlar.</p></div>
+<div><h3>Video ve indirme siteleri</h3><p>Açılır sekmeler, yönlendirmeler ve sahte &quot;İndir&quot; düğmeleri.</p></div>
+<div><h3>Çin, Rus, Japon ve Kore siteleri</h3><p>bilibili, Sina, NetEase, Sohu, Naver, Daum, Dzen ve Mail.ru gibi siteler için bölgesel reklam listeleri.</p></div>
+<div><h3>Diğer tüm siteler</h3><p>Kendi gizleme kuralları olan 22.353 site ve her yerde EasyList kuralları.</p></div>
+</div></section>
+
 <section id="screens"><h2>Ekranlar</h2><p class="lead">2, 3, 4 ve 6 numaralı ekranlar örnek gezinme geçmişi kullanır.</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="Açılır pencere: bu sayfada neyin engellendiği ve kimin parmak izi almaya çalıştığı" loading="lazy" width="1280" height="800"><figcaption>Açılır pencere: bu sayfada neyin engellendiği ve kimin parmak izi almaya çalıştığı</figcaption></figure><figure><img src="../img/2-follow.png" alt="Sizi kim takip ediyor: sizi en çok sitede takip eden şirketler" loading="lazy" width="1280" height="800"><figcaption>Sizi kim takip ediyor: sizi en çok sitede takip eden şirketler</figcaption></figure><figure><img src="../img/3-map.png" alt="Sizi izlemeye çalışan şirketlerin merkezleri" loading="lazy" width="1280" height="800"><figcaption>Sizi izlemeye çalışan şirketlerin merkezleri</figcaption></figure><figure><img src="../img/4-recap.png" alt="Paylaşabileceğiniz aylık ve yıllık özetler" loading="lazy" width="1280" height="800"><figcaption>Paylaşabileceğiniz aylık ve yıllık özetler</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="Bir betik cihazınızın parmak izini almaya çalıştığında uyarı" loading="lazy" width="1280" height="800"><figcaption>Bir betik cihazınızın parmak izini almaya çalıştığında uyarı</figcaption></figure><figure><img src="../img/6-achievements.png" alt="Başarılar: 177 seviyeli 23 rozet" loading="lazy" width="1280" height="800"><figcaption>Başarılar: 177 seviyeli 23 rozet</figcaption></figure><figure><img src="../img/7-welcome.png" alt="Yüklemeden sonra açılan karşılama sayfası" loading="lazy" width="1280" height="800"><figcaption>Yüklemeden sonra açılan karşılama sayfası</figcaption></figure><figure><img src="../img/8-settings.png" alt="Ayarlar: ekstra gizlilik düğmeleri, YouTube sponsorlarını atlama ve hariç tutulan siteler" loading="lazy" width="1280" height="800"><figcaption>Ayarlar: ekstra gizlilik düğmeleri, YouTube sponsorlarını atlama ve hariç tutulan siteler</figcaption></figure></div></section>
 
 <section id="numbers"><h2>Rakamlarla</h2>
 <div class="stats">
-<div><b>15.034</b><span>ağ engelleme kuralı</span></div>
+<div><b>83.325</b><span>toplam kural</span></div>
+<div><b>22.353</b><span>kendi kuralları olan site</span></div>
+<div><b>17.262</b><span>ağ engelleme kuralı</span></div>
 <div><b>96</b><span>adıyla bilinen izleyici şirket</span></div>
 <div><b>196</b><span>alan adı tanınıyor</span></div>
 <div><b>17</b><span>ülkede merkezleri var</span></div>

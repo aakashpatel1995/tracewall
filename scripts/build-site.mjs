@@ -156,7 +156,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -372,12 +372,16 @@ export function page(lang = 'en') {
   const categories = [...new Set(rows.flatMap((r) => r.categories))].sort();
   const count = (file) => json(`rules/${file}.json`).length;
   const network = count('ads') + count('privacy') + count('cookies');
-  const cosmetic = Object.values(json('rules/specific.json')).flat().length;
+  const specificRules = json('rules/specific.json');
+  const cosmetic = Object.values(specificRules).flat().length;
+  const genericCss = readFileSync(new URL('rules/generic.css', root), 'utf8').split('\n').filter((l) => l.trim()).length;
+  const totalRules = network + cosmetic + genericCss;
+  const sitesWithRules = Object.keys(specificRules).length;
   const version = json('manifest.json').version;
   const languages = readdirSync(new URL('_locales/', root)).length;
   const store = `${STORE_URL}&hl=${L.store}`;
   const shotFiles = ['1-popup', '2-follow', '3-map', '4-recap', '5-fingerprint', '6-achievements', '7-welcome', '8-settings'];
-  const stats = [fmt(network), rows.length, domainCount, countryCount];
+  const stats = [fmt(totalRules), fmt(sitesWithRules), fmt(network), rows.length, domainCount, countryCount];
 
   const trackerTable = rows
     .map((r) => {
@@ -427,14 +431,19 @@ ${FIREFOX_URL ? '' : `<p class="soon">${esc(s.firefoxSoon)}</p>`}
 ${s.features.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(fill(p, { network: fmt(network), cosmetic: fmt(cosmetic) }))}</p></div>`).join('\n')}
 </div></section>
 
+<section id="coverage"><h2>${esc(s.coverageH)}</h2><p class="lead">${esc(s.coverageLead)}</p>
+<div class="features">
+${s.coverage.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(fill(p, { sites: fmt(sitesWithRules) }))}</p></div>`).join('\n')}
+</div></section>
+
 <section id="screens"><h2>${esc(s.screensH)}</h2><p class="lead">${esc(s.screensLead)}</p>
 <div class="shots">${shotFiles.map((f, i) => `<figure><img src="${base}img/${f}.png" alt="${esc(s.shots[i])}" loading="lazy" width="1280" height="800"><figcaption>${esc(s.shots[i])}</figcaption></figure>`).join('')}</div></section>
 
 <section id="numbers"><h2>${esc(s.numbersH)}</h2>
 <div class="stats">
 ${stats.map((v, i) => `<div><b>${v}</b><span>${esc(s.stats[i])}</span></div>`).join('\n')}
-<div><b id="gh-stars">–</b><span>${esc(s.stats[4])}</span></div>
-<div><b id="gh-downloads">–</b><span>${esc(s.stats[5])}</span></div>
+<div><b id="gh-stars">–</b><span>${esc(s.stats[6])}</span></div>
+<div><b id="gh-downloads">–</b><span>${esc(s.stats[7])}</span></div>
 </div>
 <p class="note">${esc(fill(s.numbersNote, { version }))}</p></section>
 

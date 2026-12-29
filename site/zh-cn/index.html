@@ -70,7 +70,7 @@ section .lead{font-size:18px;margin:0 0 64px;max-width:680px}
 .card{padding:36px 32px;border:1px solid var(--line);border-radius:0;background:transparent}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px 32px}.shots figure{margin:0}
 .shots img{width:100%;height:auto;border-radius:0;border:1px solid var(--line)}.shots figcaption{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.02em}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:36px 24px 8px 0}.stats b{display:block;font-size:44px;font-weight:400;letter-spacing:-.04em;color:var(--text)}.stats div:first-child b{color:var(--volt)}
 .stats span{display:block;margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -127,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="wrap">
 <section id="features"><h2>功能介绍</h2><p class="lead">一切都在你的浏览器中运行。Tracewall 没有服务器，你的浏览记录无处可发。</p>
 <div class="features">
-<div><h3>拦截广告和跟踪器</h3><p>来自 EasyList、EasyPrivacy 和 EasyList Cookie List 的 15,034 条网络规则，另有 16,520 条隐藏残留广告位的规则。</p></div>
+<div><h3>拦截广告和跟踪器</h3><p>来自 EasyList、EasyPrivacy 和 EasyList Cookie List 的 17,262 条网络规则，另有 52,722 条隐藏残留广告位的规则。</p></div>
 <div><h3>谁在跟踪你</h3><p>在最多网站上跟踪你的公司、它们出现在哪些网站，以及总部所在地地图。</p></div>
 <div><h3>拒绝 Cookie 横幅</h3><p>遇到已知横幅时替你点击&quot;全部拒绝&quot;，其余的直接隐藏。</p></div>
 <div><h3>识别指纹追踪</h3><p>当脚本试图在没有 Cookie 的情况下识别你的设备时发出警告，并自动拦截已知跟踪器。</p></div>
@@ -137,12 +137,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div><h3>备份与恢复</h3><p>把历史记录保存为文件，在另一台电脑上恢复。无需账号。</p></div>
 </div></section>
 
+<section id="coverage"><h2>在哪里拦截广告</h2><p class="lead">已在这些网站上测试，并且每天发布新版本保持有效。在其他网站上，同样的列表会拦截常见的广告网络。</p>
+<div class="features">
+<div><h3>YouTube</h3><p>视频播放前和播放中的广告，以及播放器周围的广告框。</p></div>
+<div><h3>YouTube Music</h3><p>歌曲之间的广告。</p></div>
+<div><h3>Twitch</h3><p>直播广告会被静音并遮挡，直到直播恢复。</p></div>
+<div><h3>Facebook</h3><p>动态、右侧栏和 Marketplace 中的赞助帖子。</p></div>
+<div><h3>Google 搜索</h3><p>赞助结果和商品，以及 AI 概览中的广告。</p></div>
+<div><h3>视频和下载网站</h3><p>弹出标签页、跳转和虚假的“下载”按钮。</p></div>
+<div><h3>中文、俄语、日语和韩语网站</h3><p>地区广告列表，适用于 bilibili、新浪、网易、搜狐、Naver、Daum、Dzen 和 Mail.ru 等网站。</p></div>
+<div><h3>其他所有网站</h3><p>22,353 个网站有专门的隐藏规则，所有网站都使用 EasyList 规则。</p></div>
+</div></section>
+
 <section id="screens"><h2>截图</h2><p class="lead">截图 2、3、4、6 使用示例浏览记录。</p>
 <div class="shots"><figure><img src="../img/1-popup.png" alt="弹出窗口：本页拦截了什么，以及谁试图获取你的设备指纹" loading="lazy" width="1280" height="800"><figcaption>弹出窗口：本页拦截了什么，以及谁试图获取你的设备指纹</figcaption></figure><figure><img src="../img/2-follow.png" alt="谁在跟踪你：在最多网站上跟踪你的公司" loading="lazy" width="1280" height="800"><figcaption>谁在跟踪你：在最多网站上跟踪你的公司</figcaption></figure><figure><img src="../img/3-map.png" alt="试图跟踪你的公司的总部所在地" loading="lazy" width="1280" height="800"><figcaption>试图跟踪你的公司的总部所在地</figcaption></figure><figure><img src="../img/4-recap.png" alt="可分享的月度和年度回顾" loading="lazy" width="1280" height="800"><figcaption>可分享的月度和年度回顾</figcaption></figure><figure><img src="../img/5-fingerprint.png" alt="脚本试图获取设备指纹时的警告" loading="lazy" width="1280" height="800"><figcaption>脚本试图获取设备指纹时的警告</figcaption></figure><figure><img src="../img/6-achievements.png" alt="成就：23 枚共 177 个等级的徽章" loading="lazy" width="1280" height="800"><figcaption>成就：23 枚共 177 个等级的徽章</figcaption></figure><figure><img src="../img/7-welcome.png" alt="安装后打开的欢迎页面" loading="lazy" width="1280" height="800"><figcaption>安装后打开的欢迎页面</figcaption></figure><figure><img src="../img/8-settings.png" alt="设置：更多隐私开关、跳过 YouTube 赞助片段和排除的网站" loading="lazy" width="1280" height="800"><figcaption>设置：更多隐私开关、跳过 YouTube 赞助片段和排除的网站</figcaption></figure></div></section>
 
 <section id="numbers"><h2>数据一览</h2>
 <div class="stats">
-<div><b>15,034</b><span>条网络拦截规则</span></div>
+<div><b>83,325</b><span>规则总数</span></div>
+<div><b>22,353</b><span>有专门规则的网站</span></div>
+<div><b>17,262</b><span>条网络拦截规则</span></div>
 <div><b>96</b><span>家有名可查的跟踪公司</span></div>
 <div><b>196</b><span>个已识别的域名</span></div>
 <div><b>17</b><span>个总部所在国家</span></div>
