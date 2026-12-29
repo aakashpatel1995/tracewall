@@ -1303,5 +1303,11 @@
   },
   "options_fakeDlDetail": {
     "message": "다운로드 및 스트리밍 사이트에서 실제로는 다른 사이트로 이동하는 광고인 \"다운로드\", \"재생\" 버튼을 숨깁니다. 진짜 다운로드 링크와 파일 호스팅은 숨기지 않습니다."
+  },
+  "twitch_adCovered": {
+    "message": "Tracewall이 광고를 음소거하고 가렸어요"
+  },
+  "twitch_backIn": {
+    "message": "$1 후 방송으로 돌아가요"
   }
 }

@@ -1986,5 +1986,13 @@
   "options_fakeDlDetail": {
     "message": "On download and streaming sites, hides \"Download\" and \"Play\" buttons that are really ads leading to other sites. Real download links and file hosts are never hidden.",
     "description": "Explains the fake download button switch."
+  },
+  "twitch_adCovered": {
+    "message": "Ad break muted and hidden by Tracewall",
+    "description": "Shown over the Twitch player while a stream ad plays (muted and covered)."
+  },
+  "twitch_backIn": {
+    "message": "Stream back in $1",
+    "description": "Under the Twitch ad panel. $1 is Twitch's countdown, like 0:15."
   }
 }

@@ -1669,5 +1669,11 @@
   },
   "options_fakeDlDetail": {
     "message": "Em sites de download e streaming, oculta botões de \"Baixar\" e \"Reproduzir\" que na verdade são anúncios para outros sites. Links de download reais e serviços de arquivos nunca são ocultados."
+  },
+  "twitch_adCovered": {
+    "message": "Intervalo comercial silenciado e oculto pelo Tracewall"
+  },
+  "twitch_backIn": {
+    "message": "A live volta em $1"
   }
 }

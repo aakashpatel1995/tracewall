@@ -1669,5 +1669,11 @@
   },
   "options_fakeDlDetail": {
     "message": "En sitios de descargas y streaming, oculta los botones de «Descargar» y «Reproducir» que en realidad son anuncios hacia otros sitios. Los enlaces de descarga reales y los servicios de archivos nunca se ocultan."
+  },
+  "twitch_adCovered": {
+    "message": "Pausa publicitaria silenciada y oculta por Tracewall"
+  },
+  "twitch_backIn": {
+    "message": "El directo vuelve en $1"
   }
 }

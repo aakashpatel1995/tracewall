@@ -37,6 +37,8 @@ const FINGERPRINT_SCRIPT_ID = 'tracewall-fingerprint';
 const YOUTUBE_SCRIPT_ID = 'tracewall-youtube';
 const YOUTUBE_CSS_ID = 'tracewall-youtube-css';
 const YOUTUBE_MATCHES = ['*://*.youtube.com/*', '*://*.youtube-nocookie.com/*'];
+const TWITCH_SCRIPT_ID = 'tracewall-twitch';
+const TWITCH_MATCHES = ['*://*.twitch.tv/*'];
 
 // Chrome privacy settings Tracewall can change, each behind a switch on the
 // settings page. They need the optional "privacy" permission, which the
@@ -158,7 +160,7 @@ async function applyStateNow() {
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
   // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID, YOUTUBE_SCRIPT_ID, YOUTUBE_CSS_ID]) {
+  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID, YOUTUBE_SCRIPT_ID, YOUTUBE_CSS_ID, TWITCH_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
   if (enabled) {
@@ -186,6 +188,9 @@ async function applyStateNow() {
       // hide the ad boxes around the player. Embeds on other sites too.
       scripts.push({ ...common, id: YOUTUBE_SCRIPT_ID, matches: YOUTUBE_MATCHES, js: ['src/youtube/ads.js'], world: 'MAIN' });
       scripts.push({ ...common, id: YOUTUBE_CSS_ID, matches: YOUTUBE_MATCHES, css: ['src/youtube/ads.css'] });
+      // Twitch stream ads (src/twitch/ads.js): they are part of the stream, so
+      // mute them and cover them with a panel until the stream is back.
+      scripts.push({ ...common, id: TWITCH_SCRIPT_ID, matches: TWITCH_MATCHES, js: ['src/twitch/ads.js'] });
     }
     if (rulesets.includes(COOKIE_RULESET_ID)) {
       // Click "Reject all" where Autoconsent knows the banner (src/consent.js),

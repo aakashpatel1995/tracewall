@@ -1303,5 +1303,11 @@
   },
   "options_fakeDlDetail": {
     "message": "ダウンロードサイトや動画配信サイトで、実は別のサイトへ誘導する広告である「ダウンロード」「再生」ボタンを隠します。本物のダウンロードリンクやファイル共有サービスは隠しません。"
+  },
+  "twitch_adCovered": {
+    "message": "広告をTracewallがミュートして隠しています"
+  },
+  "twitch_backIn": {
+    "message": "配信再開まで $1"
   }
 }

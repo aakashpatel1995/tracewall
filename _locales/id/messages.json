@@ -1303,5 +1303,11 @@
   },
   "options_fakeDlDetail": {
     "message": "Di situs unduhan dan streaming, menyembunyikan tombol \"Unduh\" dan \"Putar\" yang sebenarnya iklan menuju situs lain. Tautan unduhan asli dan layanan file tidak pernah disembunyikan."
+  },
+  "twitch_adCovered": {
+    "message": "Jeda iklan dibisukan dan disembunyikan oleh Tracewall"
+  },
+  "twitch_backIn": {
+    "message": "Siaran kembali dalam $1"
   }
 }
