@@ -17,7 +17,8 @@
 //   - the log of what was blocked (src/blocklog.js)
 
 import { WELCOME_PAGE, goodbyeUrl } from './pages-links.js';
-import { refreshBadges } from './blocklog.js';
+import { logPopupBlocked, refreshBadges } from './blocklog.js';
+import { watchPopups } from './popups.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
@@ -336,6 +337,19 @@ chrome.runtime.setUninstallURL?.(goodbyeUrl(chrome.i18n.getUILanguage()));
 // Re-apply on every browser start, so the browser's state can never drift
 // from the saved settings.
 chrome.runtime.onStartup.addListener(() => applyState());
+
+// Pop-up ads (src/popups.js): close new tabs a page opens to an ad address,
+// while Tracewall and its ads list are on and the page is not exempt.
+watchPopups({
+  shouldBlock: async (openerUrl) => {
+    if (!(await isEnabled())) return false;
+    if (!(await chrome.declarativeNetRequest.getEnabledRulesets()).includes(ADS_RULESET_ID)) return false;
+    const host = new URL(openerUrl).hostname;
+    if (isAllowlisted(host, await getAllowlist())) return false;
+    return !(await getExemptPages()).includes(pageKey(openerUrl));
+  },
+  onBlocked: logPopupBlocked,
+});
 
 // The "privacy" permission was just granted: apply the switches waiting for it.
 chrome.permissions.onAdded.addListener(() => applyState());

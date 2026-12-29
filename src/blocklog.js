@@ -223,4 +223,9 @@ chrome.webRequest.onErrorOccurred.addListener(
   { urls: ['<all_urls>'] },
 );
 
+/** A pop-up ad that `tabId` opened was closed (src/popups.js): count it for that page. */
+export function logPopupBlocked(tabId, url) {
+  enqueue({ kind: 'block', tabId, host: hostOf(url), type: 'popup', time: Date.now() });
+}
+
 chrome.tabs.onRemoved.addListener((tabId) => chrome.storage.session.remove(tabKey(tabId)));

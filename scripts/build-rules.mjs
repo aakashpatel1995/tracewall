@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { compile, buildCosmetics, buildCssBundle, parseStyleRule, selectorsToCss } from './lib/convert.mjs';
 import { TRACKING_PARAMS } from './lib/tracking-params.mjs';
+import { compilePopups } from './lib/popups.mjs';
 
 // A list with `separateCss` keeps its cosmetic rules out of generic.css and
 // specific.json, in rules/<id>.css and rules/<id>-specific.json, so its switch
@@ -49,6 +50,12 @@ for (const list of LISTS) {
   // compile with it and follow the same switch in the popup.
   if (list.extra) text += '\n' + (await readFile(path.join(libDir, list.extra), 'utf8'));
   const { rules, cosmetics, stats } = compile(text);
+  // Pop-up filters, which blocking rules cannot express (src/popups.js).
+  if (list.id === 'ads') {
+    const popups = compilePopups(text);
+    await writeFile(path.join(outDir, 'popups.json'), JSON.stringify(popups));
+    console.log(`popups: ${popups.domains.length} ad hosts, ${popups.rules.length} address patterns, ${popups.exceptions.length} exceptions`);
+  }
 
   await writeFile(path.join(outDir, `${list.id}.json`), JSON.stringify(rules));
   totalRules += rules.length;

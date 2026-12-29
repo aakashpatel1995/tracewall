@@ -143,7 +143,7 @@ These are the honest gaps compared with a mature blocker such as uBlock Origin. 
 - **YouTube video ads** are removed by a page script (`src/youtube/ads.js`) that deletes the ad schedule from the video's data before the player reads it, and mutes and skips any ad that plays anyway. YouTube may still hold the video back for about the length of the ad it wanted to show (a short black wait instead of the ad), and it changes often, so expect fixes. **Twitch stream ads are not blocked**: they are stitched into the stream.
 - **Sites that detect ad blockers** may still show their warning. This also needs scriptlets.
 - **Regex filters** (`/ads[0-9]+/`) are skipped. DNR has `regexFilter`, with size limits.
-- **`$popup`, `$redirect`, `$removeparam`** filters are skipped. Popup and pop-under ads are not blocked.
+- **`$redirect` and `$removeparam`** filters are skipped. **`$popup`** filters are handled outside DNR (`src/popups.js`): a new tab or window a page opens is closed if, within its first 10 seconds and through any redirects, it goes to a pop-up ad address. A pop-under that turns the original tab into the ad is not caught.
 - **Procedural cosmetic filters** (`:-abp-has`, `:has-text`, `#?#`) are skipped.
 - **Cosmetic exceptions** (`#@#`) are handled bluntly: an excepted generic selector is dropped on every site.
 - **Rules update only when the extension does.** MV3 does not allow downloading new rule files at runtime.
