@@ -1974,5 +1974,17 @@
   "popup_popupAdReport": {
     "message": "Close it and report it",
     "description": "Popup link: closes the pop-up tab and opens a pre-filled public report with only the two site names, which the user submits themselves."
+  },
+  "options_adsHeading": {
+    "message": "Ads",
+    "description": "Settings page section heading."
+  },
+  "options_fakeDlTitle": {
+    "message": "Hide fake download buttons",
+    "description": "Settings switch: hide ad links disguised as download or play buttons."
+  },
+  "options_fakeDlDetail": {
+    "message": "On download and streaming sites, hides \"Download\" and \"Play\" buttons that are really ads leading to other sites. Real download links and file hosts are never hidden.",
+    "description": "Explains the fake download button switch."
   }
 }

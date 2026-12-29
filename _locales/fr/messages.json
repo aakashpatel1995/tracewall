@@ -1660,5 +1660,14 @@
   },
   "popup_popupAdReport": {
     "message": "Fermer et signaler"
+  },
+  "options_adsHeading": {
+    "message": "Publicités"
+  },
+  "options_fakeDlTitle": {
+    "message": "Masquer les faux boutons de téléchargement"
+  },
+  "options_fakeDlDetail": {
+    "message": "Sur les sites de téléchargement et de streaming, masque les boutons « Télécharger » et « Lire » qui sont en fait des publicités vers d'autres sites. Les vrais liens de téléchargement et les hébergeurs de fichiers ne sont jamais masqués."
   }
 }

@@ -115,6 +115,19 @@ const loadData = () =>
     .then((r) => r.json())
     .then(compilePopupData));
 
+/**
+ * Fake download buttons (src/fake-downloads.js): of the download-looking
+ * links on the page at `pageUrl` that leave the site, the ones to hide: those
+ * going to a pop-up ad address, or all of them where the site has strict
+ * pop-up blocking on.
+ */
+export async function fakeDownloadHrefs(hrefs, pageUrl) {
+  const { strictPopups = {} } = await chrome.storage.local.get('strictPopups');
+  if (isStrictValue(strictPopups[siteOf(hostOf(pageUrl))])) return hrefs;
+  const ads = await loadData();
+  return hrefs.filter((href) => isPopupAd(href, pageUrl, ads));
+}
+
 /** Strict pop-up blocking per site, from storage: { [site]: 'on' | 'auto' | 'off' }. */
 export const isStrictValue = (value) => value === 'on' || value === 'auto';
 

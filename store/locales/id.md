@@ -9,6 +9,7 @@ Tracewall adalah pemblokir iklan gratis dan open source untuk semua situs. Trace
 FUNGSINYA
 • Memblokir iklan video sebelum dan selama video, serta menyembunyikan kotak iklan di sekitar pemutar
 • Menutup tab dan jendela iklan pop-up dan pop-under
+• Menghentikan tab baru, pengalihan, dan tombol "Unduh" palsu di situs video dan unduhan
 • Menyembunyikan dinding "matikan pemblokir iklan Anda" dan cerita "bersponsor" yang menyamar sebagai artikel
 • Memblokir permintaan iklan dan pelacak menggunakan daftar filter EasyList dan EasyPrivacy yang dikelola komunitas
 • Menyembunyikan hasil bersponsor di penelusuran Google, termasuk iklan di Ringkasan AI

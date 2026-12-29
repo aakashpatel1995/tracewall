@@ -18,7 +18,7 @@
 
 import { WELCOME_PAGE, goodbyeUrl } from './pages-links.js';
 import { logPopupBlocked, refreshBadges } from './blocklog.js';
-import { siteOf, watchPopups } from './popups.js';
+import { fakeDownloadHrefs, siteOf, watchPopups } from './popups.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
@@ -175,7 +175,7 @@ async function applyStateNow() {
     if (exclude.length) common.excludeMatches = exclude;
 
     const scripts = [
-      { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js'] },
+      { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js', 'src/fake-downloads.js'] },
     ];
     const rulesets = await chrome.declarativeNetRequest.getEnabledRulesets();
     if (rulesets.includes(ADS_RULESET_ID)) {
@@ -341,16 +341,14 @@ chrome.runtime.onStartup.addListener(() => applyState());
 // Pop-up ads (src/popups.js): close new tabs a page opens to an ad address,
 // and send back tabs an ad takes over, while Tracewall and its ads list are on
 // and the page is not exempt.
-const recordClick = watchPopups({
-  shouldBlock: async (openerUrl) => {
-    if (!(await isEnabled())) return false;
-    if (!(await chrome.declarativeNetRequest.getEnabledRulesets()).includes(ADS_RULESET_ID)) return false;
-    const host = new URL(openerUrl).hostname;
-    if (isAllowlisted(host, await getAllowlist())) return false;
-    return !(await getExemptPages()).includes(pageKey(openerUrl));
-  },
-  onBlocked: logPopupBlocked,
-});
+async function adBlockingOn(pageUrl) {
+  if (!(await isEnabled())) return false;
+  if (!(await chrome.declarativeNetRequest.getEnabledRulesets()).includes(ADS_RULESET_ID)) return false;
+  const host = new URL(pageUrl).hostname;
+  if (isAllowlisted(host, await getAllowlist())) return false;
+  return !(await getExemptPages()).includes(pageKey(pageUrl));
+}
+const recordClick = watchPopups({ shouldBlock: adBlockingOn, onBlocked: logPopupBlocked });
 
 // The "privacy" permission was just granted: apply the switches waiting for it.
 chrome.permissions.onAdded.addListener(() => applyState());
@@ -373,6 +371,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       await chrome.tabs.remove(message.tabId).catch(() => {});
       sendResponse({ ok: true });
     })().catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  // Fake download buttons (src/fake-downloads.js): which of these links to hide.
+  if (message?.type === 'fakeDownloads' && sender.tab?.url && Array.isArray(message.hrefs)) {
+    const hrefs = message.hrefs.filter((h) => typeof h === 'string').slice(0, 50);
+    adBlockingOn(sender.tab.url)
+      .then((on) => (on ? fakeDownloadHrefs(hrefs, sender.tab.url) : []))
+      .then((fake) => sendResponse({ fake }), () => sendResponse({ fake: [] }));
     return true;
   }
   if (message?.type === 'click' && sender.tab) {

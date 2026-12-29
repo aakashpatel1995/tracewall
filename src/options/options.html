@@ -55,6 +55,14 @@
     </section>
     <p class="note" data-i18n="options_privacyPermissionNote">The switches from "Prevent WebRTC IP leaks" down change Chrome settings, so Chrome asks you once to allow Tracewall to "change your privacy-related settings".</p>
 
+    <h2 data-i18n="options_adsHeading">Ads</h2>
+    <section class="card" id="ads">
+      <label>
+        <span><span data-i18n="options_fakeDlTitle">Hide fake download buttons</span><small data-i18n="options_fakeDlDetail">On download and streaming sites, hides "Download" and "Play" buttons that are really ads leading to other sites. Real download links and file hosts are never hidden.</small></span>
+        <input id="fake-downloads" type="checkbox" class="switch" />
+      </label>
+    </section>
+
     <h2 data-i18n="options_youtubeHeading">YouTube</h2>
     <section class="card" id="youtube">
       <label>
@@ -103,6 +111,7 @@
     <script src="privacy.js" type="module"></script>
     <script src="weekly.js" type="module"></script>
     <script src="sponsor.js" type="module"></script>
+    <script src="fake-downloads.js" type="module"></script>
     <script src="report.js" type="module"></script>
   </body>
 </html>

@@ -1294,5 +1294,14 @@
   },
   "popup_popupAdReport": {
     "message": "閉じて報告する"
+  },
+  "options_adsHeading": {
+    "message": "広告"
+  },
+  "options_fakeDlTitle": {
+    "message": "偽のダウンロードボタンを隠す"
+  },
+  "options_fakeDlDetail": {
+    "message": "ダウンロードサイトや動画配信サイトで、実は別のサイトへ誘導する広告である「ダウンロード」「再生」ボタンを隠します。本物のダウンロードリンクやファイル共有サービスは隠しません。"
   }
 }

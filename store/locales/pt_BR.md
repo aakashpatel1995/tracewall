@@ -9,6 +9,7 @@ O Tracewall é um bloqueador de anúncios gratuito e de código aberto para todo
 O QUE ELE FAZ
 • Bloqueia anúncios em vídeo antes e durante os vídeos, e oculta os quadros de anúncio ao redor do player
 • Fecha abas e janelas de anúncios pop-up e pop-under
+• Impede as novas abas, os redirecionamentos e os falsos botões de "Baixar" em sites de vídeo e download
 • Oculta as barreiras de "desative seu bloqueador de anúncios" e as matérias "patrocinadas" disfarçadas de artigos
 • Bloqueia solicitações de anúncios e rastreadores usando as listas de filtros EasyList e EasyPrivacy, mantidas pela comunidade
 • Oculta resultados patrocinados na pesquisa Google, incluindo anúncios na Visão geral criada por IA

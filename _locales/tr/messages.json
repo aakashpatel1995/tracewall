@@ -1480,5 +1480,14 @@
   },
   "popup_popupAdReport": {
     "message": "Kapat ve bildir"
+  },
+  "options_adsHeading": {
+    "message": "Reklamlar"
+  },
+  "options_fakeDlTitle": {
+    "message": "Sahte indirme düğmelerini gizle"
+  },
+  "options_fakeDlDetail": {
+    "message": "İndirme ve yayın sitelerinde, aslında başka sitelere götüren reklam olan \"İndir\" ve \"Oynat\" düğmelerini gizler. Gerçek indirme bağlantıları ve dosya barındırma siteleri asla gizlenmez."
   }
 }

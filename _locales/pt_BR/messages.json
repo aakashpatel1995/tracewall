@@ -1660,5 +1660,14 @@
   },
   "popup_popupAdReport": {
     "message": "Fechar e denunciar"
+  },
+  "options_adsHeading": {
+    "message": "Anúncios"
+  },
+  "options_fakeDlTitle": {
+    "message": "Ocultar botões de download falsos"
+  },
+  "options_fakeDlDetail": {
+    "message": "Em sites de download e streaming, oculta botões de \"Baixar\" e \"Reproduzir\" que na verdade são anúncios para outros sites. Links de download reais e serviços de arquivos nunca são ocultados."
   }
 }
