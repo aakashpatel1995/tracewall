@@ -45,3 +45,6 @@ facebook.com##[role="complementary"] section:has(a[attributionsrc])
 ! have a call-to-action button (data-ad-rendering-role="cta-..."): hide the post
 ! that holds one. Checked against 24 ordinary posts, none of which have it.
 facebook.com##[role="main"] div[data-virtualized]:has([data-ad-rendering-role^="cta"])
+! Facebook Marketplace: ad tiles in the listings grid. Real listings link to a
+! /marketplace/item/ page; ads link straight out to the advertiser in a new tab.
+facebook.com##div:has(> div a[href^="/marketplace/item/"]) > div:not(:has(a[href^="/marketplace/item/"])):has(a[href^="http"][target="_blank"])
