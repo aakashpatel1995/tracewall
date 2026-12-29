@@ -17,7 +17,8 @@ function load() {
     async json() { return JSON.parse(this.body); }
     clone() { return new FakeResponse(this.body, this); }
   }
-  const window = { setInterval: () => 0, document: { querySelector: () => null } };
+  const calls = [];
+  const window = { setInterval: () => 0, setTimeout: function setTimeout(fn, delay) { calls.push(delay); return 1; }, calls, document: { querySelector: () => null } };
   window.fetch = async function fetch(url) { return new FakeResponse(JSON.stringify(window.serve[url])); };
   window.serve = {};
   const ctx = vm.createContext({ window, JSON: { parse: JSON.parse, stringify: JSON.stringify }, Response: FakeResponse, setInterval: () => 0, document: window.document });
@@ -75,4 +76,13 @@ test('the replaced functions look like the originals', () => {
   assert.doesNotMatch(vm.runInContext('String(JSON.parse)', ctx), /prune/);
   assert.equal(vm.runInContext('Function.prototype.toString.toString()', ctx).includes('disguised'), false);
   assert.equal(window.fetch.name, 'fetch');
+});
+
+test("YouTube's 17-second wait timer fires at once; other timers are untouched", () => {
+  const { window } = load();
+  window.setTimeout(Math.max.bind(null), 17000); // a built-in callback, as the player uses
+  window.setTimeout(() => {}, 17000); // the page's own code: left alone
+  window.setTimeout(Math.max.bind(null), 5000);
+  assert.deepEqual(window.calls, [17, 17000, 5000]);
+  assert.equal(window.setTimeout.name, 'setTimeout');
 });
