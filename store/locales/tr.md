@@ -45,4 +45,4 @@ Sponsor bölümleri SponsorBlock'tan (sponsor.ajay.app) gelir ve CC BY-NC-SA 4.0
 Tracewall'u yüklediğinizde Chrome, uzantının "tüm web sitelerindeki tüm verilerinizi okuyup değiştirebileceği" uyarısını gösterir. Bu türden her uzantının, ziyaret ettiğiniz sayfalarda istekleri filtrelemek ve reklam alanlarını gizlemek için bu erişime ihtiyacı vardır. Tracewall bunu yalnızca bu amaçla, cihazınızda kullanır.
 
 BİLİNEN SINIRLAR
-Tracewall, YouTube veya Twitch yayınlarının içindeki video reklamları kaldırmaz ve bazı siteler yine de kullanıldığını algılayabilir.
+Tracewall, Twitch yayınlarının içindeki reklamları kaldırmaz. YouTube'da video, kaldırılan reklamın süresi kadar bekleyebilir ve bazı siteler yine de kullanıldığını algılayabilir.

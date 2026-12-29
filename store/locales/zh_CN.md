@@ -45,4 +45,4 @@ Cookie 横幅的拒绝由 DuckDuckGo 的 Autoconsent 完成，© DuckDuckGo, Inc
 安装 Tracewall 时，Chrome 会警告它可以“读取和更改您在所有网站上的所有数据”。任何此类扩展程序都需要这项权限，才能在你访问的网页上过滤请求并隐藏广告容器。Tracewall 只将它用于此目的，并且只在你的设备上使用。
 
 已知限制
-Tracewall 无法移除 YouTube 或 Twitch 直播中的视频广告，部分网站仍可能检测到你在使用它。
+Tracewall 无法移除 Twitch 直播中的广告。在 YouTube 上，视频可能会等待大约被移除广告的时长，部分网站仍可能检测到你在使用它。

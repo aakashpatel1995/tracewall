@@ -45,4 +45,4 @@ ZUR BERECHTIGUNGSWARNUNG
 Wenn du Tracewall installierst, warnt Chrome, dass es „alle deine Daten auf allen Websites lesen und ändern“ kann. Jede Erweiterung dieser Art braucht diesen Zugriff, um Anfragen zu filtern und Werbeflächen auf den Seiten auszublenden, die du besuchst. Tracewall nutzt ihn nur dafür, auf deinem Gerät.
 
 BEKANNTE GRENZEN
-Tracewall entfernt keine Videowerbung in YouTube- oder Twitch-Streams, und manche Websites erkennen möglicherweise trotzdem, dass es verwendet wird.
+Tracewall entfernt keine Werbung in Twitch-Streams. Auf YouTube kann das Video etwa so lange warten, wie die entfernte Werbung gedauert hätte, und manche Websites erkennen möglicherweise trotzdem, dass es verwendet wird.

@@ -2,6 +2,15 @@
 
 What changed in each version. Newest first.
 
+## 2026.12.29 (2026-12-29)
+
+- YouTube: ads before and during videos are removed, and the ad boxes beside the player are hidden. YouTube may hold a video back for about the length of an ad it planned (a short black wait instead of the ad).
+- Anti-adblock walls ("turn off your ad blocker") are hidden and the page scrolls again, in 13 languages. Ad-recovery services that bring ads back are blocked.
+- "Sponsored" story cards dressed as articles on news sites are hidden. Shopping results with prices are left alone.
+- Sites that strip the hiding stylesheet (like weather.com) get it back, and AdChoices badges are hidden.
+- New in the popup: "Ads still showing on this site?" opens a short report with only the site's name. Nothing is sent unless you submit it.
+- Version numbers are now the release date (year.month.day).
+
 ## 1.7.0 (2026-12-28)
 
 - What you can do: open a company in "Who follows you" for links to turn off its personalized ads and see or delete your data in your account (Google, Meta, Amazon, Microsoft, LinkedIn, X, Reddit and more), its own opt-out page, and its privacy policy. About 100 companies, links checked by hand, in all 13 languages. Rows now show an arrow and fit on phone screens.

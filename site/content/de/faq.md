@@ -22,7 +22,7 @@ Tracewall nutzt die Community-Filterlisten EasyList und EasyPrivacy, die mit jed
 
 ## Blockiert es Videowerbung auf YouTube oder Twitch?
 
-Nein. Werbung in YouTube- und Twitch-Streams lässt sich mit den Manifest V3-Regeln von Chrome nicht zuverlässig blockieren. Tracewall kann **Sponsorabschnitte** (bezahlte Einspieler der Creator) in YouTube-Videos überspringen, wenn du das einschaltest.
+YouTube: ja. Werbung vor und während Videos wird entfernt, und die Werbeflächen neben dem Player werden ausgeblendet. Wenn YouTube eine Werbung eingeplant hatte, hält es das Video manchmal etwa so lange zurück, wie die Werbung gedauert hätte. Statt der Werbung siehst du dann kurz ein schwarzes Bild. YouTube ändert sich oft: Wenn wieder Werbung auftaucht, nutze **Siehst du hier noch Werbung?** im Popup. Twitch: nein, dort ist die Werbung in den Stream eingebaut. Tracewall kann außerdem **Sponsorabschnitte** (bezahlte Einspieler der Creator) in YouTube-Videos überspringen, wenn du das einschaltest.
 
 ## Was unterscheidet Tracewall von uBlock Origin Lite?
 

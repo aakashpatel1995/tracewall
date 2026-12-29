@@ -45,4 +45,4 @@ SOBRE O AVISO DE PERMISSÃO
 Quando você instala o Tracewall, o Chrome avisa que ele pode "ler e alterar todos os seus dados em todos os sites". Qualquer extensão desse tipo precisa desse acesso para filtrar solicitações e ocultar os espaços de anúncios nas páginas que você visita. O Tracewall usa esse acesso só para isso, no seu dispositivo.
 
 LIMITAÇÕES CONHECIDAS
-O Tracewall não remove anúncios em vídeo dentro das transmissões do YouTube ou da Twitch, e alguns sites ainda podem detectar que ele está em uso.
+O Tracewall não remove anúncios dentro das transmissões da Twitch. No YouTube, o vídeo pode esperar mais ou menos a duração do anúncio removido, e alguns sites ainda podem detectar que ele está em uso.

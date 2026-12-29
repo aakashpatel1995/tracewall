@@ -22,7 +22,7 @@ Tracewall 使用社区维护的 EasyList 和 EasyPrivacy 过滤列表，每次�
 
 ## 它能拦截 YouTube 或 Twitch 的视频广告吗？
 
-不能。YouTube 和 Twitch 视频流中的广告无法用 Chrome 的 Manifest V3 规则可靠地拦截。不过开启后，Tracewall 可以跳过 YouTube 视频中的 **赞助片段**（创作者收费植入的口播）。
+YouTube：可以。视频前和播放中的广告会被移除，播放器旁边的广告框也会被隐藏。如果 YouTube 原本安排了广告，有时会让视频等待大约广告的时长，所以你可能会看到一小段黑屏，而不是广告。YouTube 经常变化：如果广告又出现了，请在弹出窗口中点击 **这个网站上仍有广告？**。Twitch：不能，它的广告直接嵌在直播流里。开启后，Tracewall 还可以跳过 YouTube 视频中的 **赞助片段**（创作者收费植入的口播）。
 
 ## Tracewall 和 uBlock Origin Lite 有什么不同？
 

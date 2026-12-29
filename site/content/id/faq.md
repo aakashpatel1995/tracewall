@@ -22,7 +22,7 @@ Tracewall menggunakan daftar filter komunitas EasyList dan EasyPrivacy, yang dip
 
 ## Apakah Tracewall memblokir iklan video YouTube atau Twitch?
 
-Tidak. Iklan di dalam video dan siaran YouTube dan Twitch tidak bisa diblokir dengan andal menggunakan aturan Manifest V3 di Chrome. Tracewall bisa melewati **segmen sponsor** (promosi berbayar yang dibacakan kreator) di video YouTube jika Anda mengaktifkannya.
+YouTube: ya. Iklan sebelum dan selama video dihapus, dan kotak iklan di samping pemutar disembunyikan. Jika YouTube sudah merencanakan iklan, terkadang video ditahan kira-kira selama durasi iklan itu, jadi Anda mungkin melihat layar hitam sebentar sebagai ganti iklan. YouTube sering berubah: jika iklan muncul lagi, gunakan **Masih ada iklan di situs ini?** di popup. Twitch: tidak, iklannya menyatu dengan siaran. Tracewall juga bisa melewati **segmen sponsor** (promosi berbayar yang dibacakan kreator) di video YouTube jika Anda mengaktifkannya.
 
 ## Apa bedanya Tracewall dengan uBlock Origin Lite?
 

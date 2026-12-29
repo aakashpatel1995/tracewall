@@ -59,7 +59,7 @@ ABOUT THE PERMISSION WARNING
 When you install Tracewall, Chrome warns that it can "read and change all your data on all websites". Any extension of this kind needs that access to filter requests and hide advert containers on the pages you visit. Tracewall uses it only for that, on your device.
 
 KNOWN LIMITS
-Tracewall does not remove video adverts inside YouTube or Twitch streams, and some sites may still detect that it is in use.
+Tracewall does not remove adverts inside Twitch streams. On YouTube the video may wait for about the length of a removed advert, and some sites may still detect that Tracewall is in use.
 
 ## Single purpose
 
