@@ -87,6 +87,14 @@
     "message": "Ads still showing on this site?",
     "description": "Popup link that opens a pre-filled GitHub issue to report that ads still show on the current site. Only the site name is shared, and the user submits it themselves."
   },
+  "popup_strictPopups": {
+    "message": "Block every pop-up on this site",
+    "description": "Popup switch: close every new tab or window this site opens unless the user clicked a link to it (strict pop-up blocking for one site)."
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Turned on because this site opened ad pop-ups",
+    "description": "Small note under the strict pop-up switch when Tracewall turned it on by itself, after the site opened a known ad pop-up."
+  },
   "popup_reloadToApply": {
     "message": "Reload page to apply",
     "description": "Popup button shown after a setting change; reloads the tab so the change takes effect."

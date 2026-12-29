@@ -71,6 +71,12 @@
   "popup_reportAds": {
     "message": "На этом сайте всё ещё видна реклама?"
   },
+  "popup_strictPopups": {
+    "message": "Блокировать все всплывающие окна на этом сайте"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Включено, потому что этот сайт открывал рекламные окна"
+  },
   "popup_reloadToApply": {
     "message": "Перезагрузить страницу"
   },

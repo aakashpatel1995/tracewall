@@ -191,6 +191,15 @@ label {
   cursor: pointer;
 }
 
+.strict {
+  margin-top: 6px;
+}
+.strict small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 footer {
   margin-top: 12px;
   padding-top: 10px;

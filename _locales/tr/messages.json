@@ -65,6 +65,12 @@
   "popup_reportAds": {
     "message": "Bu sitede hâlâ reklam mı görüyorsunuz?"
   },
+  "popup_strictPopups": {
+    "message": "Bu sitedeki tüm açılır pencereleri engelle"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Bu site reklam açılır pencereleri açtığı için açıldı"
+  },
   "popup_reloadToApply": {
     "message": "Uygulamak için yeniden yükle"
   },

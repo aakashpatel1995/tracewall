@@ -62,6 +62,12 @@
   "popup_reportAds": {
     "message": "Masih ada iklan di situs ini?"
   },
+  "popup_strictPopups": {
+    "message": "Blokir semua pop-up di situs ini"
+  },
+  "popup_strictPopupsAuto": {
+    "message": "Dinyalakan karena situs ini membuka pop-up iklan"
+  },
   "popup_reloadToApply": {
     "message": "Muat ulang untuk menerapkan"
   },
