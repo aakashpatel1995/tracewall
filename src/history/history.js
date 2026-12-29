@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Aakash Patel. Part of Tracewall.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { siteOf } from '../popups.js';
 import { loadTrackers, lookupTracker } from '../trackers.js';
 import { categoryLabel, whoFollows } from './follow.js';
 import { optOutLinks } from '../optouts.js';
@@ -273,6 +274,25 @@ function renderAll() {
     all.fingerprintBlocked ?? [],
   );
   renderPlaces(companyBlocks(domainCounts, trackers));
+  renderPopups(all.popups, all.strictPopups ?? {});
+}
+
+// --- Pop-up ads closed (src/popups.js, counted in src/blocklog.js) -------------------
+
+function renderPopups(popups, strict) {
+  const total = popups?.total ?? 0;
+  document.getElementById('popups-headline').textContent = total ? tp('history_popupsHeadline', total) : t('history_popupsEmpty');
+  const sites = Object.entries(popups?.sites ?? {}).sort((a, b) => b[1].n - a[1].n).slice(0, 20);
+  document.getElementById('popups-sites').replaceChildren(
+    ...sites.map(([site, { n, to }]) => {
+      const li = document.createElement('li');
+      const name = el('span', 'fp-host', site);
+      const strictOn = ['on', 'auto'].includes(strict[siteOf(site)]);
+      name.append(el('small', '', [to ? t('history_popupsTo', to) : null, strictOn ? t('history_popupsStrict') : null].filter(Boolean).join(' · ')));
+      li.append(name, el('span', 'fp-count', tp('history_popupsCount', n)));
+      return li;
+    }),
+  );
 }
 
 // --- Fingerprinting ------------------------------------------------------------------
@@ -641,7 +661,7 @@ document.getElementById('saved-how').addEventListener('click', () => {
 document.getElementById('clear').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));
   await chrome.storage.local.remove(
-    keys.filter((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:') || k.startsWith('fingerprints:')),
+    keys.filter((k) => k === 'stats' || k === 'consents' || k === 'popups' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:') || k.startsWith('fingerprints:')),
   );
 });
 
@@ -652,7 +672,7 @@ keep.addEventListener('change', () => chrome.storage.local.set({ historyEnabled:
 
 // Update live while the page is open.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k === 'consents' || k.startsWith(HISTORY_PREFIX) || k.startsWith(FP_PREFIX))) load();
+  if (area === 'local' && Object.keys(changes).some((k) => k === 'stats' || k === 'consents' || k === 'popups' || k.startsWith(HISTORY_PREFIX) || k.startsWith(FP_PREFIX))) load();
 });
 
 load();

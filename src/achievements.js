@@ -21,6 +21,7 @@ const DAY = 86_400_000;
 // Goals only ever get added: a level reached is stored as "id:goal".
 export const ACHIEVEMENTS = [
   { id: 'blocks', icon: '🛡️', goals: [100, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000, 10_000_000] },
+  { id: 'popups', icon: '🎯', goals: [1, 5, 10, 25, 50, 100, 250, 500, 1_000, 2_500, 5_000, 10_000] },
   { id: 'banners', icon: '🍪', goals: [1, 5, 10, 25, 50, 100, 250, 500, 1_000, 2_500, 5_000] },
   { id: 'saved', icon: '💾', goals: [1 * MB, 10 * MB, 50 * MB, 100 * MB, 250 * MB, 500 * MB, 1 * GB, 2.5 * GB, 5 * GB, 10 * GB, 25 * GB, 50 * GB] },
   { id: 'companies', icon: '🕵️', goals: [5, 10, 15, 20, 25, 30, 40, 50, 60, 75] },
@@ -86,7 +87,7 @@ export function companyBlocks(domains, trackers) {
 
 /**
  * The value each badge measures, from stored data (all of it on this device):
- * stats and consents (running totals), the 90-day history (all["history:…"]),
+ * stats, consents and pop-ups closed (running totals), the 90-day history (all["history:…"]),
  * fingerprint reports, blocked fingerprinting scripts, elements hidden with
  * the picker, and the install date.
  */
@@ -96,6 +97,7 @@ export function measure(all, trackers, now = Date.now()) {
   const values = {
     blocks: stats?.total ?? 0,
     banners: consents?.total ?? 0,
+    popups: all.popups?.total ?? 0,
     saved: stats?.bytes ?? 0,
     companies: companies.length,
     countries: byCountry(companies).countries.length,

@@ -1438,5 +1438,47 @@
   },
   "welcome_footer": {
     "message": "Tracewall ücretsiz ve açık kaynaktır (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Açılır pencere avcısı"
+  },
+  "ach_popups_goal_one": {
+    "message": "$1 reklam penceresini kapat"
+  },
+  "ach_popups_goal_other": {
+    "message": "$1 reklam penceresini kapat"
+  },
+  "history_popupsTitle": {
+    "message": "Reklam açılır pencereleri"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall senin için $1 reklam penceresini kapattı."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall senin için $1 reklam penceresini kapattı."
+  },
+  "history_popupsEmpty": {
+    "message": "Henüz reklam açılır penceresi yok. Bir site açtığında Tracewall kapatır ve siteyi burada listeler."
+  },
+  "history_popupsTo": {
+    "message": "En son $1 açmaya çalıştı"
+  },
+  "history_popupsStrict": {
+    "message": "Sıkı açılır pencere engelleme açık"
+  },
+  "history_popupsCount_one": {
+    "message": "$1 kapatıldı"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 kapatıldı"
+  },
+  "history_popupsNote": {
+    "message": "Bu cihazda yalnızca site adları tutulur."
+  },
+  "popup_popupAdClose": {
+    "message": "$1 kaynaklı reklam penceresi mi? Kapat"
+  },
+  "popup_popupAdReport": {
+    "message": "Kapat ve bildir"
   }
 }

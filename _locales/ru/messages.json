@@ -1792,5 +1792,65 @@
   },
   "welcome_footer": {
     "message": "Tracewall бесплатный и с открытым кодом (GPL-3.0)."
+  },
+  "ach_popups_name": {
+    "message": "Стоп всплывающим"
+  },
+  "ach_popups_goal_one": {
+    "message": "Закрыть $1 рекламное окно"
+  },
+  "ach_popups_goal_few": {
+    "message": "Закрыть $1 рекламных окна"
+  },
+  "ach_popups_goal_many": {
+    "message": "Закрыть $1 рекламных окон"
+  },
+  "ach_popups_goal_other": {
+    "message": "Закрыть $1 рекламного окна"
+  },
+  "history_popupsTitle": {
+    "message": "Всплывающая реклама"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall закрыл $1 рекламное окно."
+  },
+  "history_popupsHeadline_few": {
+    "message": "Tracewall закрыл $1 рекламных окна."
+  },
+  "history_popupsHeadline_many": {
+    "message": "Tracewall закрыл $1 рекламных окон."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall закрыл $1 рекламного окна."
+  },
+  "history_popupsEmpty": {
+    "message": "Пока нет всплывающей рекламы. Когда сайт откроет такое окно, Tracewall закроет его и покажет сайт здесь."
+  },
+  "history_popupsTo": {
+    "message": "Последняя попытка открыть $1"
+  },
+  "history_popupsStrict": {
+    "message": "Строгая блокировка окон включена"
+  },
+  "history_popupsCount_one": {
+    "message": "закрыто $1"
+  },
+  "history_popupsCount_few": {
+    "message": "закрыто $1"
+  },
+  "history_popupsCount_many": {
+    "message": "закрыто $1"
+  },
+  "history_popupsCount_other": {
+    "message": "закрыто $1"
+  },
+  "history_popupsNote": {
+    "message": "Хранятся только названия сайтов, на этом устройстве."
+  },
+  "popup_popupAdClose": {
+    "message": "Рекламное окно от $1? Закрыть"
+  },
+  "popup_popupAdReport": {
+    "message": "Закрыть и сообщить"
   }
 }

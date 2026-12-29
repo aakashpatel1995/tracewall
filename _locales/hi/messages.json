@@ -1438,5 +1438,47 @@
   },
   "welcome_footer": {
     "message": "Tracewall मुफ़्त और ओपन सोर्स है (GPL-3.0)।"
+  },
+  "ach_popups_name": {
+    "message": "पॉप-अप रोकने वाला"
+  },
+  "ach_popups_goal_one": {
+    "message": "$1 विज्ञापन पॉप-अप बंद करें"
+  },
+  "ach_popups_goal_other": {
+    "message": "$1 विज्ञापन पॉप-अप बंद करें"
+  },
+  "history_popupsTitle": {
+    "message": "विज्ञापन पॉप-अप"
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall ने आपके लिए $1 विज्ञापन पॉप-अप बंद किया।"
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall ने आपके लिए $1 विज्ञापन पॉप-अप बंद किए।"
+  },
+  "history_popupsEmpty": {
+    "message": "अभी तक कोई विज्ञापन पॉप-अप नहीं। जब कोई साइट पॉप-अप खोलेगी, Tracewall उसे बंद करेगा और साइट यहाँ दिखाएगा।"
+  },
+  "history_popupsTo": {
+    "message": "पिछली बार $1 खोलने की कोशिश की"
+  },
+  "history_popupsStrict": {
+    "message": "सख़्त पॉप-अप रोक चालू"
+  },
+  "history_popupsCount_one": {
+    "message": "$1 बंद किया"
+  },
+  "history_popupsCount_other": {
+    "message": "$1 बंद किए"
+  },
+  "history_popupsNote": {
+    "message": "केवल साइटों के नाम रखे जाते हैं, इसी डिवाइस पर।"
+  },
+  "popup_popupAdClose": {
+    "message": "$1 का विज्ञापन पॉप-अप? बंद करें"
+  },
+  "popup_popupAdReport": {
+    "message": "बंद करें और रिपोर्ट करें"
   }
 }

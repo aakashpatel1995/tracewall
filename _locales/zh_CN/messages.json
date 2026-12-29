@@ -1261,5 +1261,38 @@
   },
   "welcome_footer": {
     "message": "Tracewall 免费且开源（GPL-3.0）。"
+  },
+  "ach_popups_name": {
+    "message": "弹窗终结者"
+  },
+  "ach_popups_goal_other": {
+    "message": "关闭 $1 个广告弹窗"
+  },
+  "history_popupsTitle": {
+    "message": "广告弹窗"
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall 已为你关闭 $1 个广告弹窗。"
+  },
+  "history_popupsEmpty": {
+    "message": "还没有广告弹窗。网站打开弹窗时，Tracewall 会关闭它并在这里列出网站。"
+  },
+  "history_popupsTo": {
+    "message": "最近一次试图打开 $1"
+  },
+  "history_popupsStrict": {
+    "message": "严格弹窗拦截已开启"
+  },
+  "history_popupsCount_other": {
+    "message": "已关闭 $1 个"
+  },
+  "history_popupsNote": {
+    "message": "只在此设备上保存网站名称。"
+  },
+  "popup_popupAdClose": {
+    "message": "来自 $1 的广告弹窗？关闭"
+  },
+  "popup_popupAdReport": {
+    "message": "关闭并举报"
   }
 }

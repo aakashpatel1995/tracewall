@@ -12,6 +12,7 @@
 //   chrome.storage.local    "history:<YYYY-MM-DD>"  that day's activity, newest first
 //                           "stats"                 running totals per blocked domain, and the
 //                                                   estimated data saved (src/savings.js)
+//                           "popups"                pop-up ads closed: { total, sites: { site: { n, t, to } } }
 //                           "summary:<YYYY-MM>"     a finished month in counts and company
 //                                                   names only, no sites, for the yearly recap
 //
@@ -33,6 +34,7 @@ const FLUSH_MS = 1000; // batch writes: a page can trigger dozens of blocks at o
 const RETENTION_DAYS = 90; // older days are deleted
 const DAY_ROW_LIMIT = 5000; // rows kept per day
 const DOMAIN_LIMIT = 10000; // domains kept in the totals
+const POPUP_SITE_LIMIT = 500; // sites kept in the pop-up list
 
 export const HISTORY_PREFIX = 'history:';
 
@@ -110,8 +112,9 @@ async function flush() {
   pending = [];
 
   const tabs = await chrome.storage.session.get([...new Set(events.map((e) => tabKey(e.tabId)))]);
-  const { stats = { total: 0, since: Date.now(), domains: {} }, historyEnabled = true } =
-    await chrome.storage.local.get(['stats', 'historyEnabled']);
+  const { stats = { total: 0, since: Date.now(), domains: {} }, historyEnabled = true, popups = { total: 0, sites: {} } } =
+    await chrome.storage.local.get(['stats', 'historyEnabled', 'popups']);
+  let popupsChanged = false;
   const days = {}; // the day keys this batch touches
   let newDay = false;
 
@@ -128,6 +131,17 @@ async function flush() {
     record.bytes = (record.bytes ?? 0) + bytes;
     record.domains[event.host] = (record.domains[event.host] ?? 0) + 1;
     if (record.incognito || !historyEnabled) continue; // history is optional, see the history page
+
+    if (event.type === 'popup') {
+      // Which site opened it, and where it tried to go (site names only).
+      const from = event.from || record.site;
+      const entry = (popups.sites[from] ??= { n: 0 });
+      entry.n++;
+      entry.t = event.time;
+      entry.to = event.host;
+      popups.total++;
+      popupsChanged = true;
+    }
 
     const day = dayKey(event.time);
     if (!days[day]) {
@@ -154,6 +168,11 @@ async function flush() {
 
   await chrome.storage.session.set(tabs);
   for (const [key, record] of Object.entries(tabs)) setTabBadge(Number(key.slice(4)), record.total);
+  if (popupsChanged) {
+    const sites = Object.entries(popups.sites);
+    if (sites.length > POPUP_SITE_LIMIT) popups.sites = Object.fromEntries(sites.sort((a, b) => b[1].t - a[1].t).slice(0, POPUP_SITE_LIMIT * 0.8));
+    await chrome.storage.local.set({ popups });
+  }
   if (!Object.keys(days).length) return;
 
   for (const [day, history] of Object.entries(days)) days[day] = compactDay(history, DAY_ROW_LIMIT); // combines, never drops counts
@@ -223,9 +242,12 @@ chrome.webRequest.onErrorOccurred.addListener(
   { urls: ['<all_urls>'] },
 );
 
-/** A pop-up ad that `tabId` opened was closed (src/popups.js): count it for that page. */
-export function logPopupBlocked(tabId, url) {
-  enqueue({ kind: 'block', tabId, host: hostOf(url), type: 'popup', time: Date.now() });
+/**
+ * A pop-up ad that the page at `fromUrl` in `tabId` opened was closed, or a tab
+ * it took over was sent back (src/popups.js): count it for that page and site.
+ */
+export function logPopupBlocked(tabId, url, fromUrl) {
+  enqueue({ kind: 'block', tabId, host: hostOf(url), from: hostOf(fromUrl ?? ''), type: 'popup', time: Date.now() });
 }
 
 chrome.tabs.onRemoved.addListener((tabId) => chrome.storage.session.remove(tabKey(tabId)));

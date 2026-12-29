@@ -1918,5 +1918,61 @@
   "welcome_footer": {
     "message": "Tracewall is free and open source (GPL-3.0).",
     "description": "Footer of the welcome page."
+  },
+  "ach_popups_name": {
+    "message": "Pop-up stopper",
+    "description": "Badge name: pop-up ads Tracewall closed."
+  },
+  "ach_popups_goal_one": {
+    "message": "Close $1 pop-up ad",
+    "description": "$1 is a number."
+  },
+  "ach_popups_goal_other": {
+    "message": "Close $1 pop-up ads",
+    "description": "$1 is a number."
+  },
+  "history_popupsTitle": {
+    "message": "Pop-up ads",
+    "description": "History page, pop-up ads section."
+  },
+  "history_popupsHeadline_one": {
+    "message": "Tracewall closed $1 pop-up ad for you.",
+    "description": "$1 is a number."
+  },
+  "history_popupsHeadline_other": {
+    "message": "Tracewall closed $1 pop-up ads for you.",
+    "description": "$1 is a number."
+  },
+  "history_popupsEmpty": {
+    "message": "No pop-up ads yet. When a site opens one, Tracewall closes it and lists the site here.",
+    "description": "History page, pop-up ads section."
+  },
+  "history_popupsTo": {
+    "message": "Last tried to open $1",
+    "description": "$1 is the site the last pop-up ad tried to open."
+  },
+  "history_popupsStrict": {
+    "message": "Strict pop-up blocking on",
+    "description": "History page, pop-up ads section."
+  },
+  "history_popupsCount_one": {
+    "message": "$1 closed",
+    "description": "$1 is a number."
+  },
+  "history_popupsCount_other": {
+    "message": "$1 closed",
+    "description": "$1 is a number."
+  },
+  "history_popupsNote": {
+    "message": "Only site names are kept, on this device.",
+    "description": "History page, pop-up ads section."
+  },
+  "popup_popupAdClose": {
+    "message": "Pop-up ad from $1? Close it",
+    "description": "Popup button on a tab another site opened without a link click. $1 is that site. Closes the tab and turns on strict pop-up blocking for the site."
+  },
+  "popup_popupAdReport": {
+    "message": "Close it and report it",
+    "description": "Popup link: closes the pop-up tab and opens a pre-filled public report with only the two site names, which the user submits themselves."
   }
 }

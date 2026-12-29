@@ -18,7 +18,7 @@
 
 import { WELCOME_PAGE, goodbyeUrl } from './pages-links.js';
 import { logPopupBlocked, refreshBadges } from './blocklog.js';
-import { watchPopups } from './popups.js';
+import { siteOf, watchPopups } from './popups.js';
 import { pageKey } from './exempt.js';
 import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
@@ -358,6 +358,23 @@ chrome.permissions.onAdded.addListener(() => applyState());
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
   if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
+  // "Pop-up ad? Close it" in the popup (never from a page): close the tab,
+  // count it, turn on strict pop-up blocking for the site that opened it, and
+  // open the pre-filled report if the user asked for one.
+  if (message?.type === 'closePopup' && sender.url?.startsWith(chrome.runtime.getURL(''))) {
+    (async () => {
+      const site = siteOf(new URL(message.fromUrl).hostname.toLowerCase());
+      const { strictPopups = {} } = await chrome.storage.local.get('strictPopups');
+      await chrome.storage.local.set({ strictPopups: { ...strictPopups, [site]: 'on' } });
+      logPopupBlocked(message.openerTabId, message.url, message.fromUrl);
+      if (typeof message.reportUrl === 'string' && message.reportUrl.startsWith('https://github.com/aakashpatel1995/tracewall/issues/new?')) {
+        await chrome.tabs.create({ url: message.reportUrl }).catch(() => {});
+      }
+      await chrome.tabs.remove(message.tabId).catch(() => {});
+      sendResponse({ ok: true });
+    })().catch(() => sendResponse({ ok: false }));
+    return true;
+  }
   if (message?.type === 'click' && sender.tab) {
     recordClick(sender.tab.id, message); // strict pop-up blocking, src/popups.js
     return;

@@ -687,9 +687,30 @@ td.empty {
 
 /* --- Fingerprinting --------------------------------------------------------- */
 
-#fingerprinting {
+#fingerprinting,
+#popups {
   margin-bottom: 16px;
   padding: 18px 20px;
+}
+
+#popups-headline {
+  margin: 4px 0 8px;
+  font-size: 17px;
+}
+
+#popups-sites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#popups-sites li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  border-top: 1px solid var(--border);
 }
 
 #fp-headline {
