@@ -23,6 +23,7 @@ Tracewall is a free, open-source ad blocker for every site. It blocks ads, pop-u
 WHAT IT DOES
 • Blocks video ads before and during videos, and hides the ad boxes around the player
 • Closes pop-up and pop-under ad tabs and windows
+• Stops the new tabs, redirects and fake "Download" buttons on video and download sites
 • Hides "turn off your ad blocker" walls, and "Sponsored" stories dressed up as articles
 • Blocks ad and tracker requests using the community-maintained EasyList and EasyPrivacy filter lists
 • Hides sponsored results on Google search, including ads in the AI Overview

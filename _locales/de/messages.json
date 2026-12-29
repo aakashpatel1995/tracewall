@@ -1480,5 +1480,14 @@
   },
   "popup_popupAdReport": {
     "message": "Schließen und melden"
+  },
+  "options_adsHeading": {
+    "message": "Werbung"
+  },
+  "options_fakeDlTitle": {
+    "message": "Falsche Download-Buttons ausblenden"
+  },
+  "options_fakeDlDetail": {
+    "message": "Blendet auf Download- und Streaming-Seiten „Download“- und „Abspielen“-Buttons aus, die in Wahrheit Werbung für andere Websites sind. Echte Download-Links und Datei-Hoster werden nie ausgeblendet."
   }
 }

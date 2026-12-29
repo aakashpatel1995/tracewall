@@ -1660,5 +1660,14 @@
   },
   "popup_popupAdReport": {
     "message": "Chiudi e segnala"
+  },
+  "options_adsHeading": {
+    "message": "Pubblicità"
+  },
+  "options_fakeDlTitle": {
+    "message": "Nascondi i falsi pulsanti di download"
+  },
+  "options_fakeDlDetail": {
+    "message": "Sui siti di download e streaming, nasconde i pulsanti \"Scarica\" e \"Riproduci\" che in realtà sono pubblicità verso altri siti. I veri link di download e i servizi di file hosting non vengono mai nascosti."
   }
 }

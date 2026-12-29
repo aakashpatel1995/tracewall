@@ -1294,5 +1294,14 @@
   },
   "popup_popupAdReport": {
     "message": "Tutup dan laporkan"
+  },
+  "options_adsHeading": {
+    "message": "Iklan"
+  },
+  "options_fakeDlTitle": {
+    "message": "Sembunyikan tombol unduh palsu"
+  },
+  "options_fakeDlDetail": {
+    "message": "Di situs unduhan dan streaming, menyembunyikan tombol \"Unduh\" dan \"Putar\" yang sebenarnya iklan menuju situs lain. Tautan unduhan asli dan layanan file tidak pernah disembunyikan."
   }
 }

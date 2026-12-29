@@ -1294,5 +1294,14 @@
   },
   "popup_popupAdReport": {
     "message": "关闭并举报"
+  },
+  "options_adsHeading": {
+    "message": "广告"
+  },
+  "options_fakeDlTitle": {
+    "message": "隐藏虚假下载按钮"
+  },
+  "options_fakeDlDetail": {
+    "message": "在下载和视频网站上，隐藏那些其实是通往其他网站广告的“下载”和“播放”按钮。真正的下载链接和文件托管网站不会被隐藏。"
   }
 }
