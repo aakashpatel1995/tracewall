@@ -2,6 +2,10 @@
 
 What changed in each version. Newest first.
 
+## 2026.12.29.1 (2026-12-29)
+
+- YouTube: after a removed ad, videos often start sooner (the player's built-in wait is skipped where YouTube uses it).
+
 ## 2026.12.29 (2026-12-29)
 
 - YouTube: ads before and during videos are removed, and the ad boxes beside the player are hidden. YouTube may hold a video back for about the length of an ad it planned (a short black wait instead of the ad).
