@@ -10,7 +10,7 @@ Comes from the extension itself (`extName` in `_locales/*/messages.json`), trans
 
 ## Short description (132 characters max)
 
-Blocks ads and trackers, shows who was tracking you, and keeps your history on your device. Free and open source.
+Free ad blocker for every site: blocks ads, pop-ups, video ads, trackers and cookie banners. Open source and fully private.
 
 ## Category
 
@@ -18,9 +18,12 @@ Privacy & Security
 
 ## Detailed description
 
-Tracewall puts a wall between you and the companies tracing you around the web. It stops ads and trackers before they load, and shows you exactly what it stopped.
+Tracewall is a free, open-source ad blocker for every site. It blocks ads, pop-ups, video ads and trackers before they load, rejects cookie banners for you, and shows you exactly which companies were following you. Nothing leaves your device.
 
 WHAT IT DOES
+• Blocks video ads before and during videos, and hides the ad boxes around the player
+• Closes pop-up and pop-under ad tabs and windows
+• Hides "turn off your ad blocker" walls, and "Sponsored" stories dressed up as articles
 • Blocks ad and tracker requests using the community-maintained EasyList and EasyPrivacy filter lists
 • Hides sponsored results on Google search, including ads in the AI Overview
 • Clicks "Reject all" on cookie consent banners for you (2,000+ sites and consent tools), and hides the rest, with a switch to turn that off

@@ -1,12 +1,15 @@
 # Indonesian (id)
 
 ## Short description
-Memblokir iklan dan pelacak, menunjukkan siapa yang melacak Anda, dan menyimpan riwayat di perangkat Anda. Gratis dan open source.
+Pemblokir iklan gratis untuk semua situs: blokir iklan, pop-up, iklan video, pelacak, dan banner cookie. Open source, data aman.
 
 ## Detailed description
-Tracewall memasang tembok antara Anda dan perusahaan yang melacak Anda di seluruh web. Tracewall menghentikan iklan dan pelacak sebelum dimuat, dan menunjukkan dengan tepat apa saja yang dihentikannya.
+Tracewall adalah pemblokir iklan gratis dan open source untuk semua situs. Tracewall memblokir iklan, pop-up, iklan video, dan pelacak sebelum dimuat, menolak banner cookie untuk Anda, dan menunjukkan dengan tepat perusahaan mana yang mengikuti Anda. Tidak ada yang keluar dari perangkat Anda.
 
 FUNGSINYA
+• Memblokir iklan video sebelum dan selama video, serta menyembunyikan kotak iklan di sekitar pemutar
+• Menutup tab dan jendela iklan pop-up dan pop-under
+• Menyembunyikan dinding "matikan pemblokir iklan Anda" dan cerita "bersponsor" yang menyamar sebagai artikel
 • Memblokir permintaan iklan dan pelacak menggunakan daftar filter EasyList dan EasyPrivacy yang dikelola komunitas
 • Menyembunyikan hasil bersponsor di penelusuran Google, termasuk iklan di Ringkasan AI
 • Mengeklik "Tolak semua" pada banner persetujuan cookie untuk Anda (2.000+ situs dan alat persetujuan), dan menyembunyikan sisanya, dengan tombol untuk mematikannya

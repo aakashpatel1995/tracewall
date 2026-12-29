@@ -3,7 +3,7 @@
     "message": "Tracewall：广告和跟踪器拦截器"
   },
   "extDescription": {
-    "message": "拦截广告和追踪器，告诉你谁在追踪你，浏览记录只保存在你的设备上。免费且开源。"
+    "message": "适用于所有网站的免费广告拦截器：拦截广告、弹窗、视频广告、跟踪器和 Cookie 横幅。开源，数据不离开你的设备。"
   },
   "popup_pageTitle": {
     "message": "Tracewall"

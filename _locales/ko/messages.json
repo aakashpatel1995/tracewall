@@ -3,7 +3,7 @@
     "message": "Tracewall: 광고 및 트래커 차단"
   },
   "extDescription": {
-    "message": "광고와 트래커를 차단하고, 누가 나를 추적했는지 보여 주며, 기록은 내 기기에만 보관해요. 무료 오픈소스예요."
+    "message": "모든 사이트용 무료 광고 차단기: 광고, 팝업, 동영상 광고, 추적기, 쿠키 배너를 차단해요. 오픈 소스이며 데이터는 기기 밖으로 나가지 않아요."
   },
   "popup_pageTitle": {
     "message": "Tracewall"

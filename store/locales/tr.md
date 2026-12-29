@@ -1,12 +1,15 @@
 # Turkish (tr)
 
 ## Short description
-Reklamları ve takipçileri engeller, sizi kimlerin takip ettiğini gösterir, geçmişinizi cihazınızda tutar. Ücretsiz ve açık kaynak.
+Her site için ücretsiz reklam engelleyici: reklam, açılır pencere, video reklam, izleyici ve çerez afişlerini engeller. Açık kaynak.
 
 ## Detailed description
-Tracewall, sizinle web'de izinizi süren şirketler arasına bir duvar örer. Reklamları ve takipçileri yüklenmeden durdurur ve neyi durdurduğunu size tam olarak gösterir.
+Tracewall her site için ücretsiz ve açık kaynaklı bir reklam engelleyicidir. Reklamları, açılır pencereleri, video reklamları ve izleyicileri yüklenmeden engeller, çerez afişlerini sizin yerinize reddeder ve sizi hangi şirketlerin takip ettiğini tam olarak gösterir. Hiçbir şey cihazınızdan çıkmaz.
 
 NE YAPAR
+• Videolardan önce ve video sırasında çıkan video reklamları engeller, oynatıcının çevresindeki reklam kutularını gizler
+• Açılır (pop-up) ve arkada açılan (pop-under) reklam sekmelerini ve pencerelerini kapatır
+• "Reklam engelleyicinizi kapatın" duvarlarını ve makale kılığındaki "Sponsorlu" içerikleri gizler
 • Topluluk tarafından sürdürülen EasyList ve EasyPrivacy filtre listeleriyle reklam ve takip isteklerini engeller
 • Google aramasındaki sponsorlu sonuçları gizler, Yapay Zeka Genel Bakışı'ndaki reklamlar dahil
 • Çerez onay bildirimlerinde sizin yerinize "Tümünü reddet"e tıklar (2.000'den fazla site ve onay aracı), kalanları gizler; bunu kapatmak için bir düğmesi de vardır
