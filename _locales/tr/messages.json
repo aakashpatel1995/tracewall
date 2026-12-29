@@ -1489,5 +1489,11 @@
   },
   "options_fakeDlDetail": {
     "message": "İndirme ve yayın sitelerinde, aslında başka sitelere götüren reklam olan \"İndir\" ve \"Oynat\" düğmelerini gizler. Gerçek indirme bağlantıları ve dosya barındırma siteleri asla gizlenmez."
+  },
+  "twitch_adCovered": {
+    "message": "Reklam arası Tracewall tarafından sessize alındı ve gizlendi"
+  },
+  "twitch_backIn": {
+    "message": "Yayın $1 sonra dönüyor"
   }
 }

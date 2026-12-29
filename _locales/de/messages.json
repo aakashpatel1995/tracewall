@@ -1489,5 +1489,11 @@
   },
   "options_fakeDlDetail": {
     "message": "Blendet auf Download- und Streaming-Seiten „Download“- und „Abspielen“-Buttons aus, die in Wahrheit Werbung für andere Websites sind. Echte Download-Links und Datei-Hoster werden nie ausgeblendet."
+  },
+  "twitch_adCovered": {
+    "message": "Werbepause stummgeschaltet und ausgeblendet von Tracewall"
+  },
+  "twitch_backIn": {
+    "message": "Stream zurück in $1"
   }
 }

@@ -1669,5 +1669,11 @@
   },
   "options_fakeDlDetail": {
     "message": "Sur les sites de téléchargement et de streaming, masque les boutons « Télécharger » et « Lire » qui sont en fait des publicités vers d'autres sites. Les vrais liens de téléchargement et les hébergeurs de fichiers ne sont jamais masqués."
+  },
+  "twitch_adCovered": {
+    "message": "Pause publicitaire coupée et masquée par Tracewall"
+  },
+  "twitch_backIn": {
+    "message": "Retour du stream dans $1"
   }
 }
