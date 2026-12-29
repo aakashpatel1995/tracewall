@@ -86,7 +86,7 @@ test('strict: an invisible link stretched over the page does not count', () => {
 });
 
 test('strict: same-site tabs, blank tabs, sign-in, payment and share windows stay open', () => {
-  for (const url of ['https://player.stream.test/2', 'about:blank', 'https://accounts.google.com/o/oauth2', 'https://www.paypal.com/checkoutnow', 'https://x.com/intent/post', 'https://checkout.stripe.com/c/pay']) {
+  for (const url of ['https://player.stream.test/2', 'about:blank', 'https://accounts.google.com/o/oauth2', 'https://www.paypal.com/checkoutnow', 'https://x.com/intent/post', 'https://checkout.stripe.com/c/pay', 'https://www.amazon.com/ap/signin', 'https://shop.app/pay', 'https://js.klarna.com/x', 'https://kauth.kakao.com/oauth', 'https://login.yahoo.com/']) {
     assert.equal(strictAllows(url, 'https://stream.test/', undefined, NOW), true, url);
   }
 });
