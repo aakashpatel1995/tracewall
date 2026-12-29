@@ -41,3 +41,7 @@ weather.com##section.adContainer
 ! Facebook: the "Sponsored" box in the right-hand column. Its ad links carry
 ! attributionsrc (the browser's ad-measurement feature), which other links don't.
 facebook.com##[role="complementary"] section:has(a[attributionsrc])
+! Facebook: ads in the feed. Facebook scrambles their "Ad" label, but only ads
+! have a call-to-action button (data-ad-rendering-role="cta-..."): hide the post
+! that holds one. Checked against 24 ordinary posts, none of which have it.
+facebook.com##[role="main"] div[data-virtualized]:has([data-ad-rendering-role^="cta"])
