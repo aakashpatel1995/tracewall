@@ -62,6 +62,12 @@ const SAFE_POPUP_SITES = [
   'facebook.com', 'x.com', 'twitter.com', 'linkedin.com', 'reddit.com', 'pinterest.com', 'tumblr.com',
   'whatsapp.com', 'wa.me', 't.me', 'telegram.me', 'bsky.app', 'vk.com', 'discord.com', 'github.com',
   'paypal.com', 'stripe.com', 'youtube.com',
+  // More sign-in and payment windows ("Sign in with ...", "Pay with ...").
+  'amazon.com', 'shop.app', 'shopify.com', 'klarna.com', 'afterpay.com', 'clearpay.co.uk', 'affirm.com',
+  'venmo.com', 'paypal.me', 'yahoo.com', 'yahoo.co.jp', 'instagram.com', 'tiktok.com', 'twitch.tv',
+  'steamcommunity.com', 'steampowered.com', 'gitlab.com', 'bitbucket.org', 'atlassian.com', 'slack.com',
+  'zoom.us', 'dropbox.com', 'kakao.com', 'naver.com', 'line.me', 'yandex.ru', 'yandex.com', 'mail.ru',
+  'ok.ru', 'qq.com', 'alipay.com',
 ];
 
 /**
