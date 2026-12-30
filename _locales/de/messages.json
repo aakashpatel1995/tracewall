@@ -1495,5 +1495,41 @@
   },
   "twitch_backIn": {
     "message": "Stream zurück in $1"
+  },
+  "warning_title": {
+    "message": "Warnung: bekannte Betrugsseite"
+  },
+  "warning_heading": {
+    "message": "Diese Seite steht auf einer Liste von Betrugsseiten"
+  },
+  "warning_body": {
+    "message": "Sie ist als Phishing-, Betrugs- oder Schadsoftware-Seite gelistet. Sie könnte versuchen, deine Passwörter oder Kartendaten zu stehlen oder dich schädliche Software installieren zu lassen."
+  },
+  "warning_back": {
+    "message": "Zurück in Sicherheit"
+  },
+  "warning_more": {
+    "message": "Details"
+  },
+  "warning_lists": {
+    "message": "Aus den Listen uBlock filters, URLhaus und Phishing Filter. Auf deinem Gerät geprüft: Es wurde nichts gesendet."
+  },
+  "warning_continue": {
+    "message": "Trotzdem öffnen"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall lässt diese Seite durch, bis du den Browser neu startest."
+  },
+  "warning_wrong": {
+    "message": "Ist diese Seite sicher? Sag es uns"
+  },
+  "options_safetyHeading": {
+    "message": "Sicherheit"
+  },
+  "options_scamTitle": {
+    "message": "Vor Betrugsseiten warnen"
+  },
+  "options_scamDetail": {
+    "message": "Zeigt eine Warnung, bevor Seiten geöffnet werden, die auf Listen bekannter Phishing-, Betrugs- und Schadsoftware-Seiten stehen. Die Listen sind in Tracewall enthalten, deine besuchten Seiten werden also nie irgendwohin gesendet."
   }
 }

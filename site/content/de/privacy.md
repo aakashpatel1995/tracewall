@@ -30,6 +30,8 @@ Wenn **Fingerprinting erkennen** eingeschaltet ist (Standard), achtet Tracewall 
 
 Wenn **Cookie-Banner ablehnen** eingeschaltet ist (Standard), klickt Tracewall für dich im Cookie-Banner einer Website auf „Alle ablehnen“. Das ist dieselbe Antwort, die du auch selbst geben könntest: Die Website speichert deine Ablehnung so, wie sie es normalerweise tut. Tracewall merkt sich nur, solange der Tab offen ist, dass auf dieser Seite ein Banner abgelehnt wurde, und zählt auf deinem Gerät mit, wie viele Banner abgelehnt wurden. Beides verlässt dein Gerät nicht.
 
+Wenn **Vor Betrugsseiten warnen** eingeschaltet ist (Standard), stoppt Tracewall Seiten bekannter Betrugs-, Phishing- und Schadsoftware-Websites, bevor sie laden, und zeigt stattdessen eine Warnung. Die Listen dieser Websites sind in der Erweiterung enthalten: Die Prüfung findet auf deinem Gerät statt, nichts wird online nachgeschlagen. Damit die Warnung die Website nennen kann, hält der Browser die Adresse, die ein Tab gerade öffnet, im Sitzungsspeicher, eine pro Tab, ersetzt durch die nächste und gelöscht, wenn der Tab oder der Browser geschlossen wird. **Trotzdem öffnen** lässt diese Website bis zum Neustart des Browsers durch. **Ist diese Seite sicher? Sag es uns** öffnet ein vorausgefülltes GitHub-Issue, das nur die Website nennt; es wird nichts gesendet, solange du es nicht selbst abschickst.
+
 ## Berechtigungen
 
 Die optionale Berechtigung **notifications** (Benachrichtigungen) wird nur angefragt, wenn du **Wochenübersicht** auf der Einstellungsseite einschaltest. Tracewall zeigt dann einmal pro Woche eine Benachrichtigung mit deinen eigenen Zahlen aus der Vorwoche, auf deinem Gerät erstellt, und gibt die Berechtigung zurück, wenn du sie ausschaltest.

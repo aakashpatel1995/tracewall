@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="warning_title">Warning: known scam site</title>
+    <link rel="icon" href="../../icons/icon32.png" />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="warning.css" />
+  </head>
+  <body>
+    <main>
+      <p class="by"><svg viewBox="0 0 128 128" aria-hidden="true"><rect x="8" y="8" width="112" height="112" rx="30" fill="#CEFF1A"/><circle cx="30" cy="64" r="6.5" fill="#000" opacity=".35"/><circle cx="54" cy="64" r="9" fill="#000" opacity=".7"/><rect x="78" y="28" width="18" height="72" rx="9" fill="#000"/></svg>Tracewall</p>
+      <svg class="sign" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 60 56H4Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="29.5" y="24" width="5" height="17" rx="2.5" fill="currentColor"/><circle cx="32" cy="48" r="3" fill="currentColor"/></svg>
+      <h1 data-i18n="warning_heading">This site is on a list of scam sites</h1>
+      <p id="site" class="site"></p>
+      <p id="body" class="body"></p>
+      <div class="actions">
+        <button id="back" class="primary" type="button" data-i18n="warning_back">Go back to safety</button>
+      </div>
+      <details>
+        <summary data-i18n="warning_more">Details</summary>
+        <p data-i18n="warning_lists">From the uBlock filters, URLhaus and Phishing Filter lists. Checked on your device: nothing was sent anywhere.</p>
+        <p><button id="continue" class="link" type="button" data-i18n="warning_continue">Continue anyway</button> <small data-i18n="warning_continueNote">Tracewall lets this site through until you restart the browser.</small></p>
+        <p><a id="wrong" href="#" target="_blank" rel="noopener" data-i18n="warning_wrong">Is this site safe? Tell us</a></p>
+      </details>
+    </main>
+    <script type="module" src="warning.js"></script>
+  </body>
+</html>

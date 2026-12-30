@@ -10,6 +10,7 @@ COSA FA
 • Blocca le pubblicità video prima e durante i video e nasconde i riquadri pubblicitari intorno al player
 • Chiude le schede e le finestre di pubblicità pop-up e pop-under
 • Ferma le nuove schede, i reindirizzamenti e i falsi pulsanti «Scarica» sui siti di video e download
+• Ti avvisa prima di aprire siti noti di truffe, phishing e malware
 • Nasconde i muri «disattiva il tuo blocco pubblicità» e le storie «sponsorizzate» travestite da articoli
 • Blocca le richieste di pubblicità e tracker con gli elenchi di filtri EasyList ed EasyPrivacy, curati dalla community
 • Nasconde i risultati sponsorizzati nella ricerca Google, anche gli annunci nella Panoramica IA

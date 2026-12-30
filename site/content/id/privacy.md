@@ -30,6 +30,8 @@ Saat **Deteksi sidik jari** aktif (default), Tracewall mengawasi halaman untuk m
 
 Saat **Tolak banner cookie** aktif (default), Tracewall mengeklik "Tolak semua" pada banner persetujuan cookie sebuah situs untuk Anda. Itu jawaban yang sama dengan yang bisa Anda berikan sendiri: situs menyimpan penolakan Anda seperti biasanya. Tracewall hanya menyimpan catatan, selama tab terbuka, bahwa sebuah banner ditolak di halaman itu, serta jumlah total banner yang ditolak di perangkat Anda. Keduanya tidak keluar dari perangkat Anda.
 
+Saat **Peringatkan saya tentang situs penipuan** aktif (default), Tracewall menghentikan halaman di situs penipuan, phishing, dan malware yang dikenal sebelum dimuat, lalu menampilkan peringatan. Daftar situs tersebut disertakan dalam ekstensi, jadi pemeriksaan dilakukan di perangkat Anda dan tidak ada yang dicari secara online. Agar peringatan bisa menyebut nama situsnya, alamat yang sedang dibuka setiap tab disimpan di memori sesi browser, satu per tab, diganti oleh alamat berikutnya dan hilang saat tab atau browser ditutup. **Tetap lanjutkan** mengizinkan situs itu sampai browser dimulai ulang. **Situs ini aman? Beri tahu kami** membuka issue GitHub yang sudah terisi dan hanya menyebut nama situs; tidak ada yang dikirim kecuali Anda mengirimkannya sendiri.
+
 ## Izin
 
 Izin opsional **notifikasi** hanya diminta jika Anda mengaktifkan **Ringkasan mingguan** di halaman setelan. Tracewall lalu menampilkan satu notifikasi per minggu berisi angka Anda sendiri dari minggu sebelumnya, yang dihitung di perangkat Anda, dan melepaskan izin itu saat Anda menonaktifkannya.

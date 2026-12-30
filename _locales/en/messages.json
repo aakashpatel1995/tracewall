@@ -1994,5 +1994,53 @@
   "twitch_backIn": {
     "message": "Stream back in $1",
     "description": "Under the Twitch ad panel. $1 is Twitch's countdown, like 0:15."
+  },
+  "warning_title": {
+    "message": "Warning: known scam site",
+    "description": "Tab title of the scam warning page."
+  },
+  "warning_heading": {
+    "message": "This site is on a list of scam sites",
+    "description": "Scam warning page heading."
+  },
+  "warning_body": {
+    "message": "It is listed as a phishing, scam or malware site. It may try to steal your passwords or card details, or get you to install harmful software.",
+    "description": "Scam warning page: what the site may do."
+  },
+  "warning_back": {
+    "message": "Go back to safety",
+    "description": "Scam warning page main button."
+  },
+  "warning_more": {
+    "message": "Details",
+    "description": "Scam warning page: label that opens more details."
+  },
+  "warning_lists": {
+    "message": "From the uBlock filters, URLhaus and Phishing Filter lists. Checked on your device: nothing was sent anywhere.",
+    "description": "Scam warning page: where the lists come from; list names are not translated."
+  },
+  "warning_continue": {
+    "message": "Continue anyway",
+    "description": "Scam warning page: open the site despite the warning."
+  },
+  "warning_continueNote": {
+    "message": "Tracewall lets this site through until you restart the browser.",
+    "description": "Scam warning page: how long Continue anyway lasts."
+  },
+  "warning_wrong": {
+    "message": "Is this site safe? Tell us",
+    "description": "Scam warning page: link to report a site that is wrongly flagged."
+  },
+  "options_safetyHeading": {
+    "message": "Safety",
+    "description": "Settings page section heading."
+  },
+  "options_scamTitle": {
+    "message": "Warn me about scam sites",
+    "description": "Settings switch: scam site warning."
+  },
+  "options_scamDetail": {
+    "message": "Shows a warning before opening sites on lists of known phishing, scam and malware sites. The lists come with Tracewall, so the sites you visit are never sent anywhere.",
+    "description": "Settings switch detail: scam site warning."
   }
 }

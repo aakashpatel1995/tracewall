@@ -67,48 +67,35 @@
     Reflect.apply(dispatch, document, [new OwnCustomEvent('tracewall:fp', { detail: JSON.stringify({ host, techniques: [...t].sort() }) })]);
   }
 
-  // Replace proto[name] with a function that calls before(this, args) first.
-  function watchMethod(proto, name, before) {
-    const original = proto?.[name];
-    if (typeof original !== 'function') return;
-    const watched = {
-      [name](...args) {
+  // Wrap proto[name] so before(this, args) runs first. A Proxy of the real
+  // function still reads as the browser's own ("[native code]", same name and
+  // length), so sites that check their browser's functions see no change.
+  // Plain wrapper functions made Google's bot check show its "unusual traffic" page.
+  const watch = (fn, before) =>
+    new Proxy(fn, {
+      apply(target, self, args) {
         try {
-          before(this, args);
+          before(self, args);
         } catch {
           // never let the watching break the page
         }
-        return Reflect.apply(original, this, args);
+        return Reflect.apply(target, self, args);
       },
-    }[name];
-    Object.defineProperty(proto, name, { ...Object.getOwnPropertyDescriptor(proto, name), value: watched });
+    });
+
+  function watchMethod(proto, name, before) {
+    const d = proto && Object.getOwnPropertyDescriptor(proto, name);
+    if (typeof d?.value !== 'function') return;
+    Object.defineProperty(proto, name, { ...d, value: watch(d.value, before) });
   }
 
-  // Replace a getter or setter on proto with one that calls before(this) first.
+  // Wrap a getter or setter on proto the same way.
   function watchAccessor(proto, name, { onGet, onSet }) {
     const d = proto && Object.getOwnPropertyDescriptor(proto, name);
     if (!d || (!d.get && !d.set)) return;
     const replacement = { ...d };
-    if (onGet && d.get) {
-      replacement.get = {
-        [name]() {
-          try {
-            onGet(this);
-          } catch {}
-          return Reflect.apply(d.get, this, []);
-        },
-      }[name];
-    }
-    if (onSet && d.set) {
-      replacement.set = {
-        [name](value) {
-          try {
-            onSet(this, value);
-          } catch {}
-          return Reflect.apply(d.set, this, [value]);
-        },
-      }[name];
-    }
+    if (onGet && d.get) replacement.get = watch(d.get, (self) => onGet(self));
+    if (onSet && d.set) replacement.set = watch(d.set, (self, [value]) => onSet(self, value));
     Object.defineProperty(proto, name, replacement);
   }
 

@@ -1309,5 +1309,41 @@
   },
   "twitch_backIn": {
     "message": "配信再開まで $1"
+  },
+  "warning_title": {
+    "message": "警告：既知の詐欺サイト"
+  },
+  "warning_heading": {
+    "message": "このサイトは詐欺サイトのリストに載っています"
+  },
+  "warning_body": {
+    "message": "フィッシング、詐欺、またはマルウェアのサイトとして登録されています。パスワードやカード情報を盗んだり、有害なソフトウェアをインストールさせたりする恐れがあります。"
+  },
+  "warning_back": {
+    "message": "安全な場所に戻る"
+  },
+  "warning_more": {
+    "message": "詳細"
+  },
+  "warning_lists": {
+    "message": "uBlock filters、URLhaus、Phishing Filter のリストより。お使いの端末で確認しました。どこにも何も送信していません。"
+  },
+  "warning_continue": {
+    "message": "それでも開く"
+  },
+  "warning_continueNote": {
+    "message": "ブラウザを再起動するまで、Tracewall はこのサイトを通します。"
+  },
+  "warning_wrong": {
+    "message": "このサイトは安全ですか？お知らせください"
+  },
+  "options_safetyHeading": {
+    "message": "安全"
+  },
+  "options_scamTitle": {
+    "message": "詐欺サイトを警告する"
+  },
+  "options_scamDetail": {
+    "message": "既知のフィッシング・詐欺・マルウェアのリストにあるサイトを開く前に警告を表示します。リストは Tracewall に含まれているため、閲覧したサイトがどこかに送信されることはありません。"
   }
 }

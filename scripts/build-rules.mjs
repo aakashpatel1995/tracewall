@@ -7,17 +7,22 @@
 // To add a list: add it here AND add a matching entry to
 // declarative_net_request.rule_resources in manifest.json.
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { compile, buildCosmetics, buildCssBundle, parseStyleRule, selectorsToCss } from './lib/convert.mjs';
 import { TRACKING_PARAMS } from './lib/tracking-params.mjs';
 import { compilePopups } from './lib/popups.mjs';
 import { regionalOnly } from './lib/regional.mjs';
+import { collapse, filterListSites, plainListSites, scamRules } from './lib/scams.mjs';
+import { applyDirectives, compileScriptlets, shardScriptlets, shardFile } from './lib/scriptlets.mjs';
 
 // A list with `separateCss` keeps its cosmetic rules out of generic.css and
 // specific.json, in rules/<id>.css and rules/<id>-specific.json, so its switch
 // in the popup turns the hiding off too (see applyStateNow in background.js).
+const UBO = 'https://ublockorigin.github.io/uAssets/filters';
+const ADG_BASE = 'https://filters.adtidy.org/extension/ublock/filters/2.txt'; // AdGuard Base filter (GPL-3.0)
+
 const LISTS = [
   {
     id: 'ads',
@@ -31,8 +36,18 @@ const LISTS = [
       'https://filters.adtidy.org/extension/ublock/filters/7.txt', // AdGuard Japanese filter (GPL-3.0)
       'https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-uBlockOrigin.txt', // List-KR (GPL-3.0)
     ],
+    // Lists added whole (their blocking and hiding rules), minus exceptions
+    // to hiding rules, which would undo EasyList's hiding on every site.
+    more: [
+      `${UBO}/filters.txt`, // uBlock filters (GPL-3.0)
+      `${UBO}/quick-fixes.txt`, // uBlock filters – Quick fixes (GPL-3.0)
+      `${UBO}/unbreak.txt`, // uBlock filters – Unbreak (GPL-3.0)
+    ],
+    // Lists whose site-specific hiding rules are taken, but not their
+    // blocking rules (they would not fit in Chrome's rule limit).
+    hidingOnly: [ADG_BASE],
   },
-  { id: 'privacy', url: 'https://easylist.to/easylist/easyprivacy.txt' },
+  { id: 'privacy', url: 'https://easylist.to/easylist/easyprivacy.txt', more: [`${UBO}/privacy.txt`] }, // uBlock filters – Privacy (GPL-3.0)
   {
     // EasyList Cookie List. The uBlock Origin build of the same list adds
     // ":style()" rules that undo the scroll lock consent banners leave behind;
@@ -54,6 +69,28 @@ async function download(url) {
   return response.text();
 }
 
+// A list that pulls in other files ("!#include part.txt"), with those files
+// read in, and its "!#if" blocks settled.
+async function downloadWhole(url, depth = 0) {
+  const text = await download(url);
+  const parts = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^!#include\s+(\S+)/);
+    if (m && depth < 3) parts.push(await downloadWhole(new URL(m[1], url).href, depth + 1));
+    else parts.push(line);
+  }
+  return applyDirectives(parts.join('\n'));
+}
+
+// Lines to leave out of an added list: exceptions to hiding rules (see
+// `more` above) and page fixes (compiled on their own, below).
+const notFixOrHidingException = (line) => !line.includes('#@#') && !line.includes('+js(') && !line.includes('//scriptlet(');
+// Only site-specific hiding rules ("example.com##.ad").
+const siteHidingOnly = (line) => /^[^#\s]+##[^+]/.test(line.trim()) && !line.includes('#@#');
+
+// Text of every list, gathered for the page fixes.
+let fixText = '';
+
 const allCosmetics = [];
 let totalRules = 0;
 
@@ -62,7 +99,22 @@ for (const list of LISTS) {
   // Tracewall's own filters (scripts/lib/), added after the list so they
   // compile with it and follow the same switch in the popup.
   if (list.extra) text += '\n' + (await readFile(path.join(libDir, list.extra), 'utf8'));
-  for (const url of list.regional ?? []) text += '\n' + regionalOnly(await download(url));
+  for (const url of list.regional ?? []) {
+    const raw = await download(url);
+    fixText += '\n' + raw;
+    text += '\n' + regionalOnly(raw);
+  }
+  for (const url of list.more ?? []) {
+    const raw = await downloadWhole(url);
+    fixText += '\n' + raw;
+    text += '\n' + raw.split('\n').filter(notFixOrHidingException).join('\n');
+  }
+  for (const url of list.hidingOnly ?? []) {
+    const raw = await downloadWhole(url);
+    fixText += '\n' + raw;
+    text += '\n' + raw.split('\n').filter(siteHidingOnly).join('\n');
+  }
+  if (list.id === 'ads') fixText += '\n' + text;
   const { rules, cosmetics, stats } = compile(text);
   // Pop-up filters, which blocking rules cannot express (src/popups.js).
   if (list.id === 'ads') {
@@ -94,6 +146,43 @@ for (const list of LISTS) {
       `(${stats.networkSkipped} unsupported), ${stats.cosmetic} cosmetic filters ` +
       `(${stats.cosmeticSkipped} unsupported)`,
   );
+}
+
+// Page fixes (src/scriptlets/engine.js), split by site into small files that
+// background.js registers for just those sites. They follow the ads switch.
+{
+  const fixDir = path.join(outDir, 'scriptlets');
+  await rm(fixDir, { recursive: true, force: true });
+  await mkdir(fixDir, { recursive: true });
+  const compiled = compileScriptlets(fixText);
+  const { shards, families } = shardScriptlets(compiled, 64);
+  const index = { shards: [], families: null };
+  for (const [i, shard] of shards.entries()) {
+    const file = `rules/scriptlets/s${String(i).padStart(2, '0')}.js`;
+    await writeFile(path.join(outDir, '..', file), shardFile({ hosts: shard.hosts }));
+    index.shards.push({ file, matches: shard.matches });
+  }
+  if (Object.keys(families).length) {
+    index.families = 'rules/scriptlets/families.js';
+    await writeFile(path.join(outDir, '..', index.families), shardFile({ families }));
+  }
+  await writeFile(path.join(fixDir, 'index.json'), JSON.stringify(index));
+  const sites = shards.reduce((n, s) => n + Object.keys(s.hosts).length, 0);
+  console.log(`page fixes: ${compiled.stats.rules} on ${sites} sites (+${Object.keys(families).length} site families) in ${shards.length} files`);
+}
+
+// Scam and phishing warning (src/warning/): whole sites from three lists.
+{
+  const sites = new Set([
+    ...filterListSites(await download(`${UBO}/badware.txt`)), // uBlock filters – Badware risks (GPL-3.0)
+    ...plainListSites(await download('https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-online.txt')), // URLhaus via malware-filter (CC0)
+    ...plainListSites(await download('https://malware-filter.gitlab.io/malware-filter/phishing-filter.txt')), // Phishing Filter via malware-filter (CC BY-SA 4.0)
+  ]);
+  const hosts = collapse(sites);
+  const rules = scamRules(hosts);
+  await writeFile(path.join(outDir, 'scams.json'), JSON.stringify(rules));
+  totalRules += rules.length;
+  console.log(`scams: ${hosts.length} scam, phishing and malware sites in ${rules.length} rules`);
 }
 
 const { generic, specific } = buildCosmetics(allCosmetics);

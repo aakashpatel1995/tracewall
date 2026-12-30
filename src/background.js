@@ -24,6 +24,7 @@ import { t } from './i18n.js';
 import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
 import { GOOGLE_SEARCH_MATCHES } from './search-ads/domains.js';
 import { handleFingerprint } from './fingerprint.js';
+import { handleScamMessage, watchScams } from './scams.js';
 import { SPONSOR_SCRIPT_ID, handleSponsorMessage, sponsorScript } from './sponsor.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
@@ -39,6 +40,18 @@ const YOUTUBE_CSS_ID = 'tracewall-youtube-css';
 const YOUTUBE_MATCHES = ['*://*.youtube.com/*', '*://*.youtube-nocookie.com/*'];
 const TWITCH_SCRIPT_ID = 'tracewall-twitch';
 const TWITCH_MATCHES = ['*://*.twitch.tv/*'];
+// Page fixes from the filter lists (src/scriptlets/engine.js), one script per
+// file of rules/scriptlets/, each registered for its own sites only.
+const FIX_SCRIPT_PREFIX = 'tracewall-fix-';
+let fixIndex;
+async function fixScripts(common) {
+  fixIndex ??= await fetch(chrome.runtime.getURL('rules/scriptlets/index.json')).then((r) => r.json()).catch(() => ({ shards: [] }));
+  const engine = 'src/scriptlets/engine.js';
+  const scripts = fixIndex.shards.map(({ file, matches }, i) => ({ ...common, id: FIX_SCRIPT_PREFIX + i, matches, js: [file, engine], world: 'MAIN' }));
+  // "example.*" rules can't be written as match patterns: that file runs on every page, top frame only.
+  if (fixIndex.families) scripts.push({ ...common, id: FIX_SCRIPT_PREFIX + 'families', allFrames: false, js: [fixIndex.families, engine], world: 'MAIN' });
+  return scripts;
+}
 
 // Chrome privacy settings Tracewall can change, each behind a switch on the
 // settings page. They need the optional "privacy" permission, which the
@@ -163,6 +176,8 @@ async function applyStateNow() {
   for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID, YOUTUBE_SCRIPT_ID, YOUTUBE_CSS_ID, TWITCH_SCRIPT_ID]) {
     await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
   }
+  const fixIds = (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter((id) => id.startsWith(FIX_SCRIPT_PREFIX));
+  if (fixIds.length) await chrome.scripting.unregisterContentScripts({ ids: fixIds }).catch(() => {});
   if (enabled) {
     const common = {
       matches: ['http://*/*', 'https://*/*'],
@@ -191,6 +206,8 @@ async function applyStateNow() {
       // Twitch stream ads (src/twitch/ads.js): they are part of the stream, so
       // mute them and cover them with a panel until the stream is back.
       scripts.push({ ...common, id: TWITCH_SCRIPT_ID, matches: TWITCH_MATCHES, js: ['src/twitch/ads.js'] });
+      // Page fixes: switch off anti-adblock walls, pop-under scripts and the like.
+      scripts.push(...(await fixScripts(common)));
     }
     if (rulesets.includes(COOKIE_RULESET_ID)) {
       // Click "Reject all" where Autoconsent knows the banner (src/consent.js),
@@ -355,12 +372,20 @@ async function adBlockingOn(pageUrl) {
 }
 const recordClick = watchPopups({ shouldBlock: adBlockingOn, onBlocked: logPopupBlocked });
 
+// Scam and phishing warning (src/scams.js, src/warning/).
+watchScams();
+
 // The "privacy" permission was just granted: apply the switches waiting for it.
 chrome.permissions.onAdded.addListener(() => applyState());
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
   if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
+  const scam = handleScamMessage(message, sender); // the warning page, src/scams.js
+  if (scam) {
+    scam.then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
   // "Pop-up ad? Close it" in the popup (never from a page): close the tab,
   // count it, turn on strict pop-up blocking for the site that opened it, and
   // open the pre-filled report if the user asked for one.

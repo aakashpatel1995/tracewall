@@ -1675,5 +1675,41 @@
   },
   "twitch_backIn": {
     "message": "La diretta riprende tra $1"
+  },
+  "warning_title": {
+    "message": "Attenzione: sito truffa noto"
+  },
+  "warning_heading": {
+    "message": "Questo sito è in un elenco di siti truffa"
+  },
+  "warning_body": {
+    "message": "È segnalato come sito di phishing, truffa o malware. Potrebbe cercare di rubare le tue password o i dati della carta, o farti installare software dannoso."
+  },
+  "warning_back": {
+    "message": "Torna al sicuro"
+  },
+  "warning_more": {
+    "message": "Dettagli"
+  },
+  "warning_lists": {
+    "message": "Dagli elenchi uBlock filters, URLhaus e Phishing Filter. Controllato sul tuo dispositivo: non è stato inviato nulla."
+  },
+  "warning_continue": {
+    "message": "Continua comunque"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall lascia passare questo sito finché non riavvii il browser."
+  },
+  "warning_wrong": {
+    "message": "Il sito è sicuro? Faccelo sapere"
+  },
+  "options_safetyHeading": {
+    "message": "Sicurezza"
+  },
+  "options_scamTitle": {
+    "message": "Avvisami dei siti truffa"
+  },
+  "options_scamDetail": {
+    "message": "Mostra un avviso prima di aprire siti presenti in elenchi noti di phishing, truffe e malware. Gli elenchi sono inclusi in Tracewall, quindi i siti che visiti non vengono mai inviati da nessuna parte."
   }
 }
