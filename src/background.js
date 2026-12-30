@@ -25,6 +25,8 @@ import { CONSENT_SCRIPT_ID, handleConsentMessage } from './consent.js';
 import { GOOGLE_SEARCH_MATCHES } from './search-ads/domains.js';
 import { handleFingerprint } from './fingerprint.js';
 import { handleScamMessage, watchScams } from './scams.js';
+import { hasUnseenWin, showWinOnBadge } from './achievements.js';
+import { handleWinMessage } from './wins.js';
 import { SPONSOR_SCRIPT_ID, handleSponsorMessage, sponsorScript } from './sponsor.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
@@ -348,9 +350,11 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
   // A first install opens the welcome page (part of the extension; loads nothing online).
   if (reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL(WELCOME_PAGE) }).catch(() => {});
-  await chrome.action.setBadgeBackgroundColor({ color: '#1f2937' });
+  await showWinOnBadge(await hasUnseenWin());
   await applyState();
 });
+// The badge colour is not kept across browser restarts.
+chrome.runtime.onStartup.addListener(async () => showWinOnBadge(await hasUnseenWin()));
 
 // Removing Tracewall opens the goodbye page on its website, in the browser's
 // language. The address carries nothing else.
@@ -381,6 +385,7 @@ chrome.permissions.onAdded.addListener(() => applyState());
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (handleConsentMessage(message, sender)) return; // cookie banners, src/consent.js
   if (handleSponsorMessage(message, sender, sendResponse, applyState)) return true; // src/sponsor.js
+  if (handleWinMessage(message, sender)) return; // YouTube and Twitch wins, src/wins.js
   const scam = handleScamMessage(message, sender); // the warning page, src/scams.js
   if (scam) {
     scam.then(sendResponse, () => sendResponse({ ok: false }));

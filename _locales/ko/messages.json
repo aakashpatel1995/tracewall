@@ -1345,5 +1345,26 @@
   },
   "options_scamDetail": {
     "message": "알려진 피싱, 사기, 악성코드 사이트 목록에 있는 사이트를 열기 전에 경고를 보여 줍니다. 목록은 Tracewall에 포함되어 있어 방문한 사이트가 어디로도 전송되지 않습니다."
+  },
+  "popup_rateBlocked": {
+    "message": "내가 막아 준 광고와 추적기: $1개. Tracewall이 마음에 드세요?"
+  },
+  "ach_youtube_name": {
+    "message": "광고 없는 YouTube"
+  },
+  "ach_youtube_goal_other": {
+    "message": "YouTube 동영상 $1개를 광고 없이 보기"
+  },
+  "ach_twitch_name": {
+    "message": "방송 지킴이"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Twitch 광고 시간 $1번 가리기"
+  },
+  "ach_scams_name": {
+    "message": "사기 탐지기"
+  },
+  "ach_scams_goal_other": {
+    "message": "사기 사이트 $1곳 막기"
   }
 }

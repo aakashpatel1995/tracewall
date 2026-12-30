@@ -1531,5 +1531,35 @@
   },
   "options_scamDetail": {
     "message": "जानी-मानी फ़िशिंग, धोखाधड़ी और मैलवेयर सूचियों में शामिल साइटें खोलने से पहले चेतावनी दिखाता है। सूचियाँ Tracewall के साथ आती हैं, इसलिए आपकी देखी साइटें कहीं नहीं भेजी जातीं।"
+  },
+  "popup_rateBlocked": {
+    "message": "आपके लिए ब्लॉक किए गए विज्ञापन और ट्रैकर: $1. Tracewall पसंद आ रहा है?"
+  },
+  "ach_youtube_name": {
+    "message": "विज्ञापन-मुक्त YouTube"
+  },
+  "ach_youtube_goal_one": {
+    "message": "$1 YouTube वीडियो बिना विज्ञापन देखें"
+  },
+  "ach_youtube_goal_other": {
+    "message": "$1 YouTube वीडियो बिना विज्ञापन देखें"
+  },
+  "ach_twitch_name": {
+    "message": "स्ट्रीम रक्षक"
+  },
+  "ach_twitch_goal_one": {
+    "message": "$1 Twitch विज्ञापन ब्रेक ढकें"
+  },
+  "ach_twitch_goal_other": {
+    "message": "$1 Twitch विज्ञापन ब्रेक ढकें"
+  },
+  "ach_scams_name": {
+    "message": "धोखा पकड़ने वाला"
+  },
+  "ach_scams_goal_one": {
+    "message": "$1 धोखाधड़ी वाली साइट रोकें"
+  },
+  "ach_scams_goal_other": {
+    "message": "$1 धोखाधड़ी वाली साइटें रोकें"
   }
 }

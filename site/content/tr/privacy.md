@@ -9,7 +9,7 @@ Bu politika, Chrome ve Firefox (bilgisayarlarda ve Android'de) dahil olmak üzer
 ## Cihazınızda neler saklanır
 
 - **Engelleme geçmişi.** Engellenen her istek için: saat, bulunduğunuz site ve engellenen alan adı. Tam adresler saklanmaz. Geçmiş 90 gün tutulur ve geçmiş sayfasındaki **Geçmişi temizle** ile istediğiniz zaman silebilirsiniz.
-- **Toplamlar.** Her alan adının kaç kez engellendiği ve tasarruf edilen verinin tahmini.
+- **Toplamlar.** Her alan adının kaç kez engellendiği ve tasarruf edilen verinin tahmini. Ayrıca reklamı kaldırılan YouTube videosu, kapatılan Twitch reklam arası ve durdurulan dolandırıcılık sitesi sayısı: yalnızca sayılar, hangi video, yayın ya da site olduğu asla tutulmaz.
 - **Aylık özetler.** Bir ay bittiğinde, yıllık özet için o ayın kısa bir özeti saklanır: kaç isteğin engellendiği, bunların hangi takip şirketlerine ve kategorilere ait olduğu, haftanın hangi günlerinde ve hangi saatlerde olduğu. Bu özetlerde site, sayfa veya adres bulunmaz. **Geçmişi temizle** bunları da siler.
 - **Yedekler, yalnızca siz alırsanız.** Geçmiş sayfasındaki **Yedek kaydet**, geçmişinizi, aylık özetleri, toplamları ve rozetleri bilgisayarınızda bir dosyaya yazar. Tracewall bu dosyayı hiçbir yere göndermez; nereye gideceğine siz karar verirsiniz. Dosya geçmişinizdeki siteleri listeler, bu yüzden onu kimseyle paylaşmayın. **Yedeği geri yükle** böyle bir dosyayı geri okur; ayarlarınızı asla değiştirmez.
 - **Ayarlarınız.** Engellemeden muaf tuttuğunuz siteler ve sayfalar, gizlemeyi seçtiğiniz öğeler ve hangi korumaların açık olduğu.

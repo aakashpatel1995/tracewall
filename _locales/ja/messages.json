@@ -1345,5 +1345,26 @@
   },
   "options_scamDetail": {
     "message": "既知のフィッシング・詐欺・マルウェアのリストにあるサイトを開く前に警告を表示します。リストは Tracewall に含まれているため、閲覧したサイトがどこかに送信されることはありません。"
+  },
+  "popup_rateBlocked": {
+    "message": "あなたのためにブロックした広告とトラッカー：$1。Tracewall は気に入っていますか？"
+  },
+  "ach_youtube_name": {
+    "message": "広告なしの YouTube"
+  },
+  "ach_youtube_goal_other": {
+    "message": "YouTube の動画を $1 本、広告なしで見る"
+  },
+  "ach_twitch_name": {
+    "message": "配信の守り手"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Twitch の広告枠を $1 回隠す"
+  },
+  "ach_scams_name": {
+    "message": "詐欺ハンター"
+  },
+  "ach_scams_goal_other": {
+    "message": "詐欺サイトを $1 件止める"
   }
 }

@@ -1531,5 +1531,35 @@
   },
   "options_scamDetail": {
     "message": "Zeigt eine Warnung, bevor Seiten geöffnet werden, die auf Listen bekannter Phishing-, Betrugs- und Schadsoftware-Seiten stehen. Die Listen sind in Tracewall enthalten, deine besuchten Seiten werden also nie irgendwohin gesendet."
+  },
+  "popup_rateBlocked": {
+    "message": "Für dich blockierte Werbung und Tracker: $1. Gefällt dir Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube ohne Werbung"
+  },
+  "ach_youtube_goal_one": {
+    "message": "$1 YouTube-Video ohne Werbung ansehen"
+  },
+  "ach_youtube_goal_other": {
+    "message": "$1 YouTube-Videos ohne Werbung ansehen"
+  },
+  "ach_twitch_name": {
+    "message": "Stream-Retter"
+  },
+  "ach_twitch_goal_one": {
+    "message": "$1 Twitch-Werbepause verdecken"
+  },
+  "ach_twitch_goal_other": {
+    "message": "$1 Twitch-Werbepausen verdecken"
+  },
+  "ach_scams_name": {
+    "message": "Betrugsjäger"
+  },
+  "ach_scams_goal_one": {
+    "message": "$1 Betrugsseite stoppen"
+  },
+  "ach_scams_goal_other": {
+    "message": "$1 Betrugsseiten stoppen"
   }
 }

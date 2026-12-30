@@ -171,6 +171,11 @@ document.addEventListener('tracewall:fp', (event) => {
   }
 });
 
+// A YouTube video whose ads src/youtube/ads.js removed: count it (src/wins.js).
+document.addEventListener('tracewall:win', (event) => {
+  if (event.detail === 'youtube') chrome.runtime.sendMessage({ type: 'win', kind: 'youtube' }).catch(() => {});
+});
+
 // Strict pop-up blocking (src/popups.js) lets a site open a new tab only where
 // the user clicked a link to. Tell the service worker what each click was on:
 // the link's address, and whether that link is stretched invisibly over the

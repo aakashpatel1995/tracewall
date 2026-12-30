@@ -2042,5 +2042,45 @@
   "options_scamDetail": {
     "message": "Shows a warning before opening sites on lists of known phishing, scam and malware sites. The lists come with Tracewall, so the sites you visit are never sent anywhere.",
     "description": "Settings switch detail: scam site warning."
+  },
+  "popup_rateBlocked": {
+    "message": "Ads and trackers blocked for you: $1. Enjoying Tracewall?",
+    "description": "Popup rating request with the user's count. $1 is a number."
+  },
+  "ach_youtube_name": {
+    "message": "Ad-free YouTube",
+    "description": "Badge name: YouTube videos whose ads Tracewall removed."
+  },
+  "ach_youtube_goal_one": {
+    "message": "Watch $1 YouTube video without ads",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_youtube_goal_other": {
+    "message": "Watch $1 YouTube videos without ads",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_twitch_name": {
+    "message": "Stream saver",
+    "description": "Badge name: Twitch ad breaks Tracewall covered."
+  },
+  "ach_twitch_goal_one": {
+    "message": "Cover $1 Twitch ad break",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_twitch_goal_other": {
+    "message": "Cover $1 Twitch ad breaks",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_scams_name": {
+    "message": "Scam spotter",
+    "description": "Badge name: scam sites the warning stopped."
+  },
+  "ach_scams_goal_one": {
+    "message": "Stop $1 scam site",
+    "description": "Badge goal. $1 is a number."
+  },
+  "ach_scams_goal_other": {
+    "message": "Stop $1 scam sites",
+    "description": "Badge goal. $1 is a number."
   }
 }

@@ -39,6 +39,8 @@
       if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
       box.append(panel);
       state = { panel, count, mutedByUs: false };
+      // An ad break covered counts as a win (src/wins.js); nothing about the stream is sent.
+      chrome.runtime.sendMessage({ type: 'win', kind: 'twitch' }).catch(() => {});
       covered.set(player, state);
     }
     if (!video.muted) {

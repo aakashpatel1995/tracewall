@@ -1531,5 +1531,35 @@
   },
   "options_scamDetail": {
     "message": "Bilinen kimlik avı, dolandırıcılık ve kötü amaçlı yazılım listelerindeki siteleri açmadan önce uyarı gösterir. Listeler Tracewall ile gelir, yani ziyaret ettiğiniz siteler hiçbir yere gönderilmez."
+  },
+  "popup_rateBlocked": {
+    "message": "Sizin için engellenen reklam ve izleyici: $1. Tracewall'u beğendiniz mi?"
+  },
+  "ach_youtube_name": {
+    "message": "Reklamsız YouTube"
+  },
+  "ach_youtube_goal_one": {
+    "message": "$1 YouTube videosunu reklamsız izle"
+  },
+  "ach_youtube_goal_other": {
+    "message": "$1 YouTube videosunu reklamsız izle"
+  },
+  "ach_twitch_name": {
+    "message": "Yayın kurtarıcı"
+  },
+  "ach_twitch_goal_one": {
+    "message": "$1 Twitch reklam arasını kapat"
+  },
+  "ach_twitch_goal_other": {
+    "message": "$1 Twitch reklam arasını kapat"
+  },
+  "ach_scams_name": {
+    "message": "Dolandırıcı avcısı"
+  },
+  "ach_scams_goal_one": {
+    "message": "$1 dolandırıcılık sitesini durdur"
+  },
+  "ach_scams_goal_other": {
+    "message": "$1 dolandırıcılık sitesini durdur"
   }
 }

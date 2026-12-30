@@ -7,7 +7,7 @@ import { loadTrackers, lookupTracker } from '../trackers.js';
 import { pageKey } from '../exempt.js';
 import { formatBytes } from '../savings.js';
 import { recapBanner } from '../recap/banner.js';
-import { badgeName, parseKey } from '../achievements.js';
+import { badgeName, parseKey, showWinOnBadge } from '../achievements.js';
 import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 import { adLeakUrl, browserName, popupLeakUrl } from '../options/report.js';
@@ -400,30 +400,21 @@ for (const checkbox of document.querySelectorAll('input[data-ruleset]')) {
   });
 }
 
-// --- Rating request ----------------------------------------------------------
+// --- New badge levels, and the rating request -----------------------------------
 //
-// Shown once a few days after install, until the user clicks either button.
-// Nothing is sent anywhere: "Rate it" only opens the store page in a new tab.
+// New badge levels since the achievements were last seen (src/achievements.js)
+// are announced here. Opening the popup also clears the volt toolbar badge
+// that announced them.
+//
+// The rating request shows once, a week after install, or after three days
+// when there is a new badge level to celebrate, with the user's own count of
+// blocked ads and trackers. Nothing is sent anywhere: "Rate it" only opens
+// the store page in a new tab.
 
-const RATE_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const REVIEWS_URL = 'https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo/reviews';
-const rate = document.getElementById('rate');
-const { installedAt, ratePrompt } = await chrome.storage.local.get(['installedAt', 'ratePrompt']);
-rate.hidden = Boolean(ratePrompt) || !installedAt || Date.now() - installedAt < RATE_AFTER_MS;
-
-async function closeRatePrompt() {
-  rate.hidden = true;
-  await chrome.storage.local.set({ ratePrompt: 'done' });
-}
-document.getElementById('rate-open').addEventListener('click', async () => {
-  await closeRatePrompt();
-  openTab(REVIEWS_URL);
-});
-document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
-
-// New badge levels since the achievements were last seen (src/achievements.js).
 {
-  const { achievements } = await chrome.storage.local.get('achievements');
+  const { achievements, installedAt, ratePrompt, stats } = await chrome.storage.local.get(['achievements', 'installedAt', 'ratePrompt', 'stats']);
   const fresh = Object.entries(achievements?.unlocked ?? {})
     .filter(([, time]) => time > (achievements.seen ?? 0))
     .map(([key]) => parseKey(key))
@@ -444,6 +435,23 @@ document.getElementById('rate-dismiss').addEventListener('click', closeRatePromp
       window.close();
     });
   }
+  // The win has been shown: the toolbar badge goes back to its usual colour.
+  if (achievements) chrome.storage.local.set({ achievements: { ...achievements, shownInPopup: Date.now() } });
+  showWinOnBadge(false);
+
+  const rate = document.getElementById('rate');
+  const age = installedAt ? Date.now() - installedAt : 0;
+  rate.hidden = Boolean(ratePrompt) || !installedAt || !(age >= 7 * DAY_MS || (age >= 3 * DAY_MS && fresh.length > 0));
+  if (!rate.hidden && (stats?.total ?? 0) >= 100) document.getElementById('rate-question').textContent = t('popup_rateBlocked', num(stats.total));
+  const closeRatePrompt = async () => {
+    rate.hidden = true;
+    await chrome.storage.local.set({ ratePrompt: 'done' });
+  };
+  document.getElementById('rate-open').addEventListener('click', async () => {
+    await closeRatePrompt();
+    openTab(REVIEWS_URL);
+  });
+  document.getElementById('rate-dismiss').addEventListener('click', closeRatePrompt);
 }
 
 // Everything is drawn: from now on, switches slide when clicked.
