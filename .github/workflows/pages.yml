@@ -7,7 +7,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build-site.mjs', 'scripts/site-strings.mjs', 'scripts/readme-strings.mjs', 'scripts/build-readmes.mjs', 'store/gallery/locales/**', 'site/content/**', 'data/trackers.json', 'src/places.js', 'store/gallery/chrome-store/**', 'rules/**', 'manifest.json', 'PRIVACY.md', 'FAQ.md', 'src/pages-links.js', '_locales/**']
+    paths: ['.github/workflows/pages.yml', 'site/**', 'scripts/build-site.mjs', 'scripts/site-strings.mjs', 'scripts/readme-strings.mjs', 'scripts/build-readmes.mjs', 'store/gallery/locales/**', 'site/content/**', 'data/trackers.json', 'src/places.js', 'store/gallery/chrome-store/**', 'rules/**', 'manifest.json', 'PRIVACY.md', 'FAQ.md', 'src/pages-links.js', '_locales/**']
   workflow_dispatch:
 
 permissions:
@@ -15,16 +15,16 @@ permissions:
   pages: write
   id-token: write
 
+# A deploy already running finishes; the newest waiting one runs after it.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Two jobs, as GitHub recommends: in one job the deploy step can look for the
+  # upload before GitHub lists it ("No artifacts named github-pages").
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,5 +35,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
