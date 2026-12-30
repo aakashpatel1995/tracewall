@@ -19,3 +19,18 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+
+  # Loads the extension into a real Chrome and checks the main features end to end
+  # (scripts/smoke/smoke.mjs). Offline: the test page is local and only asks for
+  # addresses Tracewall blocks.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      - name: Install Chrome for Testing
+        run: echo "CHROME_PATH=$(npx -y @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome" | tail -1 | cut -d' ' -f2-)" >> "$GITHUB_ENV"
+      - run: xvfb-run -a npm run smoke
