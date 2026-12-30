@@ -23,6 +23,7 @@ COSA FA
 • Ferma l'impronta digitale: blocca gli script delle aziende di tracciamento note che cercano di riconoscere il tuo dispositivo senza cookie, e segnala gli altri con un pulsante Blocca
 • Interruttori facoltativi per impedire le fughe di IP tramite WebRTC, bloccare i cookie di terze parti e disattivare i ping sui clic dei link e il precaricamento delle pagine
 • Un solo interruttore spegne e riaccende tutto
+• Pausa di 10 minuti — Per un accesso o un controllo anti-robot che non va a buon fine. Si riattiva da solo.
 • Salta le sponsorizzazioni nei video di YouTube se lo attivi: messaggi pagati, autopromozione e inviti a iscriversi, segnalati dalla community di SponsorBlock, con Annulla in un clic
 
 SCOPRI CHI TI STAVA TRACCIANDO
@@ -50,4 +51,4 @@ INFORMAZIONI SULL'AVVISO DI AUTORIZZAZIONE
 Quando installi Tracewall, Chrome avvisa che può "leggere e modificare tutti i tuoi dati su tutti i siti web". Qualsiasi estensione di questo tipo ha bisogno di questo accesso per filtrare le richieste e nascondere gli spazi pubblicitari nelle pagine che visiti. Tracewall lo usa solo per questo, sul tuo dispositivo.
 
 LIMITI NOTI
-Tracewall non rimuove gli annunci all'interno degli stream di Twitch. Su YouTube il video può attendere più o meno la durata dell'annuncio rimosso, e alcuni siti potrebbero comunque accorgersi che è in uso.
+Tracewall non può rimuovere gli annunci all'interno degli stream di Twitch, ma li silenzia e li copre finché lo stream non riprende. Su YouTube il video può attendere più o meno la durata dell'annuncio rimosso, e alcuni siti potrebbero comunque accorgersi che è in uso.

@@ -37,6 +37,7 @@ WHAT IT DOES
 • Stops fingerprinting: blocks known tracking companies' scripts that try to recognise your device without cookies, and warns about the rest with a Block button
 • Optional switches to prevent WebRTC IP leaks, block third-party cookies, and turn off link-click pings and page preloading
 • One switch turns everything off and on
+• Pause for 10 minutes — For a sign-in or a robot check that will not go through. Turns back on by itself.
 • Skips sponsor segments in YouTube videos, if you switch it on: paid sponsor reads, self-promotion and subscribe reminders, as marked by the SponsorBlock community, with one-click Undo
 
 SEE WHO WAS TRACKING YOU
@@ -64,7 +65,7 @@ ABOUT THE PERMISSION WARNING
 When you install Tracewall, Chrome warns that it can "read and change all your data on all websites". Any extension of this kind needs that access to filter requests and hide advert containers on the pages you visit. Tracewall uses it only for that, on your device.
 
 KNOWN LIMITS
-Tracewall does not remove adverts inside Twitch streams. On YouTube the video may wait for about the length of a removed advert, and some sites may still detect that Tracewall is in use.
+Tracewall cannot remove adverts inside Twitch streams; it mutes and covers them until the stream is back. On YouTube the video may wait for about the length of a removed advert, and some sites may still detect that Tracewall is in use.
 
 ## Single purpose
 

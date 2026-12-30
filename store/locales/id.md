@@ -23,6 +23,7 @@ FUNGSINYA
 • Menghentikan sidik jari: memblokir skrip perusahaan pelacak terkenal yang mencoba mengenali perangkat Anda tanpa cookie, dan memperingatkan sisanya dengan tombol Blokir
 • Tombol opsional untuk mencegah kebocoran IP lewat WebRTC, memblokir cookie pihak ketiga, serta mematikan ping klik tautan dan pramuat halaman
 • Satu tombol untuk menyalakan dan mematikan semuanya
+• Jeda 10 menit — Untuk masuk akun atau cek robot yang tidak berhasil. Aktif lagi dengan sendirinya.
 • Melewati bagian sponsor di video YouTube jika Anda menyalakannya: iklan berbayar, promosi diri, dan ajakan berlangganan, sesuai tanda dari komunitas SponsorBlock, dengan Urungkan sekali klik
 
 LIHAT SIAPA YANG MELACAK ANDA
@@ -50,4 +51,4 @@ TENTANG PERINGATAN IZIN
 Saat Anda memasang Tracewall, Chrome memperingatkan bahwa ekstensi ini dapat "membaca dan mengubah semua data Anda di semua situs". Ekstensi apa pun yang sejenis memerlukan akses ini untuk memfilter permintaan dan menyembunyikan wadah iklan di halaman yang Anda kunjungi. Tracewall hanya menggunakannya untuk itu, di perangkat Anda.
 
 BATASAN YANG DIKETAHUI
-Tracewall tidak menghapus iklan di dalam siaran Twitch. Di YouTube, video mungkin menunggu kira-kira selama durasi iklan yang dihapus, dan beberapa situs mungkin masih bisa mendeteksi bahwa Tracewall sedang digunakan.
+Tracewall tidak bisa menghapus iklan di dalam siaran Twitch, tetapi membisukan dan menutupinya sampai siaran kembali. Di YouTube, video mungkin menunggu kira-kira selama durasi iklan yang dihapus, dan beberapa situs mungkin masih bisa mendeteksi bahwa Tracewall sedang digunakan.

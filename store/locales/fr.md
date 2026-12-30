@@ -23,6 +23,7 @@ CE QU'IL FAIT
 • Arrête les empreintes : bloque les scripts des sociétés de pistage connues qui tentent de reconnaître votre appareil sans cookies, et signale les autres avec un bouton Bloquer
 • Options pour empêcher les fuites d'IP via WebRTC, bloquer les cookies tiers, et désactiver les pings au clic sur un lien et le préchargement des pages
 • Un seul bouton active ou désactive tout
+• Pause de 10 minutes — Pour une connexion ou une vérification anti-robot qui ne passe pas. Se réactive tout seul.
 • Saute les passages sponsorisés des vidéos YouTube si vous l'activez : placements payés, autopromotion et appels à s'abonner, repérés par la communauté SponsorBlock, avec Annuler en un clic
 
 VOYEZ QUI VOUS PISTAIT
@@ -50,4 +51,4 @@ Les passages sponsorisés proviennent de SponsorBlock (sponsor.ajay.app), sous l
 Quand vous installez Tracewall, Chrome indique qu'il peut « lire et modifier toutes vos données sur tous les sites Web ». Toute extension de ce type a besoin de cet accès pour filtrer les requêtes et masquer les emplacements publicitaires sur les pages que vous visitez. Tracewall ne l'utilise que pour cela, sur votre appareil.
 
 LIMITES CONNUES
-Tracewall ne supprime pas les publicités dans les flux Twitch. Sur YouTube, la vidéo peut attendre à peu près la durée de la publicité supprimée, et certains sites peuvent encore détecter qu'il est utilisé.
+Tracewall ne peut pas supprimer les publicités dans les flux Twitch, mais il les coupe et les masque jusqu'au retour du flux. Sur YouTube, la vidéo peut attendre à peu près la durée de la publicité supprimée, et certains sites peuvent encore détecter qu'il est utilisé.
