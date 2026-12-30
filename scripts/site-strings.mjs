@@ -41,7 +41,7 @@ export const STRINGS = {
       ['Hides sponsored Google results', 'The ads mixed into Google search, including sponsored products.'],
       ['Skips YouTube sponsors', "Optional: jumps over sponsor segments in videos, using SponsorBlock's community data. Only a short hash of the video's ID is sent."],
       ['Recaps and badges', 'Monthly and yearly story slides, and 26 badges with 198 levels, each shareable as an image.'],
-      ['Warns about scam sites', 'Stops you before you open one of about 40,000 known scam and phishing sites. Checked on your device.'],
+      ['Warns about scam sites', 'Stops you before you open one of about 20,000 known scam and phishing sites. Checked on your device.'],
     ],
     screensH: 'Screens', screensLead: 'Screens 2, 3, 4 and 6 use sample browsing history.',
     shots: [
@@ -96,7 +96,7 @@ export const STRINGS = {
       ['Blendet gesponserte Google-Ergebnisse aus', 'Die Anzeigen in der Google-Suche, auch gesponserte Produkte.'],
       ['Überspringt YouTube-Sponsoren', 'Optional: springt über Sponsor-Abschnitte in Videos, mit den Community-Daten von SponsorBlock. Gesendet wird nur ein kurzer Hash der Video-ID.'],
       ['Rückblicke und Abzeichen', 'Monats- und Jahresrückblicke als Story-Folien sowie 26 Abzeichen mit 198 Stufen, jeweils als Bild teilbar.'],
-      ['Warnt vor Betrugsseiten', 'Hält dich auf, bevor du eine von rund 40.000 bekannten Betrugs- und Phishing-Seiten öffnest. Geprüft auf deinem Gerät.'],
+      ['Warnt vor Betrugsseiten', 'Hält dich auf, bevor du eine von rund 20.000 bekannten Betrugs- und Phishing-Seiten öffnest. Geprüft auf deinem Gerät.'],
     ],
     screensH: 'Bildschirme', screensLead: 'Die Bilder 2, 3, 4 und 6 zeigen einen Beispielverlauf.',
     shots: [
@@ -151,7 +151,7 @@ export const STRINGS = {
       ['Oculta los resultados patrocinados de Google', 'Los anuncios mezclados en la búsqueda de Google, incluidos los productos patrocinados.'],
       ['Salta los patrocinios de YouTube', 'Opcional: salta los segmentos patrocinados de los vídeos con los datos de la comunidad de SponsorBlock. Solo se envía un hash corto del ID del vídeo.'],
       ['Resúmenes e insignias', 'Resúmenes mensuales y anuales en diapositivas, y 26 insignias con 198 niveles, cada una para compartir como imagen.'],
-      ['Avisa de sitios fraudulentos', 'Te detiene antes de abrir uno de unos 40.000 sitios conocidos de estafa y phishing. Se comprueba en tu dispositivo.'],
+      ['Avisa de sitios fraudulentos', 'Te detiene antes de abrir uno de unos 20.000 sitios conocidos de estafa y phishing. Se comprueba en tu dispositivo.'],
     ],
     screensH: 'Pantallas', screensLead: 'Las pantallas 2, 3, 4 y 6 usan un historial de ejemplo.',
     shots: [
@@ -206,7 +206,7 @@ export const STRINGS = {
       ['Masque les résultats sponsorisés de Google', 'Les pubs mêlées à la recherche Google, y compris les produits sponsorisés.'],
       ['Saute les sponsors YouTube', 'En option : passe les segments sponsorisés des vidéos, grâce aux données de la communauté SponsorBlock. Seul un court hachage de l’identifiant de la vidéo est envoyé.'],
       ['Bilans et badges', 'Des bilans mensuels et annuels en diapositives, et 26 badges à 198 niveaux, chacun partageable en image.'],
-      ['Alerte sur les sites d’arnaque', 'Vous arrête avant d’ouvrir l’un des quelque 40 000 sites d’arnaque et de phishing connus. Vérifié sur votre appareil.'],
+      ['Alerte sur les sites d’arnaque', 'Vous arrête avant d’ouvrir l’un des quelque 20 000 sites d’arnaque et de phishing connus. Vérifié sur votre appareil.'],
     ],
     screensH: 'Écrans', screensLead: 'Les écrans 2, 3, 4 et 6 utilisent un historique d’exemple.',
     shots: [
@@ -261,7 +261,7 @@ export const STRINGS = {
       ['Google के प्रायोजित नतीजे छिपाता है', 'Google खोज में मिले विज्ञापन, प्रायोजित प्रोडक्ट समेत।'],
       ['YouTube प्रायोजक छोड़ता है', 'वैकल्पिक: SponsorBlock के कम्युनिटी डेटा से वीडियो के प्रायोजित हिस्से छोड़ देता है। सिर्फ़ वीडियो ID का एक छोटा हैश भेजा जाता है।'],
       ['रीकैप और बैज', 'मासिक और सालाना स्टोरी स्लाइड, और 198 स्तरों वाले 26 बैज, हर एक इमेज के रूप में शेयर करने लायक।'],
-      ['स्कैम साइटों से चेतावनी', 'लगभग 40,000 जानी-पहचानी स्कैम और फ़िशिंग साइटों में से कोई खोलने से पहले आपको रोकता है। जाँच आपके डिवाइस पर होती है।'],
+      ['स्कैम साइटों से चेतावनी', 'लगभग 20,000 जानी-पहचानी स्कैम और फ़िशिंग साइटों में से कोई खोलने से पहले आपको रोकता है। जाँच आपके डिवाइस पर होती है।'],
     ],
     screensH: 'स्क्रीन', screensLead: 'स्क्रीन 2, 3, 4 और 6 में नमूना ब्राउज़िंग इतिहास है।',
     shots: [
@@ -316,7 +316,7 @@ export const STRINGS = {
       ['Menyembunyikan hasil bersponsor Google', 'Iklan yang bercampur di pencarian Google, termasuk produk bersponsor.'],
       ['Melewati sponsor YouTube', 'Opsional: melompati segmen sponsor dalam video, memakai data komunitas SponsorBlock. Hanya hash pendek dari ID video yang dikirim.'],
       ['Rekap dan lencana', 'Slide cerita bulanan dan tahunan, serta 26 lencana dengan 198 level, masing-masing bisa dibagikan sebagai gambar.'],
-      ['Peringatan situs penipuan', 'Menghentikan Anda sebelum membuka salah satu dari sekitar 40.000 situs penipuan dan phishing yang dikenal. Diperiksa di perangkat Anda.'],
+      ['Peringatan situs penipuan', 'Menghentikan Anda sebelum membuka salah satu dari sekitar 20.000 situs penipuan dan phishing yang dikenal. Diperiksa di perangkat Anda.'],
     ],
     screensH: 'Tampilan', screensLead: 'Tampilan 2, 3, 4, dan 6 memakai contoh riwayat penjelajahan.',
     shots: [
@@ -371,7 +371,7 @@ export const STRINGS = {
       ['Nasconde i risultati sponsorizzati di Google', 'Gli annunci mescolati alla ricerca Google, compresi i prodotti sponsorizzati.'],
       ['Salta gli sponsor di YouTube', 'Facoltativo: salta i segmenti sponsorizzati nei video con i dati della community di SponsorBlock. Viene inviato solo un breve hash dell’ID del video.'],
       ['Riepiloghi e badge', 'Riepiloghi mensili e annuali in slide, e 26 badge con 198 livelli, ognuno condivisibile come immagine.'],
-      ['Avvisa dei siti truffa', 'Ti ferma prima di aprire uno dei circa 40.000 siti di truffa e phishing noti. Il controllo avviene sul tuo dispositivo.'],
+      ['Avvisa dei siti truffa', 'Ti ferma prima di aprire uno dei circa 20.000 siti di truffa e phishing noti. Il controllo avviene sul tuo dispositivo.'],
     ],
     screensH: 'Schermate', screensLead: 'Le schermate 2, 3, 4 e 6 usano una cronologia di esempio.',
     shots: [
@@ -426,7 +426,7 @@ export const STRINGS = {
       ['Google のスポンサー結果を非表示', 'Google 検索に混ざった広告（スポンサー商品を含む）を隠します。'],
       ['YouTube のスポンサー区間をスキップ', 'オプション：SponsorBlock のコミュニティデータで動画のスポンサー区間を飛ばします。送信されるのは動画 ID の短いハッシュだけです。'],
       ['まとめとバッジ', '月間・年間のストーリー形式のまとめと、198 段階の 26 種類のバッジ。どれも画像で共有できます。'],
-      ['詐欺サイトを警告', '既知の詐欺・フィッシングサイト約 40,000 件を開く前に止めます。確認はお使いの端末内で行います。'],
+      ['詐欺サイトを警告', '既知の詐欺・フィッシングサイト約 20,000 件を開く前に止めます。確認はお使いの端末内で行います。'],
     ],
     screensH: '画面', screensLead: '画面 2、3、4、6 はサンプルの閲覧履歴を使っています。',
     shots: [
@@ -481,7 +481,7 @@ export const STRINGS = {
       ['Google 스폰서 결과 숨기기', 'Google 검색에 섞인 광고와 스폰서 상품을 숨깁니다.'],
       ['YouTube 스폰서 건너뛰기', '선택 사항: SponsorBlock 커뮤니티 데이터로 동영상의 스폰서 구간을 건너뜁니다. 동영상 ID의 짧은 해시만 전송됩니다.'],
       ['요약과 배지', '월간·연간 스토리 슬라이드와 198단계의 배지 26개. 모두 이미지로 공유할 수 있습니다.'],
-      ['사기 사이트 경고', '알려진 사기·피싱 사이트 약 40,000곳 중 하나를 열기 전에 막아 줍니다. 확인은 기기 안에서 이루어집니다.'],
+      ['사기 사이트 경고', '알려진 사기·피싱 사이트 약 20,000곳 중 하나를 열기 전에 막아 줍니다. 확인은 기기 안에서 이루어집니다.'],
     ],
     screensH: '화면', screensLead: '화면 2, 3, 4, 6은 예시 방문 기록을 사용합니다.',
     shots: [
@@ -536,7 +536,7 @@ export const STRINGS = {
       ['Esconde resultados patrocinados do Google', 'Os anúncios misturados à busca do Google, incluindo produtos patrocinados.'],
       ['Pula patrocínios do YouTube', 'Opcional: pula os trechos patrocinados dos vídeos com os dados da comunidade do SponsorBlock. Só um hash curto do ID do vídeo é enviado.'],
       ['Retrospectivas e emblemas', 'Retrospectivas mensais e anuais em slides, e 26 emblemas com 198 níveis, cada um para compartilhar como imagem.'],
-      ['Alerta sobre sites de golpe', 'Impede você antes de abrir um dos cerca de 40.000 sites de golpe e phishing conhecidos. A verificação é feita no seu dispositivo.'],
+      ['Alerta sobre sites de golpe', 'Impede você antes de abrir um dos cerca de 20.000 sites de golpe e phishing conhecidos. A verificação é feita no seu dispositivo.'],
     ],
     screensH: 'Telas', screensLead: 'As telas 2, 3, 4 e 6 usam um histórico de exemplo.',
     shots: [
@@ -591,7 +591,7 @@ export const STRINGS = {
       ['Скрывает спонсорские результаты Google', 'Рекламу в поиске Google, включая спонсорские товары.'],
       ['Пропускает спонсоров на YouTube', 'По желанию: перематывает спонсорские вставки в видео по данным сообщества SponsorBlock. Отправляется только короткий хеш ID видео.'],
       ['Итоги и значки', 'Итоги месяца и года в виде слайдов и 26 значка со 198 уровнями — всё можно поделиться картинкой.'],
-      ['Предупреждает о мошеннических сайтах', 'Останавливает вас перед открытием одного из примерно 40 000 известных мошеннических и фишинговых сайтов. Проверка идёт на вашем устройстве.'],
+      ['Предупреждает о мошеннических сайтах', 'Останавливает вас перед открытием одного из примерно 20 000 известных мошеннических и фишинговых сайтов. Проверка идёт на вашем устройстве.'],
     ],
     screensH: 'Экраны', screensLead: 'На экранах 2, 3, 4 и 6 — пример истории просмотра.',
     shots: [
@@ -646,7 +646,7 @@ export const STRINGS = {
       ['Google’ın sponsorlu sonuçlarını gizler', 'Google aramasına karışan reklamlar, sponsorlu ürünler dahil.'],
       ['YouTube sponsorlarını atlar', 'İsteğe bağlı: SponsorBlock topluluk verileriyle videolardaki sponsor bölümlerini atlar. Yalnızca video kimliğinin kısa bir özeti gönderilir.'],
       ['Özetler ve rozetler', 'Aylık ve yıllık hikâye slaytları ile 198 seviyeli 26 rozet; her biri görsel olarak paylaşılabilir.'],
-      ['Dolandırıcı siteler için uyarı', 'Bilinen yaklaşık 40.000 dolandırıcılık ve kimlik avı sitesinden birini açmadan önce sizi durdurur. Kontrol cihazınızda yapılır.'],
+      ['Dolandırıcı siteler için uyarı', 'Bilinen yaklaşık 20.000 dolandırıcılık ve kimlik avı sitesinden birini açmadan önce sizi durdurur. Kontrol cihazınızda yapılır.'],
     ],
     screensH: 'Ekranlar', screensLead: '2, 3, 4 ve 6 numaralı ekranlar örnek gezinme geçmişi kullanır.',
     shots: [
@@ -701,7 +701,7 @@ export const STRINGS = {
       ['隐藏 Google 赞助结果', '隐藏混在 Google 搜索中的广告，包括赞助商品。'],
       ['跳过 YouTube 赞助片段', '可选：借助 SponsorBlock 社区数据跳过视频中的赞助片段。只会发送视频 ID 的一小段哈希。'],
       ['回顾与徽章', '月度和年度故事式回顾，以及 26 枚共 198 个等级的徽章，都可以分享为图片。'],
-      ['诈骗网站警告', '在你打开约 40,000 个已知诈骗和钓鱼网站之一前拦下你。检查在你的设备上完成。'],
+      ['诈骗网站警告', '在你打开约 20,000 个已知诈骗和钓鱼网站之一前拦下你。检查在你的设备上完成。'],
     ],
     screensH: '截图', screensLead: '截图 2、3、4、6 使用示例浏览记录。',
     shots: [
