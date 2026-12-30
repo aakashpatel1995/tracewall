@@ -437,7 +437,7 @@ ${s.coverage.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(fill(p, { sites: f
 </div></section>
 
 <section id="screens"><h2>${esc(s.screensH)}</h2><p class="lead">${esc(s.screensLead)}</p>
-<div class="shots">${shotFiles.map((f, i) => `<figure><img src="${base}img/${f}.png" alt="${esc(s.shots[i])}" loading="lazy" width="1280" height="800"><figcaption>${esc(s.shots[i])}</figcaption></figure>`).join('')}</div></section>
+<div class="shots">${shotFiles.map((f, i) => `<figure><img src="${base}img/${L.dir ? `${L.dir}/` : ''}${f}.png" alt="${esc(s.shots[i])}" loading="lazy" width="1280" height="800"><figcaption>${esc(s.shots[i])}</figcaption></figure>`).join('')}</div></section>
 
 <section id="numbers"><h2>${esc(s.numbersH)}</h2>
 <div class="stats">
@@ -497,6 +497,12 @@ fetch('https://api.github.com/repos/${REPO}/releases?per_page=100', { referrerPo
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(new URL('site/img/', root), { recursive: true });
   for (const f of readdirSync(new URL('store/gallery/chrome-store/', root))) copyFileSync(new URL(`store/gallery/chrome-store/${f}`, root), new URL(`site/img/${f}`, root));
+  // Each translated page shows screenshots in its own language (store/gallery/locales/<lang>/).
+  for (const lang of Object.keys(LANGS)) {
+    if (!LANGS[lang].dir) continue;
+    mkdirSync(new URL(`site/img/${LANGS[lang].dir}/`, root), { recursive: true });
+    for (const f of readdirSync(new URL(`store/gallery/locales/${lang}/`, root))) copyFileSync(new URL(`store/gallery/locales/${lang}/${f}`, root), new URL(`site/img/${LANGS[lang].dir}/${f}`, root));
+  }
   copyFileSync(new URL('icons/icon128.png', root), new URL('site/img/icon128.png', root));
   // A larger logo for profiles and directories that need 256px or more (Substack, Crunchbase).
   copyFileSync(new URL('icons/icon512.png', root), new URL('site/img/logo-512.png', root));

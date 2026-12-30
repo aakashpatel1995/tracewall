@@ -57,7 +57,7 @@ test('each page is in its language and points to all the others', async () => {
   assert.match(de, /<html lang="de">/);
   assert.match(de, /<link rel="canonical" href="https:\/\/tracewall.azee.ca\/de\/">/);
   assert.equal((de.match(/rel="alternate" hreflang=/g) ?? []).length, Object.keys(LANGS).length + 1);
-  assert.match(de, /src="\.\.\/img\/1-popup.png"/);
+  assert.match(de, /src="\.\.\/img\/de\/1-popup.png"/); // screenshots in the page's own language
   assert.match(de, /&hl=de"/);
   const visible = de.replace(/<script[\s\S]*?<\/script>/g, '').replace(/data-(all|some)="[^"]*"/g, '');
   assert.doesNotMatch(visible, /\{\w+\}/); // every placeholder filled
@@ -112,4 +112,13 @@ test('robots.txt welcomes AI crawlers and llms.txt links real pages', async () =
   assert.match(text, /^# Tracewall\n\n> /);
   for (const [, url] of text.matchAll(/\]\((https?:[^)]+)\)/g)) assert.match(url, /^https:\/\//);
   assert.match(text, /github\.com\/aakashpatel1995\/tracewall/);
+});
+
+test('every translated page has its own 8 screenshots', async () => {
+  const { LANGS } = await import('./site-strings.mjs');
+  for (const lang of Object.keys(LANGS)) {
+    if (lang === 'en') continue;
+    const files = readdirSync(new URL(`../store/gallery/locales/${lang}/`, import.meta.url));
+    assert.equal(files.filter((f) => f.endsWith('.png')).length, 8, lang);
+  }
 });
