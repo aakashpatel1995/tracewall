@@ -6,6 +6,8 @@
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=en) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/)
 <!-- /languages -->
 
+<p align="center"><img src="store/gallery/demo.gif" width="880" alt="Tracewall in a fresh browser: the welcome page, the popup on a news site, then Who follows you growing from 1 to 10 sites until Google is on 8 of them"></p>
+
 **[Get Tracewall from the Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo)** · works in Chrome, Brave, Opera, Vivaldi and other Chromium browsers
 
 [Website](https://tracewall.azee.ca/) · [FAQ](FAQ.md) · [Report a bug](https://github.com/aakashpatel1995/tracewall/issues/new/choose) · [Ask a question](https://github.com/aakashpatel1995/tracewall/discussions) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [AlternativeTo](https://alternativeto.net/software/tracewall/about/)
