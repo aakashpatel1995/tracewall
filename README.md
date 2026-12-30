@@ -6,6 +6,8 @@
 
 An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
 
+<p align="center"><img src="store/gallery/chrome-store/2-follow.png" width="49%" alt="Who follows you: the companies that followed you across the most sites"> <img src="store/gallery/chrome-store/1-popup.png" width="49%" alt="The popup: what was blocked on this page, and who tried to fingerprint you"></p>
+
 - Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy, plus regional lists for Chinese, Russian, Japanese and Korean sites (only their rules for named sites and ad servers, see `scripts/lib/regional.mjs`)
 - Rejects cookie consent banners: clicks "Reject all" for you on 2,000+ sites and consent tools (DuckDuckGo's Autoconsent), and hides the rest with the EasyList Cookie List. One switch in the popup turns both off
 - Hides leftover ad containers on the page
