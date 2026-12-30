@@ -1,12 +1,38 @@
 # Tracewall
 
+<!-- languages -->
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md)
+
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=en) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/)
+<!-- /languages -->
+
 **[Get Tracewall from the Chrome Web Store](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo)** · works in Chrome, Brave, Opera, Vivaldi and other Chromium browsers
 
 [Website](https://tracewall.azee.ca/) · [FAQ](FAQ.md) · [Report a bug](https://github.com/aakashpatel1995/tracewall/issues/new/choose) · [Ask a question](https://github.com/aakashpatel1995/tracewall/discussions) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [AlternativeTo](https://alternativeto.net/software/tracewall/about/)
 
 An open-source ad and tracker blocker for Chrome (and other Chromium browsers), built on Manifest V3. It is small enough to read in one sitting, so it doubles as a way to learn how ad blockers work.
 
-<p align="center"><img src="store/gallery/chrome-store/2-follow.png" width="49%" alt="Who follows you: the companies that followed you across the most sites"> <img src="store/gallery/chrome-store/1-popup.png" width="49%" alt="The popup: what was blocked on this page, and who tried to fingerprint you"></p>
+<!-- showcases -->
+## What it shows you
+
+### Which companies follow me from site to site?
+
+The history page ranks the companies by how many sites they followed you on, over the last 24 hours, 7, 30 or 90 days.
+
+<img src="store/gallery/chrome-store/2-follow.png" width="100%" alt="Who follows you: the companies that followed you across the most sites">
+
+### What did this page try to load?
+
+The popup lists what was blocked on the page, the company behind it, and any script that tried to fingerprint your device.
+
+<img src="store/gallery/chrome-store/1-popup.png" width="100%" alt="The popup: what was blocked on this page, and who tried to fingerprint you">
+
+### How was my month?
+
+A recap of your month or year in trackers, made on your device, that you can share as images.
+
+<img src="store/gallery/chrome-store/4-recap.png" width="100%" alt="Monthly and yearly recap slides you can share">
+<!-- /showcases -->
 
 - Blocks ad and tracker requests using [EasyList](https://easylist.to/) and EasyPrivacy, plus regional lists for Chinese, Russian, Japanese and Korean sites (only their rules for named sites and ad servers, see `scripts/lib/regional.mjs`)
 - Rejects cookie consent banners: clicks "Reject all" for you on 2,000+ sites and consent tools (DuckDuckGo's Autoconsent), and hides the rest with the EasyList Cookie List. One switch in the popup turns both off

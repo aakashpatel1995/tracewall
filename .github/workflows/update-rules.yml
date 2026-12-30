@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: 20
       - run: npm run build
+      - run: node scripts/build-readmes.mjs # rule counts appear in the READMEs
       - run: npm test
       - name: Open a pull request if the rules changed
         run: |
@@ -43,7 +44,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add rules
+          git add rules README*.md
           git commit -m "Update filter rules ($today)"
           git push origin "$branch"
           printf '%s\n' \
