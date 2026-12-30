@@ -3,7 +3,8 @@
 
 // Scam and phishing warning. The "scams" ruleset (rules/scams.json, built by
 // scripts/lib/scams.mjs) sends pages on known scam, phishing and malware sites
-// to src/warning/warning.html before they load. Chrome does not tell that page
+// to src/warning/warning.html before they load, and blocks anything other
+// pages load from those sites, such as a skimmer sending card data out. Chrome does not tell that page
 // where the user was going, so the address is noted here as the tab starts to
 // navigate. "Continue anyway" lets that one site through until the browser
 // restarts (a session rule). Nothing is looked up online: the lists ship with
@@ -63,7 +64,7 @@ async function continueTo(tabId, url) {
   if (!rules.some((r) => r.condition.requestDomains?.includes(host))) {
     const id = Math.max(FIRST_ALLOW_ID - 1, ...rules.map((r) => r.id)) + 1;
     await chrome.declarativeNetRequest.updateSessionRules({
-      addRules: [{ id, priority: ALLOW_PRIORITY, action: { type: 'allow' }, condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] } }],
+      addRules: [{ id, priority: ALLOW_PRIORITY, action: { type: 'allow' }, condition: { requestDomains: [host] } } // every request to it, so the site works],
     });
   }
   await chrome.tabs.update(tabId, { url });

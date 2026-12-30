@@ -3,7 +3,8 @@
 
 // Scam and phishing warning (src/warning/): known scam, phishing and malware
 // sites from three lists, compiled into a few rules that stop the page before
-// it loads and show Tracewall's warning page instead. Only whole sites are
+// it loads and show Tracewall's warning page instead, and block anything other
+// pages try to load from those sites (a card skimmer sending data out, for one). Only whole sites are
 // taken: lists of single links (most of URLhaus) would not fit in Chrome's
 // rule limit, and go stale within hours.
 
@@ -68,13 +69,19 @@ export function collapse(hosts) {
 export const WARNING_PAGE = '/src/warning/warning.html';
 export const SCAM_PRIORITY = 50; // above the lists' own rules, below exempt sites (100)
 
-/** Rules: pages on these sites go to the warning page; frames from them are blocked. */
+/**
+ * Everything else a page loads from these sites: frames, scripts, and the background requests a
+ * card skimmer or other malware uses to send data out. Blocked on every site, quietly.
+ */
+export const SCAM_BLOCKED_TYPES = ['sub_frame', 'script', 'xmlhttprequest', 'websocket', 'ping', 'image', 'media', 'font', 'stylesheet', 'object', 'other'];
+
+/** Rules: pages on these sites go to the warning page; anything else loaded from them is blocked. */
 export function scamRules(hosts, perRule = 2000) {
   const rules = [];
   for (let i = 0; i < hosts.length; i += perRule) {
     const requestDomains = hosts.slice(i, i + perRule);
     rules.push({ action: { type: 'redirect', redirect: { extensionPath: WARNING_PAGE } }, condition: { requestDomains, resourceTypes: ['main_frame'] } });
-    rules.push({ action: { type: 'block' }, condition: { requestDomains, resourceTypes: ['sub_frame'] } });
+    rules.push({ action: { type: 'block' }, condition: { requestDomains, resourceTypes: SCAM_BLOCKED_TYPES } });
   }
   return rules.map((r, i) => ({ id: i + 1, priority: SCAM_PRIORITY, ...r }));
 }
