@@ -24,7 +24,7 @@ WHAT IT DOES
 • Blocks video ads before and during videos, and hides the ad boxes around the player
 • Closes pop-up and pop-under ad tabs and windows
 • Stops the new tabs, redirects and fake "Download" buttons on video and download sites
-• Warns you before you open known scam, phishing and malware sites
+• Warns you before you open known scam, phishing and malware sites — and blocks what other pages try to load from them, such as a card skimmer sending your details out
 • Hides "turn off your ad blocker" walls, and "Sponsored" stories dressed up as articles
 • Blocks ad and tracker requests using the community-maintained EasyList and EasyPrivacy filter lists
 • Hides sponsored results on Google search, including ads in the AI Overview

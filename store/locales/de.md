@@ -10,7 +10,7 @@ WAS ES TUT
 • Blockiert Videowerbung vor und während Videos und blendet die Werbeflächen rund um den Player aus
 • Schließt Pop-up- und Pop-under-Werbung in neuen Tabs und Fenstern
 • Stoppt neue Tabs, Weiterleitungen und falsche „Download“-Buttons auf Video- und Download-Seiten
-• Warnt dich, bevor du bekannte Betrugs-, Phishing- und Schadsoftware-Seiten öffnest
+• Warnt dich, bevor du bekannte Betrugs-, Phishing- und Schadsoftware-Seiten öffnest – und blockiert, was andere Seiten von dort laden, etwa einen Kartenskimmer, der deine Daten verschickt
 • Blendet „Schalte deinen Werbeblocker aus“-Sperren aus, ebenso „Gesponserte“ Beiträge, die wie Artikel aussehen
 • Blockiert Werbe- und Tracker-Anfragen mit den von der Community gepflegten Filterlisten EasyList und EasyPrivacy
 • Blendet gesponserte Ergebnisse in der Google-Suche aus, auch Anzeigen in der KI-Übersicht

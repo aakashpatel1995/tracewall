@@ -10,7 +10,7 @@ CE QU'IL FAIT
 • Bloque les publicités vidéo avant et pendant les vidéos, et masque les encarts publicitaires autour du lecteur
 • Ferme les onglets et fenêtres de publicités pop-up et pop-under
 • Arrête les nouveaux onglets, les redirections et les faux boutons « Télécharger » sur les sites de vidéos et de téléchargement
-• Vous avertit avant d'ouvrir des sites connus d'arnaque, d'hameçonnage et de logiciels malveillants
+• Vous avertit avant d'ouvrir des sites connus d'arnaque, d'hameçonnage et de logiciels malveillants, et bloque ce que d'autres pages chargent depuis ces sites, comme un skimmer qui envoie vos données de carte
 • Masque les murs « désactivez votre bloqueur de pubs » et les contenus « sponsorisés » déguisés en articles
 • Bloque les requêtes publicitaires et de pistage grâce aux listes de filtres EasyList et EasyPrivacy, maintenues par la communauté
 • Masque les résultats sponsorisés dans la recherche Google, y compris les annonces de l’aperçu IA
