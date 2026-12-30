@@ -22,7 +22,7 @@ O Tracewall usa as listas de filtros comunitárias EasyList e EasyPrivacy, atual
 
 ## Ele bloqueia os anúncios de vídeo do YouTube ou da Twitch?
 
-YouTube: sim. Os anúncios antes e durante os vídeos são removidos, e os quadros de anúncio ao lado do player ficam ocultos. Quando o YouTube tinha programado um anúncio, às vezes ele segura o vídeo por mais ou menos a duração dele, então você pode ver uma breve espera com a tela preta no lugar do anúncio. O YouTube muda com frequência: se os anúncios voltarem, use **Ainda vê anúncios neste site?** no pop-up. Twitch: não, os anúncios fazem parte da transmissão. O Tracewall também pode pular os **trechos patrocinados** (publicidade lida pelo próprio criador) nos vídeos do YouTube, se você ativar essa opção.
+YouTube: sim. Os anúncios antes e durante os vídeos são removidos, e os quadros de anúncio ao lado do player ficam ocultos. Quando o YouTube tinha programado um anúncio, às vezes ele segura o vídeo por mais ou menos a duração dele, então você pode ver uma breve espera com a tela preta no lugar do anúncio. O YouTube muda com frequência: se os anúncios voltarem, use **Ainda vê anúncios neste site?** no pop-up. Twitch: os anúncios fazem parte da transmissão e não podem ser removidos, mas o Tracewall os silencia e cobre o player até a transmissão voltar. O Tracewall também pode pular os **trechos patrocinados** (publicidade lida pelo próprio criador) nos vídeos do YouTube, se você ativar essa opção.
 
 ## Qual a diferença entre o Tracewall e o uBlock Origin Lite?
 
