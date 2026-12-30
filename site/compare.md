@@ -2,7 +2,7 @@
 
 <!-- Published on the home page (#compare). Every cell below comes from the company's own published pages, linked in
 "Sources". Before changing it: open every link, confirm each cell still matches, and update "Checked on".
-Recheck every 3 months. Keep the wording neutral: say what a policy states, never what we think of it. -->
+Translations: site/content/<lang>/compare.md; change them with this file. Recheck every 3 months. Keep the wording neutral: say what a policy states, never what we think of it. -->
 
 What each ad blocker says about your data, **in its own published pages** (privacy policies, store listings and project pages). Every answer links to the
 page it comes from, so you can check it yourself.

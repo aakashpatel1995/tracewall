@@ -46,7 +46,7 @@ export function inline(md) {
 }
 
 /** The comparison table, its notes and its numbered sources, from compare.md. */
-export function compareHtml(md) {
+export function compareHtml(md, sourcesLabel = 'Sources') {
   const body = md.replace(/<!--[\s\S]*?-->/g, '');
   const lines = body.split('\n');
   const table = lines.filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l)).map((l) => l.slice(1, -1).split('|').map((c) => c.trim()));
@@ -64,7 +64,16 @@ export function compareHtml(md) {
       <thead><tr>${head.map((c, i) => `<th${i === 1 ? ' class="us"' : ''}>${inline(c)}</th>`).join('')}</tr></thead>
       <tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td${i === 1 ? ' class="us"' : ''}>${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`)).join('')}</tr>`).join('\n')}</tbody>
     </table></div>
-    <details class="sources"><summary>Sources</summary><ol>${sources.join('')}</ol></details>`;
+    <details class="sources"><summary>${esc(sourcesLabel)}</summary><ol>${sources.join('')}</ol></details>`;
+}
+
+/** Words for the "Sources" fold under the comparison table. */
+const SOURCES_LABEL = { en: 'Sources', de: 'Quellen', es: 'Fuentes', fr: 'Sources', hi: 'स्रोत', id: 'Sumber', it: 'Fonti', ja: '出典', ko: '출처', pt_BR: 'Fontes', ru: 'Источники', tr: 'Kaynaklar', zh_CN: '来源' };
+
+/** The comparison in the page's language: site/content/<lang>/compare.md, translated from site/compare.md. */
+function compareSection(lang) {
+  const file = lang === 'en' ? 'site/compare.md' : `site/content/${lang}/compare.md`;
+  return `<div lang="${LANGS[lang].hreflang}">${compareHtml(read(file), SOURCES_LABEL[lang])}</div>`;
 }
 
 /** One row per company: name, categories, domains, country. */
@@ -457,8 +466,7 @@ ${trackerTable}
 </tbody></table></div></section>
 
 <section id="compare"><h2>${esc(s.compareH)}</h2>
-${s.compareEnglish ? `<p class="note" lang="${L.hreflang}">${esc(s.compareEnglish)}</p>` : ''}
-<div lang="en">${compareHtml(read('site/compare.md'))}</div>
+${compareSection(lang)}
 </section>
 </div>
 

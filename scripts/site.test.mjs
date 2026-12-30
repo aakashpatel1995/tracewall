@@ -122,3 +122,14 @@ test('every translated page has its own 8 screenshots', async () => {
     assert.equal(files.filter((f) => f.endsWith('.png')).length, 8, lang);
   }
 });
+
+test('each translated comparison has the same table and cites the same sources in every cell', async () => {
+  const { LANGS } = await import('./site-strings.mjs');
+  const cells = (md) => md.replace(/<!--[\s\S]*?-->/g, '').split('\n').filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l))
+    .map((l) => l.slice(1, -1).split('|').slice(1).map((c) => (c.match(/\[\d+\]\*?/g) ?? []).join(' ')));
+  const en = cells(readFileSync(new URL('site/compare.md', root), 'utf8'));
+  for (const lang of Object.keys(LANGS)) {
+    if (lang === 'en') continue;
+    assert.deepEqual(cells(readFileSync(new URL(`site/content/${lang}/compare.md`, root), 'utf8')), en, lang);
+  }
+});
