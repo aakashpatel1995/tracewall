@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { COMPANY_COUNTRY } from '../src/places.js';
 import { LANGS, STRINGS } from './site-strings.mjs';
+import { writeReadmes } from './build-readmes.mjs';
 import { SITE } from '../src/pages-links.js';
 
 const root = new URL('../', import.meta.url);
@@ -529,5 +530,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(new URL('site/sitemap.xml', root), sitemap());
   writeFileSync(new URL('site/robots.txt', root), robots());
   writeFileSync(new URL('site/llms.txt', root), llms());
+  writeReadmes(); // README.md's top and README.<lang>.md, from the same strings
   console.log(`site written in ${Object.keys(LANGS).length} languages`);
 }
