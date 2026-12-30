@@ -9,7 +9,7 @@ Diese Erklärung gilt für Tracewall in jedem Browser, in dem es läuft, auch in
 ## Was auf deinem Gerät gespeichert wird
 
 - **Blockierverlauf.** Für jede blockierte Anfrage: die Uhrzeit, die Website, auf der du warst, und die blockierte Domain. Vollständige URLs werden nicht gespeichert. Der Verlauf wird 90 Tage aufbewahrt, und du kannst ihn jederzeit mit **Verlauf löschen** auf der Verlaufsseite löschen.
-- **Summen.** Wie oft jede Domain blockiert wurde, und eine Schätzung der eingesparten Datenmenge.
+- **Summen.** Wie oft jede Domain blockiert wurde, und eine Schätzung der eingesparten Datenmenge. Außerdem, bei wie vielen YouTube-Videos Werbung entfernt, wie viele Twitch-Werbepausen verdeckt und wie viele Betrugsseiten gestoppt wurden: nur Zahlen, nie welche Videos, Streams oder Seiten.
 - **Monatsübersichten.** Wenn ein Monat endet, wird eine kurze Übersicht davon für den Jahresrückblick aufbewahrt: wie viele Anfragen blockiert wurden, zu welchen Tracking-Unternehmen und Kategorien sie gehörten, und an welchen Wochentagen und zu welchen Uhrzeiten. Sie enthält keine Websites, Seiten oder URLs. **Verlauf löschen** löscht auch diese.
 - **Sicherungen, nur wenn du eine anlegst.** **Sicherung speichern** auf der Verlaufsseite schreibt deinen Verlauf, die Monatsübersichten, Summen und Abzeichen in eine Datei auf deinem Computer. Tracewall schickt sie nirgendwohin; wo sie landet, entscheidest du. Sie listet die Websites aus deinem Verlauf auf, also behalte sie für dich. **Sicherung wiederherstellen** liest eine solche Datei wieder ein; deine Einstellungen ändert das nie.
 - **Deine Einstellungen.** Websites und Seiten, die du vom Blockieren ausgenommen hast, Elemente, die du ausblenden wolltest, und welche Schutzfunktionen eingeschaltet sind.

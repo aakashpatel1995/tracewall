@@ -22,6 +22,11 @@ const DAY = 86_400_000;
 export const ACHIEVEMENTS = [
   { id: 'blocks', icon: '🛡️', goals: [100, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000, 10_000_000] },
   { id: 'popups', icon: '🎯', goals: [1, 5, 10, 25, 50, 100, 250, 500, 1_000, 2_500, 5_000, 10_000] },
+  // Wins people can see (src/wins.js): YouTube videos whose ads were removed,
+  // Twitch ad breaks covered, scam sites stopped.
+  { id: 'youtube', icon: '▶️', goals: [1, 10, 50, 100, 250, 500, 1_000, 2_500, 5_000] },
+  { id: 'twitch', icon: '📺', goals: [1, 5, 25, 100, 250, 500, 1_000] },
+  { id: 'scams', icon: '🛑', goals: [1, 3, 10, 25, 50] },
   { id: 'banners', icon: '🍪', goals: [1, 5, 10, 25, 50, 100, 250, 500, 1_000, 2_500, 5_000] },
   { id: 'saved', icon: '💾', goals: [1 * MB, 10 * MB, 50 * MB, 100 * MB, 250 * MB, 500 * MB, 1 * GB, 2.5 * GB, 5 * GB, 10 * GB, 25 * GB, 50 * GB] },
   { id: 'companies', icon: '🕵️', goals: [5, 10, 15, 20, 25, 30, 40, 50, 60, 75] },
@@ -98,6 +103,9 @@ export function measure(all, trackers, now = Date.now()) {
     blocks: stats?.total ?? 0,
     banners: consents?.total ?? 0,
     popups: all.popups?.total ?? 0,
+    youtube: all.wins?.youtube ?? 0,
+    twitch: all.wins?.twitch ?? 0,
+    scams: all.wins?.scams ?? 0,
     saved: stats?.bytes ?? 0,
     companies: companies.length,
     countries: byCountry(companies).countries.length,
@@ -198,8 +206,24 @@ export async function checkAchievements({ force = false, loadTrackers } = {}) {
   if (fresh.length) {
     for (const key of fresh) achievements.unlocked[key] = now;
     await chrome.storage.local.set({ achievements });
+    await showWinOnBadge(true);
   }
   return fresh;
+}
+
+// A new badge level turns the toolbar badge volt until the popup is opened,
+// which is where the new level is announced (with Share and Rate).
+export const BADGE_COLOR = '#1f2937';
+export const WIN_COLOR = '#ceff1a';
+export async function showWinOnBadge(on) {
+  await chrome.action.setBadgeBackgroundColor({ color: on ? WIN_COLOR : BADGE_COLOR }).catch(() => {});
+  await chrome.action.setBadgeTextColor?.({ color: on ? '#000000' : '#ffffff' }).catch(() => {});
+}
+/** Whether a level was reached since the popup last showed the new ones. */
+export async function hasUnseenWin() {
+  const { achievements } = await chrome.storage.local.get('achievements');
+  const shown = achievements?.shownInPopup ?? achievements?.seen ?? 0;
+  return Object.values(achievements?.unlocked ?? {}).some((time) => time > shown);
 }
 
 // --- Text ------------------------------------------------------------------------

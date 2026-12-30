@@ -9,6 +9,8 @@
 // restarts (a session rule). Nothing is looked up online: the lists ship with
 // Tracewall.
 
+import { countWin } from './wins.js';
+
 export const SCAM_RULESET_ID = 'scams';
 const ALLOW_PRIORITY = 51; // just above the scam rules (50)
 const FIRST_ALLOW_ID = 1000;
@@ -32,7 +34,12 @@ export function watchScams() {
 export function handleScamMessage(message, sender) {
   const tabId = sender.tab?.id;
   if (tabId === undefined || !sender.url?.startsWith(chrome.runtime.getURL('src/warning/'))) return undefined;
-  if (message?.type === 'scamWarning') return wentTo(tabId).then((url) => ({ url }));
+  if (message?.type === 'scamWarning') {
+    return wentTo(tabId).then((url) => {
+      if (url) countWin('scams', tabId); // a scam site stopped: a win (src/wins.js)
+      return { url };
+    });
+  }
   if (message?.type === 'scamContinue') return continueTo(tabId, message.url);
   return undefined;
 }

@@ -1711,5 +1711,44 @@
   },
   "options_scamDetail": {
     "message": "Affiche un avertissement avant d'ouvrir un site figurant sur des listes connues d'hameçonnage, d'arnaques et de logiciels malveillants. Les listes sont fournies avec Tracewall : les sites que vous visitez ne sont jamais envoyés nulle part."
+  },
+  "popup_rateBlocked": {
+    "message": "Pubs et traceurs bloqués pour vous : $1. Tracewall vous plaît ?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube sans pub"
+  },
+  "ach_youtube_goal_one": {
+    "message": "Regarder $1 vidéo YouTube sans pub"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Regarder $1 vidéos YouTube sans pub"
+  },
+  "ach_youtube_goal_many": {
+    "message": "Regarder $1 vidéos YouTube sans pub"
+  },
+  "ach_twitch_name": {
+    "message": "Sauveur de stream"
+  },
+  "ach_twitch_goal_one": {
+    "message": "Masquer $1 coupure pub sur Twitch"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Masquer $1 coupures pub sur Twitch"
+  },
+  "ach_twitch_goal_many": {
+    "message": "Masquer $1 coupures pub sur Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Chasseur d'arnaques"
+  },
+  "ach_scams_goal_one": {
+    "message": "Arrêter $1 site d'arnaque"
+  },
+  "ach_scams_goal_other": {
+    "message": "Arrêter $1 sites d'arnaque"
+  },
+  "ach_scams_goal_many": {
+    "message": "Arrêter $1 sites d'arnaque"
   }
 }

@@ -1345,5 +1345,26 @@
   },
   "options_scamDetail": {
     "message": "Menampilkan peringatan sebelum membuka situs yang ada di daftar situs phishing, penipuan, dan malware yang dikenal. Daftarnya disertakan dalam Tracewall, jadi situs yang Anda kunjungi tidak pernah dikirim ke mana pun."
+  },
+  "popup_rateBlocked": {
+    "message": "Iklan dan pelacak yang diblokir untuk Anda: $1. Suka Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube tanpa iklan"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Tonton $1 video YouTube tanpa iklan"
+  },
+  "ach_twitch_name": {
+    "message": "Penyelamat siaran"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Tutupi $1 jeda iklan Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Pemburu penipuan"
+  },
+  "ach_scams_goal_other": {
+    "message": "Hentikan $1 situs penipuan"
   }
 }

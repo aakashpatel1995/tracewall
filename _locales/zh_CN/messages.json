@@ -1345,5 +1345,26 @@
   },
   "options_scamDetail": {
     "message": "打开已知钓鱼、诈骗和恶意软件名单上的网站前显示警告。名单随 Tracewall 一起提供，因此你访问的网站从不会被发送到任何地方。"
+  },
+  "popup_rateBlocked": {
+    "message": "已为你拦截的广告和跟踪器：$1。喜欢 Tracewall 吗？"
+  },
+  "ach_youtube_name": {
+    "message": "无广告 YouTube"
+  },
+  "ach_youtube_goal_other": {
+    "message": "无广告观看 $1 个 YouTube 视频"
+  },
+  "ach_twitch_name": {
+    "message": "直播守护者"
+  },
+  "ach_twitch_goal_other": {
+    "message": "遮住 $1 次 Twitch 广告时段"
+  },
+  "ach_scams_name": {
+    "message": "诈骗克星"
+  },
+  "ach_scams_goal_other": {
+    "message": "拦下 $1 个诈骗网站"
   }
 }

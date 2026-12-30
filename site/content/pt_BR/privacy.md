@@ -9,7 +9,7 @@ Esta política vale para o Tracewall em todos os navegadores em que ele funciona
 ## O que fica guardado no seu dispositivo
 
 - **Histórico de bloqueios.** Para cada solicitação bloqueada: o horário, o site em que você estava e o domínio que foi bloqueado. Os endereços completos não são guardados. O histórico é mantido por 90 dias e você pode apagá-lo a qualquer momento com **Limpar histórico** na página de histórico.
-- **Totais.** Quantas vezes cada domínio foi bloqueado e uma estimativa dos dados economizados.
+- **Totais.** Quantas vezes cada domínio foi bloqueado e uma estimativa dos dados economizados. Também quantos vídeos do YouTube ficaram sem anúncios, quantos intervalos comerciais da Twitch foram cobertos e quantos sites de golpe foram barrados: só números, nunca quais vídeos, lives ou sites.
 - **Resumos mensais.** Quando um mês termina, um resumo curto dele é guardado para a retrospectiva anual: quantas solicitações foram bloqueadas, a quais empresas de rastreamento e categorias elas pertenciam e em quais dias da semana e horários. Ele não contém sites, páginas nem endereços. **Limpar histórico** apaga esses resumos também.
 - **Backups, só se você fizer um.** **Salvar backup** na página de histórico grava seu histórico, os resumos mensais, os totais e as conquistas em um arquivo no seu computador. O Tracewall não envia esse arquivo para lugar nenhum; para onde ele vai é você quem decide. Ele lista os sites do seu histórico, então guarde-o com cuidado. **Restaurar backup** lê um arquivo desses de volta; isso nunca altera suas configurações.
 - **Suas configurações.** Sites e páginas que você liberou do bloqueio, elementos que você escolheu ocultar e quais proteções estão ativadas.

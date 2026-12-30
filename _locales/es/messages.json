@@ -1711,5 +1711,44 @@
   },
   "options_scamDetail": {
     "message": "Muestra un aviso antes de abrir sitios que aparecen en listas de phishing, estafas y malware conocidos. Las listas vienen con Tracewall, así que los sitios que visitas nunca se envían a ninguna parte."
+  },
+  "popup_rateBlocked": {
+    "message": "Anuncios y rastreadores bloqueados para ti: $1. ¿Te gusta Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube sin anuncios"
+  },
+  "ach_youtube_goal_one": {
+    "message": "Mira $1 vídeo de YouTube sin anuncios"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Mira $1 vídeos de YouTube sin anuncios"
+  },
+  "ach_youtube_goal_many": {
+    "message": "Mira $1 vídeos de YouTube sin anuncios"
+  },
+  "ach_twitch_name": {
+    "message": "Salvastreams"
+  },
+  "ach_twitch_goal_one": {
+    "message": "Tapa $1 pausa publicitaria de Twitch"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Tapa $1 pausas publicitarias de Twitch"
+  },
+  "ach_twitch_goal_many": {
+    "message": "Tapa $1 pausas publicitarias de Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Cazaestafas"
+  },
+  "ach_scams_goal_one": {
+    "message": "Frena $1 sitio fraudulento"
+  },
+  "ach_scams_goal_other": {
+    "message": "Frena $1 sitios fraudulentos"
+  },
+  "ach_scams_goal_many": {
+    "message": "Frena $1 sitios fraudulentos"
   }
 }

@@ -9,7 +9,7 @@ Kebijakan ini berlaku untuk Tracewall di setiap browser tempatnya berjalan, term
 ## Apa yang disimpan di perangkat Anda
 
 - **Riwayat pemblokiran.** Untuk setiap permintaan yang diblokir: waktunya, situs yang sedang Anda buka, dan domain yang diblokir. URL lengkap tidak disimpan. Riwayat disimpan selama 90 hari dan Anda bisa menghapusnya kapan saja dengan **Hapus riwayat** di halaman riwayat.
-- **Total.** Berapa kali setiap domain diblokir, dan perkiraan data yang dihemat.
+- **Total.** Berapa kali setiap domain diblokir, dan perkiraan data yang dihemat. Juga berapa video YouTube yang iklannya dihapus, jeda iklan Twitch yang ditutupi, dan situs penipuan yang dihentikan: hanya jumlahnya, tidak pernah video, siaran, atau situs mana.
 - **Ringkasan bulanan.** Saat sebuah bulan berakhir, ringkasan singkat bulan itu disimpan untuk rekap tahunan: berapa permintaan yang diblokir, perusahaan pelacak dan kategori mana asalnya, serta pada hari dan jam berapa. Ringkasan ini tidak berisi situs, halaman, atau URL. **Hapus riwayat** juga menghapusnya.
 - **Cadangan, hanya jika Anda membuatnya.** **Simpan cadangan** di halaman riwayat menulis riwayat, ringkasan bulanan, total, dan lencana Anda ke sebuah file di komputer Anda. Tracewall tidak mengirimkannya ke mana pun; ke mana file itu pergi terserah Anda. File itu berisi daftar situs di riwayat Anda, jadi jaga kerahasiaannya. **Pulihkan cadangan** membaca kembali file seperti itu; fitur ini tidak pernah mengubah setelan Anda.
 - **Setelan Anda.** Situs dan halaman yang Anda kecualikan dari pemblokiran, elemen yang Anda pilih untuk disembunyikan, dan perlindungan mana yang aktif.

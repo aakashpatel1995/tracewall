@@ -1903,5 +1903,53 @@
   },
   "options_scamDetail": {
     "message": "Показывает предупреждение перед открытием сайтов из списков известных фишинговых, мошеннических и вредоносных сайтов. Списки встроены в Tracewall, поэтому посещаемые вами сайты никуда не отправляются."
+  },
+  "popup_rateBlocked": {
+    "message": "Заблокировано рекламы и трекеров для вас: $1. Нравится Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube без рекламы"
+  },
+  "ach_youtube_goal_one": {
+    "message": "Посмотреть $1 видео на YouTube без рекламы"
+  },
+  "ach_youtube_goal_few": {
+    "message": "Посмотреть $1 видео на YouTube без рекламы"
+  },
+  "ach_youtube_goal_many": {
+    "message": "Посмотреть $1 видео на YouTube без рекламы"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Посмотреть $1 видео на YouTube без рекламы"
+  },
+  "ach_twitch_name": {
+    "message": "Спасатель стримов"
+  },
+  "ach_twitch_goal_one": {
+    "message": "Закрыть $1 рекламную паузу на Twitch"
+  },
+  "ach_twitch_goal_few": {
+    "message": "Закрыть $1 рекламные паузы на Twitch"
+  },
+  "ach_twitch_goal_many": {
+    "message": "Закрыть $1 рекламных пауз на Twitch"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Закрыть $1 рекламной паузы на Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Охотник на мошенников"
+  },
+  "ach_scams_goal_one": {
+    "message": "Остановить $1 мошеннический сайт"
+  },
+  "ach_scams_goal_few": {
+    "message": "Остановить $1 мошеннических сайта"
+  },
+  "ach_scams_goal_many": {
+    "message": "Остановить $1 мошеннических сайтов"
+  },
+  "ach_scams_goal_other": {
+    "message": "Остановить $1 мошеннического сайта"
   }
 }

@@ -1711,5 +1711,44 @@
   },
   "options_scamDetail": {
     "message": "Mostra un avviso prima di aprire siti presenti in elenchi noti di phishing, truffe e malware. Gli elenchi sono inclusi in Tracewall, quindi i siti che visiti non vengono mai inviati da nessuna parte."
+  },
+  "popup_rateBlocked": {
+    "message": "Pubblicità e tracker bloccati per te: $1. Ti piace Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube senza pubblicità"
+  },
+  "ach_youtube_goal_one": {
+    "message": "Guarda $1 video YouTube senza pubblicità"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Guarda $1 video YouTube senza pubblicità"
+  },
+  "ach_youtube_goal_many": {
+    "message": "Guarda $1 video YouTube senza pubblicità"
+  },
+  "ach_twitch_name": {
+    "message": "Salva-stream"
+  },
+  "ach_twitch_goal_one": {
+    "message": "Copri $1 pausa pubblicitaria su Twitch"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Copri $1 pause pubblicitarie su Twitch"
+  },
+  "ach_twitch_goal_many": {
+    "message": "Copri $1 pause pubblicitarie su Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Cacciatore di truffe"
+  },
+  "ach_scams_goal_one": {
+    "message": "Ferma $1 sito truffa"
+  },
+  "ach_scams_goal_other": {
+    "message": "Ferma $1 siti truffa"
+  },
+  "ach_scams_goal_many": {
+    "message": "Ferma $1 siti truffa"
   }
 }

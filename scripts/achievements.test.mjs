@@ -38,6 +38,7 @@ test('measure and evaluate badge levels', () => {
     stats,
     consents: { total: 12 },
     popups: { total: 7, sites: { 'stream.example': { n: 7, t: now, to: 'ad.example' } } },
+    wins: { youtube: 12, twitch: 2 },
     installedAt: now - 10 * 86_400_000,
     fingerprintBlocked: ['fp.net'],
     customSelectors: { 'a.com': ['.x', '.y'], 'b.com': ['.z'] },
@@ -46,7 +47,7 @@ test('measure and evaluate badge levels', () => {
     'fingerprints:2026-12-24': [{ t: now, site: 'c.com', host: 'fp.net', tech: ['canvas'] }],
   }, trackers, now);
   assert.deepEqual(values, {
-    blocks: 1500, banners: 12, popups: 7, saved: 12 * 1024 * 1024, companies: 3, countries: 3, domains: 4, days: 11, fpBlocked: 1, picked: 3,
+    blocks: 1500, banners: 12, popups: 7, youtube: 12, twitch: 2, scams: 0, saved: 12 * 1024 * 1024, companies: 3, countries: 3, domains: 4, days: 11, fpBlocked: 1, picked: 3,
     streak: 2, sites: 2, dayRecord: 110, fpSites: 1,
     ads: 1200, analytics: 200, social: 0, replay: 0, marketing: 0, google: 900, meta: 0, amazon: 0, microsoft: 0,
   });

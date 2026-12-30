@@ -1711,5 +1711,44 @@
   },
   "options_scamDetail": {
     "message": "Mostra um aviso antes de abrir sites que estão em listas de phishing, golpes e malware conhecidos. As listas vêm com o Tracewall, então os sites que você visita nunca são enviados a lugar nenhum."
+  },
+  "popup_rateBlocked": {
+    "message": "Anúncios e rastreadores bloqueados para você: $1. Está gostando do Tracewall?"
+  },
+  "ach_youtube_name": {
+    "message": "YouTube sem anúncios"
+  },
+  "ach_youtube_goal_one": {
+    "message": "Assista $1 vídeo do YouTube sem anúncios"
+  },
+  "ach_youtube_goal_other": {
+    "message": "Assista $1 vídeos do YouTube sem anúncios"
+  },
+  "ach_youtube_goal_many": {
+    "message": "Assista $1 vídeos do YouTube sem anúncios"
+  },
+  "ach_twitch_name": {
+    "message": "Salva-lives"
+  },
+  "ach_twitch_goal_one": {
+    "message": "Cubra $1 intervalo comercial da Twitch"
+  },
+  "ach_twitch_goal_other": {
+    "message": "Cubra $1 intervalos comerciais da Twitch"
+  },
+  "ach_twitch_goal_many": {
+    "message": "Cubra $1 intervalos comerciais da Twitch"
+  },
+  "ach_scams_name": {
+    "message": "Caça-golpes"
+  },
+  "ach_scams_goal_one": {
+    "message": "Barre $1 site de golpe"
+  },
+  "ach_scams_goal_other": {
+    "message": "Barre $1 sites de golpe"
+  },
+  "ach_scams_goal_many": {
+    "message": "Barre $1 sites de golpe"
   }
 }

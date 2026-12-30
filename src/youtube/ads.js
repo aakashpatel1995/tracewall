@@ -71,11 +71,24 @@
   const AD_KEYS = ['adPlacements', 'adSlots', 'playerAds', 'adBreakHeartbeatParams'];
   // Only touch objects that are a player's video data, never anything else.
   const isPlayerData = (o) => o && typeof o === 'object' && ('playabilityStatus' in o || 'streamingData' in o || 'videoDetails' in o);
+  // A video whose ads were removed counts once as a win (src/wins.js), through
+  // src/content.js; only the fact goes, never which video.
+  const counted = new Set();
+  const OwnEvent = globalThis.CustomEvent;
+  const dispatch = globalThis.EventTarget?.prototype.dispatchEvent;
+  const win = (target) => {
+    const id = target.videoDetails?.videoId;
+    if (!id || counted.has(id) || !OwnEvent || !dispatch || typeof document === 'undefined') return;
+    counted.add(id);
+    try { Reflect.apply(dispatch, document, [new OwnEvent('tracewall:win', { detail: 'youtube' })]); } catch {}
+  };
   const prune = (o) => {
     if (!o || typeof o !== 'object') return o;
     for (const target of [o, o.playerResponse, o.response?.playerResponse]) {
       if (!isPlayerData(target)) continue;
-      for (const k of AD_KEYS) if (k in target) delete target[k];
+      let had = false;
+      for (const k of AD_KEYS) if (k in target) { if (k !== 'adBreakHeartbeatParams') had = true; delete target[k]; }
+      if (had) win(target);
     }
     // The watch page sends a list of parts; one of them is the player data.
     if (Array.isArray(o)) for (const part of o) prune(part);
