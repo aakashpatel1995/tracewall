@@ -23,6 +23,7 @@ NE YAPAR
 • Parmak izini durdurur: cihazınızı çerez olmadan tanımaya çalışan bilinen izleme şirketlerinin komut dosyalarını engeller, diğerleri için Engelle düğmesiyle uyarır
 • WebRTC IP sızıntılarını önlemek, üçüncü taraf çerezlerini engellemek, bağlantı tıklama ping'lerini ve sayfa önyüklemeyi kapatmak için isteğe bağlı düğmeler
 • Tek bir düğme her şeyi kapatıp açar
+• 10 dakika duraklat — Geçmeyen bir giriş ya da robot doğrulaması için. Kendiliğinden yeniden açılır.
 • Açarsanız YouTube videolarındaki sponsor bölümlerini atlar: ücretli tanıtımlar, kendi reklamı ve abone olma çağrıları, SponsorBlock topluluğunun işaretlediği gibi, tek tıkla Geri al ile
 
 SİZİ KİMLER TAKİP EDİYORDU, GÖRÜN
@@ -50,4 +51,4 @@ Sponsor bölümleri SponsorBlock'tan (sponsor.ajay.app) gelir ve CC BY-NC-SA 4.0
 Tracewall'u yüklediğinizde Chrome, uzantının "tüm web sitelerindeki tüm verilerinizi okuyup değiştirebileceği" uyarısını gösterir. Bu türden her uzantının, ziyaret ettiğiniz sayfalarda istekleri filtrelemek ve reklam alanlarını gizlemek için bu erişime ihtiyacı vardır. Tracewall bunu yalnızca bu amaçla, cihazınızda kullanır.
 
 BİLİNEN SINIRLAR
-Tracewall, Twitch yayınlarının içindeki reklamları kaldırmaz. YouTube'da video, kaldırılan reklamın süresi kadar bekleyebilir ve bazı siteler yine de kullanıldığını algılayabilir.
+Tracewall, Twitch yayınlarının içindeki reklamları kaldıramaz ama yayın geri gelene kadar sesini kapatıp üstünü örter. YouTube'da video, kaldırılan reklamın süresi kadar bekleyebilir ve bazı siteler yine de kullanıldığını algılayabilir.
