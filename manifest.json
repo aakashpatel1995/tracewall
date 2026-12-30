@@ -27,7 +27,8 @@
     "storage",
     "unlimitedStorage",
     "webRequest",
-    "webNavigation"
+    "webNavigation",
+    "alarms"
   ],
   "optional_permissions": [
     "privacy",

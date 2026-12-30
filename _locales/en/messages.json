@@ -83,6 +83,18 @@
     "message": "Hide an element…",
     "description": "Popup button that starts the element picker, letting the user click something on the page to hide it. Short button text."
   },
+  "popup_pause": {
+    "message": "Pause for 10 minutes",
+    "description": "Popup button that switches Tracewall off everywhere for 10 minutes. Short button text."
+  },
+  "popup_pauseHint": {
+    "message": "For a sign-in or a robot check that will not go through. Turns back on by itself.",
+    "description": "Tooltip of the pause button."
+  },
+  "popup_pausedFor": {
+    "message": "Paused for $1 more min. Turns back on by itself, or use the switch.",
+    "description": "Popup message while paused. $1 = whole minutes left, e.g. \"7\"."
+  },
   "popup_reportAds": {
     "message": "Ads still showing on this site?",
     "description": "Popup link that opens a pre-filled GitHub issue to report that ads still show on the current site. Only the site name is shared, and the user submits it themselves."

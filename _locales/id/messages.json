@@ -59,6 +59,15 @@
   "popup_pickElement": {
     "message": "Sembunyikan elemen…"
   },
+  "popup_pause": {
+    "message": "Jeda 10 menit"
+  },
+  "popup_pauseHint": {
+    "message": "Untuk masuk akun atau cek robot yang tidak berhasil. Aktif lagi dengan sendirinya."
+  },
+  "popup_pausedFor": {
+    "message": "Dijeda $1 menit lagi. Aktif lagi dengan sendirinya, atau gunakan sakelar."
+  },
   "popup_reportAds": {
     "message": "Masih ada iklan di situs ini?"
   },

@@ -62,6 +62,15 @@
   "popup_pickElement": {
     "message": "Element ausblenden…"
   },
+  "popup_pause": {
+    "message": "10 Minuten pausieren"
+  },
+  "popup_pauseHint": {
+    "message": "Für eine Anmeldung oder Roboterprüfung, die nicht klappt. Schaltet sich von selbst wieder ein."
+  },
+  "popup_pausedFor": {
+    "message": "Noch $1 Min. pausiert. Schaltet sich von selbst wieder ein, oder nutze den Schalter."
+  },
   "popup_reportAds": {
     "message": "Siehst du hier noch Werbung?"
   },

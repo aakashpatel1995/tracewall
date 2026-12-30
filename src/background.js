@@ -28,6 +28,7 @@ import { handleScamMessage, watchScams } from './scams.js';
 import { hasUnseenWin, showWinOnBadge } from './achievements.js';
 import { handleWinMessage } from './wins.js';
 import { SPONSOR_SCRIPT_ID, handleSponsorMessage, sponsorScript } from './sponsor.js';
+import { RESUME_ALARM, isPaused, pauseEnd } from './pause.js';
 
 const COSMETIC_SCRIPT_ID = 'tracewall-cosmetic';
 const SEARCH_ADS_SCRIPT_ID = 'tracewall-search-ads';
@@ -70,6 +71,21 @@ const PRIVACY_SETTINGS = {
 const ALLOWLIST_RULE_ID = 1;
 const OFF_RULE_ID = 2;
 const FINGERPRINT_RULE_ID = 3; // fingerprinting hosts the user chose to block
+
+// Robot checks ("Verify you are human") look for anything that changed the
+// browser's own functions, and fail when they find it. Tracewall's page
+// scripts stay out of their frames, so they see the browser as it is.
+const HUMAN_CHECK_FRAMES = [
+  '*://challenges.cloudflare.com/*',
+  '*://hcaptcha.com/*',
+  '*://*.hcaptcha.com/*',
+  '*://www.google.com/recaptcha/*',
+  '*://recaptcha.net/*',
+  '*://www.recaptcha.net/*',
+  '*://*.arkoselabs.com/*',
+  '*://*.funcaptcha.com/*',
+  '*://*.captcha-delivery.com/*',
+];
 const PAGE_RULE_BASE = 1000; // exempt pages use ids from here up, two per page
 const OVERRIDE_PRIORITY = 100; // above every static rule
 const ALL_RESOURCE_TYPES = [
@@ -174,12 +190,11 @@ async function applyStateNow() {
   // 2. Cosmetic: re-register the content scripts so they skip exempt sites, or
   //    leave them unregistered while switched off. Cookie-banner CSS has its
   //    own script so the "Hide cookie banners" switch can remove it.
-  // One id per call: unregistering several fails as a whole if any is missing.
-  for (const id of [COSMETIC_SCRIPT_ID, SEARCH_ADS_SCRIPT_ID, COOKIE_SCRIPT_ID, CONSENT_SCRIPT_ID, GPC_SCRIPT_ID, FINGERPRINT_SCRIPT_ID, SPONSOR_SCRIPT_ID, YOUTUBE_SCRIPT_ID, YOUTUBE_CSS_ID, TWITCH_SCRIPT_ID]) {
-    await chrome.scripting.unregisterContentScripts({ ids: [id] }).catch(() => {});
-  }
-  const fixIds = (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter((id) => id.startsWith(FIX_SCRIPT_PREFIX));
-  if (fixIds.length) await chrome.scripting.unregisterContentScripts({ ids: fixIds }).catch(() => {});
+  // Every registered script is one of ours, all made right below: remove them
+  // in one call. Chrome rewrites its saved list on each call (about 3 seconds
+  // with page fixes), so one call per id made switching off take 30 seconds.
+  const registered = (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id);
+  if (registered.length) await chrome.scripting.unregisterContentScripts({ ids: registered }).catch(() => {});
   if (enabled) {
     const common = {
       matches: ['http://*/*', 'https://*/*'],
@@ -188,10 +203,11 @@ async function applyStateNow() {
       persistAcrossSessions: true,
     };
     const exclude = [
+      ...HUMAN_CHECK_FRAMES,
       ...hosts.flatMap((host) => [`*://${host}/*`, `*://*.${host}/*`]),
       ...pages.flatMap((page) => [page, `${page}?*`]),
     ];
-    if (exclude.length) common.excludeMatches = exclude;
+    common.excludeMatches = exclude;
 
     const scripts = [
       { ...common, id: COSMETIC_SCRIPT_ID, css: ['rules/generic.css'], js: ['src/content.js', 'src/fake-downloads.js'] },
@@ -362,7 +378,22 @@ chrome.runtime.setUninstallURL?.(goodbyeUrl(chrome.i18n.getUILanguage()));
 
 // Re-apply on every browser start, so the browser's state can never drift
 // from the saved settings.
-chrome.runtime.onStartup.addListener(() => applyState());
+chrome.runtime.onStartup.addListener(() => resumeIfDue().then(applyState));
+
+// The end of a pause (src/pause.js): switch Tracewall back on. An alarm missed
+// while the browser was closed fires on the next start; resumeIfDue also
+// catches a pause that ended while the browser was closed.
+async function resumeIfDue() {
+  const { pausedUntil } = await chrome.storage.local.get('pausedUntil');
+  if (pausedUntil === undefined || isPaused(pausedUntil, Date.now())) return;
+  await chrome.storage.local.remove('pausedUntil');
+  await chrome.storage.local.set({ enabled: true });
+}
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name !== RESUME_ALARM) return;
+  await resumeIfDue();
+  await applyState();
+});
 
 // Pop-up ads (src/popups.js): close new tabs a page opens to an ad address,
 // and send back tabs an ad takes over, while Tracewall and its ads list are on
@@ -461,8 +492,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return;
   }
   if (message?.type === 'setEnabled') {
+    // The main switch used by hand ends a pause (src/pause.js).
+    chrome.alarms.clear(RESUME_ALARM).catch(() => {});
     chrome.storage.local
-      .set({ enabled: Boolean(message.enabled) })
+      .remove('pausedUntil')
+      .then(() => chrome.storage.local.set({ enabled: Boolean(message.enabled) }))
+      .then(applyState)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+  if (message?.type === 'pause') {
+    // "Pause for 10 minutes" (src/pause.js): off everywhere, back on by itself.
+    const pausedUntil = pauseEnd(Date.now());
+    chrome.storage.local
+      .set({ enabled: false, pausedUntil })
+      .then(() => chrome.alarms.create(RESUME_ALARM, { when: pausedUntil }))
       .then(applyState)
       .then(() => sendResponse({ ok: true }))
       .catch((error) => sendResponse({ ok: false, error: String(error) }));

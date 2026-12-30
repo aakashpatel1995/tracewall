@@ -62,6 +62,15 @@
   "popup_pickElement": {
     "message": "Bir öğeyi gizle…"
   },
+  "popup_pause": {
+    "message": "10 dakika duraklat"
+  },
+  "popup_pauseHint": {
+    "message": "Geçmeyen bir giriş ya da robot doğrulaması için. Kendiliğinden yeniden açılır."
+  },
+  "popup_pausedFor": {
+    "message": "$1 dk daha duraklatıldı. Kendiliğinden yeniden açılır ya da anahtarı kullanın."
+  },
   "popup_reportAds": {
     "message": "Bu sitede hâlâ reklam mı görüyorsunuz?"
   },
