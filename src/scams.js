@@ -64,7 +64,7 @@ async function continueTo(tabId, url) {
   if (!rules.some((r) => r.condition.requestDomains?.includes(host))) {
     const id = Math.max(FIRST_ALLOW_ID - 1, ...rules.map((r) => r.id)) + 1;
     await chrome.declarativeNetRequest.updateSessionRules({
-      addRules: [{ id, priority: ALLOW_PRIORITY, action: { type: 'allow' }, condition: { requestDomains: [host] } } // every request to it, so the site works],
+      addRules: [{ id, priority: ALLOW_PRIORITY, action: { type: 'allow' }, condition: { requestDomains: [host] } }], // every request to it, so the site works
     });
   }
   await chrome.tabs.update(tabId, { url });
