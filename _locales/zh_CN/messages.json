@@ -59,6 +59,15 @@
   "popup_pickElement": {
     "message": "隐藏元素…"
   },
+  "popup_pause": {
+    "message": "暂停 10 分钟"
+  },
+  "popup_pauseHint": {
+    "message": "用于无法通过的登录或人机验证。会自动重新开启。"
+  },
+  "popup_pausedFor": {
+    "message": "还将暂停 $1 分钟。会自动重新开启，也可以用开关立即开启。"
+  },
   "popup_reportAds": {
     "message": "这个网站上仍有广告？"
   },

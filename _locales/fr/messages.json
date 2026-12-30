@@ -65,6 +65,15 @@
   "popup_pickElement": {
     "message": "Masquer un élément…"
   },
+  "popup_pause": {
+    "message": "Pause de 10 minutes"
+  },
+  "popup_pauseHint": {
+    "message": "Pour une connexion ou une vérification anti-robot qui ne passe pas. Se réactive tout seul."
+  },
+  "popup_pausedFor": {
+    "message": "En pause encore $1 min. Se réactive tout seul, ou utilisez l’interrupteur."
+  },
   "popup_reportAds": {
     "message": "Encore des pubs sur ce site ?"
   },

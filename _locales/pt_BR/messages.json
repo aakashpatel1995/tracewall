@@ -65,6 +65,15 @@
   "popup_pickElement": {
     "message": "Ocultar um elemento…"
   },
+  "popup_pause": {
+    "message": "Pausar por 10 minutos"
+  },
+  "popup_pauseHint": {
+    "message": "Para um login ou verificação de robô que não passa. Volta a ligar sozinho."
+  },
+  "popup_pausedFor": {
+    "message": "Pausado por mais $1 min. Volta a ligar sozinho, ou use o botão."
+  },
   "popup_reportAds": {
     "message": "Ainda vê anúncios neste site?"
   },

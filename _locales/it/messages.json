@@ -65,6 +65,15 @@
   "popup_pickElement": {
     "message": "Nascondi un elemento…"
   },
+  "popup_pause": {
+    "message": "Pausa di 10 minuti"
+  },
+  "popup_pauseHint": {
+    "message": "Per un accesso o un controllo anti-robot che non va a buon fine. Si riattiva da solo."
+  },
+  "popup_pausedFor": {
+    "message": "In pausa per altri $1 min. Si riattiva da solo, oppure usa l’interruttore."
+  },
   "popup_reportAds": {
     "message": "Vedi ancora pubblicità su questo sito?"
   },

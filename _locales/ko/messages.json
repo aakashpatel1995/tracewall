@@ -59,6 +59,15 @@
   "popup_pickElement": {
     "message": "요소 숨기기…"
   },
+  "popup_pause": {
+    "message": "10분 동안 일시 중지"
+  },
+  "popup_pauseHint": {
+    "message": "로그인이나 로봇 확인이 통과되지 않을 때. 자동으로 다시 켜집니다."
+  },
+  "popup_pausedFor": {
+    "message": "$1분 더 일시 중지됨. 자동으로 다시 켜지며, 스위치로 바로 켤 수도 있습니다."
+  },
   "popup_reportAds": {
     "message": "이 사이트에 아직 광고가 보이나요?"
   },

@@ -79,6 +79,7 @@ Tracewall protects the user's privacy while browsing: it blocks advertisements, 
 - **unlimitedStorage**: allows 90 days of block history to be kept on the device without hitting the default 10 MB limit.
 - **webRequest**: observes (read-only) which requests failed because they were blocked, so the popup and history page can list them. It is not used to modify requests.
 - **webNavigation**: detects when a tab loads a new page, so the per-page blocked list resets.
+- **alarms**: switches Tracewall back on when a "Pause for 10 minutes" from the popup ends, even if the browser was restarted meanwhile.
 - **notifications** (optional, requested only when the user turns on "Weekly summary" on the settings page): shows one notification a week with the user's own numbers from the previous week, made on the device. Given back when the switch is turned off.
 - **privacy** (optional, requested only when the user turns on a switch on the settings page): changes the Chrome privacy settings the user chose, namely WebRTC IP handling, third-party cookies, hyperlink auditing and network prediction. Control is handed back to Chrome when the switch or the extension is turned off.
 

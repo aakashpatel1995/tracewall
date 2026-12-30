@@ -12,6 +12,7 @@ import { FP_PREFIX, sameSite } from '../fingerprint.js';
 import { t, tp, num, localize } from '../i18n.js';
 import { adLeakUrl, browserName, popupLeakUrl } from '../options/report.js';
 import { siteOf, isStrictValue } from '../popups.js';
+import { PAUSE_MINUTES, isPaused, minutesLeft } from '../pause.js';
 
 // Firefox for Android opens the popup as a full page (see popup.css), and
 // pages opened from it would load behind it, so it closes itself there.
@@ -35,6 +36,7 @@ const actions = document.getElementById('actions');
 const toggleSite = document.getElementById('toggle-site');
 const togglePage = document.getElementById('toggle-page');
 const pickButton = document.getElementById('pick');
+const pauseButton = document.getElementById('pause');
 const reloadButton = document.getElementById('reload');
 const resetCustom = document.getElementById('reset-custom');
 const reportAds = document.getElementById('report-ads');
@@ -61,13 +63,14 @@ const record = stored && url && stored.site === url.hostname ? stored : null;
 // not reloaded behind the user's back. A change that only applies to newly
 // loaded pages shows a "Reload page to apply" button instead.
 
-const saved = await chrome.storage.local.get(['enabled', 'allowlist', 'exemptPages', 'customSelectors', 'strictPopups']);
+const saved = await chrome.storage.local.get(['enabled', 'allowlist', 'exemptPages', 'customSelectors', 'strictPopups', 'pausedUntil']);
 const state = {
   enabled: saved.enabled ?? true,
   allowlist: saved.allowlist ?? [], // exempt sites
   exemptPages: saved.exemptPages ?? [], // exempt single pages
   customSelectors: saved.customSelectors ?? {},
   strictPopups: saved.strictPopups ?? {}, // site -> 'on' | 'auto' | 'off'
+  pausedUntil: saved.pausedUntil, // set while "Pause for 10 minutes" runs (src/pause.js)
   needsReload: false,
 };
 
@@ -89,7 +92,9 @@ function render() {
 
   hostEl.textContent = host ?? t('popup_notWebPage');
   countNumber.hidden = true;
-  if (!state.enabled) {
+  if (!state.enabled && isPaused(state.pausedUntil, Date.now())) {
+    countEl.textContent = t('popup_pausedFor', num(minutesLeft(state.pausedUntil, Date.now())));
+  } else if (!state.enabled) {
     countEl.textContent = t('popup_turnedOff');
   } else if (!host) {
     countEl.textContent = t('popup_onlyWebPages');
@@ -147,10 +152,24 @@ power.addEventListener('change', async () => {
   power.disabled = true;
   if (await send({ type: 'setEnabled', enabled })) {
     state.enabled = enabled;
+    state.pausedUntil = undefined; // the switch ends a pause
     state.needsReload = true;
   }
   power.disabled = false;
   render(); // also puts the switch back if the change failed
+});
+
+// Pause everywhere for a few minutes (src/pause.js), for a sign-in or a robot
+// check that fails while Tracewall is on. The page reloads so it can try again.
+pauseButton.addEventListener('click', async () => {
+  pauseButton.disabled = true;
+  if (await send({ type: 'pause' })) {
+    state.enabled = false;
+    state.pausedUntil = Date.now() + PAUSE_MINUTES * 60_000;
+    if (tab?.id && isWebPage) chrome.tabs.reload(tab.id).catch(() => {});
+  }
+  pauseButton.disabled = false;
+  render();
 });
 
 // Exempt this site, or stop exempting it. The full list is on the options page.

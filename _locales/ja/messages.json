@@ -59,6 +59,15 @@
   "popup_pickElement": {
     "message": "要素を非表示にする…"
   },
+  "popup_pause": {
+    "message": "10分間一時停止"
+  },
+  "popup_pauseHint": {
+    "message": "ログインやロボット確認が通らないときに。自動で再開します。"
+  },
+  "popup_pausedFor": {
+    "message": "あと $1 分間一時停止中。自動で再開します。スイッチでもすぐ再開できます。"
+  },
   "popup_reportAds": {
     "message": "このサイトにまだ広告が表示されますか？"
   },
