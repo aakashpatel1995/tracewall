@@ -10,7 +10,7 @@ NE YAPAR
 • Videolardan önce ve video sırasında çıkan video reklamları engeller, oynatıcının çevresindeki reklam kutularını gizler
 • Açılır (pop-up) ve arkada açılan (pop-under) reklam sekmelerini ve pencerelerini kapatır
 • Video ve indirme sitelerindeki yeni sekmeleri, yönlendirmeleri ve sahte "İndir" düğmelerini durdurur
-• Bilinen dolandırıcılık, kimlik avı ve kötü amaçlı yazılım sitelerini açmadan önce sizi uyarır
+• Bilinen dolandırıcılık, kimlik avı ve kötü amaçlı yazılım sitelerini açmadan önce sizi uyarır ve diğer sayfaların bu sitelerden yüklediklerini engeller; örneğin kart bilgilerinizi dışarı gönderen bir skimmer
 • "Reklam engelleyicinizi kapatın" duvarlarını ve makale kılığındaki "Sponsorlu" içerikleri gizler
 • Topluluk tarafından sürdürülen EasyList ve EasyPrivacy filtre listeleriyle reklam ve takip isteklerini engeller
 • Google aramasındaki sponsorlu sonuçları gizler, Yapay Zeka Genel Bakışı'ndaki reklamlar dahil

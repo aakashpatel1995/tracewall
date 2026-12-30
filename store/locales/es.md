@@ -10,7 +10,7 @@ QUÉ HACE
 • Bloquea los anuncios en vídeo antes y durante los vídeos, y oculta los recuadros de anuncios alrededor del reproductor
 • Cierra las pestañas y ventanas de anuncios emergentes y pop-under
 • Detiene las pestañas nuevas, las redirecciones y los falsos botones de «Descargar» en sitios de vídeos y descargas
-• Te avisa antes de abrir sitios conocidos de estafa, phishing y malware
+• Te avisa antes de abrir sitios conocidos de estafa, phishing y malware, y bloquea lo que otras páginas cargan desde ellos, como un skimmer de tarjetas que envía tus datos
 • Oculta los muros de «desactiva tu bloqueador de anuncios» y las historias «patrocinadas» disfrazadas de artículos
 • Bloquea las solicitudes de anuncios y rastreadores con las listas de filtros EasyList y EasyPrivacy, mantenidas por la comunidad
 • Oculta los resultados patrocinados en la búsqueda de Google, incluidos los anuncios de AI Overview
