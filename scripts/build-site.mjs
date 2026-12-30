@@ -498,6 +498,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(new URL('site/img/', root), { recursive: true });
   for (const f of readdirSync(new URL('store/gallery/chrome-store/', root))) copyFileSync(new URL(`store/gallery/chrome-store/${f}`, root), new URL(`site/img/${f}`, root));
   copyFileSync(new URL('icons/icon128.png', root), new URL('site/img/icon128.png', root));
+  // A larger logo for profiles and directories that need 256px or more (Substack, Crunchbase).
+  copyFileSync(new URL('icons/icon512.png', root), new URL('site/img/logo-512.png', root));
   const write = (path, html) => {
     mkdirSync(new URL(path.replace(/[^/]*$/, ''), root), { recursive: true });
     writeFileSync(new URL(path, root), html);
