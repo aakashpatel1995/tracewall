@@ -30,6 +30,8 @@ Com **Detectar impressão digital** ativado (o padrão), o Tracewall observa as 
 
 Com **Recusar avisos de cookies** ativado (o padrão), o Tracewall clica em "Recusar tudo" no aviso de consentimento de cookies de um site por você. É a mesma resposta que você poderia dar à mão: o site guarda sua recusa como faria normalmente. O Tracewall guarda apenas uma anotação, enquanto a aba estiver aberta, de que um aviso foi recusado naquela página, e uma contagem dos avisos recusados no seu dispositivo. Nenhuma das duas sai do seu dispositivo.
 
+Com **Avisar sobre sites de golpe** ativado (o padrão), o Tracewall para as páginas de sites conhecidos de golpe, phishing e malware antes que carreguem e mostra um aviso no lugar. As listas desses sites vêm com a extensão, então a verificação acontece no seu dispositivo e nada é consultado on-line. Para que o aviso possa dizer o nome do site, o endereço que cada aba está abrindo fica na memória de sessão do navegador, um por aba, substituído pelo próximo e apagado quando a aba ou o navegador é fechado. **Continuar mesmo assim** libera esse site até você reiniciar o navegador. **Este site é seguro? Conte para nós** abre uma issue do GitHub já preenchida que cita só o site; nada é enviado a menos que você mesmo envie.
+
 ## Permissões
 
 A permissão opcional de **notificações** só é pedida se você ativar **Resumo semanal** na página de configurações. O Tracewall então mostra uma notificação por semana com os seus próprios números da semana anterior, calculados no seu dispositivo, e devolve a permissão quando você desativa a opção.

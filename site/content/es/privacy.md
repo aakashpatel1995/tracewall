@@ -30,6 +30,8 @@ Con **Detectar huellas digitales** activado (por defecto), Tracewall vigila las 
 
 Con **Rechazar avisos de cookies** activado (por defecto), Tracewall pulsa «Rechazar todo» por ti en el aviso de consentimiento de cookies de un sitio. Es la misma respuesta que podrías dar tú a mano: el sitio guarda tu rechazo como lo haría normalmente. Tracewall solo guarda una nota, mientras la pestaña esté abierta, de que se rechazó un aviso en esa página, y un recuento de avisos rechazados en tu dispositivo. Ninguna de las dos cosas sale de tu dispositivo.
 
+Con **Avisarme de sitios fraudulentos** activado (por defecto), Tracewall detiene las páginas de sitios conocidos de estafa, phishing y malware antes de que carguen y muestra un aviso en su lugar. Las listas de esos sitios vienen con la extensión, así que la comprobación se hace en tu dispositivo y no se consulta nada en internet. Para que el aviso pueda nombrar el sitio, la dirección que abre cada pestaña se guarda en la memoria de sesión del navegador, una por pestaña, sustituida por la siguiente y borrada al cerrar la pestaña o el navegador. **Continuar de todos modos** deja pasar ese sitio hasta que reinicies el navegador. **¿Es seguro este sitio? Avísanos** abre una incidencia de GitHub ya rellenada que solo nombra el sitio; no se envía nada a menos que la envíes tú.
+
 ## Permisos
 
 El permiso opcional **notifications** (notificaciones) solo se solicita si activas **Resumen semanal** en la página de ajustes. Tracewall muestra entonces una notificación a la semana con tus propias cifras de la semana anterior, generada en tu dispositivo, y devuelve el permiso cuando lo desactivas.

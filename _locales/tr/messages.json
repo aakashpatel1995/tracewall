@@ -1495,5 +1495,41 @@
   },
   "twitch_backIn": {
     "message": "Yayın $1 sonra dönüyor"
+  },
+  "warning_title": {
+    "message": "Uyarı: bilinen dolandırıcılık sitesi"
+  },
+  "warning_heading": {
+    "message": "Bu site dolandırıcılık siteleri listesinde"
+  },
+  "warning_body": {
+    "message": "Kimlik avı, dolandırıcılık veya kötü amaçlı yazılım sitesi olarak listelenmiş. Şifrelerinizi veya kart bilgilerinizi çalmaya ya da zararlı bir yazılım yüklemenizi sağlamaya çalışabilir."
+  },
+  "warning_back": {
+    "message": "Güvenli yere dön"
+  },
+  "warning_more": {
+    "message": "Ayrıntılar"
+  },
+  "warning_lists": {
+    "message": "uBlock filters, URLhaus ve Phishing Filter listelerinden. Cihazınızda kontrol edildi: hiçbir yere bir şey gönderilmedi."
+  },
+  "warning_continue": {
+    "message": "Yine de devam et"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall, tarayıcıyı yeniden başlatana kadar bu siteye izin verir."
+  },
+  "warning_wrong": {
+    "message": "Bu site güvenli mi? Bize bildirin"
+  },
+  "options_safetyHeading": {
+    "message": "Güvenlik"
+  },
+  "options_scamTitle": {
+    "message": "Dolandırıcılık siteleri için uyar"
+  },
+  "options_scamDetail": {
+    "message": "Bilinen kimlik avı, dolandırıcılık ve kötü amaçlı yazılım listelerindeki siteleri açmadan önce uyarı gösterir. Listeler Tracewall ile gelir, yani ziyaret ettiğiniz siteler hiçbir yere gönderilmez."
   }
 }

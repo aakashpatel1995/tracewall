@@ -1309,5 +1309,41 @@
   },
   "twitch_backIn": {
     "message": "直播将在 $1 后恢复"
+  },
+  "warning_title": {
+    "message": "警告：已知诈骗网站"
+  },
+  "warning_heading": {
+    "message": "此网站在诈骗网站名单上"
+  },
+  "warning_body": {
+    "message": "它被列为钓鱼、诈骗或恶意软件网站，可能会试图窃取你的密码或银行卡信息，或诱导你安装有害软件。"
+  },
+  "warning_back": {
+    "message": "返回安全页面"
+  },
+  "warning_more": {
+    "message": "详情"
+  },
+  "warning_lists": {
+    "message": "来自 uBlock filters、URLhaus 和 Phishing Filter 名单。在你的设备上检查，没有发送任何内容。"
+  },
+  "warning_continue": {
+    "message": "仍然继续"
+  },
+  "warning_continueNote": {
+    "message": "在你重启浏览器之前，Tracewall 会放行此网站。"
+  },
+  "warning_wrong": {
+    "message": "这个网站安全吗？告诉我们"
+  },
+  "options_safetyHeading": {
+    "message": "安全"
+  },
+  "options_scamTitle": {
+    "message": "提醒我注意诈骗网站"
+  },
+  "options_scamDetail": {
+    "message": "打开已知钓鱼、诈骗和恶意软件名单上的网站前显示警告。名单随 Tracewall 一起提供，因此你访问的网站从不会被发送到任何地方。"
   }
 }

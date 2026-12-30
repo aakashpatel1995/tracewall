@@ -30,6 +30,8 @@ Tracewall'u yüklediğinizde açılan karşılama sayfası uzantının bir parç
 
 **Çerez bildirimlerini reddet** açıkken (varsayılan), Tracewall bir sitenin çerez onay bildiriminde sizin yerinize "Tümünü reddet"e tıklar. Bu, elle de verebileceğiniz cevabın aynısıdır: site reddinizi normalde nasıl saklıyorsa öyle saklar. Tracewall yalnızca sekme açık kaldığı sürece o sayfada bir bildirimin reddedildiğine dair bir not ve reddedilen bildirimlerin toplam sayısını cihazınızda tutar. İkisi de cihazınızdan çıkmaz.
 
+**Dolandırıcılık siteleri için uyar** açıkken (varsayılan), Tracewall bilinen dolandırıcılık, kimlik avı ve kötü amaçlı yazılım sitelerinin sayfalarını yüklenmeden durdurur ve yerine bir uyarı gösterir. Bu sitelerin listeleri eklentiyle birlikte gelir; yani kontrol cihazınızda yapılır ve çevrimiçi hiçbir şey sorgulanmaz. Uyarının siteyi adıyla gösterebilmesi için her sekmenin açmakta olduğu adres tarayıcının oturum belleğinde tutulur: sekme başına bir tane, bir sonrakiyle değiştirilir ve sekme ya da tarayıcı kapanınca silinir. **Yine de devam et**, tarayıcı yeniden başlatılana kadar o siteye izin verir. **Bu site güvenli mi? Bize bildirin**, yalnızca sitenin adını içeren, önceden doldurulmuş bir GitHub kaydı açar; siz göndermedikçe hiçbir şey gönderilmez.
+
 ## İzinler
 
 İsteğe bağlı **bildirim** izni yalnızca ayarlar sayfasında **Haftalık özet** özelliğini açarsanız istenir. Tracewall bu durumda haftada bir kez, önceki haftaya ait kendi rakamlarınızla, cihazınızda hazırlanan bir bildirim gösterir ve özelliği kapattığınızda izni geri bırakır.

@@ -1675,5 +1675,41 @@
   },
   "twitch_backIn": {
     "message": "El directo vuelve en $1"
+  },
+  "warning_title": {
+    "message": "Aviso: sitio fraudulento conocido"
+  },
+  "warning_heading": {
+    "message": "Este sitio está en una lista de sitios fraudulentos"
+  },
+  "warning_body": {
+    "message": "Aparece como sitio de phishing, estafa o malware. Puede intentar robar tus contraseñas o los datos de tu tarjeta, o hacerte instalar software dañino."
+  },
+  "warning_back": {
+    "message": "Volver a un lugar seguro"
+  },
+  "warning_more": {
+    "message": "Detalles"
+  },
+  "warning_lists": {
+    "message": "De las listas uBlock filters, URLhaus y Phishing Filter. Comprobado en tu dispositivo: no se envió nada a ninguna parte."
+  },
+  "warning_continue": {
+    "message": "Continuar de todos modos"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall deja pasar este sitio hasta que reinicies el navegador."
+  },
+  "warning_wrong": {
+    "message": "¿Es seguro este sitio? Avísanos"
+  },
+  "options_safetyHeading": {
+    "message": "Seguridad"
+  },
+  "options_scamTitle": {
+    "message": "Avisarme de sitios fraudulentos"
+  },
+  "options_scamDetail": {
+    "message": "Muestra un aviso antes de abrir sitios que aparecen en listas de phishing, estafas y malware conocidos. Las listas vienen con Tracewall, así que los sitios que visitas nunca se envían a ninguna parte."
   }
 }

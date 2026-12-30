@@ -1675,5 +1675,41 @@
   },
   "twitch_backIn": {
     "message": "Retour du stream dans $1"
+  },
+  "warning_title": {
+    "message": "Attention : site d'arnaque connu"
+  },
+  "warning_heading": {
+    "message": "Ce site figure sur une liste de sites d'arnaque"
+  },
+  "warning_body": {
+    "message": "Il est répertorié comme site d'hameçonnage, d'arnaque ou de logiciel malveillant. Il peut tenter de voler vos mots de passe ou vos données de carte, ou vous faire installer un logiciel nuisible."
+  },
+  "warning_back": {
+    "message": "Revenir en lieu sûr"
+  },
+  "warning_more": {
+    "message": "Détails"
+  },
+  "warning_lists": {
+    "message": "D'après les listes uBlock filters, URLhaus et Phishing Filter. Vérifié sur votre appareil : rien n'a été envoyé."
+  },
+  "warning_continue": {
+    "message": "Continuer quand même"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall laisse passer ce site jusqu'au redémarrage du navigateur."
+  },
+  "warning_wrong": {
+    "message": "Ce site est sûr ? Dites-le-nous"
+  },
+  "options_safetyHeading": {
+    "message": "Sécurité"
+  },
+  "options_scamTitle": {
+    "message": "M'avertir des sites d'arnaque"
+  },
+  "options_scamDetail": {
+    "message": "Affiche un avertissement avant d'ouvrir un site figurant sur des listes connues d'hameçonnage, d'arnaques et de logiciels malveillants. Les listes sont fournies avec Tracewall : les sites que vous visitez ne sont jamais envoyés nulle part."
   }
 }

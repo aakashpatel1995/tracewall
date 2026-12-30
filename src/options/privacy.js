@@ -31,10 +31,10 @@ function showNote(text) {
   note.hidden = !text;
 }
 
-// --- Global Privacy Control ------------------------------------------------
+// --- Global Privacy Control, and the scam warning ----------------------------
 
 const enabledRulesets = new Set(await chrome.declarativeNetRequest.getEnabledRulesets());
-for (const checkbox of document.querySelectorAll('#privacy input[data-ruleset]')) {
+for (const checkbox of document.querySelectorAll('#privacy input[data-ruleset], #safety input[data-ruleset]')) {
   const id = checkbox.dataset.ruleset;
   checkbox.checked = enabledRulesets.has(id);
   checkbox.addEventListener('change', async () => {

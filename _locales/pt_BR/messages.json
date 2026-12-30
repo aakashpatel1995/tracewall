@@ -1675,5 +1675,41 @@
   },
   "twitch_backIn": {
     "message": "A live volta em $1"
+  },
+  "warning_title": {
+    "message": "Aviso: site de golpe conhecido"
+  },
+  "warning_heading": {
+    "message": "Este site está em uma lista de sites de golpe"
+  },
+  "warning_body": {
+    "message": "Ele aparece como site de phishing, golpe ou malware. Pode tentar roubar suas senhas ou dados do cartão, ou fazer você instalar um programa nocivo."
+  },
+  "warning_back": {
+    "message": "Voltar para um lugar seguro"
+  },
+  "warning_more": {
+    "message": "Detalhes"
+  },
+  "warning_lists": {
+    "message": "Das listas uBlock filters, URLhaus e Phishing Filter. Verificado no seu dispositivo: nada foi enviado para lugar nenhum."
+  },
+  "warning_continue": {
+    "message": "Continuar mesmo assim"
+  },
+  "warning_continueNote": {
+    "message": "O Tracewall libera este site até você reiniciar o navegador."
+  },
+  "warning_wrong": {
+    "message": "Este site é seguro? Conte para nós"
+  },
+  "options_safetyHeading": {
+    "message": "Segurança"
+  },
+  "options_scamTitle": {
+    "message": "Avisar sobre sites de golpe"
+  },
+  "options_scamDetail": {
+    "message": "Mostra um aviso antes de abrir sites que estão em listas de phishing, golpes e malware conhecidos. As listas vêm com o Tracewall, então os sites que você visita nunca são enviados a lugar nenhum."
   }
 }

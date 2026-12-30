@@ -30,6 +30,8 @@ With **Spot fingerprinting** switched on (the default), Tracewall watches pages 
 
 With **Reject cookie banners** switched on (the default), Tracewall clicks "Reject all" on a site's cookie consent banner for you. That is the same answer you could give by hand: the site stores your refusal the way it normally would. Tracewall keeps only a note, for as long as the tab is open, that a banner was rejected on that page, and a running count of rejected banners on your device. Neither leaves your device.
 
+With **Warn me about scam sites** switched on (the default), Tracewall stops pages on known scam, phishing and malware sites before they load and shows a warning instead. The lists of those sites come with the extension, so the check happens on your device and nothing is looked up online. So that the warning can name the site, the address each tab is opening is held in the browser's session memory, one per tab, replaced by the next and gone when the tab or the browser closes. **Continue anyway** lets that site through until the browser restarts. **Is this site safe? Tell us** opens a pre-filled GitHub issue that names only the site; nothing is sent unless you submit it yourself.
+
 ## Permissions
 
 The optional **notifications** permission is requested only if you switch on **Weekly summary** on the settings page. Tracewall then shows one notification a week with your own numbers from the previous week, made on your device, and gives the permission back when you switch it off.

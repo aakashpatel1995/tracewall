@@ -1309,5 +1309,41 @@
   },
   "twitch_backIn": {
     "message": "Siaran kembali dalam $1"
+  },
+  "warning_title": {
+    "message": "Peringatan: situs penipuan yang dikenal"
+  },
+  "warning_heading": {
+    "message": "Situs ini ada di daftar situs penipuan"
+  },
+  "warning_body": {
+    "message": "Situs ini tercatat sebagai situs phishing, penipuan, atau malware. Situs ini bisa mencoba mencuri kata sandi atau data kartu Anda, atau membuat Anda memasang perangkat lunak berbahaya."
+  },
+  "warning_back": {
+    "message": "Kembali ke tempat aman"
+  },
+  "warning_more": {
+    "message": "Detail"
+  },
+  "warning_lists": {
+    "message": "Dari daftar uBlock filters, URLhaus, dan Phishing Filter. Diperiksa di perangkat Anda: tidak ada yang dikirim ke mana pun."
+  },
+  "warning_continue": {
+    "message": "Tetap lanjutkan"
+  },
+  "warning_continueNote": {
+    "message": "Tracewall mengizinkan situs ini sampai Anda memulai ulang browser."
+  },
+  "warning_wrong": {
+    "message": "Situs ini aman? Beri tahu kami"
+  },
+  "options_safetyHeading": {
+    "message": "Keamanan"
+  },
+  "options_scamTitle": {
+    "message": "Peringatkan saya tentang situs penipuan"
+  },
+  "options_scamDetail": {
+    "message": "Menampilkan peringatan sebelum membuka situs yang ada di daftar situs phishing, penipuan, dan malware yang dikenal. Daftarnya disertakan dalam Tracewall, jadi situs yang Anda kunjungi tidak pernah dikirim ke mana pun."
   }
 }

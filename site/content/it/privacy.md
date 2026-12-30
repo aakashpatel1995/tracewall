@@ -30,6 +30,8 @@ Con **Rileva le impronte digitali** attivo (impostazione predefinita), Tracewall
 
 Con **Rifiuta i banner dei cookie** attivo (impostazione predefinita), Tracewall fa clic per te su «Rifiuta tutto» nel banner di consenso ai cookie di un sito. È la stessa risposta che potresti dare tu a mano: il sito salva il tuo rifiuto come farebbe normalmente. Tracewall tiene solo una nota, finché la scheda resta aperta, che su quella pagina è stato rifiutato un banner, e un conteggio dei banner rifiutati sul tuo dispositivo. Nessuno dei due esce dal tuo dispositivo.
 
+Con **Avvisami dei siti truffa** attivo (impostazione predefinita), Tracewall ferma le pagine di siti noti di truffe, phishing e malware prima che si carichino e mostra invece un avviso. Gli elenchi di questi siti sono inclusi nell'estensione, quindi il controllo avviene sul tuo dispositivo e niente viene cercato online. Perché l'avviso possa nominare il sito, l'indirizzo che ogni scheda sta aprendo viene tenuto nella memoria di sessione del browser, uno per scheda, sostituito dal successivo e cancellato quando la scheda o il browser si chiude. **Continua comunque** lascia passare quel sito finché non riavvii il browser. **Il sito è sicuro? Faccelo sapere** apre una segnalazione GitHub precompilata che nomina solo il sito; non viene inviato nulla se non la invii tu.
+
 ## Autorizzazioni
 
 L'autorizzazione facoltativa **notifications** (notifiche) viene richiesta solo se attivi **Riepilogo settimanale** nella pagina delle impostazioni. Tracewall mostra allora una notifica a settimana con i tuoi numeri della settimana precedente, calcolati sul tuo dispositivo, e restituisce l'autorizzazione quando lo disattivi.

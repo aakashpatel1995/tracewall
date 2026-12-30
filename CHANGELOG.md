@@ -2,6 +2,16 @@
 
 What changed in each version. Newest first.
 
+## 2026.12.30 (2026-12-30)
+
+- Google search no longer shows its "unusual traffic" robot check: Tracewall's fingerprint watcher now looks exactly like the browser's own functions to sites that check them.
+- Scam warning: before a page on a known scam, phishing or malware site opens, Tracewall shows a warning with "Go back" and "Continue anyway". About 20,000 sites from uBlock filters (Badware risks), URLhaus and Phishing Filter, checked on your device. Switch under Settings > Safety.
+- Page fixes: "turn off your ad blocker" walls, pop-unders and stubborn ads are switched off from inside the page on about 28,000 sites, using uBlock filters and AdGuard Base with Tracewall's own engine. uBlock filters' blocking rules are added too.
+- Twitch stream ads are muted and covered until the stream is back.
+- Fake "Download" and "Play" buttons on video and download sites are hidden (switch under Settings > Ads).
+- Regional filter lists for Chinese, Russian, Japanese and Korean sites.
+- Pop-ups: a badge and history for closed pop-ups, a close-and-report button, and more sign-in and payment windows allowed in strict mode.
+
 ## 2026.12.29.2 (2026-12-29)
 
 - Pop-up and pop-under ads: new tabs and windows that pages open to ad addresses are closed (about 2,700 pop-up filters from EasyList). Exempt sites keep their pop-ups.

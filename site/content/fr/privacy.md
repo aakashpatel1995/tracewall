@@ -30,6 +30,8 @@ Quand **Repérer les empreintes** est activé (par défaut), Tracewall surveille
 
 Quand **Refuser les bannières de cookies** est activé (par défaut), Tracewall clique pour vous sur « Tout refuser » dans la bannière de consentement aux cookies d'un site. C'est la même réponse que vous pourriez donner vous-même : le site enregistre votre refus comme il le ferait normalement. Tracewall garde seulement une note, tant que l'onglet est ouvert, indiquant qu'une bannière a été refusée sur cette page, ainsi qu'un compteur des bannières refusées sur votre appareil. Ni l'un ni l'autre ne quitte votre appareil.
 
+Quand **M'avertir des sites d'arnaque** est activé (par défaut), Tracewall arrête les pages de sites connus d'arnaque, d'hameçonnage et de logiciels malveillants avant leur chargement et affiche un avertissement à la place. Les listes de ces sites sont fournies avec l'extension : la vérification se fait sur votre appareil et rien n'est recherché en ligne. Pour que l'avertissement puisse nommer le site, l'adresse que chaque onglet ouvre est gardée dans la mémoire de session du navigateur, une par onglet, remplacée par la suivante et effacée à la fermeture de l'onglet ou du navigateur. **Continuer quand même** laisse passer ce site jusqu'au redémarrage du navigateur. **Ce site est sûr ? Dites-le-nous** ouvre un ticket GitHub prérempli qui ne nomme que le site ; rien n'est envoyé tant que vous ne le soumettez pas vous-même.
+
 ## Autorisations
 
 L'autorisation facultative **notifications** n'est demandée que si vous activez **Résumé hebdomadaire** sur la page des paramètres. Tracewall affiche alors une notification par semaine avec vos propres chiffres de la semaine précédente, calculés sur votre appareil, et rend l'autorisation quand vous le désactivez.
