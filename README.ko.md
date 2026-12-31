@@ -4,11 +4,11 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · **한국어** · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md)
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=ko) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/ko/)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=ko) [![Firefox Add-ons](https://img.shields.io/amo/v/tracewall-adblocker?label=Firefox%20Add-ons)](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/ko/)
 
 **웹에서 어떤 회사가 나를 따라다녔는지 보여 주고, 모든 정보를 기기에만 보관하는 무료 오픈소스 광고 및 트래커 차단기입니다.**
 
-**[Chrome에 추가 (무료)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=ko)** · [tracewall.azee.ca](https://tracewall.azee.ca/ko/) · [자주 묻는 질문](https://tracewall.azee.ca/ko/faq/) · [개인정보처리방침](https://tracewall.azee.ca/ko/privacy/) · [문제 신고](https://github.com/aakashpatel1995/tracewall/issues)
+**[Chrome에 추가 (무료)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=ko)** · **[Firefox에 추가](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github)** · [tracewall.azee.ca](https://tracewall.azee.ca/ko/) · [자주 묻는 질문](https://tracewall.azee.ca/ko/faq/) · [개인정보처리방침](https://tracewall.azee.ca/ko/privacy/) · [문제 신고](https://github.com/aakashpatel1995/tracewall/issues)
 
 계정 **없음** · 분석 **없음** · 서버 **없음** · **GPL-3.0** 오픈소스 · **13**개 언어
 

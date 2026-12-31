@@ -31,7 +31,7 @@ uBlock Origin Lite एक बेहतरीन, बहुत कुशल ब�
 ## क्या यह दूसरे ब्राउज़र में, या मेरे फ़ोन पर चलता है?
 
 - **Edge, Brave, Opera और Vivaldi:** इसे Chrome Web Store से इंस्टॉल करें। Edge में स्टोर पेज खोलें और दूसरे स्टोर के एक्सटेंशन की अनुमति दें।
-- **Firefox, कंप्यूटर और Android पर:** Firefox वर्शन तैयार है और Firefox Add-ons पर मंज़ूरी का इंतज़ार कर रहा है। लाइव होते ही इसका लिंक यहाँ और वेबसाइट पर दिया जाएगा।
+- **Firefox, कंप्यूटर और Android पर:** [Firefox Add-ons से पाएँ](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/)। Firefox 140 या नया; Android के लिए Firefox 142 या नया।
 - **Safari, iPhone और iPad:** अभी नहीं। Safari के लिए एक अलग ऐप चाहिए, और उसके एक्सटेंशन यह नहीं देख सकते कि कौन-से अनुरोध ब्लॉक हुए, इसलिए वहाँ इतिहास काम नहीं करेगा।
 - **Android:** Firefox for Android (ऊपर देखें) इस्तेमाल करें। Android पर Chrome एक्सटेंशन सपोर्ट नहीं करता।
 

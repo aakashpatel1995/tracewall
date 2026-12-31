@@ -31,7 +31,7 @@ O uBlock Origin Lite é um bloqueador excelente e muito eficiente, focado só em
 ## Funciona em outros navegadores ou no celular?
 
 - **Edge, Brave, Opera e Vivaldi:** instale pela Chrome Web Store. No Edge, abra a página da loja e permita extensões de outras lojas.
-- **Firefox, em computadores e no Android:** uma versão para Firefox está pronta e aguardando aprovação no Firefox Add-ons. O link vai aparecer aqui e no site assim que ela for publicada.
+- **Firefox, em computadores e no Android:** [baixe no Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/). Firefox 140 ou mais recente; Firefox para Android 142 ou mais recente.
 - **Safari, iPhone e iPad:** ainda não. O Safari exige um app separado, e as extensões dele não conseguem ver quais solicitações foram bloqueadas, então o histórico não funcionaria lá.
 - **Android:** use o Firefox para Android (acima). O Chrome no Android não aceita extensões.
 

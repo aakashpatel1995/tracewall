@@ -4,11 +4,11 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **हिन्दी** · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md)
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=hi) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/hi/)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=hi) [![Firefox Add-ons](https://img.shields.io/amo/v/tracewall-adblocker?label=Firefox%20Add-ons)](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/hi/)
 
 **एक मुफ़्त, ओपन-सोर्स विज्ञापन और ट्रैकर ब्लॉकर, जो दिखाता है कि वेब पर किन कंपनियों ने आपका पीछा किया, और सब कुछ आपके डिवाइस पर ही रखता है।**
 
-**[Chrome में जोड़ें, मुफ़्त है](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=hi)** · [tracewall.azee.ca](https://tracewall.azee.ca/hi/) · [अक्सर पूछे जाने वाले सवाल](https://tracewall.azee.ca/hi/faq/) · [गोपनीयता नीति](https://tracewall.azee.ca/hi/privacy/) · [समस्या बताएँ](https://github.com/aakashpatel1995/tracewall/issues)
+**[Chrome में जोड़ें, मुफ़्त है](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=hi)** · **[Firefox में जोड़ें](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github)** · [tracewall.azee.ca](https://tracewall.azee.ca/hi/) · [अक्सर पूछे जाने वाले सवाल](https://tracewall.azee.ca/hi/faq/) · [गोपनीयता नीति](https://tracewall.azee.ca/hi/privacy/) · [समस्या बताएँ](https://github.com/aakashpatel1995/tracewall/issues)
 
 **कोई** खाता नहीं · **कोई** एनालिटिक्स नहीं · **कोई** सर्वर नहीं · **GPL-3.0** ओपन सोर्स · **13** भाषाएँ
 

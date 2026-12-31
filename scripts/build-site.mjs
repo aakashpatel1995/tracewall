@@ -30,7 +30,7 @@ export const STORE_URL = 'https://chromewebstore.google.com/detail/tracewall/hlp
 export const REPO = 'aakashpatel1995/tracewall';
 export { SITE };
 // Set to the addons.mozilla.org page once Firefox Add-ons has approved Tracewall.
-export const FIREFOX_URL = '';
+export const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/tracewall-adblocker/'; // live since 2026-12-31 (desktop and Android)
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const countryEn = new Intl.DisplayNames(['en'], { type: 'region' });

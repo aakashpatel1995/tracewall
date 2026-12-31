@@ -31,7 +31,7 @@ uBlock Origin Lite adalah pemblokir yang sangat bagus dan sangat efisien, yang h
 ## Apakah bisa dipakai di browser lain, atau di ponsel saya?
 
 - **Edge, Brave, Opera, dan Vivaldi:** pasang dari Chrome Web Store. Di Edge, buka halaman toko lalu izinkan ekstensi dari toko lain.
-- **Firefox, di komputer dan Android:** versi Firefox sudah siap dan sedang menunggu persetujuan di Firefox Add-ons. Tautannya akan dipasang di sini dan di situs web setelah versi itu tersedia.
+- **Firefox, di komputer dan Android:** [dapatkan dari Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/). Firefox 140 atau lebih baru; Firefox untuk Android 142 atau lebih baru.
 - **Safari, iPhone, dan iPad:** belum. Safari memerlukan aplikasi terpisah, dan ekstensinya tidak bisa melihat permintaan mana yang diblokir, sehingga riwayat tidak akan berfungsi di sana.
 - **Android:** gunakan Firefox untuk Android (lihat di atas). Chrome di Android tidak mendukung ekstensi.
 
