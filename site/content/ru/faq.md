@@ -31,7 +31,7 @@ uBlock Origin Lite — отличный и очень экономичный б�
 ## Работает ли он в других браузерах или на телефоне?
 
 - **Edge, Brave, Opera и Vivaldi:** установите его из Chrome Web Store. В Edge откройте страницу магазина и разрешите расширения из других магазинов.
-- **Firefox, на компьютерах и Android:** версия для Firefox готова и ждёт одобрения в Firefox Add-ons. Ссылка появится здесь и на сайте, как только она будет опубликована.
+- **Firefox, на компьютерах и Android:** [установите из Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/). Firefox 140 или новее; Firefox для Android 142 или новее.
 - **Safari, iPhone и iPad:** пока нет. Для Safari нужно отдельное приложение, а его расширения не видят, какие запросы были заблокированы, так что история там не работала бы.
 - **Android:** используйте Firefox для Android (см. выше). Chrome на Android не поддерживает расширения.
 

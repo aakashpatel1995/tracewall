@@ -4,11 +4,11 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **Türkçe** · [简体中文](README.zh-CN.md)
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=tr) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/tr/)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hlplclffpgjedclekknpmnidcabjiejo?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=tr) [![Firefox Add-ons](https://img.shields.io/amo/v/tracewall-adblocker?label=Firefox%20Add-ons)](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github) [![GitHub stars](https://img.shields.io/github/stars/aakashpatel1995/tracewall?style=flat)](https://github.com/aakashpatel1995/tracewall/stargazers) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![13 languages](https://img.shields.io/badge/languages-13-ceff1a)](https://tracewall.azee.ca/tr/)
 
 **Web’de sizi hangi şirketlerin takip ettiğini gösteren ve her şeyi cihazınızda tutan ücretsiz, açık kaynaklı bir reklam ve izleyici engelleyici.**
 
-**[Chrome’a ekle, ücretsiz](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=tr)** · [tracewall.azee.ca](https://tracewall.azee.ca/tr/) · [SSS](https://tracewall.azee.ca/tr/faq/) · [Gizlilik politikası](https://tracewall.azee.ca/tr/privacy/) · [Sorun bildir](https://github.com/aakashpatel1995/tracewall/issues)
+**[Chrome’a ekle, ücretsiz](https://chromewebstore.google.com/detail/hlplclffpgjedclekknpmnidcabjiejo?utm_source=github&hl=tr)** · **[Firefox’a ekle](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github)** · [tracewall.azee.ca](https://tracewall.azee.ca/tr/) · [SSS](https://tracewall.azee.ca/tr/faq/) · [Gizlilik politikası](https://tracewall.azee.ca/tr/privacy/) · [Sorun bildir](https://github.com/aakashpatel1995/tracewall/issues)
 
 Hesap **yok** · Analiz **yok** · Sunucu **yok** · **GPL-3.0** açık kaynak · **13** dil
 

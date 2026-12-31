@@ -17,6 +17,7 @@ const json = (p) => JSON.parse(read(p));
 const REPO = 'aakashpatel1995/tracewall';
 const STORE_ID = 'hlplclffpgjedclekknpmnidcabjiejo';
 const SITE = 'https://tracewall.azee.ca/';
+const FIREFOX = 'https://addons.mozilla.org/firefox/addon/tracewall-adblocker/?utm_source=github';
 const ISSUES = `https://github.com/${REPO}/issues`;
 const SHOWN = ['2-follow', '1-popup', '4-recap']; // matches README[lang].show
 const SHOT_INDEX = { '1-popup': 0, '2-follow': 1, '4-recap': 3 }; // caption in STRINGS[lang].shots
@@ -41,6 +42,7 @@ export function languageRow(lang) {
 function badges(lang, n) {
   return [
     `[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/${STORE_ID}?label=Chrome%20Web%20Store)](${storeUrl(lang)})`,
+    `[![Firefox Add-ons](https://img.shields.io/amo/v/tracewall-adblocker?label=Firefox%20Add-ons)](${FIREFOX})`,
     `[![GitHub stars](https://img.shields.io/github/stars/${REPO}?style=flat)](https://github.com/${REPO}/stargazers)`,
     '[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)',
     `[![${n} languages](https://img.shields.io/badge/languages-${n}-ceff1a)](${siteUrl(lang)})`,
@@ -71,7 +73,7 @@ ${badges(lang, nums.n)}
 
 **${s.hero}**
 
-**[${s.addChrome}](${storeUrl(lang)})** · [tracewall.azee.ca](${siteUrl(lang)}) · [${s.faq}](${siteUrl(lang, 'faq/')}) · [${s.privacy}](${siteUrl(lang, 'privacy/')}) · [${s.report}](${ISSUES})
+**[${s.addChrome}](${storeUrl(lang)})** · **[${s.addFirefox}](${FIREFOX})** · [tracewall.azee.ca](${siteUrl(lang)}) · [${s.faq}](${siteUrl(lang, 'faq/')}) · [${s.privacy}](${siteUrl(lang, 'privacy/')}) · [${s.report}](${ISSUES})
 
 ${s.facts.map((f) => fill(f, vars)).join(' · ')}
 

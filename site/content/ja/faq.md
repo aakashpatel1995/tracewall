@@ -31,7 +31,7 @@ uBlock Origin Lite はブロックだけに特化した、非常に効率のよ�
 ## 他のブラウザやスマートフォンでも使えますか？
 
 - **Edge、Brave、Opera、Vivaldi：** Chrome Web Store からインストールしてください。Edge では、ストアのページを開いて、他のストアからの拡張機能を許可してください。
-- **Firefox（パソコンと Android）：** Firefox 版は完成していて、Firefox Add-ons で承認を待っています。公開されたら、こことウェブサイトにリンクを載せます。
+- **Firefox（パソコンと Android）：** [Firefox Add-ons から入手できます](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/)。Firefox 140 以降、Android 版 Firefox 142 以降。
 - **Safari、iPhone、iPad：** まだ対応していません。Safari には別のアプリが必要で、その拡張機能からはどのリクエストがブロックされたかが見えないため、履歴が機能しません。
 - **Android：** Firefox for Android（上記）を使ってください。Android 版の Chrome は拡張機能に対応していません。
 

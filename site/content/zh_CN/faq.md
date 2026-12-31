@@ -31,7 +31,7 @@ uBlock Origin Lite 是一款出色、非常高效的拦截器，只专注于拦�
 ## 它能在其他浏览器或手机上使用吗？
 
 - **Edge、Brave、Opera 和 Vivaldi：** 从 Chrome Web Store 安装。在 Edge 中，打开商店页面并允许来自其他商店的扩展程序。
-- **Firefox（电脑和 Android）：** Firefox 版本已经准备好，正在等待 Firefox Add-ons 审核。上线后会在这里和网站上提供链接。
+- **Firefox（电脑和 Android）：** [从 Firefox Add-ons 获取](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/)。需要 Firefox 140 或更高版本；Android 版 Firefox 142 或更高版本。
 - **Safari、iPhone 和 iPad：** 暂不支持。Safari 需要单独的应用，而且它的扩展程序无法看到哪些请求被拦截，所以记录功能在那里无法使用。
 - **Android：** 使用 Firefox for Android（见上文）。Android 版 Chrome 不支持扩展程序。
 

@@ -31,7 +31,7 @@ uBlock Origin Lite, yalnızca engellemeye odaklanan, mükemmel ve çok verimli b
 ## Başka tarayıcılarda veya telefonumda çalışıyor mu?
 
 - **Edge, Brave, Opera ve Vivaldi:** Chrome Web Store'dan yükleyin. Edge'de mağaza sayfasını açın ve diğer mağazalardan gelen uzantılara izin verin.
-- **Firefox, bilgisayarlarda ve Android'de:** Firefox sürümü hazır ve Firefox Add-ons'ta onay bekliyor. Yayına girdiğinde buraya ve web sitesine bağlantısı eklenecek.
+- **Firefox, bilgisayarlarda ve Android'de:** [Firefox Add-ons'tan edinin](https://addons.mozilla.org/firefox/addon/tracewall-adblocker/). Firefox 140 veya üstü; Android için Firefox 142 veya üstü.
 - **Safari, iPhone ve iPad:** henüz değil. Safari ayrı bir uygulama gerektiriyor ve uzantıları hangi isteklerin engellendiğini göremiyor, bu yüzden geçmiş orada çalışmaz.
 - **Android:** Android için Firefox'u kullanın (yukarıya bakın). Android'deki Chrome uzantıları desteklemiyor.
 
