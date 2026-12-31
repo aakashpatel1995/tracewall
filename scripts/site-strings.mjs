@@ -24,7 +24,7 @@ export const LANGS = {
 
 export const STRINGS = {
   en: {
-    title: 'Tracewall: free, open-source ad and tracker blocker for Chrome',
+    title: 'Tracewall: free, open-source ad and tracker blocker for Chrome and Firefox',
     description: 'Tracewall blocks ads and trackers, rejects cookie banners and spots fingerprinting, then shows which companies followed you across the web. Free, open source, nothing leaves your device.',
     ogTitle: 'Tracewall: see who was tracing you',
     navFeatures: 'Features', navTrackers: 'Tracker directory', navCompare: 'Compare',
@@ -79,7 +79,7 @@ export const STRINGS = {
     language: 'Language',
   },
   de: {
-    title: 'Tracewall: kostenloser Open-Source-Werbe- und Trackerblocker für Chrome',
+    title: 'Tracewall: kostenloser Open-Source-Werbe- und Trackerblocker für Chrome und Firefox',
     description: 'Tracewall blockiert Werbung und Tracker, lehnt Cookie-Banner ab und erkennt Fingerprinting – und zeigt dann, welche Firmen dir im Web gefolgt sind. Kostenlos, Open Source, nichts verlässt dein Gerät.',
     ogTitle: 'Tracewall: sieh, wer dich verfolgt hat',
     navFeatures: 'Funktionen', navTrackers: 'Tracker-Verzeichnis', navCompare: 'Vergleich',
@@ -134,7 +134,7 @@ export const STRINGS = {
     language: 'Sprache',
   },
   es: {
-    title: 'Tracewall: bloqueador de anuncios y rastreadores gratuito y de código abierto para Chrome',
+    title: 'Tracewall: bloqueador de anuncios y rastreadores gratuito y de código abierto para Chrome y Firefox',
     description: 'Tracewall bloquea anuncios y rastreadores, rechaza los avisos de cookies y detecta el fingerprinting, y te muestra qué empresas te siguieron por la web. Gratis, de código abierto, nada sale de tu dispositivo.',
     ogTitle: 'Tracewall: mira quién te estaba rastreando',
     navFeatures: 'Funciones', navTrackers: 'Directorio de rastreadores', navCompare: 'Comparar',
@@ -189,7 +189,7 @@ export const STRINGS = {
     language: 'Idioma',
   },
   fr: {
-    title: 'Tracewall : bloqueur de pubs et de traqueurs gratuit et open source pour Chrome',
+    title: 'Tracewall : bloqueur de pubs et de traqueurs gratuit et open source pour Chrome et Firefox',
     description: 'Tracewall bloque les pubs et les traqueurs, refuse les bandeaux de cookies et repère le fingerprinting, puis vous montre quelles entreprises vous ont suivi sur le web. Gratuit, open source, rien ne quitte votre appareil.',
     ogTitle: 'Tracewall : voyez qui vous traquait',
     navFeatures: 'Fonctions', navTrackers: 'Annuaire des traqueurs', navCompare: 'Comparer',
@@ -244,7 +244,7 @@ export const STRINGS = {
     language: 'Langue',
   },
   hi: {
-    title: 'Tracewall: Chrome के लिए मुफ़्त, ओपन-सोर्स विज्ञापन और ट्रैकर ब्लॉकर',
+    title: 'Tracewall: Chrome और Firefox के लिए मुफ़्त, ओपन-सोर्स विज्ञापन और ट्रैकर ब्लॉकर',
     description: 'Tracewall विज्ञापन और ट्रैकर ब्लॉक करता है, कुकी बैनर अस्वीकार करता है और फ़िंगरप्रिंटिंग पकड़ता है, फिर दिखाता है कि वेब पर किन कंपनियों ने आपका पीछा किया। मुफ़्त, ओपन सोर्स, कुछ भी आपके डिवाइस से बाहर नहीं जाता।',
     ogTitle: 'Tracewall: देखिए कौन आपको ट्रैक कर रहा था',
     navFeatures: 'सुविधाएँ', navTrackers: 'ट्रैकर सूची', navCompare: 'तुलना',
@@ -299,7 +299,7 @@ export const STRINGS = {
     language: 'भाषा',
   },
   id: {
-    title: 'Tracewall: pemblokir iklan dan pelacak gratis dan open source untuk Chrome',
+    title: 'Tracewall: pemblokir iklan dan pelacak gratis dan open source untuk Chrome dan Firefox',
     description: 'Tracewall memblokir iklan dan pelacak, menolak banner cookie, dan mendeteksi fingerprinting, lalu menunjukkan perusahaan mana yang mengikuti Anda di web. Gratis, open source, tidak ada yang keluar dari perangkat Anda.',
     ogTitle: 'Tracewall: lihat siapa yang melacak Anda',
     navFeatures: 'Fitur', navTrackers: 'Direktori pelacak', navCompare: 'Perbandingan',
@@ -354,7 +354,7 @@ export const STRINGS = {
     language: 'Bahasa',
   },
   it: {
-    title: 'Tracewall: blocco di pubblicità e tracker gratuito e open source per Chrome',
+    title: 'Tracewall: blocco di pubblicità e tracker gratuito e open source per Chrome e Firefox',
     description: 'Tracewall blocca pubblicità e tracker, rifiuta i banner dei cookie e individua il fingerprinting, poi ti mostra quali aziende ti hanno seguito sul web. Gratuito, open source, niente lascia il tuo dispositivo.',
     ogTitle: 'Tracewall: scopri chi ti stava tracciando',
     navFeatures: 'Funzioni', navTrackers: 'Elenco dei tracker', navCompare: 'Confronto',
@@ -409,7 +409,7 @@ export const STRINGS = {
     language: 'Lingua',
   },
   ja: {
-    title: 'Tracewall：Chrome 向けの無料・オープンソースの広告／トラッカーブロッカー',
+    title: 'Tracewall：Chrome と Firefox 向けの無料・オープンソースの広告／トラッカーブロッカー',
     description: 'Tracewall は広告とトラッカーをブロックし、Cookie バナーを拒否し、フィンガープリントを検出したうえで、どの企業がウェブ上であなたを追跡していたかを表示します。無料・オープンソースで、データは端末の外に出ません。',
     ogTitle: 'Tracewall：誰があなたを追跡していたかを見る',
     navFeatures: '機能', navTrackers: 'トラッカー一覧', navCompare: '比較',
@@ -464,7 +464,7 @@ export const STRINGS = {
     language: '言語',
   },
   ko: {
-    title: 'Tracewall: Chrome용 무료 오픈소스 광고 및 트래커 차단기',
+    title: 'Tracewall: Chrome과 Firefox용 무료 오픈소스 광고 및 트래커 차단기',
     description: 'Tracewall은 광고와 트래커를 차단하고, 쿠키 배너를 거부하고, 핑거프린팅을 감지한 뒤 웹에서 어떤 회사가 나를 따라다녔는지 보여 줍니다. 무료, 오픈소스, 어떤 정보도 기기 밖으로 나가지 않습니다.',
     ogTitle: 'Tracewall: 누가 나를 추적했는지 확인하세요',
     navFeatures: '기능', navTrackers: '트래커 목록', navCompare: '비교',
@@ -519,7 +519,7 @@ export const STRINGS = {
     language: '언어',
   },
   pt_BR: {
-    title: 'Tracewall: bloqueador de anúncios e rastreadores grátis e de código aberto para Chrome',
+    title: 'Tracewall: bloqueador de anúncios e rastreadores grátis e de código aberto para Chrome e Firefox',
     description: 'O Tracewall bloqueia anúncios e rastreadores, recusa avisos de cookies e detecta fingerprinting, e depois mostra quais empresas seguiram você pela web. Grátis, código aberto, nada sai do seu dispositivo.',
     ogTitle: 'Tracewall: veja quem estava rastreando você',
     navFeatures: 'Recursos', navTrackers: 'Diretório de rastreadores', navCompare: 'Comparar',
@@ -574,7 +574,7 @@ export const STRINGS = {
     language: 'Idioma',
   },
   ru: {
-    title: 'Tracewall: бесплатный блокировщик рекламы и трекеров с открытым кодом для Chrome',
+    title: 'Tracewall: бесплатный блокировщик рекламы и трекеров с открытым кодом для Chrome и Firefox',
     description: 'Tracewall блокирует рекламу и трекеры, отклоняет баннеры cookie и замечает фингерпринтинг, а затем показывает, какие компании следили за вами в интернете. Бесплатно, открытый код, ничего не покидает ваше устройство.',
     ogTitle: 'Tracewall: узнайте, кто за вами следил',
     navFeatures: 'Возможности', navTrackers: 'Каталог трекеров', navCompare: 'Сравнение',
@@ -629,7 +629,7 @@ export const STRINGS = {
     language: 'Язык',
   },
   tr: {
-    title: 'Tracewall: Chrome için ücretsiz, açık kaynaklı reklam ve izleyici engelleyici',
+    title: 'Tracewall: Chrome ve Firefox için ücretsiz, açık kaynaklı reklam ve izleyici engelleyici',
     description: 'Tracewall reklamları ve izleyicileri engeller, çerez bildirimlerini reddeder ve parmak izi takibini fark eder; ardından web’de sizi hangi şirketlerin takip ettiğini gösterir. Ücretsiz, açık kaynak, hiçbir şey cihazınızdan çıkmaz.',
     ogTitle: 'Tracewall: sizi kimin izlediğini görün',
     navFeatures: 'Özellikler', navTrackers: 'İzleyici dizini', navCompare: 'Karşılaştır',
@@ -684,7 +684,7 @@ export const STRINGS = {
     language: 'Dil',
   },
   zh_CN: {
-    title: 'Tracewall：适用于 Chrome 的免费开源广告与跟踪器拦截工具',
+    title: 'Tracewall：适用于 Chrome 和 Firefox 的免费开源广告与跟踪器拦截工具',
     description: 'Tracewall 拦截广告和跟踪器、拒绝 Cookie 横幅、识别指纹追踪，并告诉你哪些公司在网上跟踪了你。免费、开源，所有数据都不会离开你的设备。',
     ogTitle: 'Tracewall：看看谁在跟踪你',
     navFeatures: '功能', navTrackers: '跟踪器目录', navCompare: '对比',
