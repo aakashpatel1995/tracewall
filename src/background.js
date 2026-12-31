@@ -367,6 +367,10 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // A first install opens the welcome page (part of the extension; loads nothing online).
   if (reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL(WELCOME_PAGE) }).catch(() => {});
   await showWinOnBadge(await hasUnseenWin());
+  // An update can drop alarms: a pause still running gets its alarm back, one already over ends.
+  await resumeIfDue();
+  const { pausedUntil } = await chrome.storage.local.get('pausedUntil');
+  if (isPaused(pausedUntil, Date.now())) await chrome.alarms.create(RESUME_ALARM, { when: pausedUntil });
   await applyState();
 });
 // The badge colour is not kept across browser restarts.
