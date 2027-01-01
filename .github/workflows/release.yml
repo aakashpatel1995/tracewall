@@ -1,6 +1,15 @@
 name: release
 
-# Pushing a tag like v1.2.3 builds the store zip and publishes it as a GitHub release.
+# Pushing a tag like v2027.1.1 builds the zips, publishes a GitHub release, and
+# uploads the same version to the Chrome Web Store and Firefox Add-ons, so every
+# browser gets one version.
+#
+# Store keys live only in the repository's encrypted Actions secrets, never in
+# the code: CWS_CLIENT_ID, CWS_CLIENT_SECRET, CWS_REFRESH_TOKEN (Chrome Web Store
+# API) and AMO_JWT_ISSUER, AMO_JWT_SECRET (Firefox Add-ons API keys). A store
+# whose secrets are missing is skipped; upload that zip by hand. Only a release
+# tag can start this, and release tags are protected (only the owner can push
+# them); workflows run for pull requests never see these secrets.
 on:
   push:
     tags: ['v*']
@@ -26,6 +35,11 @@ jobs:
             exit 1
           fi
       - run: npm test
+      - run: npm ci --no-audit --no-fund
+      - name: Install Chrome for Testing
+        run: echo "CHROME_PATH=$(npx -y @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome" | tail -1 | cut -d' ' -f2-)" >> "$GITHUB_ENV"
+      - name: Smoke test (nothing reaches a store unless the extension really works)
+        run: xvfb-run -a npm run smoke
       - run: npm run package
       - name: Publish the release
         env:
@@ -33,3 +47,33 @@ jobs:
         run: |
           node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
           gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Tracewall ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+      - name: Upload to the Chrome Web Store and submit for review
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          EXTENSION_ID: hlplclffpgjedclekknpmnidcabjiejo
+        run: |
+          if [ -z "$CWS_REFRESH_TOKEN" ]; then echo "No Chrome Web Store secrets: upload dist/tracewall-${GITHUB_REF_NAME#v}.zip by hand."; exit 0; fi
+          token=$(curl -fsS https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CWS_CLIENT_ID" --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" --data-urlencode grant_type=refresh_token | jq -r .access_token)
+          echo "::add-mask::$token"
+          curl -fsS -X PUT -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" \
+            -T "dist/tracewall-${GITHUB_REF_NAME#v}.zip" \
+            "https://www.googleapis.com/upload/chromewebstore/v1.1/items/$EXTENSION_ID" | tee upload.json
+          jq -e '.uploadState == "SUCCESS" or .uploadState == "IN_PROGRESS"' upload.json > /dev/null
+          curl -fsS -X POST -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" -H "Content-Length: 0" \
+            "https://www.googleapis.com/chromewebstore/v1.1/items/$EXTENSION_ID/publish" | tee publish.json
+          jq -e '(.status // []) | index("OK") or index("ITEM_PENDING_REVIEW")' publish.json > /dev/null
+
+      - name: Upload to Firefox Add-ons and submit for review
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$AMO_JWT_SECRET" ]; then echo "No Firefox Add-ons secrets: upload dist/tracewall-firefox-${GITHUB_REF_NAME#v}.zip by hand."; exit 0; fi
+          # Listed channel: the new version goes to the public listing after Mozilla's review.
+          npx -y web-ext@8 sign --channel=listed --source-dir dist/firefox --artifacts-dir dist/signed \
+            --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" --approval-timeout 0
