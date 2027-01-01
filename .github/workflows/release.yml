@@ -101,7 +101,7 @@ jobs:
         run: node scripts/amo-listing-sync.mjs
 
       - name: Chrome Web Store result
-        if: steps.chrome.outcome == 'failure'
+        if: always() && steps.chrome.outcome == 'failure'
         run: |
           echo "::error::The Chrome Web Store step failed (see above). Firefox went ahead."
           exit 1
