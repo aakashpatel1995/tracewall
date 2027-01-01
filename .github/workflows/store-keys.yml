@@ -1,0 +1,47 @@
+# Checks the store keys without publishing anything: turns the Chrome Web Store
+# refresh token into an access token (as a release does) and reads the item's
+# status. Run it by hand from the Actions tab after adding or renewing keys.
+name: Store keys
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chrome Web Store (read only)
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          EXTENSION_ID: hlplclffpgjedclekknpmnidcabjiejo
+        run: |
+          if [ -z "$CWS_REFRESH_TOKEN" ]; then echo "No Chrome Web Store secrets"; exit 1; fi
+          curl -sS https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CWS_CLIENT_ID" --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" --data-urlencode grant_type=refresh_token > token.json
+          if ! jq -e .access_token token.json > /dev/null; then echo "Token exchange failed:"; jq '{error, error_description}' token.json; exit 1; fi
+          token=$(jq -r .access_token token.json); echo "::add-mask::$token"; rm token.json
+          echo "Refresh token works (access token received)."
+          curl -sS -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" \
+            "https://www.googleapis.com/chromewebstore/v1.1/items/$EXTENSION_ID?projection=DRAFT" > item.json
+          jq '{id, uploadState, crxVersion, itemError}' item.json
+          jq -e '.id' item.json > /dev/null
+
+      - name: Firefox Add-ons (read only)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$AMO_JWT_SECRET" ]; then echo "No Firefox Add-ons secrets yet (releases will skip Firefox)."; exit 0; fi
+          jwt=$(node -e '
+            const c = require("crypto"), now = Math.floor(Date.now() / 1000);
+            const b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+            const h = b({ alg: "HS256", typ: "JWT" }), p = b({ iss: process.env.AMO_JWT_ISSUER, jti: c.randomUUID(), iat: now, exp: now + 60 });
+            console.log(`${h}.${p}.${c.createHmac("sha256", process.env.AMO_JWT_SECRET).update(`${h}.${p}`).digest("base64url")}`);')
+          echo "::add-mask::$jwt"
+          curl -sS -H "Authorization: JWT $jwt" https://addons.mozilla.org/api/v5/accounts/profile/ | jq '{username, is_addon_developer}'
