@@ -2,6 +2,15 @@
 
 What changed in each version. Newest first.
 
+## 2027.1.1 (2027-01-01)
+
+- Pause for 10 minutes: when a sign-in or robot check won't go through, Tracewall switches off everywhere, reloads the page and turns itself back on. It keeps the timer through browser restarts and updates.
+- Robot checks (Cloudflare, hCaptcha, reCAPTCHA and others) are left alone, so they pass more often.
+- Switching Tracewall off or exempting a site is now instant (it took up to 30 seconds).
+- Scam list: anything other pages load from known scam and malware sites, such as a card skimmer sending your details out, is blocked too.
+- New badges for YouTube videos without ads, Twitch ad breaks covered and scam sites stopped, with a volt badge on the icon when you earn one.
+- Every release is now tested in a real browser before it reaches the store.
+
 ## 2026.12.30 (2026-12-30)
 
 - Google search no longer shows its "unusual traffic" robot check: Tracewall's fingerprint watcher now looks exactly like the browser's own functions to sites that check them.
