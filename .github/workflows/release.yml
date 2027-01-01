@@ -77,3 +77,9 @@ jobs:
           # Listed channel: the new version goes to the public listing after Mozilla's review.
           npx -y web-ext@8 sign --channel=listed --source-dir dist/firefox --artifacts-dir dist/signed \
             --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" --approval-timeout 0
+
+      - name: Firefox Add-ons listing in every language (same text as the Chrome Web Store)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: node scripts/amo-listing-sync.mjs
