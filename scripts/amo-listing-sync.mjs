@@ -13,6 +13,7 @@
 
 import crypto from 'node:crypto';
 import { LANGS, firefoxListing } from './firefox-listing.mjs';
+import { STRINGS } from './site-strings.mjs';
 
 const SLUG = 'tracewall-adblocker';
 
@@ -33,6 +34,20 @@ export function listingPayload() {
   return out;
 }
 
+// The Firefox screenshots, in listing order, as the site's screenshot captions
+// (STRINGS[lang].shots, already translated): popup, Who follows you, recap,
+// welcome page, settings. Change this when the Firefox screenshots change.
+export const SCREENSHOT_SHOTS = [0, 1, 3, 6, 7];
+
+/** Caption per screenshot position: [{ locale: text }, …]. */
+export function captionsPayload() {
+  return SCREENSHOT_SHOTS.map((shot) => {
+    const caption = {};
+    for (const lang of LANGS) caption[amoLocale(lang)] = STRINGS[lang].shots[shot];
+    return caption;
+  });
+}
+
 /** A short-lived JWT for the Firefox Add-ons API. */
 function jwt(issuer, secret) {
   const now = Math.floor(Date.now() / 1000);
@@ -44,6 +59,7 @@ function jwt(issuer, secret) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const payload = listingPayload();
   if (process.argv.includes('--dry-run')) {
+    captionsPayload().forEach((c, i) => console.log(`caption ${i + 1}: ${c['en-US']}`));
     for (const l of Object.keys(payload.name)) {
       console.log(`${l.padEnd(6)} name ${payload.name[l].length}  summary ${payload.summary[l].length}  description ${payload.description[l].length} chars`);
     }
@@ -66,4 +82,24 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const saved = JSON.parse(text);
   console.log(`Firefox listing updated: description in ${Object.keys(saved.description ?? {}).filter((k) => k !== '_default').length} languages.`);
+
+  // Screenshot captions, matched by position.
+  const captions = captionsPayload();
+  const previews = [...(saved.previews ?? [])].sort((x, y) => x.position - y.position);
+  if (previews.length !== captions.length) {
+    console.error(`The listing has ${previews.length} screenshots, expected ${captions.length}: update SCREENSHOT_SHOTS. Captions not changed.`);
+    process.exit(1);
+  }
+  for (const [i, preview] of previews.entries()) {
+    const r = await fetch(`https://addons.mozilla.org/api/v5/addons/addon/${SLUG}/previews/${preview.id}/`, {
+      method: 'PATCH',
+      headers: { Authorization: `JWT ${jwt(AMO_JWT_ISSUER, AMO_JWT_SECRET)}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ caption: captions[i] }),
+    });
+    if (!r.ok) {
+      console.error(`Caption ${i + 1} refused (${r.status}): ${(await r.text()).slice(0, 400)}`);
+      process.exit(1);
+    }
+  }
+  console.log(`Screenshot captions set in ${Object.keys(captions[0]).length} languages.`);
 }
