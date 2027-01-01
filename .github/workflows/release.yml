@@ -13,6 +13,12 @@ name: release
 on:
   push:
     tags: ['v*']
+  # Re-run the store steps for a release tag that already exists.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, e.g. v2027.1.1'
+        required: true
 
 permissions:
   contents: write
@@ -22,16 +28,19 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Tag must match the version in manifest.json
         run: |
           version=$(node -p "require('./manifest.json').version")
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match manifest version $version"
+          if [ "v$version" != "$TAG" ]; then
+            echo "Tag $TAG does not match manifest version $version"
             exit 1
           fi
       - run: npm test
@@ -45,35 +54,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Tracewall ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          node scripts/release-notes.mjs "${TAG#v}" > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then echo "Release $TAG already published."; exit 0; fi
+          gh release create "$TAG" dist/*.zip --title "Tracewall ${TAG#v}" --notes-file notes.md
 
       - name: Upload to the Chrome Web Store and submit for review
+        id: chrome
+        continue-on-error: true  # Firefox still goes out; the last step reports it
         env:
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
           EXTENSION_ID: hlplclffpgjedclekknpmnidcabjiejo
         run: |
-          if [ -z "$CWS_REFRESH_TOKEN" ]; then echo "No Chrome Web Store secrets: upload dist/tracewall-${GITHUB_REF_NAME#v}.zip by hand."; exit 0; fi
+          if [ -z "$CWS_REFRESH_TOKEN" ]; then echo "No Chrome Web Store secrets: upload dist/tracewall-${TAG#v}.zip by hand."; exit 0; fi
           token=$(curl -fsS https://oauth2.googleapis.com/token \
             --data-urlencode "client_id=$CWS_CLIENT_ID" --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
             --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" --data-urlencode grant_type=refresh_token | jq -r .access_token)
           echo "::add-mask::$token"
           curl -fsS -X PUT -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" \
-            -T "dist/tracewall-${GITHUB_REF_NAME#v}.zip" \
+            -T "dist/tracewall-${TAG#v}.zip" \
             "https://www.googleapis.com/upload/chromewebstore/v1.1/items/$EXTENSION_ID" | tee upload.json
           jq -e '.uploadState == "SUCCESS" or .uploadState == "IN_PROGRESS"' upload.json > /dev/null
-          curl -fsS -X POST -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" -H "Content-Length: 0" \
-            "https://www.googleapis.com/chromewebstore/v1.1/items/$EXTENSION_ID/publish" | tee publish.json
-          jq -e '(.status // []) | index("OK") or index("ITEM_PENDING_REVIEW")' publish.json > /dev/null
+          code=$(curl -sS -o publish.json -w '%{http_code}' -X POST -H "Authorization: Bearer $token" -H "x-goog-api-version: 2" -H "Content-Length: 0" \
+            "https://www.googleapis.com/chromewebstore/v1.1/items/$EXTENSION_ID/publish")
+          cat publish.json; echo
+          if [ "$code" != 200 ] || ! jq -e '(.status // []) | index("OK") or index("ITEM_PENDING_REVIEW")' publish.json > /dev/null; then
+            echo "::error::Chrome Web Store did not accept the submission (HTTP $code). The zip is uploaded as a draft: submit it in the dashboard, or fix and re-run."
+            exit 1
+          fi
 
       - name: Upload to Firefox Add-ons and submit for review
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          if [ -z "$AMO_JWT_SECRET" ]; then echo "No Firefox Add-ons secrets: upload dist/tracewall-firefox-${GITHUB_REF_NAME#v}.zip by hand."; exit 0; fi
+          if [ -z "$AMO_JWT_SECRET" ]; then echo "No Firefox Add-ons secrets: upload dist/tracewall-firefox-${TAG#v}.zip by hand."; exit 0; fi
           # Listed channel: the new version goes to the public listing after Mozilla's review.
           npx -y web-ext@8 sign --channel=listed --source-dir dist/firefox --artifacts-dir dist/signed \
             --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" --approval-timeout 0
@@ -83,3 +99,9 @@ jobs:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: node scripts/amo-listing-sync.mjs
+
+      - name: Chrome Web Store result
+        if: steps.chrome.outcome == 'failure'
+        run: |
+          echo "::error::The Chrome Web Store step failed (see above). Firefox went ahead."
+          exit 1
