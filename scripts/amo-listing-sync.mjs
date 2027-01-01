@@ -86,8 +86,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let res = await send();
   let text = await res.text();
   // A language Firefox Add-ons does not offer is left out, not a reason to skip the rest.
-  const invalid = [...new Set([...text.matchAll(/language code \\?"([^"\\]+)\\?" is invalid/g)].map((m) => m[1]))];
-  if (res.status === 400 && invalid.length) {
+  // It names one at a time, so try again until only the languages it offers are left.
+  for (let tries = 0; res.status === 400 && tries < LANGS.length; tries++) {
+    const invalid = [...new Set([...text.matchAll(/language code \\?"([^"\\]+)\\?" is invalid/g)].map((m) => m[1]))];
+    if (!invalid.length) break;
     console.log(`Firefox Add-ons does not offer: ${invalid.join(', ')}. Sending the other languages.`);
     for (const field of Object.values(payload)) for (const l of invalid) delete field[l];
     invalidLocales.push(...invalid);
