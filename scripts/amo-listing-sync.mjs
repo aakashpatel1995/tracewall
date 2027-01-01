@@ -18,7 +18,7 @@ import { STRINGS } from './site-strings.mjs';
 const SLUG = 'tracewall-adblocker';
 
 // Tracewall's language codes → Firefox Add-ons locale codes.
-export const AMO_LOCALE = { en: 'en-US', es: 'es-ES', hi: 'hi-IN', pt_BR: 'pt-BR', zh_CN: 'zh-CN' };
+export const AMO_LOCALE = { en: 'en-US', es: 'es-ES', pt_BR: 'pt-BR', zh_CN: 'zh-CN' };
 export const amoLocale = (lang) => AMO_LOCALE[lang] ?? lang;
 
 /** { name: {locale: text}, summary: {…}, description: {…} } for every language. */
@@ -48,6 +48,13 @@ export function captionsPayload() {
   });
 }
 
+function dropLocales(captions, locales) {
+  return captions.map((caption) => {
+    for (const l of locales) delete caption[l];
+    return caption;
+  });
+}
+
 /** A short-lived JWT for the Firefox Add-ons API. */
 function jwt(issuer, secret) {
   const now = Math.floor(Date.now() / 1000);
@@ -66,16 +73,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
   const { AMO_JWT_ISSUER, AMO_JWT_SECRET } = process.env;
+  const invalidLocales = [];
   if (!AMO_JWT_SECRET) {
     console.log('No Firefox Add-ons keys: listing not updated.');
     process.exit(0);
   }
-  const res = await fetch(`https://addons.mozilla.org/api/v5/addons/addon/${SLUG}/`, {
+  const send = () => fetch(`https://addons.mozilla.org/api/v5/addons/addon/${SLUG}/`, {
     method: 'PATCH',
     headers: { Authorization: `JWT ${jwt(AMO_JWT_ISSUER, AMO_JWT_SECRET)}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const text = await res.text();
+  let res = await send();
+  let text = await res.text();
+  // A language Firefox Add-ons does not offer is left out, not a reason to skip the rest.
+  const invalid = [...new Set([...text.matchAll(/language code \\?"([^"\\]+)\\?" is invalid/g)].map((m) => m[1]))];
+  if (res.status === 400 && invalid.length) {
+    console.log(`Firefox Add-ons does not offer: ${invalid.join(', ')}. Sending the other languages.`);
+    for (const field of Object.values(payload)) for (const l of invalid) delete field[l];
+    invalidLocales.push(...invalid);
+    res = await send();
+    text = await res.text();
+  }
   if (!res.ok) {
     console.error(`Firefox Add-ons refused the listing update (${res.status}): ${text.slice(0, 800)}`);
     process.exit(1);
@@ -84,7 +102,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`Firefox listing updated: description in ${Object.keys(saved.description ?? {}).filter((k) => k !== '_default').length} languages.`);
 
   // Screenshot captions, matched by position.
-  const captions = captionsPayload();
+  const captions = dropLocales(captionsPayload(), invalidLocales);
   const previews = [...(saved.previews ?? [])].sort((x, y) => x.position - y.position);
   if (previews.length !== captions.length) {
     console.error(`The listing has ${previews.length} screenshots, expected ${captions.length}: update SCREENSHOT_SHOTS. Captions not changed.`);
