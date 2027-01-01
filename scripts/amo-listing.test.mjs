@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listingPayload, amoLocale } from './amo-listing-sync.mjs';
+import { listingPayload, amoLocale, captionsPayload } from './amo-listing-sync.mjs';
 import { LANGS } from './firefox-listing.mjs';
 
 test('the Firefox listing update covers every language, within Firefox Add-ons limits', () => {
@@ -13,4 +13,11 @@ test('the Firefox listing update covers every language, within Firefox Add-ons l
     assert.ok(p.description[l].length > 1000, `${l} description`);
   }
   assert.ok(p.description['en-US'] && p.description['pt-BR'] && p.description['zh-CN']);
+});
+
+test('every Firefox screenshot has a caption in every language', () => {
+  for (const caption of captionsPayload()) {
+    assert.equal(Object.keys(caption).length, LANGS.length);
+    for (const text of Object.values(caption)) assert.ok(text && text.length <= 280);
+  }
 });
