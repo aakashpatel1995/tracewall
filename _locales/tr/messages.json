@@ -170,6 +170,24 @@
   "history_clearHistory": {
     "message": "Geçmişi temizle"
   },
+  "history_clearTitle": {
+    "message": "Geçmiş silinsin mi?"
+  },
+  "history_clearDetail": {
+    "message": "Bu, Tracewall'un bu cihazda tuttuğu siteleri, toplamları ve özetleri siler. Tarayıcınızın kendi geçmişine dokunulmaz."
+  },
+  "history_clearBadges": {
+    "message": "Rozetleri ve sayaçları da sıfırla"
+  },
+  "history_clearKeepNote": {
+    "message": "Bunu işaretlemezseniz ulaştığınız rozet seviyeleri ile YouTube, Twitch ve dolandırıcı site sayaçları kalır."
+  },
+  "history_clearConfirm": {
+    "message": "Sil"
+  },
+  "history_clearCancel": {
+    "message": "İptal"
+  },
   "history_statTotal": {
     "message": "engellenen istek"
   },

@@ -170,6 +170,24 @@
   "history_clearHistory": {
     "message": "Verlauf löschen"
   },
+  "history_clearTitle": {
+    "message": "Verlauf löschen?"
+  },
+  "history_clearDetail": {
+    "message": "Das löscht die Websites, Summen und Rückblicke, die Tracewall auf diesem Gerät gespeichert hat. Der Verlauf deines Browsers bleibt unberührt."
+  },
+  "history_clearBadges": {
+    "message": "Auch Abzeichen und Zähler zurücksetzen"
+  },
+  "history_clearKeepNote": {
+    "message": "Ohne diesen Haken bleiben deine erreichten Abzeichen-Level und die Zähler für YouTube, Twitch und Betrugsseiten erhalten."
+  },
+  "history_clearConfirm": {
+    "message": "Löschen"
+  },
+  "history_clearCancel": {
+    "message": "Abbrechen"
+  },
   "history_statTotal": {
     "message": "Anfragen blockiert"
   },

@@ -11,6 +11,7 @@ import { byCountry, countryName, drawMap, loadWorld } from '../places.js';
 import { BADGE_CARD_SIZE, drawBadgeCard } from './badge-card.js';
 import { FP_PREFIX, fingerprintReport } from '../fingerprint.js';
 import { pageList } from './pages.js';
+import { keysToClear } from './clear.js';
 import { bannersIn } from './period.js';
 import { CARD_HEIGHT, CARD_WIDTH, STORE_URL, drawShareCard, shareText } from './share.js';
 import { renderShareButtons } from '../share-links.js';
@@ -658,11 +659,19 @@ document.getElementById('saved-how').addEventListener('click', () => {
 });
 
 
-document.getElementById('clear').addEventListener('click', async () => {
+// Clear history: asks first, says what stays, and can reset badges too (./clear.js).
+const clearDialog = document.getElementById('clear-dialog');
+const clearBadges = document.getElementById('clear-badges');
+document.getElementById('clear').addEventListener('click', () => {
+  clearBadges.checked = false;
+  clearDialog.showModal();
+});
+document.getElementById('clear-cancel').addEventListener('click', () => clearDialog.close());
+document.getElementById('clear-confirm').addEventListener('click', async () => {
   const keys = Object.keys(await chrome.storage.local.get(null));
-  await chrome.storage.local.remove(
-    keys.filter((k) => k === 'stats' || k === 'consents' || k === 'popups' || k.startsWith(HISTORY_PREFIX) || k.startsWith('summary:') || k.startsWith('fingerprints:')),
-  );
+  await chrome.storage.local.remove(keysToClear(keys, { resetBadges: clearBadges.checked }));
+  clearDialog.close();
+  load();
 });
 
 // "Keep history" switch. When off, src/blocklog.js stops writing history and totals.

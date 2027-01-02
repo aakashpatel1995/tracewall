@@ -164,6 +164,24 @@
   "history_clearHistory": {
     "message": "清除记录"
   },
+  "history_clearTitle": {
+    "message": "清除历史记录？"
+  },
+  "history_clearDetail": {
+    "message": "这会删除 Tracewall 保存在此设备上的网站、统计和回顾。浏览器自己的历史记录不受影响。"
+  },
+  "history_clearBadges": {
+    "message": "同时重置徽章和计数"
+  },
+  "history_clearKeepNote": {
+    "message": "如果不勾选，你已达成的徽章等级以及 YouTube、Twitch 和诈骗网站计数会保留。"
+  },
+  "history_clearConfirm": {
+    "message": "删除"
+  },
+  "history_clearCancel": {
+    "message": "取消"
+  },
   "history_statTotal": {
     "message": "个请求被拦截"
   },

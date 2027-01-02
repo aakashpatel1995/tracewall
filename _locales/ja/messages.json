@@ -164,6 +164,24 @@
   "history_clearHistory": {
     "message": "履歴を消去"
   },
+  "history_clearTitle": {
+    "message": "履歴を消去しますか？"
+  },
+  "history_clearDetail": {
+    "message": "Tracewall がこの端末に保存したサイト、合計、まとめを削除します。ブラウザ自体の閲覧履歴には触れません。"
+  },
+  "history_clearBadges": {
+    "message": "バッジとカウントもリセットする"
+  },
+  "history_clearKeepNote": {
+    "message": "チェックしない場合、達成したバッジのレベルと YouTube・Twitch・詐欺サイトのカウントは残ります。"
+  },
+  "history_clearConfirm": {
+    "message": "削除"
+  },
+  "history_clearCancel": {
+    "message": "キャンセル"
+  },
   "history_statTotal": {
     "message": "件のリクエストをブロック"
   },

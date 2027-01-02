@@ -435,8 +435,9 @@ td.empty {
   max-width: 900px;
 }
 
-/* Share dialog */
-#share-dialog {
+/* Share and clear dialogs */
+#share-dialog,
+#clear-dialog {
   width: min(680px, calc(100vw - 48px));
   padding: 22px 24px;
   border: 1px solid var(--border);
@@ -445,7 +446,8 @@ td.empty {
   color: inherit;
 }
 
-#share-dialog::backdrop {
+#share-dialog::backdrop,
+#clear-dialog::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
 
@@ -800,4 +802,27 @@ td.empty {
 .badge-foot .btn.share.primary:hover {
   background: var(--brand);
   color: var(--on-brand);
+}
+
+#clear-dialog {
+  width: min(480px, calc(100vw - 48px));
+}
+
+#clear-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.clear-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+  cursor: pointer;
+}
+
+.clear-note {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
 }

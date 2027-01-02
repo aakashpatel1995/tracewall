@@ -164,6 +164,24 @@
   "history_clearHistory": {
     "message": "Hapus riwayat"
   },
+  "history_clearTitle": {
+    "message": "Hapus riwayat?"
+  },
+  "history_clearDetail": {
+    "message": "Ini menghapus situs, total, dan rekap yang disimpan Tracewall di perangkat ini. Riwayat browsermu sendiri tidak disentuh."
+  },
+  "history_clearBadges": {
+    "message": "Atur ulang juga lencana dan hitungan"
+  },
+  "history_clearKeepNote": {
+    "message": "Jika tidak dicentang, level lencana yang sudah kamu capai serta hitungan YouTube, Twitch, dan situs penipuan tetap ada."
+  },
+  "history_clearConfirm": {
+    "message": "Hapus"
+  },
+  "history_clearCancel": {
+    "message": "Batal"
+  },
   "history_statTotal": {
     "message": "permintaan diblokir"
   },

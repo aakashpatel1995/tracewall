@@ -8,9 +8,10 @@ Esta política se aplica a Tracewall en todos los navegadores en los que funcion
 
 ## Qué se guarda en tu dispositivo
 
-- **Historial de bloqueos.** Para cada solicitud bloqueada: la hora, el sitio en el que estabas y el dominio bloqueado. No se guardan las URL completas. El historial se conserva 90 días y puedes borrarlo cuando quieras con **Borrar historial** en la página del historial.
+- **Historial de bloqueos.** Para cada solicitud bloqueada: la hora, el sitio en el que estabas y el dominio bloqueado. No se guardan las URL completas. El historial se conserva 90 días y puedes borrarlo cuando quieras con **Borrar historial** en la página del historial. Solo borra lo que guarda Tracewall; nunca toca el historial de tu navegador.
 - **Totales.** Cuántas veces se ha bloqueado cada dominio y una estimación de los datos ahorrados. También cuántos vídeos de YouTube quedaron sin anuncios, cuántas pausas publicitarias de Twitch se taparon y cuántos sitios fraudulentos se frenaron: solo cifras, nunca qué vídeos, directos o sitios.
 - **Resúmenes mensuales.** Cuando termina un mes, se guarda un breve resumen para el resumen anual: cuántas solicitudes se bloquearon, a qué empresas de rastreo y categorías pertenecían, y en qué días de la semana y a qué horas. No contiene sitios, páginas ni URL. **Borrar historial** también los borra.
+- **Insignias.** Los niveles de insignias que has alcanzado y cuándo. **Borrar historial** los conserva, junto con los contadores de YouTube, Twitch y sitios fraudulentos de arriba, salvo que marques **Restablecer también insignias y contadores**.
 - **Copias, solo si haces una.** **Guardar copia** en la página del historial escribe tu historial, los resúmenes mensuales, los totales y las insignias en un archivo de tu ordenador. Tracewall no lo envía a ningún sitio; dónde acaba lo decides tú. Incluye los sitios de tu historial, así que guárdalo en privado. **Restaurar copia** vuelve a cargar un archivo así; nunca cambia tus ajustes.
 - **Tus ajustes.** Los sitios y páginas que has excluido del bloqueo, los elementos que has decidido ocultar y qué protecciones están activadas.
 

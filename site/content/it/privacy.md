@@ -8,9 +8,10 @@ Questa informativa vale per Tracewall in ogni browser in cui funziona, compresi 
 
 ## Cosa viene salvato sul tuo dispositivo
 
-- **Cronologia dei blocchi.** Per ogni richiesta bloccata: l'ora, il sito su cui ti trovavi e il dominio bloccato. Gli URL completi non vengono salvati. La cronologia viene conservata per 90 giorni e puoi eliminarla in qualsiasi momento con **Cancella la cronologia** nella pagina della cronologia.
+- **Cronologia dei blocchi.** Per ogni richiesta bloccata: l'ora, il sito su cui ti trovavi e il dominio bloccato. Gli URL completi non vengono salvati. La cronologia viene conservata per 90 giorni e puoi eliminarla in qualsiasi momento con **Cancella la cronologia** nella pagina della cronologia. Elimina solo ciò che conserva Tracewall; la cronologia del browser non viene mai toccata.
 - **Totali.** Quante volte è stato bloccato ogni dominio e una stima dei dati risparmiati. Anche quanti video YouTube sono stati liberati dalla pubblicità, quante pause pubblicitarie di Twitch coperte e quanti siti truffa fermati: solo numeri, mai quali video, stream o siti.
 - **Riepiloghi mensili.** Alla fine di ogni mese ne viene conservato un breve riepilogo per il riepilogo annuale: quante richieste sono state bloccate, a quali aziende di tracciamento e categorie appartenevano, e in quali giorni della settimana e a che ore. Non contiene siti, pagine né URL. **Cancella la cronologia** elimina anche questi.
+- **Badge.** I livelli dei badge raggiunti e quando. **Cancella la cronologia** li mantiene, insieme ai contatori di YouTube, Twitch e siti truffa qui sopra, a meno che tu non selezioni **Azzera anche badge e contatori**.
 - **Backup, solo se ne fai uno.** **Salva un backup** nella pagina della cronologia scrive la tua cronologia, i riepiloghi mensili, i totali e i badge in un file sul tuo computer. Tracewall non lo invia da nessuna parte; dove finisce lo decidi tu. Contiene l'elenco dei siti della tua cronologia, quindi tienilo per te. **Ripristina un backup** rilegge un file del genere; non modifica mai le tue impostazioni.
 - **Le tue impostazioni.** I siti e le pagine che hai escluso dal blocco, gli elementi che hai scelto di nascondere e quali protezioni sono attive.
 
