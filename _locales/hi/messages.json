@@ -170,6 +170,24 @@
   "history_clearHistory": {
     "message": "इतिहास मिटाएँ"
   },
+  "history_clearTitle": {
+    "message": "इतिहास साफ़ करें?"
+  },
+  "history_clearDetail": {
+    "message": "इससे वे साइटें, कुल आँकड़े और रीकैप मिट जाएँगे जो Tracewall ने इस डिवाइस पर रखे हैं। आपके ब्राउज़र का अपना इतिहास नहीं छुआ जाता।"
+  },
+  "history_clearBadges": {
+    "message": "बैज और गिनती भी रीसेट करें"
+  },
+  "history_clearKeepNote": {
+    "message": "अगर आप इसे नहीं चुनते, तो आपके पाए हुए बैज लेवल और YouTube, Twitch व स्कैम-साइट की गिनती बनी रहेगी।"
+  },
+  "history_clearConfirm": {
+    "message": "मिटाएँ"
+  },
+  "history_clearCancel": {
+    "message": "रद्द करें"
+  },
   "history_statTotal": {
     "message": "अनुरोध ब्लॉक हुए"
   },

@@ -176,6 +176,24 @@
   "history_clearHistory": {
     "message": "Cancella la cronologia"
   },
+  "history_clearTitle": {
+    "message": "Cancellare la cronologia?"
+  },
+  "history_clearDetail": {
+    "message": "Vengono eliminati i siti, i totali e i riepiloghi che Tracewall ha salvato su questo dispositivo. La cronologia del browser non viene toccata."
+  },
+  "history_clearBadges": {
+    "message": "Azzera anche badge e contatori"
+  },
+  "history_clearKeepNote": {
+    "message": "Se non selezioni questa opzione, restano i livelli dei badge raggiunti e i contatori di YouTube, Twitch e siti truffa."
+  },
+  "history_clearConfirm": {
+    "message": "Elimina"
+  },
+  "history_clearCancel": {
+    "message": "Annulla"
+  },
   "history_statTotal": {
     "message": "richieste bloccate"
   },

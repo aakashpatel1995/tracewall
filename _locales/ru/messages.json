@@ -182,6 +182,24 @@
   "history_clearHistory": {
     "message": "Очистить историю"
   },
+  "history_clearTitle": {
+    "message": "Очистить историю?"
+  },
+  "history_clearDetail": {
+    "message": "Будут удалены сайты, итоги и обзоры, которые Tracewall хранит на этом устройстве. История самого браузера не затрагивается."
+  },
+  "history_clearBadges": {
+    "message": "Также сбросить значки и счётчики"
+  },
+  "history_clearKeepNote": {
+    "message": "Если не отметить, полученные уровни значков и счётчики YouTube, Twitch и мошеннических сайтов сохранятся."
+  },
+  "history_clearConfirm": {
+    "message": "Удалить"
+  },
+  "history_clearCancel": {
+    "message": "Отмена"
+  },
   "history_statTotal": {
     "message": "заблокировано запросов"
   },

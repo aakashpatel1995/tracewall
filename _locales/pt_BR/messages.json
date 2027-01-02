@@ -176,6 +176,24 @@
   "history_clearHistory": {
     "message": "Limpar histórico"
   },
+  "history_clearTitle": {
+    "message": "Limpar o histórico?"
+  },
+  "history_clearDetail": {
+    "message": "Isso apaga os sites, totais e retrospectivas que o Tracewall guardou neste dispositivo. O histórico do seu navegador não é tocado."
+  },
+  "history_clearBadges": {
+    "message": "Zerar também medalhas e contagens"
+  },
+  "history_clearKeepNote": {
+    "message": "Se você não marcar, os níveis de medalhas alcançados e as contagens de YouTube, Twitch e sites golpistas continuam."
+  },
+  "history_clearConfirm": {
+    "message": "Apagar"
+  },
+  "history_clearCancel": {
+    "message": "Cancelar"
+  },
   "history_statTotal": {
     "message": "solicitações bloqueadas"
   },

@@ -176,6 +176,24 @@
   "history_clearHistory": {
     "message": "Effacer l'historique"
   },
+  "history_clearTitle": {
+    "message": "Effacer l'historique ?"
+  },
+  "history_clearDetail": {
+    "message": "Cela supprime les sites, totaux et récaps que Tracewall a gardés sur cet appareil. L'historique de votre navigateur n'est pas touché."
+  },
+  "history_clearBadges": {
+    "message": "Réinitialiser aussi les badges et compteurs"
+  },
+  "history_clearKeepNote": {
+    "message": "Sans cette case, les niveaux de badges atteints et les compteurs YouTube, Twitch et sites frauduleux sont conservés."
+  },
+  "history_clearConfirm": {
+    "message": "Supprimer"
+  },
+  "history_clearCancel": {
+    "message": "Annuler"
+  },
   "history_statTotal": {
     "message": "requêtes bloquées"
   },

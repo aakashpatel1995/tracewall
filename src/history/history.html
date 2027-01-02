@@ -142,6 +142,17 @@
       </div>
     </dialog>
 
+    <dialog id="clear-dialog" class="dialog" aria-labelledby="clear-title">
+      <h2 id="clear-title" data-i18n="history_clearTitle">Clear history?</h2>
+      <p data-i18n="history_clearDetail">This deletes the sites, totals and recaps Tracewall has kept on this device. Your browser's own history is not touched.</p>
+      <label class="clear-option"><input id="clear-badges" type="checkbox" /> <span data-i18n="history_clearBadges">Also reset badges and counts</span></label>
+      <p class="clear-note" data-i18n="history_clearKeepNote">Unless you tick this, the badge levels you have reached and the YouTube, Twitch and scam-site counts stay.</p>
+      <div class="share-actions">
+        <button id="clear-confirm" type="button" class="btn primary" data-i18n="history_clearConfirm">Delete</button>
+        <button id="clear-cancel" type="button" class="btn" data-i18n="history_clearCancel">Cancel</button>
+      </div>
+    </dialog>
+
     <section id="backup" class="backup">
       <p><b data-i18n="history_backupTitle">Backup</b> <span data-i18n="history_backupDetail">Save your history, recaps and badges to a file, to move them to another computer or keep them safe. The file stays with you; it lists the sites in your history, so keep it private.</span></p>
       <div class="backup-actions">

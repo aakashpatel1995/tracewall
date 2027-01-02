@@ -8,9 +8,10 @@ This policy covers Tracewall in every browser it runs in, including Chrome and F
 
 ## What is stored on your device
 
-- **Block history.** For each blocked request: the time, the site you were on, and the domain that was blocked. Full URLs are not stored. History is kept for 90 days and you can delete it at any time with **Clear history** on the history page.
+- **Block history.** For each blocked request: the time, the site you were on, and the domain that was blocked. Full URLs are not stored. History is kept for 90 days and you can delete it at any time with **Clear history** on the history page. This deletes only what Tracewall keeps; it never touches your browser's own history.
 - **Totals.** How many times each domain has been blocked, and an estimate of the data saved. Also how many YouTube videos had their ads removed, Twitch ad breaks were covered and scam sites were stopped: counts only, never which videos, streams or sites.
 - **Monthly summaries.** When a month ends, a short summary of it is kept for the yearly recap: how many requests were blocked, which tracking companies and categories they belonged to, and on which weekdays and hours. It contains no sites, pages or URLs. **Clear history** deletes these too.
+- **Badges.** The badge levels you have reached and when. **Clear history** keeps them, and the YouTube, Twitch and scam-site counts above, unless you tick **Also reset badges and counts**.
 - **Backups, only if you make one.** **Save a backup** on the history page writes your history, monthly summaries, totals and badges to a file on your computer. Tracewall does not send it anywhere; where it goes is up to you. It lists the sites in your history, so keep it private. **Restore a backup** reads such a file back in; it never changes your settings.
 - **Your settings.** Sites and pages you exempted from blocking, elements you chose to hide, and which protections are switched on.
 

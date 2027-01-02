@@ -227,6 +227,30 @@
     "message": "Clear history",
     "description": "Header button that deletes all stored history."
   },
+  "history_clearTitle": {
+    "message": "Clear history?",
+    "description": "Title of the dialog shown before clearing the history."
+  },
+  "history_clearDetail": {
+    "message": "This deletes the sites, totals and recaps Tracewall has kept on this device. Your browser's own history is not touched.",
+    "description": "Dialog text: what Clear history deletes, and that the browser history is not touched."
+  },
+  "history_clearBadges": {
+    "message": "Also reset badges and counts",
+    "description": "Checkbox in the clear dialog: also delete badge levels and the YouTube, Twitch and scam-site counts."
+  },
+  "history_clearKeepNote": {
+    "message": "Unless you tick this, the badge levels you have reached and the YouTube, Twitch and scam-site counts stay.",
+    "description": "Note under the checkbox: what stays if it is not ticked."
+  },
+  "history_clearConfirm": {
+    "message": "Delete",
+    "description": "Button that deletes the history."
+  },
+  "history_clearCancel": {
+    "message": "Cancel",
+    "description": "Button that closes the dialog without deleting."
+  },
   "history_statTotal": {
     "message": "requests blocked",
     "description": "Label under a big number on the history page (total blocked requests). Short."
